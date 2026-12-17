@@ -583,7 +583,7 @@
     'DELAYED FOREVER',
     'NO WIFI EXPRESS',
     'CHECK YOUR BAGS',
-    'MIND THE GAP'
+    { label: 'MY SPINE', slug: 'my-spine' }   /* link row in the filler column */
   ];
   /* ───────────────────────────────────────────────────────────────────────────────── */
 
@@ -893,7 +893,10 @@
   // Column 1: 5 random/funny departure rows
   for (let r = 0; r < ROWS_PER_COL; r++) {
     const raw = FILLER_ROWS[r] || '';
-    if (raw.trim()) {
+    if (raw && typeof raw === 'object' && raw.slug) {
+      const label = (raw.label || '').toUpperCase().slice(0, WIDTH);
+      buildRow(1, r, { type: 'page', label, padded: padLabel(raw.label), slug: raw.slug });
+    } else if (typeof raw === 'string' && raw.trim()) {
       buildRow(1, r, { type: 'filler', label: raw.toUpperCase().slice(0, WIDTH), padded: padLabel(raw) });
     } else {
       buildRow(1, r, { type: 'blank', label: '', padded: ' '.repeat(WIDTH) });
@@ -978,7 +981,8 @@
   updateClock();
   setInterval(updateClock, 10000);
 
-  countEl.textContent = `${PAGES.length} ${PAGES.length === 1 ? 'page' : 'pages'}`;
+  const linkedCount = normalizedPages.length + FILLER_ROWS.filter(f => f && typeof f === 'object' && f.slug).length;
+  countEl.textContent = `${linkedCount} ${linkedCount === 1 ? 'page' : 'pages'}`;
 })();
 </script>
 </body>

@@ -97,3 +97,10 @@ files, so `the-last-boring-slide.mp4` is a 720p transcode (crf 30, aac 96k, fast
 Board row `SINGULARITY` -> `/singularity/`. Source: MBP `~/Movies/Singularity.mp4` (1280x720, 7:07,
 112 MB — over GitHub's 100 MB file cap), transcoded to crf 32 / aac 96k / faststart = 78 MB
 (`singularity.mp4`); `poster.jpg` is a frame at 2:00. Same autoplay + muted-fallback player as `ai-2027/`.
+
+## My Spine page (`my-spine/`)
+
+Board row `MY SPINE` (right column, replaced `MIND THE GAP`) -> `/my-spine/`. Source:
+`~/Downloads/ACDF C4 to T1_ interactive 3D spine model.html` — self-contained Three.js r128 (cdnjs)
+interactive cervical spine model, published via `./publish.sh`. `FILLER_ROWS` entries may now be
+objects `{ label, slug }` to make a filler-column row a real link.
