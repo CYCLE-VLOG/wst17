@@ -75,3 +75,11 @@ h264 crf 26, faststart, no audio.
   apex A -> 185.199.108-111.153, www CNAME -> cycle-vlog.github.io.
 - HTTPS must be enabled in repo Settings -> Pages (Enforce HTTPS) — cert must cover wst17.com.
 - `ecovoltz.com` is a live Vercel app — do not host scratch pages there.
+
+## Mars page (`mars/`) — GOING TO MARS
+
+Board row `GOING TO MARS` -> `/mars/`. A Solari-styled departure card: Mars local time (UTC + one-way
+light time), Earth-Mars distance, light time, closing speed and Hohmann transit, with a live countdown
+to the next low-energy departure window. Numbers are a snapshot from JPL Horizons (17 Dec 2026:
+range 1.0383 AU, range-rate -0.00858 AU/day) and NASA's Earth-Mars opportunity table (lowest-energy
+departure 2 Dec 2028, arrive 16 Oct 2029). Refresh the constants in the page when they drift.
