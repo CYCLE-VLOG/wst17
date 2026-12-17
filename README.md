@@ -83,3 +83,11 @@ light time), Earth-Mars distance, light time, closing speed and Hohmann transit,
 to the next low-energy departure window. Numbers are a snapshot from JPL Horizons (17 Dec 2026:
 range 1.0383 AU, range-rate -0.00858 AU/day) and NASA's Earth-Mars opportunity table (lowest-energy
 departure 2 Dec 2028, arrive 16 Oct 2029). Refresh the constants in the page when they drift.
+
+## AI 2027 page (`ai-2027/`)
+
+Board row `AI 2027` -> `/ai-2027/`. Plays *The Last Boring Slide* — source file on the MBP at
+`~/Movies/The_Last_Boring_Slide.mp4` (1920x1080, h264/aac, 8:12, 396 MB). GitHub rejects >100 MB
+files, so `the-last-boring-slide.mp4` is a 720p transcode (crf 30, aac 96k, faststart, 58 MB) and
+`poster.jpg` is a frame at 0:30. Rebuild:
+`ffmpeg -i The_Last_Boring_Slide.mp4 -vf scale=-2:720 -c:v libx264 -crf 30 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart the-last-boring-slide.mp4`
