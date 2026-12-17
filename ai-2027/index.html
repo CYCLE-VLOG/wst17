@@ -60,6 +60,19 @@
     aspect-ratio: 16 / 9;
     background: #000;
   }
+  #unmute {
+    margin-top: 12px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 42, 133, 0.5);
+    background: rgba(255, 42, 133, 0.12);
+    color: #ffd0e3;
+    font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  #unmute:hover { background: rgba(255, 42, 133, 0.24); }
   .meta {
     margin-top: 14px;
     display: flex;
@@ -77,11 +90,12 @@
   <div class="kicker">wst17 presents</div>
   <h1>AI 2027 — The Last Boring Slide</h1>
   <div class="frame">
-    <video controls playsinline preload="metadata" poster="poster.jpg">
+    <video id="v" controls playsinline autoplay preload="auto" poster="poster.jpg">
       <source src="the-last-boring-slide.mp4" type="video/mp4">
       Your browser does not support HTML video.
     </video>
   </div>
+  <button id="unmute" type="button" hidden>&#128263; Sound off &mdash; tap to unmute</button>
   <div class="meta">
     <span>8:12</span>
     <span>1920×1080 source · streamed at 720p</span>
@@ -91,5 +105,28 @@
 <style>#wst17-back{position:fixed;left:14px;bottom:14px;z-index:2147483647;display:flex;align-items:center;gap:7px;padding:7px 12px 7px 10px;border-radius:999px;background:rgba(12,10,8,.72);border:1px solid rgba(255,190,110,.28);color:#f3d9a8;font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;text-decoration:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:.65;transition:opacity .2s,border-color .2s,box-shadow .2s}#wst17-back:hover,#wst17-back:focus-visible{opacity:1;border-color:rgba(255,200,120,.8);box-shadow:0 0 22px rgba(255,170,70,.25);outline:none}</style>
 <a id="wst17-back" href="/" aria-label="Back to wst17"><span aria-hidden="true">&#8592;</span> wst17</a>
 
+<script>
+(() => {
+  const v = document.getElementById('v');
+  const btn = document.getElementById('unmute');
+  const tryPlay = () => {
+    v.muted = false;
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {
+      // browser blocked sound without a gesture — play muted and offer unmute
+      v.muted = true;
+      btn.hidden = false;
+      v.play().catch(() => {});
+    });
+  };
+  btn.addEventListener('click', () => {
+    v.muted = false;
+    v.volume = 1;
+    btn.hidden = true;
+    v.play().catch(() => {});
+  });
+  if (v.readyState >= 2) tryPlay(); else v.addEventListener('loadeddata', tryPlay, { once: true });
+})();
+</script>
 </body>
 </html>
