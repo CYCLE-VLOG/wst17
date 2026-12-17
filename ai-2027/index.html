@@ -60,8 +60,13 @@
     aspect-ratio: 16 / 9;
     background: #000;
   }
+  .frame { position: relative; }
   #unmute {
-    margin-top: 12px;
+    position: absolute;
+    left: 50%;
+    bottom: 56px;
+    transform: translateX(-50%);
+    z-index: 2;
     padding: 8px 14px;
     border-radius: 999px;
     border: 1px solid rgba(255, 42, 133, 0.5);
@@ -73,6 +78,7 @@
     cursor: pointer;
   }
   #unmute:hover { background: rgba(255, 42, 133, 0.24); }
+  #unmute[hidden] { display: none; }
   .meta {
     margin-top: 14px;
     display: flex;
@@ -90,12 +96,12 @@
   <div class="kicker">wst17 presents</div>
   <h1>AI 2027 — The Last Boring Slide</h1>
   <div class="frame">
-    <video id="v" controls playsinline autoplay preload="auto" poster="poster.jpg">
+    <video id="v" controls playsinline autoplay muted preload="auto" poster="poster.jpg">
       <source src="the-last-boring-slide.mp4" type="video/mp4">
       Your browser does not support HTML video.
     </video>
+    <button id="unmute" type="button" hidden>&#128263; Sound off &mdash; tap to unmute</button>
   </div>
-  <button id="unmute" type="button" hidden>&#128263; Sound off &mdash; tap to unmute</button>
   <div class="meta">
     <span>8:12</span>
     <span>1920×1080 source · streamed at 720p</span>
@@ -109,15 +115,20 @@
 (() => {
   const v = document.getElementById('v');
   const btn = document.getElementById('unmute');
+  let started = false;
+  const startMuted = () => {
+    v.muted = true;
+    v.play().then(() => { btn.hidden = false; }).catch(() => {});
+  };
   const tryPlay = () => {
+    // Try with sound first; if the browser blocks it (no gesture), fall back to muted autoplay.
     v.muted = false;
     const p = v.play();
-    if (p && p.catch) p.catch(() => {
-      // browser blocked sound without a gesture — play muted and offer unmute
-      v.muted = true;
-      btn.hidden = false;
-      v.play().catch(() => {});
-    });
+    if (p && p.then) {
+      p.then(() => { btn.hidden = v.muted; }).catch(() => { startMuted(); });
+    } else {
+      setTimeout(() => { if (v.paused) startMuted(); }, 300);
+    }
   };
   btn.addEventListener('click', () => {
     v.muted = false;
