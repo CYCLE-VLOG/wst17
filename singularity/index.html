@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Singularity — wst17</title>
+<meta name="description" content="Singularity — in full.">
+<meta name="theme-color" content="#08090b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0c0e'/%3E%3Crect x='6' y='11' width='20' height='4' rx='1' fill='%23f7f5f0'/%3E%3Crect x='6' y='18' width='14' height='4' rx='1' fill='%23ff2a85'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #08090b;
+    --text: #f7f5f0;
+    --muted: #7a808f;
+    --accent: #ff2a85;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    background:
+      radial-gradient(90% 65% at 50% 0%, rgba(44, 49, 60, 0.34) 0%, rgba(8, 9, 11, 0) 68%),
+      radial-gradient(120% 100% at 50% 100%, #050608 0%, var(--bg) 55%);
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 16px 76px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { width: min(100%, 1040px); }
+  .kicker {
+    font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    margin-bottom: 18px;
+  }
+  .frame {
+    border-radius: 14px;
+    overflow: hidden;
+    background: #000;
+    border: 1px solid #2a2d35;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
+  }
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
+  .frame { position: relative; }
+  #unmute {
+    position: absolute;
+    left: 50%;
+    bottom: 56px;
+    transform: translateX(-50%);
+    z-index: 2;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 42, 133, 0.5);
+    background: rgba(255, 42, 133, 0.12);
+    color: #ffd0e3;
+    font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  #unmute:hover { background: rgba(255, 42, 133, 0.24); }
+  #unmute[hidden] { display: none; }
+  .meta {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    font: 500 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="kicker">wst17 presents</div>
+  <h1>Singularity</h1>
+  <div class="frame">
+    <video id="v" controls playsinline autoplay muted preload="auto" poster="poster.jpg">
+      <source src="singularity.mp4" type="video/mp4">
+      Your browser does not support HTML video.
+    </video>
+    <button id="unmute" type="button" hidden>&#128263; Sound off &mdash; tap to unmute</button>
+  </div>
+  <div class="meta">
+    <span>7:07</span>
+    <span>720p · 1280×720</span>
+  </div>
+</main>
+<!-- wst17 back-link -->
+<style>#wst17-back{position:fixed;left:14px;bottom:14px;z-index:2147483647;display:flex;align-items:center;gap:7px;padding:7px 12px 7px 10px;border-radius:999px;background:rgba(12,10,8,.72);border:1px solid rgba(255,190,110,.28);color:#f3d9a8;font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;text-decoration:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:.65;transition:opacity .2s,border-color .2s,box-shadow .2s}#wst17-back:hover,#wst17-back:focus-visible{opacity:1;border-color:rgba(255,200,120,.8);box-shadow:0 0 22px rgba(255,170,70,.25);outline:none}</style>
+<a id="wst17-back" href="/" aria-label="Back to wst17"><span aria-hidden="true">&#8592;</span> wst17</a>
+
+<script>
+(() => {
+  const v = document.getElementById('v');
+  const btn = document.getElementById('unmute');
+  let started = false;
+  const startMuted = () => {
+    v.muted = true;
+    v.play().then(() => { btn.hidden = false; }).catch(() => {});
+  };
+  const tryPlay = () => {
+    // Try with sound first; if the browser blocks it (no gesture), fall back to muted autoplay.
+    v.muted = false;
+    const p = v.play();
+    if (p && p.then) {
+      p.then(() => { btn.hidden = v.muted; }).catch(() => { startMuted(); });
+    } else {
+      setTimeout(() => { if (v.paused) startMuted(); }, 300);
+    }
+  };
+  btn.addEventListener('click', () => {
+    v.muted = false;
+    v.volume = 1;
+    btn.hidden = true;
+    v.play().catch(() => {});
+  });
+  if (v.readyState >= 2) tryPlay(); else v.addEventListener('loadeddata', tryPlay, { once: true });
+})();
+</script>
+</body>
+</html>

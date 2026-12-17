@@ -91,3 +91,9 @@ Board row `AI 2027` -> `/ai-2027/`. Plays *The Last Boring Slide* — source fil
 files, so `the-last-boring-slide.mp4` is a 720p transcode (crf 30, aac 96k, faststart, 58 MB) and
 `poster.jpg` is a frame at 0:30. Rebuild:
 `ffmpeg -i The_Last_Boring_Slide.mp4 -vf scale=-2:720 -c:v libx264 -crf 30 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart the-last-boring-slide.mp4`
+
+## Singularity page (`singularity/`)
+
+Board row `SINGULARITY` -> `/singularity/`. Source: MBP `~/Movies/Singularity.mp4` (1280x720, 7:07,
+112 MB — over GitHub's 100 MB file cap), transcoded to crf 32 / aac 96k / faststart = 78 MB
+(`singularity.mp4`); `poster.jpg` is a frame at 2:00. Same autoplay + muted-fallback player as `ai-2027/`.
