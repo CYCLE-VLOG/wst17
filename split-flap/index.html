@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Split-Flap Train Information Board</title>
+  <style>
+    :root {
+      --bg-color: #0b0c0e;
+      --board-casing: #17181c;
+      --board-inner: #101114;
+      --frame-border: #282a30;
+      --flap-bg-top: #1f2024;
+      --flap-bg-bottom: #18191d;
+      --flap-border: #121316;
+      --flap-text: #f2efe9;
+      --flap-highlight: #ff2a85;
+      --flap-shadow: rgba(0, 0, 0, 0.7);
+      --groove-color: #0d0e10;
+      --brass-screw: #6a6352;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--flap-text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-x: auto;
+    }
+
+    /* Main Container / Industrial Housing */
+    .solari-housing {
+      background: linear-gradient(145deg, #1d1f24, #121315);
+      border: 4px solid #2e3138;
+      border-radius: 12px;
+      padding: 22px 28px 26px;
+      box-shadow: 
+        0 25px 60px rgba(0, 0, 0, 0.9),
+        inset 0 1px 1px rgba(255, 255, 255, 0.15),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.8);
+      position: relative;
+      max-width: 1280px;
+      width: 100%;
+    }
+
+    /* Screws / Rivets in the corners */
+    .screw {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #5a5f6b 30%, #2b2e34 90%);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.4), 0 1px 2px rgba(0,0,0,0.8);
+    }
+    .screw::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 1px;
+      width: 8px;
+      height: 2px;
+      background: #1b1c20;
+    }
+    .screw-tl { top: 8px; left: 8px; }
+    .screw-tr { top: 8px; right: 8px; }
+    .screw-bl { bottom: 8px; left: 8px; }
+    .screw-br { bottom: 8px; right: 8px; }
+
+    /* Top Train Header Plate */
+    .header-plate {
+      text-align: center;
+      padding: 10px 0 18px;
+      border-bottom: 2px solid #23252b;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .header-title {
+      font-family: "Georgia", "Times New Roman", "Baskerville", serif;
+      font-size: 26px;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #edebe6;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8), 0 0 1px rgba(255,255,255,0.3);
+      display: inline-block;
+      padding: 0 15px;
+    }
+
+    .sub-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: #727785;
+      text-transform: uppercase;
+      margin-top: 4px;
+      padding: 0 6px;
+    }
+
+    /* Board Grid */
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      background: #0d0e11;
+      padding: 18px 16px;
+      border-radius: 6px;
+      border: 1px solid #1f2127;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.8);
+    }
+
+    @media (max-width: 980px) {
+      .board-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+
+    .column-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .row-line {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 2px;
+      background: rgba(0,0,0,0.4);
+      padding: 3px 4px;
+      border-radius: 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    /* Single Split Flap Tile */
+    .flap-cell {
+      position: relative;
+      width: 22px;
+      height: 35px;
+      perspective: 340px;
+      flex-shrink: 0;
+      background: #141518;
+      border-radius: 2px;
+      box-shadow: 
+        0 2px 4px rgba(0,0,0,0.7),
+        inset 0 0 0 1px rgba(255,255,255,0.03);
+    }
+
+    /* Hinge notches on left/right */
+    .flap-cell::before,
+    .flap-cell::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 2px;
+      height: 5px;
+      background: #08090b;
+      z-index: 10;
+      border-radius: 1px;
+    }
+    .flap-cell::before { left: -1px; }
+    .flap-cell::after { right: -1px; }
+
+    /* Half Flap Faces */
+    .half {
+      position: absolute;
+      left: 0;
+      right: 0;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Arial Narrow", "Impact", sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+      line-height: 35px;
+      text-transform: uppercase;
+      color: var(--flap-text);
+      background: #1c1d21;
+      backface-visibility: hidden;
+      transform-style: preserve-3d;
+      border-left: 1px solid rgba(255,255,255,0.04);
+      border-right: 1px solid rgba(0,0,0,0.8);
+      letter-spacing: 0.02em;
+    }
+
+    .half.highlight {
+      color: var(--flap-highlight) !important;
+      text-shadow: 0 0 5px rgba(255, 42, 133, 0.6);
+    }
+
+    .top {
+      top: 0;
+      height: 17.5px;
+      align-items: flex-start;
+      border-top-left-radius: 2px;
+      border-top-right-radius: 2px;
+      background: linear-gradient(180deg, #26282e 0%, #1a1b1f 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.95);
+      transform-origin: bottom center;
+    }
+
+    .bottom {
+      bottom: 0;
+      height: 17.5px;
+      align-items: flex-end;
+      border-bottom-left-radius: 2px;
+      border-bottom-right-radius: 2px;
+      background: linear-gradient(180deg, #18191d 0%, #111215 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.6);
+      transform-origin: top center;
+    }
+
+    /* Central Split Seam (Physical Solari groove) */
+    .split-line {
+      position: absolute;
+      top: calc(50% - 1px);
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #08080a;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 1px 1px rgba(0,0,0,0.9);
+      z-index: 5;
+    }
+
+    /* Flap Animation Mechanics */
+    .flip-top {
+      z-index: 4;
+      animation: flipTopAnim 0.12s cubic-bezier(0.4, 0, 1, 1) forwards;
+    }
+
+    .flip-bottom {
+      z-index: 3;
+      transform: rotateX(90deg);
+      animation: flipBottomAnim 0.12s cubic-bezier(0, 0, 0.6, 1) 0.11s forwards;
+    }
+
+    @keyframes flipTopAnim {
+      0% { transform: rotateX(0deg); filter: brightness(1); }
+      100% { transform: rotateX(-90deg); filter: brightness(0.7); }
+    }
+
+    @keyframes flipBottomAnim {
+      0% { transform: rotateX(90deg); filter: brightness(0.6); }
+      100% { transform: rotateX(0deg); filter: brightness(1); }
+    }
+
+    /* Bottom Control Bar */
+    .controls-wrapper {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #23252c;
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      background: linear-gradient(180deg, #2b2e36, #1e2025);
+      border: 1px solid #3d414c;
+      border-radius: 6px;
+      color: #e2e4e8;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+      transition: all 0.12s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(180deg, #353842, #24262d);
+      border-color: #515664;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(1px);
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.6);
+    }
+
+    button.active {
+      background: linear-gradient(180deg, #3d2230, #2a1521);
+      border-color: var(--flap-highlight);
+      color: #ff85be;
+    }
+
+    .legend-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #8c919d;
+    }
+
+    .pink-dot {
+      width: 10px;
+      height: 10px;
+      background-color: var(--flap-highlight);
+      border-radius: 2px;
+      box-shadow: 0 0 6px var(--flap-highlight);
+      display: inline-block;
+    }
+
+    /* Custom Message Editor Modal / Flyout */
+    .editor-section {
+      margin-top: 18px;
+      background: #141519;
+      border: 1px solid #282a32;
+      border-radius: 8px;
+      padding: 16px 18px;
+      display: none;
+      width: 100%;
+    }
+
+    .editor-section.visible {
+      display: block;
+    }
+
+    .editor-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+      color: #cfd3dc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .editor-inputs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 800px) {
+      .editor-inputs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .col-editor {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .col-editor label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #8b909d;
+      text-transform: uppercase;
+    }
+
+    .col-editor textarea {
+      background: #0b0c0e;
+      border: 1px solid #2e313a;
+      border-radius: 4px;
+      color: #e5e7eb;
+      font-family: monospace;
+      font-size: 13px;
+      padding: 8px 10px;
+      resize: vertical;
+      min-height: 170px;
+      line-height: 1.5;
+    }
+
+    .editor-note {
+      font-size: 12px;
+      color: #7b808d;
+      margin-top: 10px;
+    }
+
+    .highlight-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #a4aab8;
+      cursor: pointer;
+    }
+    .highlight-toggle input {
+      accent-color: var(--flap-highlight);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="solari-housing">
+    <!-- Corner Hardware -->
+    <div class="screw screw-tl"></div>
+    <div class="screw screw-tr"></div>
+    <div class="screw screw-bl"></div>
+    <div class="screw screw-br"></div>
+
+    <!-- Header Plate -->
+    <header class="header-plate">
+      <div class="header-title">TRAIN INFORMATION</div>
+      <div class="sub-bar">
+        <span>TRACK 1 &ndash; 12</span>
+        <span id="live-time">12:45 PM</span>
+        <span>SPECIAL SERVICE</span>
+      </div>
+    </header>
+
+    <!-- Main Flip Board Grid (3 Columns) -->
+    <main class="board-grid" id="board-grid">
+      <div class="column-panel" id="col-0"></div>
+      <div class="column-panel" id="col-1"></div>
+      <div class="column-panel" id="col-2"></div>
+    </main>
+
+    <!-- Control Tray -->
+    <footer class="controls-wrapper">
+      <div class="btn-group">
+        <button id="btn-reflip" title="Trigger full flip cycle">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.19"/></svg>
+          Re-Flip Board
+        </button>
+        <button id="btn-sound" class="active" title="Toggle mechanical Solari sound">
+          <svg id="sound-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.08"/></svg>
+          Sound: ON
+        </button>
+        <button id="btn-preset-cbs" class="active">
+          Preset: "Why The I's Have It"
+        </button>
+        <button id="btn-preset-departures">
+          Preset: Real Departures
+        </button>
+        <button id="btn-toggle-editor">
+          Edit Text
+        </button>
+      </div>
+
+      <div class="legend-indicator">
+        <span class="pink-dot"></span>
+        <span>Ablaut reduplication vowel highlight</span>
+      </div>
+    </footer>
+
+    <!-- Text Customization Panel -->
+    <div class="editor-section" id="editor-section">
+      <div class="editor-title">
+        <span>Custom Flap Content (8 rows per column, 14 chars max per row recommended)</span>
+        <label class="highlight-toggle">
+          <input type="checkbox" id="chk-auto-highlight" checked>
+          Highlight second vowels (A / O / I) in pink
+        </label>
+      </div>
+      <div class="editor-inputs">
+        <div class="col-editor">
+          <label>Column 1</label>
+          <textarea id="edit-col-0"></textarea>
+        </div>
+        <div class="col-editor">
+          <label>Column 2</label>
+          <textarea id="edit-col-1"></textarea>
+        </div>
+        <div class="col-editor">
+          <label>Column 3</label>
+          <textarea id="edit-col-2"></textarea>
+        </div>
+      </div>
+      <div style="margin-top: 12px; display: flex; justify-content: space-between; align-items: center;">
+        <span class="editor-note">Tip: Letters flip mechanically to match the new text.</span>
+        <button id="btn-apply-editor" style="background: linear-gradient(180deg, #9b1e55, #631236); border-color: #ff2a85; color: #fff;">
+          Apply &amp; Flip Board
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Solari Sound Synthesizer via Web Audio API ---
+    class SoundController {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+        this.lastSoundTime = 0;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) {
+            this.ctx = new AudioContext();
+          }
+        }
+      }
+
+      playClick() {
+        if (!this.enabled) return;
+        const now = performance.now();
+        // Rate limit mechanical flap clicks so hundreds of simultaneous tiles don't distort
+        if (now - this.lastSoundTime < 18) return;
+        this.lastSoundTime = now;
+
+        try {
+          this.init();
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+          if (!this.ctx) return;
+
+          const bufferSize = this.ctx.sampleRate * 0.015; // 15ms snappy mechanical tick
+          const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            // White noise with snappy exponential decay
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.22));
+          }
+
+          const noise = this.ctx.createBufferSource();
+          noise.buffer = buffer;
+
+          // Bandpass filter to mimic crisp plastic flap clicking against metal stop pin
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 1400 + (Math.random() * 500 - 250);
+          filter.Q.value = 2.5;
+
+          const gain = this.ctx.createGain();
+          gain.gain.value = 0.22;
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          noise.start();
+        } catch (e) {
+          // Ignore audio restriction errors until user interacts
+        }
+      }
+    }
+
+    const soundCtrl = new SoundController();
+
+    // --- Content Presets ---
+    const CBS_PRESET = [
+      // Column 1
+      [
+        "NITTY GRITTY",
+        "PISH TISH",
+        "MISH MASH",
+        "RIFF RAFF",
+        "TITTLE TATTLE",
+        "ZIG ZAG",
+        "HIP HOP",
+        "TIP TOP"
+      ],
+      // Column 2
+      [
+        "FIDDLE FADDLE",
+        "FLIM FLAM",
+        "SING SONG",
+        "DILLY DALLY",
+        "SHILLY SHALLY",
+        "FLIP FLOP",
+        "CRISS CROSS",
+        "ITTY BITTY"
+      ],
+      // Column 3
+      [
+        "SPIT SPOT",
+        "CLICKETY CLACK",
+        "KNICK KNACK",
+        "KIT KAT",
+        "SPLISH SPLASH",
+        "PITTER PATTER",
+        "CHIT CHAT",
+        "WISHY WASHY"
+      ]
+    ];
+
+    // CBS Specific highlighted letter positions: [col, row, charIndex]
+    // In the CBS segment, it's the second word's vowel (ablaut vowel switch: A, O, or I)
+    const CBS_HIGHLIGHTS = new Set([
+      "0,0,8",  // GR[I]TTY
+      "0,1,6",  // T[I]SH
+      "0,2,6",  // M[A]SH
+      "0,3,6",  // R[A]FF
+      "0,4,8",  // T[A]TTLE
+      "0,5,5",  // Z[A]G
+      "0,6,5",  // H[O]P
+      "0,7,5",  // T[O]P
+
+      "1,0,8",  // F[A]DDLE
+      "1,1,6",  // FL[A]M
+      "1,2,6",  // S[O]NG
+      "1,3,7",  // D[A]LLY
+      "1,4,8",  // SH[A]LLY
+      "1,5,6",  // FL[O]P
+      "1,6,7",  // CR[O]SS
+      "1,7,6",  // B[I]TTY
+
+      "2,0,6",  // SP[O]T
+      "2,1,11", // CL[A]CK
+      "2,2,7",  // KN[A]CK
+      "2,3,5",  // K[A]T
+      "2,4,8",  // SPL[A]SH
+      "2,5,8",  // P[A]TTER
+      "2,6,6",  // CH[A]T
+      "2,7,7"   // W[A]SHY
+    ]);
+
+    const DEPARTURES_PRESET = [
+      [
+        "TRK 01 BOSTON",
+        "TRK 02 PHILLY",
+        "TRK 03 DC EXP",
+        "TRK 04 CHICAGO",
+        "TRK 05 MIAMI",
+        "TRK 06 NEWARK",
+        "TRK 07 ALBANY",
+        "TRK 08 BUFFALO"
+      ],
+      [
+        "12:50 ON TIME",
+        "01:05 ON TIME",
+        "01:15 BOARDING",
+        "01:30 ON TIME",
+        "01:45 DELAY 20",
+        "02:00 ON TIME",
+        "02:15 BOARDING",
+        "02:35 ON TIME"
+      ],
+      [
+        "ACELA EXP 215",
+        "KEYSTONE 643",
+        "NORTHEAST 88",
+        "LAKE SHORE 49",
+        "SILVER METEOR",
+        "NER EXPRESS 9",
+        "EMPIRE SERV 2",
+        "MAPLE LEAF 63"
+      ]
+    ];
+
+    const CHAR_SET = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-.:'";
+    const COLUMNS_COUNT = 3;
+    const ROWS_COUNT = 8;
+    const FLAP_WIDTH = 14; // 14 characters per row
+
+    // --- Flap Cell Component ---
+    class FlapTile {
+      constructor(container, col, row, index) {
+        this.col = col;
+        this.row = row;
+        this.index = index;
+        this.currentChar = " ";
+        this.targetChar = " ";
+        this.isHighlighted = false;
+        this.targetHighlight = false;
+        this.isFlipping = false;
+
+        // Build DOM
+        this.el = document.createElement("div");
+        this.el.className = "flap-cell";
+
+        this.topHalf = document.createElement("div");
+        this.topHalf.className = "half top";
+        this.topHalf.textContent = " ";
+
+        this.bottomHalf = document.createElement("div");
+        this.bottomHalf.className = "half bottom";
+        this.bottomHalf.textContent = " ";
+
+        this.splitLine = document.createElement("div");
+        this.splitLine.className = "split-line";
+
+        this.el.appendChild(this.topHalf);
+        this.el.appendChild(this.bottomHalf);
+        this.el.appendChild(this.splitLine);
+        container.appendChild(this.el);
+      }
+
+      setDirect(char, highlight) {
+        this.currentChar = char;
+        this.targetChar = char;
+        this.isHighlighted = highlight;
+        this.targetHighlight = highlight;
+
+        this.topHalf.textContent = char;
+        this.bottomHalf.textContent = char;
+
+        if (highlight) {
+          this.topHalf.classList.add("highlight");
+          this.bottomHalf.classList.add("highlight");
+        } else {
+          this.topHalf.classList.remove("highlight");
+          this.bottomHalf.classList.remove("highlight");
+        }
+      }
+
+      flipTo(targetChar, targetHighlight, delay = 0) {
+        this.targetChar = targetChar || " ";
+        this.targetHighlight = !!targetHighlight;
+
+        if (this.currentChar === this.targetChar && this.isHighlighted === this.targetHighlight) {
+          return;
+        }
+
+        setTimeout(() => {
+          this.stepFlip();
+        }, delay);
+      }
+
+      stepFlip() {
+        if (this.currentChar === this.targetChar) {
+          if (this.isHighlighted !== this.targetHighlight) {
+            this.isHighlighted = this.targetHighlight;
+            if (this.isHighlighted) {
+              this.topHalf.classList.add("highlight");
+              this.bottomHalf.classList.add("highlight");
+            } else {
+              this.topHalf.classList.remove("highlight");
+              this.bottomHalf.classList.remove("highlight");
+            }
+          }
+          return;
+        }
+
+        // Cycle to next char in CHAR_SET
+        let currIdx = CHAR_SET.indexOf(this.currentChar);
+        if (currIdx === -1) currIdx = 0;
+        const nextIdx = (currIdx + 1) % CHAR_SET.length;
+        const nextChar = CHAR_SET[nextIdx];
+
+        // Animate the flip step
+        const isTarget = (nextChar === this.targetChar);
+        const nextHighlight = isTarget ? this.targetHighlight : false;
+
+        soundCtrl.playClick();
+
+        // Create animated flipping flaps
+        const flipTop = document.createElement("div");
+        flipTop.className = `half top flip-top ${this.isHighlighted ? 'highlight' : ''}`;
+        flipTop.textContent = this.currentChar;
+
+        const flipBottom = document.createElement("div");
+        flipBottom.className = `half bottom flip-bottom ${nextHighlight ? 'highlight' : ''}`;
+        flipBottom.textContent = nextChar;
+
+        this.topHalf.textContent = nextChar;
+        if (nextHighlight) {
+          this.topHalf.classList.add("highlight");
+        } else {
+          this.topHalf.classList.remove("highlight");
+        }
+
+        this.el.appendChild(flipTop);
+        this.el.appendChild(flipBottom);
+
+        setTimeout(() => {
+          this.bottomHalf.textContent = nextChar;
+          if (nextHighlight) {
+            this.bottomHalf.classList.add("highlight");
+          } else {
+            this.bottomHalf.classList.remove("highlight");
+          }
+          this.currentChar = nextChar;
+          this.isHighlighted = nextHighlight;
+
+          if (flipTop.parentNode) flipTop.remove();
+          if (flipBottom.parentNode) flipBottom.remove();
+
+          if (this.currentChar !== this.targetChar) {
+            // Speed up flip if distance is long
+            this.stepFlip();
+          }
+        }, 80);
+      }
+    }
+
+    // --- Board Controller ---
+    class MessageBoard {
+      constructor() {
+        this.grid = []; // [col][row][charIndex]
+        this.currentMode = "cbs";
+        this.initDOM();
+        this.loadPreset(CBS_PRESET, true);
+        this.startClock();
+      }
+
+      initDOM() {
+        for (let c = 0; c < COLUMNS_COUNT; c++) {
+          const colEl = document.getElementById(`col-${c}`);
+          this.grid[c] = [];
+          for (let r = 0; r < ROWS_COUNT; r++) {
+            const rowEl = document.createElement("div");
+            rowEl.className = "row-line";
+            this.grid[c][r] = [];
+
+            for (let i = 0; i < FLAP_WIDTH; i++) {
+              const tile = new FlapTile(rowEl, c, r, i);
+              this.grid[c][r].push(tile);
+            }
+            colEl.appendChild(rowEl);
+          }
+        }
+      }
+
+      startClock() {
+        const updateTime = () => {
+          const d = new Date();
+          let hours = d.getHours();
+          const minutes = String(d.getMinutes()).padStart(2, '0');
+          const ampm = hours >= 12 ? 'PM' : 'AM';
+          hours = hours % 12 || 12;
+          const timeEl = document.getElementById("live-time");
+          if (timeEl) timeEl.textContent = `${hours}:${minutes} ${ampm}`;
+        };
+        updateTime();
+        setInterval(updateTime, 10000);
+      }
+
+      loadPreset(data, direct = false) {
+        for (let c = 0; c < COLUMNS_COUNT; c++) {
+          for (let r = 0; r < ROWS_COUNT; r++) {
+            const rawText = (data[c] && data[c][r]) ? data[c][r].toUpperCase() : "";
+            const padded = rawText.padEnd(FLAP_WIDTH, " ").substring(0, FLAP_WIDTH);
+
+            for (let i = 0; i < FLAP_WIDTH; i++) {
+              const char = padded[i];
+              let isHigh = false;
+
+              if (this.currentMode === "cbs") {
+                isHigh = CBS_HIGHLIGHTS.has(`${c},${r},${i}`);
+              } else if (this.currentMode === "custom") {
+                const autoHigh = document.getElementById("chk-auto-highlight").checked;
+                if (autoHigh) {
+                  // Highlight 2nd word's first vowel
+                  const words = rawText.split(" ");
+                  if (words.length >= 2) {
+                    const secondWordStart = words[0].length + 1;
+                    const secondWord = words[1];
+                    const vowelMatch = secondWord.match(/[AEIOU]/);
+                    if (vowelMatch) {
+                      const vowelIdx = secondWordStart + vowelMatch.index;
+                      if (i === vowelIdx) isHigh = true;
+                    }
+                  }
+                }
+              }
+
+              const tile = this.grid[c][r][i];
+              if (direct) {
+                tile.setDirect(char, isHigh);
+              } else {
+                // Staggered cascade animation from left to right, top to bottom
+                const delay = (c * 180) + (r * 60) + (i * 24) + Math.random() * 40;
+                tile.flipTo(char, isHigh, delay);
+              }
+            }
+          }
+        }
+      }
+
+      reflipCurrent() {
+        // Clear temporarily to blank or scramble, then reflip back
+        for (let c = 0; c < COLUMNS_COUNT; c++) {
+          for (let r = 0; r < ROWS_COUNT; r++) {
+            for (let i = 0; i < FLAP_WIDTH; i++) {
+              const tile = this.grid[c][r][i];
+              const targetChar = tile.currentChar;
+              const targetHigh = tile.isHighlighted;
+              tile.currentChar = " ";
+              tile.topHalf.textContent = " ";
+              tile.bottomHalf.textContent = " ";
+              const delay = (c * 120) + (r * 50) + (i * 20);
+              tile.flipTo(targetChar, targetHigh, delay);
+            }
+          }
+        }
+      }
+
+      applyCustomText(colTexts) {
+        this.currentMode = "custom";
+        document.getElementById("btn-preset-cbs").classList.remove("active");
+        document.getElementById("btn-preset-departures").classList.remove("active");
+
+        const data = colTexts.map(text => 
+          text.split("\n").map(s => s.trim().toUpperCase())
+        );
+        this.loadPreset(data, false);
+      }
+    }
+
+    // --- Init & UI Binding ---
+    window.addEventListener("DOMContentLoaded", () => {
+      const board = new MessageBoard();
+
+      // Sound button
+      const btnSound = document.getElementById("btn-sound");
+      btnSound.addEventListener("click", () => {
+        soundCtrl.enabled = !soundCtrl.enabled;
+        if (soundCtrl.enabled) {
+          btnSound.classList.add("active");
+          btnSound.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.08"/></svg> Sound: ON`;
+        } else {
+          btnSound.classList.remove("active");
+          btnSound.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg> Sound: OFF`;
+        }
+      });
+
+      // Reflip button
+      document.getElementById("btn-reflip").addEventListener("click", () => {
+        board.reflipCurrent();
+      });
+
+      // Preset: CBS
+      const btnCBS = document.getElementById("btn-preset-cbs");
+      const btnDep = document.getElementById("btn-preset-departures");
+
+      btnCBS.addEventListener("click", () => {
+        board.currentMode = "cbs";
+        btnCBS.classList.add("active");
+        btnDep.classList.remove("active");
+        board.loadPreset(CBS_PRESET, false);
+      });
+
+      // Preset: Departures
+      btnDep.addEventListener("click", () => {
+        board.currentMode = "departures";
+        btnDep.classList.add("active");
+        btnCBS.classList.remove("active");
+        board.loadPreset(DEPARTURES_PRESET, false);
+      });
+
+      // Editor toggle
+      const btnEditor = document.getElementById("btn-toggle-editor");
+      const editorSection = document.getElementById("editor-section");
+
+      // Pre-fill editor textareas with CBS text
+      document.getElementById("edit-col-0").value = CBS_PRESET[0].join("\n");
+      document.getElementById("edit-col-1").value = CBS_PRESET[1].join("\n");
+      document.getElementById("edit-col-2").value = CBS_PRESET[2].join("\n");
+
+      btnEditor.addEventListener("click", () => {
+        editorSection.classList.toggle("visible");
+        btnEditor.classList.toggle("active");
+      });
+
+      // Apply Editor
+      document.getElementById("btn-apply-editor").addEventListener("click", () => {
+        const col0 = document.getElementById("edit-col-0").value;
+        const col1 = document.getElementById("edit-col-1").value;
+        const col2 = document.getElementById("edit-col-2").value;
+        board.applyCustomText([col0, col1, col2]);
+      });
+    });
+  </script>
+
+<!-- wst17 back-link -->
+<style>#wst17-back{position:fixed;left:14px;bottom:14px;z-index:2147483647;display:flex;align-items:center;gap:7px;padding:7px 12px 7px 10px;border-radius:999px;background:rgba(12,10,8,.72);border:1px solid rgba(255,190,110,.28);color:#f3d9a8;font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;text-decoration:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:.65;transition:opacity .2s,border-color .2s,box-shadow .2s}#wst17-back:hover,#wst17-back:focus-visible{opacity:1;border-color:rgba(255,200,120,.8);box-shadow:0 0 22px rgba(255,170,70,.25);outline:none}</style>
+<a id="wst17-back" href="/" aria-label="Back to wst17"><span aria-hidden="true">&#8592;</span> wst17</a>
+</body>
+</html>

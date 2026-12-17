@@ -1,0 +1,77 @@
+# wst17.com
+
+Static site on GitHub Pages — repo `CYCLE-VLOG/wst17`, custom domain `wst17.com`.
+
+```
+index.html          landing page: split-flap board — one ROW per page, click a row to open it
+<slug>/index.html   one page per project (publish script adds the "← wst17" back-link)
+CNAME               wst17.com — never delete
+publish.sh          copy -> slug/index.html, commit, push
+_backlink.html      snippet injected into published pages
+tools/edit_label.py (archive) label-replace tool from the retired scene-video landing page
+```
+
+## Landing page — the split-flap board (v2, by Neon)
+
+"WELCOME TRAVELERS" Solari board, 2 columns × 5 rows. Two config arrays at the top of `<script>`:
+
+```js
+const PAGES = [
+  { label: 'RECIPES',          slug: 'recipes' },      // col 0 — real links; blank rows pad to 5
+  { label: 'SANTA CRUZ 1931',  slug: 'santa-cruz' }
+];
+const FILLER_ROWS = ['PLATFORM 9 3/4', 'DELAYED FOREVER', 'NO WIFI EXPRESS', 'CHECK YOUR BAGS', 'MIND THE GAP'];  // col 1 — decorative, not links
+```
+
+- `label` ≤ 16 chars uppercase; rows are 16 flap cells; `slug` → `slug/`. Filler rows are plain `<div>`s.
+- Layout: 2 `max-content` columns >780px, 1 column on narrow screens. Master unit `--cw`
+  (clamp 14–24px; 4.05vw under 780px) sizes cells, gaps, housing padding, tray text.
+- Latin squares: `/` is in `CHARS`; `FILLER_ROWS` can use digits, `/`, `-`, `.`, `:`, `'`.
+- Animation: single rAF scheduler (`MAX_CONCURRENT_FLIPS = 24`, `STEP_MS = 104`, `FLIP_ANIM_MS = 158`);
+  wave flip-in on load; hover/focus re-scramble (280ms throttle); `Re-Flip` button replays the wave;
+  `Sound: ON/OFF` toggle (Web Audio tick, unlocks on first pointer/key).
+- `prefers-reduced-motion` → letters paint directly, sound muted.
+- Header sub-bar shows live clock + page count; rows have `aria-label` = label, hover = pink glow + →.
+- Known: if the tab is backgrounded the rAF loop pauses and the wave freezes mid-scramble (resumes on focus).
+- The `split-flap/` folder (the Split-Flap Train Information Board page) is no longer linked from the
+  board — row removed 2026-12-17 because the home page is itself a flap board. Page still exists at `/split-flap/`.
+
+## Publish a page
+
+```bash
+./publish.sh ~/Desktop/thing.html thing          # -> https://wst17.com/thing/
+```
+
+Copies the file to `thing/index.html`, injects the back-link, commits and pushes.
+Pages builds in ~1 minute.
+
+## Recipes page (`recipes/`)
+
+Static **read-only snapshot** of the MBP recipes app (`~/recipes-app`, FastAPI on 127.0.0.1:8920,
+launchd `com.mythos.recipes`, SQLite `recipes.db`). Regenerate any time with:
+
+```bash
+/usr/bin/python3 tools/export_recipes.py
+```
+
+It pulls `/api/recipes` + `static/index.html` from the MBP over ssh, downsizes the 20 cover images
+to ≤1200px JPEG (24 MB → 3.9 MB) into `recipes/media/`, inlines the JSON as `window.__RECIPES__`
+and shims `window.fetch` so the app's `api/recipes` calls are answered locally (reads work,
+search/tag filter work, POST/PUT/DELETE/import return 403 "read-only snapshot"), hides the
+Import/Edit/Delete UI and injects the back-link. Re-run after adding recipes on the MBP.
+
+## Archived: scene-video landing page
+
+The full-bleed scene video landing page (text removed, "You" → "Sit down and enjoy the fire")
+was dropped 2026-12-17. Files archived outside the repo at
+`~/wst17-archive/scene-landing/` (`index.html` + `assets/scene.mp4` + `assets/poster.jpg`).
+Video recipe: delogo the headline (`delogo=x=112:y=104:w=689:h=147` at 1472x736), run
+`tools/edit_label.py` with `/usr/bin/python3` for the label, then 1280x640 palindrome loop,
+h264 crf 26, faststart, no audio.
+
+## Site facts
+
+- DNS: nameservers are Google Cloud DNS (`ns-cloud-c*.googledomains.com`); registrar is Squarespace.
+  apex A -> 185.199.108-111.153, www CNAME -> cycle-vlog.github.io.
+- HTTPS must be enabled in repo Settings -> Pages (Enforce HTTPS) — cert must cover wst17.com.
+- `ecovoltz.com` is a live Vercel app — do not host scratch pages there.

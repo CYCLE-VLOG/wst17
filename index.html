@@ -1,402 +1,981 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>wst17</title>
+<title>wst17 — Welcome Travelers</title>
+<meta name="description" content="wst17 — departure board.">
+<meta name="theme-color" content="#08090b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0c0e'/%3E%3Crect x='5' y='7' width='22' height='8' rx='1.5' fill='%2326282e'/%3E%3Crect x='5' y='17' width='22' height='8' rx='1.5' fill='%2318191d'/%3E%3Crect x='5' y='15' width='22' height='2' fill='%2308080a'/%3E%3C/svg%3E">
+
+<!--
+  wst17 landing page — Solari split-flap departure board (2 columns x 5 rows).
+  To add a page, edit the PAGES array at the top of <script>.
+  (label <= 16 chars, uppercase; slug = target folder)
+-->
+
 <style>
-  html, body { margin:0; padding:0; height:100%; overflow:hidden; background:#9CA1A9; }
-  body.wst17-art-on { overflow:hidden !important; }
-  #wst17-art { position:fixed; inset:0; z-index:2147483000; background:#9CA1A9; overflow:hidden; }
-  #wst17-art canvas { display:block; width:100%; height:100%; }
-  #wst17-art .halo { position:absolute; inset:0; pointer-events:none;
-    background:radial-gradient(ellipse 70% 45% at 50% -12%, rgba(255,255,255,0.28), rgba(255,255,255,0) 65%); }
-  #wst17-art .vignette { position:absolute; inset:0; pointer-events:none;
-    background:radial-gradient(ellipse 90% 90% at 50% 46%, rgba(0,0,0,0) 55%, rgba(35,40,50,0.22) 100%); }
-  #wst17-art .grain { position:absolute; inset:-50%; width:200%; height:200%; pointer-events:none; opacity:.055;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
-    animation:wst17-grain 1.2s steps(4) infinite; }
-  @keyframes wst17-grain { 0%{transform:translate(0,0)} 25%{transform:translate(-2%,1%)} 50%{transform:translate(1%,-2%)} 75%{transform:translate(-1%,2%)} 100%{transform:translate(0,0)} }
-  #wst17-art .mark { position:absolute; top:26px; left:30px; color:rgba(255,255,255,.94);
-    font:600 clamp(26px,3.4vw,42px)/1 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing:.05em;
-    text-shadow:0 1px 14px rgba(60,66,78,.35); pointer-events:none; user-select:none; }
-  #wst17-art .caption { position:absolute; right:30px; bottom:24px; color:rgba(255,255,255,.55);
-    font:400 11px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing:.14em; text-transform:uppercase;
-    pointer-events:none; user-select:none; text-align:right; }
-  #wst17-art .hint { position:absolute; left:50%; bottom:30px; transform:translateX(-50%);
-    color:rgba(255,255,255,.78); font:400 12px/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
-    letter-spacing:.28em; text-transform:uppercase; pointer-events:none; user-select:none;
-    padding:10px 18px; border:1px solid rgba(255,255,255,.35); border-radius:2px;
-    transition:opacity 1.4s ease; white-space:nowrap; }
-  #wst17-art .hint.gone { opacity:0; }
-  #wst17-art .fallback { position:absolute; inset:0; display:none; place-items:center; color:#fff;
-    font:400 15px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif; text-align:center; padding:24px; }
-  @media (prefers-reduced-motion: reduce) { #wst17-art .grain { animation:none; } }
+  :root {
+    --cw: clamp(14px, 2.25vw, 24px); /* Master scale unit: entire board scales from this */
+    --ch: calc(var(--cw) * 1.56);
+    --bg: #08090b;
+    --flap-text: #f7f5f0;
+    --flap-filler: #c7cad4;
+    --flap-accent: #ff2a85;
+    --flap-accent-soft: rgba(255, 42, 133, 0.55);
+    --muted: #7a808f;
+    --muted-dim: #525764;
+  }
+
+  @media (max-width: 780px) {
+    :root {
+      --cw: clamp(14px, 4.05vw, 24px);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    height: 100%;
+  }
+
+  body {
+    background:
+      radial-gradient(90% 65% at 50% 0%, rgba(44, 49, 60, 0.34) 0%, rgba(8, 9, 11, 0) 68%),
+      radial-gradient(120% 100% at 50% 100%, #050608 0%, var(--bg) 55%);
+    background-color: var(--bg);
+    color: var(--flap-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 10px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ── Industrial Solari Casing ── */
+  .solari-housing {
+    position: relative;
+    width: max-content;
+    max-width: 100%;
+    padding: calc(var(--cw) * 0.85) calc(var(--cw) * 0.95) calc(var(--cw) * 0.72);
+    border-radius: calc(var(--cw) * 0.45);
+    background:
+      repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.012) 0px,
+        rgba(255, 255, 255, 0.012) 1px,
+        transparent 1px,
+        transparent 3px
+      ),
+      linear-gradient(160deg, #25282f 0%, #17191e 48%, #101115 100%);
+    border: 3px solid #30343d;
+    box-shadow:
+      0 34px 70px rgba(0, 0, 0, 0.92),
+      0 12px 24px rgba(0, 0, 0, 0.75),
+      0 0 0 1px rgba(0, 0, 0, 0.9),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      inset 0 -2px 3px rgba(0, 0, 0, 0.85);
+  }
+
+  .solari-housing::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border-radius: calc(var(--cw) * 0.32);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    pointer-events: none;
+  }
+
+  /* Corner slotted hardware screws */
+  .screw {
+    position: absolute;
+    width: max(8px, calc(var(--cw) * 0.4));
+    height: max(8px, calc(var(--cw) * 0.4));
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #6d7382 0%, #3a3e47 52%, #1d1f24 100%);
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.85),
+      0 1px 1px rgba(255, 255, 255, 0.14),
+      inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    pointer-events: none;
+  }
+  .screw::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 12%;
+    width: 76%;
+    height: 1.5px;
+    margin-top: -0.75px;
+    background: #141519;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+  .screw-tl { top: 9px; left: 9px; }
+  .screw-tl::after { transform: rotate(-28deg); }
+  .screw-tr { top: 9px; right: 9px; }
+  .screw-tr::after { transform: rotate(41deg); }
+  .screw-bl { bottom: 9px; left: 9px; }
+  .screw-bl::after { transform: rotate(16deg); }
+  .screw-br { bottom: 9px; right: 9px; }
+  .screw-br::after { transform: rotate(-58deg); }
+
+  /* ── Header Plate ── */
+  .header-plate {
+    text-align: center;
+    padding: calc(var(--cw) * 0.14) calc(var(--cw) * 0.3) calc(var(--cw) * 0.5);
+    margin-bottom: calc(var(--cw) * 0.55);
+    border-bottom: 1px solid #262931;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.75);
+  }
+
+  .header-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--cw) * 0.45);
+    max-width: 100%;
+  }
+
+  .header-rule {
+    width: calc(var(--cw) * 1.1);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+    flex-shrink: 1;
+  }
+
+  .header-title {
+    font-family: Georgia, "Times New Roman", Baskerville, serif;
+    font-size: clamp(14px, calc(var(--cw) * 0.92), 26px);
+    letter-spacing: 0.26em;
+    padding-left: 0.26em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #f3f0e8;
+    text-shadow:
+      0 2px 5px rgba(0, 0, 0, 0.9),
+      0 0 1px rgba(255, 255, 255, 0.35);
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 440px) {
+    .header-rule { display: none; }
+    .header-title { letter-spacing: 0.16em; padding-left: 0.16em; }
+  }
+
+  .sub-bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+    margin-top: calc(var(--cw) * 0.34);
+    font-size: clamp(9.5px, calc(var(--cw) * 0.42), 11.5px);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+  .sub-bar .sub-left { text-align: left; }
+  .sub-bar .sub-center {
+    text-align: center;
+    color: #b4bac8;
+    background: rgba(0, 0, 0, 0.38);
+    padding: 2px 9px;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8);
+  }
+  .sub-bar .sub-right { text-align: right; }
+
+  /* ── Recessed 2-Column Flap Drum Bay ── */
+  .board-frame {
+    background: linear-gradient(180deg, #07080a 0%, #0b0c0f 100%);
+    padding: calc(var(--cw) * 0.48);
+    border-radius: calc(var(--cw) * 0.24);
+    border: 1px solid #22252d;
+    box-shadow:
+      inset 0 4px 14px rgba(0, 0, 0, 0.95),
+      inset 0 1px 0 rgba(0, 0, 0, 0.9),
+      0 1px 0 rgba(255, 255, 255, 0.05);
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: calc(var(--cw) * 0.72);
+  }
+
+  @media (max-width: 780px) {
+    .board-frame {
+      grid-template-columns: 1fr;
+      gap: calc(var(--cw) * 0.55);
+    }
+  }
+
+  .column-panel {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--cw) * 0.32);
+  }
+
+  .row-line {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.5px, calc(var(--cw) * 0.1), 3px);
+    background: linear-gradient(180deg, rgba(22, 24, 29, 0.72) 0%, rgba(10, 11, 14, 0.85) 100%);
+    padding: calc(var(--cw) * 0.2) calc(var(--cw) * 0.24);
+    border-radius: calc(var(--cw) * 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.035);
+    box-shadow:
+      inset 0 1px 2px rgba(0, 0, 0, 0.85),
+      0 1px 0 rgba(255, 255, 255, 0.025);
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    cursor: pointer;
+    outline: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .row-line.blank {
+    cursor: default;
+    pointer-events: none;
+    opacity: 0.45;
+  }
+
+  .row-line.filler {
+    cursor: default;
+  }
+  .row-line.filler .half {
+    color: var(--flap-filler);
+  }
+
+  /* Left vertical mechanical status pip */
+  .row-pip {
+    width: max(3px, calc(var(--cw) * 0.16));
+    height: calc(var(--ch) * 0.54);
+    margin-right: calc(var(--cw) * 0.2);
+    border-radius: 2px;
+    background: #1e2027;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.85);
+    flex-shrink: 0;
+    transition: background-color 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  /* Right destination arrow slot */
+  .row-go {
+    width: calc(var(--cw) * 0.95);
+    margin-left: calc(var(--cw) * 0.12);
+    text-align: center;
+    flex-shrink: 0;
+    font-family: ui-monospace, "SF Mono", Menlo, Monaco, monospace;
+    font-size: calc(var(--cw) * 0.76);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--flap-accent);
+    text-shadow: 0 0 8px rgba(255, 42, 133, 0.85);
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.16s ease, transform 0.16s ease;
+    pointer-events: none;
+  }
+
+  a.row-line:hover,
+  a.row-line:focus-visible {
+    background: linear-gradient(180deg, rgba(255, 42, 133, 0.11) 0%, rgba(255, 42, 133, 0.04) 100%);
+    border-color: rgba(255, 42, 133, 0.38);
+    box-shadow:
+      inset 0 1px 2px rgba(0, 0, 0, 0.65),
+      0 0 18px rgba(255, 42, 133, 0.14);
+  }
+
+  a.row-line:focus-visible {
+    outline: 2px solid var(--flap-accent);
+    outline-offset: 2px;
+  }
+
+  a.row-line:hover .row-pip,
+  a.row-line:focus-visible .row-pip {
+    background: var(--flap-accent);
+    box-shadow: 0 0 8px var(--flap-accent), 0 0 2px #fff;
+  }
+
+  a.row-line:hover .row-go,
+  a.row-line:focus-visible .row-go {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  a.row-line:hover .half,
+  a.row-line:focus-visible .half {
+    color: var(--flap-accent);
+    text-shadow: 0 0 7px var(--flap-accent-soft);
+  }
+
+  /* ── Split-Flap Cell (seamless top/bottom glyph slicing) ── */
+  .flap-cell {
+    position: relative;
+    width: var(--cw);
+    height: var(--ch);
+    perspective: 340px;
+    flex-shrink: 0;
+    background: #141519;
+    border-radius: 2px;
+    box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.78),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.035);
+    user-select: none;
+  }
+
+  /* Mechanical hinge notches */
+  .flap-cell::before,
+  .flap-cell::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2px;
+    height: max(3px, calc(var(--cw) * 0.16));
+    background: #07080a;
+    z-index: 10;
+    border-radius: 1px;
+  }
+  .flap-cell::before { left: -1px; }
+  .flap-cell::after { right: -1px; }
+
+  .half {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 50%;
+    overflow: hidden;
+    color: var(--flap-text);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform-style: preserve-3d;
+    transition: color 0.16s ease, text-shadow 0.16s ease;
+  }
+
+  .half-glyph {
+    display: block;
+    width: 100%;
+    height: var(--ch);
+    line-height: var(--ch);
+    text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font-size: calc(var(--cw) * 0.94);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0;
+  }
+
+  .top {
+    top: 0;
+    border-top-left-radius: 2px;
+    border-top-right-radius: 2px;
+    background: linear-gradient(180deg, #292c33 0%, #1d1f25 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.13),
+      inset 1px 0 0 rgba(255, 255, 255, 0.04),
+      inset -1px 0 0 rgba(0, 0, 0, 0.7);
+    transform-origin: bottom center;
+  }
+  .top .half-glyph {
+    transform: translateY(0);
+  }
+
+  .bottom {
+    bottom: 0;
+    border-bottom-left-radius: 2px;
+    border-bottom-right-radius: 2px;
+    background: linear-gradient(180deg, #1b1d22 0%, #121318 100%);
+    box-shadow:
+      inset 0 -1px 0 rgba(0, 0, 0, 0.7),
+      inset 1px 0 0 rgba(255, 255, 255, 0.03),
+      inset -1px 0 0 rgba(0, 0, 0, 0.7);
+    transform-origin: top center;
+  }
+  .bottom .half-glyph {
+    transform: translateY(-50%);
+  }
+
+  /* Fine Solari hairline seam (preserves full letter legibility) */
+  .split-line {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    margin-top: -0.5px;
+    background: rgba(0, 0, 0, 0.68);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05);
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  @keyframes flipTopAnim {
+    0%   { transform: rotateX(0deg); filter: brightness(1); }
+    100% { transform: rotateX(-90deg); filter: brightness(0.58); }
+  }
+
+  @keyframes flipBottomAnim {
+    0%   { transform: rotateX(90deg); filter: brightness(0.52); }
+    100% { transform: rotateX(0deg); filter: brightness(1); }
+  }
+
+  .flip-top {
+    z-index: 4;
+    will-change: transform;
+    animation: flipTopAnim 0.085s cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+
+  .flip-bottom {
+    z-index: 3;
+    will-change: transform;
+    transform: rotateX(90deg);
+    animation: flipBottomAnim 0.085s cubic-bezier(0, 0, 0.6, 1) 0.068s forwards;
+  }
+
+  /* ── Bottom Control & Status Tray ── */
+  .tray {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: calc(var(--cw) * 0.55);
+    padding: calc(var(--cw) * 0.4) calc(var(--cw) * 0.14) 0;
+    border-top: 1px solid #24272f;
+    box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.65);
+    font-size: clamp(9.5px, calc(var(--cw) * 0.42), 11px);
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .tray-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .tray-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: var(--flap-accent);
+    box-shadow: 0 0 7px var(--flap-accent);
+    flex-shrink: 0;
+  }
+
+  .tray-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tray-btn {
+    background: linear-gradient(180deg, #272a32, #1b1d23);
+    border: 1px solid #383c47;
+    border-radius: 4px;
+    color: #cfd4df;
+    font: inherit;
+    font-size: clamp(9.5px, calc(var(--cw) * 0.4), 10.5px);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+  }
+
+  .tray-btn:hover,
+  .tray-btn:focus-visible {
+    border-color: #555b6b;
+    color: #ffffff;
+    outline: none;
+  }
+
+  .tray-btn:focus-visible {
+    outline: 2px solid var(--flap-accent);
+    outline-offset: 2px;
+  }
+
+  .tray-btn.active {
+    background: linear-gradient(180deg, #3a1f2e, #26131e);
+    border-color: rgba(255, 42, 133, 0.65);
+    color: #ff8cc2;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flip-top,
+    .flip-bottom {
+      animation: none !important;
+    }
+    .row-line,
+    .row-pip,
+    .row-go,
+    .half {
+      transition: none !important;
+    }
+  }
 </style>
 </head>
 <body>
-<div id="wst17-art">
-  <div class="halo"></div>
-  <div class="vignette"></div>
-  <div class="grain"></div>
-  <div class="mark">wst17</div>
-  <div class="hint" id="wst17-hint">move&ensp;·&ensp;click</div>
-  <div class="caption">particle study nº 1<br>interactive</div>
-  <div class="fallback" id="wst17-fallback">this piece needs WebGL —<br>try a current browser.</div>
+
+<div class="solari-housing">
+  <div class="screw screw-tl" aria-hidden="true"></div>
+  <div class="screw screw-tr" aria-hidden="true"></div>
+  <div class="screw screw-bl" aria-hidden="true"></div>
+  <div class="screw screw-br" aria-hidden="true"></div>
+
+  <header class="header-plate">
+    <div class="header-brand">
+      <span class="header-rule" aria-hidden="true"></span>
+      <h1 class="header-title">WELCOME TRAVELERS</h1>
+      <span class="header-rule" aria-hidden="true"></span>
+    </div>
+    <div class="sub-bar">
+      <span class="sub-left">Departures</span>
+      <span class="sub-center" id="live-time">--:-- --</span>
+      <span class="sub-right" id="page-count">0 pages</span>
+    </div>
+  </header>
+
+  <main class="board-frame" id="board-frame" aria-label="Pages">
+    <div class="column-panel" id="col-0"></div>
+    <div class="column-panel" id="col-1"></div>
+  </main>
+
+  <footer class="tray">
+    <span class="tray-hint"><span class="tray-dot" aria-hidden="true"></span>Select a row</span>
+    <div class="tray-controls">
+      <button type="button" class="tray-btn" id="btn-reflip">Re-Flip</button>
+      <button type="button" class="tray-btn active" id="btn-sound" aria-pressed="true">Sound: ON</button>
+    </div>
+  </footer>
 </div>
-<!-- SRI pinned: hash verified against downloaded cdnjs asset (see three.min.js in this dir) -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+
 <script>
-(function () {
-  var root = document.getElementById('wst17-art');
-  if (!root) return;
-  // Escape any CMS wrapper transforms: live directly on <body>.
-  if (root.parentElement !== document.body) document.body.appendChild(root);
-  document.body.classList.add('wst17-art-on');
+(() => {
+  /* ── EDIT: one entry per page. label <= 16 chars (uppercase), slug = target folder ── */
+  const PAGES = [
+    { label: 'RECIPES',          slug: 'recipes' },
+    { label: 'SANTA CRUZ 1931',  slug: 'santa-cruz' }
+  ];
 
-  var renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
-  } catch (e) {
-    document.getElementById('wst17-fallback').style.display = 'grid';
-    return;
-  }
-  var DPR = Math.min(window.devicePixelRatio || 1, 2);
-  renderer.setPixelRatio(DPR);
-  renderer.setSize(root.clientWidth, root.clientHeight);
-  root.insertBefore(renderer.domElement, root.firstChild);
+  /* ── EDIT: right-column decorative departure rows (<= 16 chars each) ── */
+  const FILLER_ROWS = [
+    'PLATFORM 9 3/4',
+    'DELAYED FOREVER',
+    'NO WIFI EXPRESS',
+    'CHECK YOUR BAGS',
+    'MIND THE GAP'
+  ];
+  /* ───────────────────────────────────────────────────────────────────────────────── */
 
-  var BG = 0x9CA1A9;
-  var scene = new THREE.Scene();
-  scene.background = new THREE.Color(BG);
-  scene.fog = new THREE.Fog(BG, 10, 22);
+  const WIDTH = 16;
+  const ROWS_PER_COL = 5;
+  const CHARS = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-.:'/";
+  const STEP_MS = 104;
+  const FLIP_ANIM_MS = 158;
+  const MAX_CONCURRENT_FLIPS = 24;
 
-  var camera = new THREE.PerspectiveCamera(40, root.clientWidth / root.clientHeight, 0.1, 60);
-  camera.position.set(0, 0.75, 8.6);
+  const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const prefersReducedMotion = () => reduceMotionQuery.matches;
 
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var SPIN = reduceMotion ? 0.05 : 0.22;
-
-  // ---------- particle sculpture ----------
-  var P = { pos: [], dir: [], col: [], alp: [], siz: [], rnd: [], fac: [] };
-  function jitter(a) { return 1 + (Math.random() - 0.5) * a; }
-  function randDir() {
-    var u = Math.random(), v = Math.random();
-    var th = 2 * Math.PI * u, ph = Math.acos(2 * v - 1);
-    return [Math.sin(ph) * Math.cos(th), Math.cos(ph), Math.sin(ph) * Math.sin(th)];
-  }
-  function shade(base, vary) {
-    var f = 1 + (Math.random() - 0.5) * vary;
-    return [base[0] * f, base[1] * f, base[2] * f];
-  }
-  var SLATE = [0.29, 0.34, 0.42], DARK = [0.20, 0.24, 0.30], DEEP = [0.13, 0.16, 0.21];
-  function push(x, y, z, dx, dy, dz, c, a, s, f) {
-    P.pos.push(x, y, z); P.dir.push(dx, dy, dz); P.col.push(c[0], c[1], c[2]);
-    P.alp.push(a); P.siz.push(s); P.rnd.push(Math.random()); P.fac.push(f || 0);
-  }
-  function ellipsoid(cx, cy, cz, rx, ry, rz, n, base, slantX) {
-    for (var i = 0; i < n; i++) {
-      var d = randDir(), j = jitter(0.05);
-      var x = cx + d[0] * rx * j, y = cy + d[1] * ry * j, z = cz + d[2] * rz * j;
-      if (slantX) x += (cy - y) * slantX;
-      push(x, y, z, d[0], d[1], d[2], shade(base, 0.26),
-        0.42 + Math.random() * 0.34, 0.030 + Math.random() * 0.028);
+  /* ── Mechanical Solari Sound Synthesizer (Web Audio API) ── */
+  class SoundController {
+    constructor() {
+      this.ctx = null;
+      this.enabled = true;
+      this.lastSoundAt = 0;
+      this.noiseBuffer = null;
     }
-  }
-  function sphere(cx, cy, cz, r, n, base, alpha, size, face) {
-    for (var i = 0; i < n; i++) {
-      var d = randDir(), j = jitter(0.06);
-      push(cx + d[0] * r * j, cy + d[1] * r * j, cz + d[2] * r * j,
-        d[0], d[1], d[2], shade(base, 0.2),
-        (alpha || 0.5) + Math.random() * 0.3, (size || 0.034) + Math.random() * 0.024, face);
-    }
-  }
-  function torusArc(cx, cy, cz, R, tube, a0, aLen, n, base) {
-    for (var i = 0; i < n; i++) {
-      var th = a0 + Math.random() * aLen, ph = Math.random() * Math.PI * 2;
-      var rr = R + tube * Math.cos(ph) * jitter(0.12);
-      var x = rr * Math.cos(th), y = rr * Math.sin(th), z = tube * Math.sin(ph) * jitter(0.12);
-      push(cx + x, cy + y, cz + z, Math.cos(th), Math.sin(th), 0, shade(base, 0.22),
-        0.5 + Math.random() * 0.3, 0.028 + Math.random() * 0.022);
-    }
-  }
-  function cup(cx, cy, cz, r, h, n, base) {
-    for (var i = 0; i < n; i++) {
-      var th = Math.random() * Math.PI * 2, x, y, z;
-      if (Math.random() < 0.42) { // caps
-        var rr = r * Math.sqrt(Math.random());
-        x = (Math.random() < 0.5 ? -1 : 1) * h / 2; y = rr * Math.cos(th); z = rr * Math.sin(th);
-      } else { // side
-        x = (Math.random() - 0.5) * h; y = r * Math.cos(th); z = r * Math.sin(th);
+
+    ensureContext() {
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        this.ctx = new AC();
       }
-      push(cx + x, cy + y, cz + z, 0, Math.cos(th), Math.sin(th), shade(base, 0.2),
-        0.55 + Math.random() * 0.3, 0.030 + Math.random() * 0.022);
+      if (this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+      if (!this.noiseBuffer && this.ctx) {
+        const len = Math.floor(this.ctx.sampleRate * 0.016);
+        const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.22));
+        }
+        this.noiseBuffer = buf;
+      }
+      return this.ctx;
+    }
+
+    playClick() {
+      if (!this.enabled || prefersReducedMotion()) return;
+      const now = performance.now();
+      if (now - this.lastSoundAt < 20) return;
+      this.lastSoundAt = now;
+
+      try {
+        const ctx = this.ensureContext();
+        if (!ctx || ctx.state !== 'running' || !this.noiseBuffer) return;
+
+        const src = ctx.createBufferSource();
+        src.buffer = this.noiseBuffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 1450 + (Math.random() * 520 - 260);
+        filter.Q.value = 2.4;
+
+        const gain = ctx.createGain();
+        gain.gain.value = 0.22;
+
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        src.start();
+      } catch (_) {
+        // Ignore audio autoplay blocks until user gesture
+      }
     }
   }
 
-  // body + head (chubby, big-headed)
-  ellipsoid(0, 0.10, 0, 0.70, 0.78, 0.60, 6500, SLATE, 0);
-  sphere(0, 1.25, 0, 0.78, 6500, SLATE);
-  // ears (slightly behind the headphone plane)
-  sphere(-0.55, 1.86, -0.14, 0.19, 450, SLATE);
-  sphere(0.55, 1.86, -0.14, 0.19, 450, SLATE);
-  // muzzle + nose
-  ellipsoid(0, 1.12, 0.68, 0.26, 0.18, 0.17, 700, SLATE, 0);
-  sphere(0, 1.19, 0.85, 0.05, 160, DEEP, 0.75, 0.03, 1);
-  // eyes
-  sphere(-0.27, 1.40, 0.735, 0.075, 260, DEEP, 0.8, 0.032, 1);
-  sphere(0.27, 1.40, 0.735, 0.075, 260, DEEP, 0.8, 0.032, 1);
-  // arms
-  ellipsoid(-0.74, 0.26, 0.04, 0.17, 0.42, 0.17, 1100, SLATE, -0.28);
-  ellipsoid(0.74, 0.26, 0.04, 0.17, 0.42, 0.17, 1100, SLATE, 0.28);
-  // feet
-  ellipsoid(-0.30, -0.74, 0.12, 0.22, 0.16, 0.30, 700, SLATE, 0);
-  ellipsoid(0.30, -0.74, 0.12, 0.22, 0.16, 0.30, 700, SLATE, 0);
-  // headphones: band over the top + ear cups
-  torusArc(0, 1.25, 0, 0.86, 0.06, 0, Math.PI, 1500, DARK);
-  cup(-0.88, 1.25, 0, 0.30, 0.17, 950, DARK);
-  cup(0.88, 1.25, 0, 0.30, 0.17, 950, DARK);
-
-  var N = P.rnd.length;
-  var geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(P.pos, 3));
-  geo.setAttribute('aDir', new THREE.Float32BufferAttribute(P.dir, 3));
-  geo.setAttribute('aColor', new THREE.Float32BufferAttribute(P.col, 3));
-  geo.setAttribute('aAlpha', new THREE.Float32BufferAttribute(P.alp, 1));
-  geo.setAttribute('aSize', new THREE.Float32BufferAttribute(P.siz, 1));
-  geo.setAttribute('aRand', new THREE.Float32BufferAttribute(P.rnd, 1));
-  geo.setAttribute('aFace', new THREE.Float32BufferAttribute(P.fac, 1));
-
-  var uniforms = {
-    uTime: { value: 0 },
-    uMouse: { value: new THREE.Vector3(0, 0, 99) },
-    uMouseStrength: { value: 0 },
-    uPulse: { value: 0 },
-    uScale: { value: 1 },
-    uCenter: { value: new THREE.Vector3(0, 0.55, 0) },
-    uFog: { value: new THREE.Color(BG) }
+  const sound = new SoundController();
+  const unlockAudio = () => {
+    if (sound.enabled) sound.ensureContext();
   };
-  var mat = new THREE.ShaderMaterial({
-    uniforms: uniforms,
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.NormalBlending,
-    vertexShader: [
-      'uniform float uTime; uniform vec3 uMouse; uniform float uMouseStrength;',
-      'uniform float uPulse; uniform float uScale; uniform vec3 uCenter;',
-      'attribute vec3 aDir; attribute vec3 aColor; attribute float aAlpha;',
-      'attribute float aSize; attribute float aRand; attribute float aFace;',
-      'varying vec3 vColor; varying float vAlpha; varying float vFog;',
-      'void main() {',
-      '  vec3 p = position + aDir * (sin(uTime * 0.9 + aRand * 6.2831) * 0.02);',
-      '  vec4 wp = modelMatrix * vec4(p, 1.0);',
-      '  vec3 d = wp.xyz - uMouse;',
-      '  float infl = smoothstep(1.35, 0.0, length(d)) * uMouseStrength;',
-      '  wp.xyz += normalize(d + vec3(0.0001)) * infl * 0.68;',
-      '  vec3 dc = wp.xyz - uCenter;',
-      '  wp.xyz += normalize(dc + vec3(0.0001)) * uPulse * (0.3 + 0.45 * aRand);',
-      '  vec4 mv = viewMatrix * wp;',
-      '  gl_Position = projectionMatrix * mv;',
-      '  float tw = 0.85 + 0.25 * sin(uTime * 2.0 + aRand * 40.0);',
-      '  gl_PointSize = aSize * tw * uScale / max(0.1, -mv.z);',
-      '  vColor = aColor;',
-      '  vec4 cv = viewMatrix * vec4(uCenter, 1.0);',
-      '  float behind = smoothstep(0.0, 1.1, cv.z - mv.z);',
-      '  vAlpha = aAlpha * (1.0 - infl * 0.72) * (1.0 - behind * (0.45 + 0.4 * aFace));',
-      '  vFog = smoothstep(9.0, 20.0, -mv.z);',
-      '}'
-    ].join('\n'),
-    fragmentShader: [
-      'precision mediump float;',
-      'uniform vec3 uFog;',
-      'varying vec3 vColor; varying float vAlpha; varying float vFog;',
-      'void main() {',
-      '  float d = length(gl_PointCoord - 0.5);',
-      '  float a = smoothstep(0.5, 0.12, d) * vAlpha;',
-      '  if (a < 0.012) discard;',
-      '  gl_FragColor = vec4(mix(vColor, uFog, vFog), a);',
-      '}'
-    ].join('\n')
-  });
-  var points = new THREE.Points(geo, mat);
-  points.frustumCulled = false;
+  window.addEventListener('pointerdown', unlockAudio, { passive: true });
+  window.addEventListener('keydown', unlockAudio, { passive: true });
 
-  var tiltGroup = new THREE.Group();
-  var spinGroup = new THREE.Group();
-  var figure = new THREE.Group();
-  spinGroup.add(points);
-  tiltGroup.add(spinGroup);
-  figure.add(tiltGroup);
-  figure.position.y = 0.12;
-  scene.add(figure);
-
-  // ---------- platform ----------
-  var platform = new THREE.Group();
-  var base = new THREE.Mesh(
-    new THREE.CylinderGeometry(2.18, 2.36, 0.22, 72),
-    new THREE.MeshBasicMaterial({ color: 0x565C66 })
-  );
-  base.position.y = -1.42;
-  platform.add(base);
-
-  var ringMats = [];
-  var rings = [];
-  [[1.32, -1.24, 0.020], [1.68, -1.28, 0.018], [2.04, -1.32, 0.016]].forEach(function (r) {
-    var m = new THREE.MeshBasicMaterial({ color: 0xD8EDF7, transparent: true, opacity: 0.88 });
-    var ring = new THREE.Mesh(new THREE.TorusGeometry(r[0], r[2], 8, 140), m);
-    ring.rotation.x = Math.PI / 2;
-    ring.position.y = r[1];
-    platform.add(ring);
-    ringMats.push(m); rings.push(ring);
-  });
-
-  // soft glow disc (canvas radial gradient)
-  function glowTexture(inner, outer) {
-    var c = document.createElement('canvas'); c.width = c.height = 256;
-    var g = c.getContext('2d');
-    var grd = g.createRadialGradient(128, 128, 8, 128, 128, 128);
-    grd.addColorStop(0, inner);
-    grd.addColorStop(1, outer);
-    g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
-    var t = new THREE.CanvasTexture(c);
-    return t;
-  }
-  var glow = new THREE.Mesh(
-    new THREE.PlaneGeometry(7.4, 7.4),
-    new THREE.MeshBasicMaterial({
-      map: glowTexture('rgba(214,238,248,0.85)', 'rgba(214,238,248,0)'),
-      transparent: true, opacity: 0.5, depthWrite: false
-    })
-  );
-  glow.rotation.x = -Math.PI / 2;
-  glow.position.y = -1.20;
-  platform.add(glow);
-  scene.add(platform);
-
-  // ---------- drifting dust ----------
-  var DUST = 850, dp = [], dr = [];
-  for (var i = 0; i < DUST; i++) {
-    dp.push((Math.random() - 0.5) * 11, Math.random() * 5.6 - 1.5, (Math.random() - 0.5) * 7);
-    dr.push(Math.random());
-  }
-  var dgeo = new THREE.BufferGeometry();
-  dgeo.setAttribute('position', new THREE.Float32BufferAttribute(dp, 3));
-  dgeo.setAttribute('aRand', new THREE.Float32BufferAttribute(dr, 1));
-  var dmat = new THREE.ShaderMaterial({
-    uniforms: { uTime: uniforms.uTime, uScale: uniforms.uScale, uFog: uniforms.uFog },
-    transparent: true, depthWrite: false,
-    vertexShader: [
-      'uniform float uTime; uniform float uScale;',
-      'attribute float aRand; varying float vA; varying float vFog;',
-      'void main() {',
-      '  vec3 p = position;',
-      '  p.y = mod(p.y + 1.5 + uTime * (0.06 + 0.10 * aRand), 5.6) - 1.5;',
-      '  p.x += sin(uTime * 0.3 + aRand * 40.0) * 0.25;',
-      '  vec4 mv = modelViewMatrix * vec4(p, 1.0);',
-      '  gl_Position = projectionMatrix * mv;',
-      '  gl_PointSize = (0.012 + 0.02 * aRand) * uScale / max(0.1, -mv.z);',
-      '  vA = 0.14 + 0.2 * aRand;',
-      '  vFog = smoothstep(9.0, 20.0, -mv.z);',
-      '}'
-    ].join('\n'),
-    fragmentShader: [
-      'precision mediump float; uniform vec3 uFog;',
-      'varying float vA; varying float vFog;',
-      'void main() {',
-      '  float d = length(gl_PointCoord - 0.5);',
-      '  float a = smoothstep(0.5, 0.1, d) * vA;',
-      '  if (a < 0.01) discard;',
-      '  gl_FragColor = vec4(mix(vec3(0.96, 0.98, 1.0), uFog, vFog), a);',
-      '}'
-    ].join('\n')
-  });
-  var dust = new THREE.Points(dgeo, dmat);
-  dust.frustumCulled = false;
-  scene.add(dust);
-
-  // ---------- interaction ----------
-  var ndc = new THREE.Vector2(0, 0);
-  var raycaster = new THREE.Raycaster();
-  var plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
-  var hit = new THREE.Vector3();
-  var mouseTarget = new THREE.Vector3(0, 0, 99);
-  var strengthTarget = 0, pulse = 0, interacted = false;
-  var hint = document.getElementById('wst17-hint');
-
-  function setPointer(x, y) {
-    ndc.x = (x / root.clientWidth) * 2 - 1;
-    ndc.y = -(y / root.clientHeight) * 2 + 1;
-    raycaster.setFromCamera(ndc, camera);
-    if (raycaster.ray.intersectPlane(plane, hit)) mouseTarget.copy(hit);
-    strengthTarget = 1;
-    if (!interacted) { interacted = true; setTimeout(function () { hint.classList.add('gone'); }, 2500); }
-  }
-  window.addEventListener('pointermove', function (e) { setPointer(e.clientX, e.clientY); }, { passive: true });
-  window.addEventListener('pointerdown', function (e) {
-    setPointer(e.clientX, e.clientY);
-    pulse = 1;
-  }, { passive: true });
-  window.addEventListener('pointerleave', function () { strengthTarget = 0; });
-  document.addEventListener('mouseleave', function () { strengthTarget = 0; });
-  setTimeout(function () { hint.classList.add('gone'); }, 9000);
-
-  // ---------- loop ----------
-  function setScale() {
-    uniforms.uScale.value = renderer.domElement.height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
-  }
-  function resize() {
-    var w = root.clientWidth, h = root.clientHeight;
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
-    setScale();
-  }
-  window.addEventListener('resize', resize);
-  resize();
-
-  var clock = new THREE.Clock();
-  var camBase = new THREE.Vector3(0, 0.75, 8.6);
-  var look = new THREE.Vector3(0, 0.45, 0);
-
-  var simTime = 0;
-  function update(dt) {
-    simTime += dt;
-    var t = simTime;
-    uniforms.uTime.value = t;
-
-    spinGroup.rotation.y = t * SPIN;
-    figure.position.y = 0.12 + (reduceMotion ? 0 : Math.sin(t * 0.7) * 0.07);
-    tiltGroup.rotation.x += ((-ndc.y * 0.10) - tiltGroup.rotation.x) * Math.min(1, dt * 3);
-    tiltGroup.rotation.z += ((ndc.x * 0.05) - tiltGroup.rotation.z) * Math.min(1, dt * 3);
-
-    uniforms.uMouse.value.lerp(mouseTarget, Math.min(1, dt * 10));
-    uniforms.uMouseStrength.value += (strengthTarget - uniforms.uMouseStrength.value) * Math.min(1, dt * 6);
-    pulse *= Math.exp(-dt * 2.1);
-    uniforms.uPulse.value = pulse;
-
-    for (var i = 0; i < ringMats.length; i++) {
-      ringMats[i].opacity = 0.82 + 0.1 * Math.sin(t * 1.3 + i * 1.7) + pulse * 0.18;
-      var s = 1 + pulse * 0.05 * (i + 1);
-      rings[i].scale.set(s, s, 1);
+  function randomChar(exclude) {
+    let ch = CHARS[1 + Math.floor(Math.random() * (CHARS.length - 1))];
+    if (ch === exclude) {
+      const idx = (CHARS.indexOf(ch) + 1) % CHARS.length;
+      ch = idx === 0 ? 'A' : CHARS[idx];
     }
-    glow.material.opacity = 0.46 + 0.06 * Math.sin(t * 0.9) + pulse * 0.2;
+    return ch;
+  }
 
-    camera.position.x += ((camBase.x + ndc.x * 0.55) - camera.position.x) * Math.min(1, dt * 2.5);
-    camera.position.y += ((camBase.y + ndc.y * 0.3) - camera.position.y) * Math.min(1, dt * 2.5);
-    camera.lookAt(look);
+  /* ── Single-rAF Flip Scheduler (caps timers & concurrent DOM overlays) ── */
+  const scheduler = (() => {
+    const activeTiles = new Set();
+    let activeOverlays = 0;
+    let rafId = null;
+
+    function tick(now) {
+      rafId = null;
+
+      for (const tile of activeTiles) {
+        if (tile.overlayEndAt && now >= tile.overlayEndAt) {
+          tile.finishOverlay();
+          activeOverlays = Math.max(0, activeOverlays - 1);
+        }
+      }
+
+      for (const tile of activeTiles) {
+        if (tile.overlayEndAt) continue;
+        if (tile.queue.length === 0) {
+          activeTiles.delete(tile);
+          continue;
+        }
+        if (now < tile.nextStepAt) continue;
+
+        const nextChar = tile.queue[0];
+        if (nextChar === tile.ch) {
+          tile.queue.shift();
+          tile.nextStepAt = now + STEP_MS;
+          if (tile.queue.length === 0) activeTiles.delete(tile);
+          continue;
+        }
+
+        if (activeOverlays >= MAX_CONCURRENT_FLIPS) continue;
+
+        tile.queue.shift();
+        tile.startOverlay(tile.ch, nextChar, now);
+        activeOverlays++;
+        sound.playClick();
+        tile.nextStepAt = now + STEP_MS;
+      }
+
+      if (activeTiles.size > 0) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    function ensureRunning() {
+      if (rafId === null && activeTiles.size > 0) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    return {
+      enqueue(tile) {
+        activeTiles.add(tile);
+        ensureRunning();
+      },
+      drop(tile) {
+        if (tile.overlayEndAt) {
+          tile.finishOverlay();
+          activeOverlays = Math.max(0, activeOverlays - 1);
+        }
+        tile.queue.length = 0;
+        activeTiles.delete(tile);
+      }
+    };
+  })();
+
+  function makeHalf(cls, ch) {
+    const half = document.createElement('div');
+    half.className = 'half ' + cls;
+    const glyph = document.createElement('span');
+    glyph.className = 'half-glyph';
+    glyph.textContent = ch;
+    half.appendChild(glyph);
+    return { half, glyph };
   }
-  function tick() {
-    requestAnimationFrame(tick);
-    if (document.hidden) { clock.getDelta(); return; }
-    update(Math.min(clock.getDelta(), 0.05));
-    renderer.render(scene, camera);
+
+  class FlapTile {
+    constructor(parent) {
+      this.el = document.createElement('div');
+      this.el.className = 'flap-cell';
+      this.el.setAttribute('aria-hidden', 'true');
+
+      const topParts = makeHalf('top', ' ');
+      const botParts = makeHalf('bottom', ' ');
+      this.top = topParts.half;
+      this.topGlyph = topParts.glyph;
+      this.bottom = botParts.half;
+      this.bottomGlyph = botParts.glyph;
+
+      const splitLine = document.createElement('div');
+      splitLine.className = 'split-line';
+
+      this.el.append(this.top, this.bottom, splitLine);
+      parent.appendChild(this.el);
+
+      this.ch = ' ';
+      this.queue = [];
+      this.nextStepAt = 0;
+      this.overlayEndAt = 0;
+      this.ft = null;
+      this.fb = null;
+    }
+
+    paint(ch) {
+      this.ch = ch;
+      this.topGlyph.textContent = ch;
+      this.bottomGlyph.textContent = ch;
+    }
+
+    startOverlay(from, to, now) {
+      this.ft = makeHalf('top flip-top', from).half;
+      this.fb = makeHalf('bottom flip-bottom', to).half;
+
+      this.topGlyph.textContent = to;
+      this.ch = to;
+      this.el.append(this.ft, this.fb);
+      this.overlayEndAt = now + FLIP_ANIM_MS;
+    }
+
+    finishOverlay() {
+      this.bottomGlyph.textContent = this.ch;
+      if (this.ft) { this.ft.remove(); this.ft = null; }
+      if (this.fb) { this.fb.remove(); this.fb = null; }
+      this.overlayEndAt = 0;
+    }
+
+    flipTo(target, delayMs = 0, hops = 0) {
+      target = target || ' ';
+      scheduler.drop(this);
+
+      if (prefersReducedMotion() || hops <= 0) {
+        this.paint(target);
+        return;
+      }
+
+      const path = [];
+      let prev = this.ch;
+      for (let i = 0; i < hops; i++) {
+        const next = randomChar(prev);
+        path.push(next);
+        prev = next;
+      }
+      path.push(target);
+
+      this.queue = path;
+      this.nextStepAt = performance.now() + delayMs;
+      scheduler.enqueue(this);
+    }
   }
-  // test hook: step frames manually (background tabs throttle rAF)
-  window.__wst17 = {
-    step: function (dt) { update(dt); renderer.render(scene, camera); },
-    uniforms: uniforms, spinGroup: spinGroup
+
+  /* ── Build 2 Columns x 5 Rows ── */
+  const colEls = [document.getElementById('col-0'), document.getElementById('col-1')];
+  const countEl = document.getElementById('page-count');
+  const timeEl = document.getElementById('live-time');
+
+  const padLabel = (s) => (s || '').toUpperCase().padEnd(WIDTH, ' ').slice(0, WIDTH);
+
+  const normalizedPages = PAGES.map(p => ({
+    label: (p.label || '').toUpperCase().slice(0, WIDTH),
+    padded: padLabel(p.label),
+    slug: p.slug
+  }));
+
+  const rows = [];
+
+  function buildRow(colIdx, rowIdx, spec) {
+    const isLink = spec.type === 'page';
+    const isBlank = spec.type === 'blank';
+    const isFiller = spec.type === 'filler';
+    const text = spec.padded;
+
+    const rowEl = document.createElement(isLink ? 'a' : 'div');
+    rowEl.className = 'row-line' + (isBlank ? ' blank' : isFiller ? ' filler' : '');
+
+    if (isLink) {
+      rowEl.href = spec.slug.replace(/\/+$/, '') + '/';
+      rowEl.setAttribute('aria-label', spec.label);
+    } else if (isBlank) {
+      rowEl.setAttribute('aria-hidden', 'true');
+    } else {
+      rowEl.setAttribute('aria-label', spec.label);
+    }
+
+    const pip = document.createElement('span');
+    pip.className = 'row-pip';
+    pip.setAttribute('aria-hidden', 'true');
+    rowEl.appendChild(pip);
+
+    const tiles = [];
+    for (let i = 0; i < WIDTH; i++) {
+      tiles.push(new FlapTile(rowEl));
+    }
+
+    const go = document.createElement('span');
+    go.className = 'row-go';
+    go.setAttribute('aria-hidden', 'true');
+    go.textContent = isLink ? '\u2192' : '';
+    rowEl.appendChild(go);
+
+    colEls[colIdx].appendChild(rowEl);
+    rows.push({ el: rowEl, tiles, text, colIdx, rowIdx, isLink, isBlank, isFiller, lastScrambleAt: 0 });
+  }
+
+  // Column 0: PAGES (up to 5 rows, padded with blank filler rows)
+  const col0Count = Math.max(ROWS_PER_COL, normalizedPages.length);
+  for (let r = 0; r < col0Count; r++) {
+    const p = normalizedPages[r];
+    if (p) {
+      buildRow(0, r, { type: 'page', label: p.label, padded: p.padded, slug: p.slug });
+    } else {
+      buildRow(0, r, { type: 'blank', label: '', padded: ' '.repeat(WIDTH) });
+    }
+  }
+
+  // Column 1: 5 random/funny departure rows
+  for (let r = 0; r < ROWS_PER_COL; r++) {
+    const raw = FILLER_ROWS[r] || '';
+    if (raw.trim()) {
+      buildRow(1, r, { type: 'filler', label: raw.toUpperCase().slice(0, WIDTH), padded: padLabel(raw) });
+    } else {
+      buildRow(1, r, { type: 'blank', label: '', padded: ' '.repeat(WIDTH) });
+    }
+  }
+
+  /* ── Wave Flip-In ── */
+  function runBoardWave(fromBlank = false) {
+    const reduced = prefersReducedMotion();
+    rows.forEach(row => {
+      if (row.isBlank) return;
+      row.tiles.forEach((tile, i) => {
+        const ch = row.text[i];
+        if (ch === ' ') {
+          tile.paint(' ');
+          return;
+        }
+        if (reduced) {
+          tile.paint(ch);
+          return;
+        }
+        if (fromBlank) tile.paint(' ');
+        const delay = 120 + row.colIdx * 210 + row.rowIdx * 130 + i * 32;
+        const hops = 3 + (i % 3);
+        tile.flipTo(ch, delay, hops);
+      });
+    });
+  }
+
+  runBoardWave(false);
+
+  /* ── Hover & Keyboard Focus Re-Scramble ── */
+  rows.forEach(row => {
+    if (row.isBlank) return;
+
+    const triggerScramble = () => {
+      if (prefersReducedMotion()) return;
+      const now = performance.now();
+      if (now - row.lastScrambleAt < 280) return;
+      row.lastScrambleAt = now;
+
+      row.tiles.forEach((tile, i) => {
+        const ch = row.text[i];
+        if (ch === ' ') return;
+        tile.flipTo(ch, i * 20, 2 + (i % 2));
+      });
+    };
+
+    row.el.addEventListener('mouseenter', triggerScramble);
+    if (row.isLink) {
+      row.el.addEventListener('focus', triggerScramble);
+    }
+  });
+
+  /* ── Tray Controls ── */
+  const btnSound = document.getElementById('btn-sound');
+  btnSound.addEventListener('click', () => {
+    sound.enabled = !sound.enabled;
+    btnSound.classList.toggle('active', sound.enabled);
+    btnSound.setAttribute('aria-pressed', String(sound.enabled));
+    btnSound.textContent = sound.enabled ? 'Sound: ON' : 'Sound: OFF';
+    if (sound.enabled) {
+      sound.ensureContext();
+      sound.playClick();
+    }
+  });
+
+  document.getElementById('btn-reflip').addEventListener('click', () => {
+    unlockAudio();
+    runBoardWave(true);
+  });
+
+  /* ── Live Clock & Page Count ── */
+  const updateClock = () => {
+    const d = new Date();
+    let h = d.getHours();
+    const m = String(d.getMinutes()).padStart(2, '0');
+    const ap = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    timeEl.textContent = `${h}:${m} ${ap}`;
   };
-  tick();
+  updateClock();
+  setInterval(updateClock, 10000);
+
+  countEl.textContent = `${PAGES.length} ${PAGES.length === 1 ? 'page' : 'pages'}`;
 })();
 </script>
 </body>
