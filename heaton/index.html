@@ -1,0 +1,3859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Heaton Family &mdash; Family Archive</title>
+<meta name="description" content="The Heaton family archive: Dean Reed Heaton and Anne Louise DeCourcey, twelve generations of Heaton ancestors, and the Reed and Hamilton lines (1490&ndash;2026)." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout + styling adapted from the de Courcey family site (index.html inline styles), 23 Dec 2026. */
+:root {
+    --bg: #faf7f0;
+    --bg-bar: #f6f3eb;
+    --card: #ffffff;
+    --card-soft: #faf8f3;
+    --border: #dad3c6;
+    --border-strong: #bfb7a7;
+    --border-dashed: #cbc3b5;
+    --line: #a49c8f;
+    --ink: #1e1b18;
+    --ink-soft: #4e4840;
+    --ink-muted: #766e63;
+    --accent: #3d546b;
+    --accent-bg: #e9eff5;
+    --stamp: #7d4c3b;
+    --pill-bg: #efece3;
+    --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --shadow-card: 0 1px 3px rgba(30, 25, 18, 0.045);
+    --shadow-hover: 0 4px 12px rgba(30, 25, 18, 0.09);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--bg);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* HEADER / MASTHEAD */
+  .site-header {
+    background: var(--bg);
+    text-align: center;
+    padding: 16px 24px 12px;
+  }
+  .site-header h1 {
+    font-family: var(--serif);
+    font-size: clamp(1.65rem, 2.5vw, 2.18rem);
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    line-height: 1.18;
+  }
+  .site-subtitle {
+    margin-top: 5px;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    font-weight: 400;
+    letter-spacing: 0.005em;
+  }
+  .site-masthead {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+  }
+  .site-title-block {
+    text-align: center;
+  }
+  .site-header .crest {
+    display: block;
+    width: 50px;
+    height: auto;
+    flex: none;
+    filter: drop-shadow(0 1px 2px rgba(30, 25, 18, 0.14));
+  }
+  .site-flags {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+  }
+  .site-flags img {
+    height: 20px;
+    width: auto;
+    display: block;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(30, 25, 18, 0.14), 0 1px 2px rgba(30, 25, 18, 0.10);
+  }
+  /* Subtle birth-country micro-flags on non-Australian profiles (beside years) */
+  .birth-flag {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    margin-right: 4px;
+    flex: none;
+    line-height: 0;
+    opacity: 0.88;
+  }
+  .birth-flag svg {
+    width: 13px;
+    height: 8.5px;
+    display: block;
+    border-radius: 1.5px;
+    box-shadow: 0 0 0 0.75px rgba(30, 25, 18, 0.18);
+  }
+  .anc-card--deep .birth-flag svg,
+  .sp-yr .birth-flag svg,
+  .mk-yr .birth-flag svg {
+    width: 11.5px;
+    height: 7.5px;
+  }
+  #modalDates .birth-flag svg {
+    width: 15px;
+    height: 9.5px;
+  }
+  .person-half .p-years {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .anc-card .dh-years,
+  .desc-head .dh-years,
+  .spouse-pill .sp-yr,
+  .mini-kid-card .mk-yr,
+  .tt-years,
+  #modalDates {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 700px) {
+    .site-masthead { flex-direction: column; gap: 8px; }
+    .site-header .crest { width: 44px; }
+  }
+
+  /* NAVIGATION & CONTROLS BAR */
+  .nav-shell {
+    background: var(--bg-bar);
+    border-top: 1px solid #e6e0d4;
+    border-bottom: 1px solid #e6e0d4;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .nav-inner {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 46px;
+    flex-wrap: wrap;
+  }
+  .nav-tabs {
+    display: flex;
+    align-items: stretch;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .nav-tab {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-bottom: 2.5px solid transparent;
+    padding: 11px 12px 9px;
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: color 0.15s, background 0.15s, border-color 0.15s;
+    border-radius: 5px 5px 0 0;
+  }
+  .nav-tab svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    flex: none;
+  }
+  .nav-tab:hover {
+    color: var(--ink);
+    background: rgba(61, 84, 107, 0.05);
+  }
+  .nav-tab.active {
+    color: #223548;
+    font-weight: 600;
+    background: var(--accent-bg);
+    border-bottom-color: var(--accent);
+  }
+  .nav-tab.ext-link {
+    color: var(--ink-muted);
+  }
+  .nav-tab.ext-link:hover {
+    color: var(--ink);
+  }
+
+  /* DROPDOWN MENUS FOR NAV TABS */
+  .nav-dd {
+    position: relative;
+    display: inline-flex;
+    align-items: stretch;
+  }
+  .nav-dd .nav-tab {
+    padding-right: 9px;
+  }
+  .nav-dd-caret {
+    font-size: 0.65rem;
+    opacity: 0.65;
+    margin-left: 1px;
+    transition: transform 0.15s ease;
+  }
+  .nav-dd:hover .nav-dd-caret,
+  .nav-dd.open .nav-dd-caret {
+    transform: rotate(180deg);
+    opacity: 1;
+  }
+  .nav-dd-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 235px;
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    border-radius: 0 10px 10px 10px;
+    box-shadow: 0 12px 32px rgba(24, 20, 14, 0.14);
+    padding: 6px;
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    z-index: 220;
+  }
+  .nav-dd-menu::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 0;
+    right: 0;
+    height: 12px;
+  }
+  .nav-dd:not(.suppress-hover):hover .nav-dd-menu,
+  .nav-dd.open .nav-dd-menu {
+    display: flex;
+  }
+  .nav-dd[data-dd="story"] .nav-dd-menu { min-width: 330px; }
+  .nav-dd[data-dd="story"] .nav-dd-item { gap: 12px; align-items: flex-start; text-align: left; line-height: 1.35; }
+  .nav-dd[data-dd="story"] .nav-dd-item > span:first-child { flex: 1 1 auto; }
+  .nav-dd[data-dd="story"] .nav-dd-tag { flex: 0 0 auto; margin-top: 1px; }
+  .nav-dd-item {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-radius: 7px;
+    padding: 8px 11px;
+    text-align: left;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    transition: background 0.13s, color 0.13s;
+  }
+  .nav-dd-item:hover {
+    background: var(--accent-bg);
+    color: #223548;
+  }
+  .nav-dd-item.is-selected {
+    background: #eef3f7;
+    color: #1f3347;
+    font-weight: 600;
+  }
+  .nav-dd-tag {
+    font-size: 0.63rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: var(--pill-bg);
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+  .nav-dd-item.is-selected .nav-dd-tag {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  /* EMBEDDED INTERACTIVE STAGE */
+  #view-interactive {
+    padding: 0;
+    background: #f7f5f0;
+  }
+  .embed-frame {
+    width: 100%;
+    height: calc(100vh - 146px);
+    min-height: 680px;
+    border: 0;
+    display: block;
+    background: #f7f5f0;
+  }
+  body.interactive-active .nav-controls {
+    display: none;
+  }
+  body.interactive-active .site-footer {
+    display: none;
+  }
+
+  .nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    flex-wrap: wrap;
+  }
+  .ctrl-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b645a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 28px 5px 11px;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    cursor: pointer;
+    height: 30px;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+  .ctrl-select:hover, .ctrl-select:focus {
+    border-color: var(--border-strong);
+    outline: none;
+    color: var(--ink);
+  }
+  .ctrl-btn {
+    appearance: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0 11px;
+    height: 30px;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
+  }
+  .ctrl-btn svg { width: 13px; height: 13px; stroke: currentColor; }
+  .ctrl-btn:hover { border-color: var(--border-strong); color: var(--ink); background: #fff; }
+
+  .search-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .search-input {
+    width: 30px;
+    height: 30px;
+    padding: 0 0 0 28px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%235e584f' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4.2-4.2'/%3E%3C/svg%3E") no-repeat 8px center;
+    font-family: var(--sans);
+    font-size: 0.76rem;
+    color: var(--ink);
+    cursor: pointer;
+    transition: width 0.2s ease, padding 0.2s ease, border-color 0.15s;
+  }
+  .search-input::placeholder { color: transparent; }
+  .search-input:focus, .search-input.has-value {
+    width: 190px;
+    padding: 0 10px 0 28px;
+    cursor: text;
+    outline: none;
+    border-color: var(--accent);
+  }
+  .search-input:focus::placeholder, .search-input.has-value::placeholder { color: var(--ink-muted); }
+
+  /* MAIN STAGE */
+  .view-panel { display: none; }
+  .view-panel.active { display: block; }
+
+  .page-container {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 18px 24px 32px;
+  }
+
+  /* TREE STAGE */
+  .tree-stage {
+    position: relative;
+    width: 100%;
+  }
+  .tree-connectors {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 1;
+  }
+  .tree-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* EARLIER ROOTS DRAWER (5TH GEN) */
+  .earlier-roots {
+    display: none;
+    position: relative;
+    margin-bottom: 104px;
+    padding: 14px 16px 16px;
+    background: var(--card-soft);
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+  }
+  .earlier-roots.open { display: block; }
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .drawer-title {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .drawer-close {
+    appearance: none;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 2px 8px;
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .drawer-close:hover { background: #fff; color: var(--ink); }
+  .roots-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 8px;
+  }
+  .root-card {
+    appearance: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
+  }
+  .root-card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-1px);
+  }
+  .root-card.scope-hidden { display: none; }
+  .roots-sub {
+    display: block;
+    margin-top: 3px;
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+  .couple-card.roots-active {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(61, 84, 107, 0.18), var(--shadow-hover);
+  }
+  .couple-card.roots-active .card-plus {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .drawer-actions { display: flex; align-items: center; gap: 6px; }
+
+  /* ANCESTOR PEDIGREE — the scoped ancestor line, drawn as a real chain */
+  .anc-pedigree { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 18px; }
+  .anc-block + .anc-block { border-top: 1px dashed var(--border); padding-top: 16px; }
+  .anc-block-head { margin: 0 0 10px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-muted); }
+  .anc-block-head span { color: var(--ink-soft); text-transform: none; letter-spacing: 0.01em; font-weight: 400; }
+  .anc-couple { display: flex; align-items: flex-end; justify-content: center; gap: 30px; }
+  .anc-tree { display: flex; flex-direction: column; align-items: center; }
+  .anc-parents { display: flex; align-items: flex-end; justify-content: center; gap: 12px; padding-bottom: 18px; }
+  .anc-card {
+    appearance: none; display: flex; align-items: center; gap: 8px; width: 186px;
+    padding: 7px 9px; background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+    text-align: left; cursor: pointer; font: inherit; color: var(--ink);
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
+  }
+  .anc-card:hover { border-color: var(--accent); box-shadow: var(--shadow-hover); transform: translateY(-1px); }
+  .anc-card .avatar { width: 34px; height: 34px; border-width: 1px; }
+  .anc-card .dh-info { min-width: 0; }
+  .anc-card .dh-name { display: block; font-size: 0.85rem; font-weight: 600; line-height: 1.2; }
+  .anc-card .dh-years { display: block; margin-top: 1px; font-size: 0.71rem; color: var(--ink-muted); }
+  .anc-role { display: block; margin-bottom: 1px; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-muted); }
+  .anc-card--self { width: 216px; padding: 9px 11px; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(61, 84, 107, 0.12); }
+  .anc-card--deep { width: 132px; padding: 6px 8px; gap: 0; align-items: flex-start; }
+  .anc-card--deep > .avatar { display: none; }
+  .anc-card--deep .dh-name { font-size: 0.74rem; }
+  .anc-card--deep .dh-years { font-size: 0.63rem; }
+  .anc-card--deep .anc-role { font-size: 0.52rem; letter-spacing: 0.04em; }
+  .anc-card--self .avatar { width: 42px; height: 42px; }
+  .anc-card--self .anc-role { color: var(--accent); }
+  .anc-none { padding-bottom: 6px; font-size: 0.66rem; font-style: italic; color: var(--ink-muted); }
+  .anc-target { margin-top: 7px; font-size: 0.72rem; font-weight: 600; color: var(--ink-soft); text-align: center; }
+  .anc-pedigree.scoped .anc-target { display: none; }
+  .anc-connectors { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 1; }
+  @media (max-width: 900px) { .anc-couple { flex-wrap: wrap; } }
+
+  .tn-photo { display: inline-flex; }
+  /* AVATARS */
+  .avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex: none;
+    display: inline-flex;
+    border: 2px solid #d5ccb9;
+    background: #e7dfd0;
+  }
+  .avatar svg { width: 100%; height: 100%; display: block; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .modal-hero { margin: 0 0 14px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--card-soft); }
+  .modal-hero a { display: block; }
+  .modal-hero img { width: 100%; max-height: 70vh; min-height: 220px; object-fit: contain; display: block; background: #f4efe4; }
+  .modal-hero figcaption { padding: 7px 12px; font-size: 0.78rem; color: var(--ink-muted); }
+  .modal-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 6px; }
+  .modal-photo-fig { margin: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card-soft); }
+  .modal-photo-fig a { display: block; }
+  .modal-photo-fig img { width: 100%; height: 140px; object-fit: cover; display: block; transition: transform 0.18s ease; }
+  .modal-photo-fig img:hover { transform: scale(1.03); }
+  .modal-photo-fig figcaption { padding: 5px 8px; font-size: 0.7rem; color: var(--ink-muted); line-height: 1.3; }
+
+  /* TIER 1: GREAT-GRANDPARENTS (4 COUPLE CARDS) */
+  .tier-gg {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .couple-card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 10px 12px;
+    box-shadow: var(--shadow-card);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr);
+    align-items: start;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .couple-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .card-plus {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    border: 1px solid #d1c9ba;
+    background: var(--card-soft);
+    color: var(--ink-muted);
+    font-size: 0.78rem;
+    line-height: 1;
+    display: inline-grid;
+    place-items: center;
+    cursor: pointer;
+    z-index: 3;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .card-plus:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .card-plus-btm { top: auto; bottom: -10px; }
+  .card-plus[aria-expanded="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .person-half {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    padding: 2px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background 0.14s, opacity 0.2s;
+    color: var(--ink);
+    font-family: var(--sans);
+  }
+  .person-half:hover {
+    background: rgba(61, 84, 107, 0.055);
+  }
+  .person-half .p-name {
+    margin-top: 6px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    line-height: 1.22;
+    color: var(--ink);
+  }
+  .person-half .p-years {
+    margin-top: 2px;
+    font-size: 0.68rem;
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+  .amp {
+    align-self: center;
+    text-align: center;
+    font-family: var(--serif);
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    margin-top: 6px;
+    user-select: none;
+  }
+
+  /* TIER 2: PARENTS (2 COUPLE CARDS) */
+  .tier-par {
+    max-width: 920px;
+    margin: 26px auto 0;
+    display: grid;
+    grid-template-columns: minmax(0, 310px) minmax(0, 310px);
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .couple-card.parent-card {
+    padding-bottom: 18px;
+  }
+  .marriage-pill {
+    position: absolute;
+    left: 50%;
+    bottom: -11px;
+    transform: translateX(-50%);
+    background: var(--pill-bg);
+    border: 1px solid #d5cec0;
+    border-radius: 999px;
+    padding: 2px 12px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    z-index: 4;
+  }
+
+  /* TIER 3: SIBLINGS & CENTRAL UNION */
+  .tier-union {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 520px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .sib-pair, .sib-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    align-items: stretch;
+  }
+  .sib-card {
+    appearance: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 10px 12px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    font-family: var(--sans);
+    color: var(--ink);
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s, opacity 0.2s;
+  }
+  .sib-card--sm {
+    padding: 8px 7px 7px;
+  }
+  .sib-card--sm .avatar {
+    width: 34px;
+    height: 34px;
+  }
+  .sib-card--sm .p-name {
+    font-size: 10.5px;
+  }
+  .sib-card--sm .p-years {
+    font-size: 9px;
+  }
+  .sib-row .sib-card--sm {
+    flex: 0.6;
+  }
+
+  /* Pull the sibling expand boxes toward the central union (closer to George & Anne) */
+  #sibs-left .sib-row {
+    grid-template-columns: 1fr;
+    justify-items: end;
+  }
+  #sibs-right .sib-row {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+  #sibs-left .sib-expand-box, #sibs-right .sib-expand-box {
+    width: 150px;
+  }
+
+  .sib-card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-1px);
+  }
+  .sib-card .p-name {
+    margin-top: 7px;
+    font-size: 0.77rem;
+    font-weight: 700;
+    line-height: 1.22;
+  }
+  .sib-card .p-years {
+    margin-top: 2px;
+    font-size: 0.69rem;
+    color: var(--ink-muted);
+  }
+  .sib-placeholder {
+    background: rgba(255, 255, 255, 0.38);
+    border: 1.5px dashed var(--border-dashed);
+    border-radius: 10px;
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--ink-muted);
+    gap: 6px;
+  }
+  .ph-plus {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    display: inline-grid;
+    place-items: center;
+    font-size: 1rem;
+    color: var(--ink-muted);
+    background: rgba(255,255,255,0.65);
+  }
+  .ph-label {
+    font-size: 0.71rem;
+    line-height: 1.3;
+    color: var(--ink-muted);
+  }
+
+  /* CENTRAL UNION SVG */
+  .central-stage {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .central-stage::before {
+    content: "";
+    position: absolute;
+    inset: -34px -14px;
+    background:
+      radial-gradient(ellipse 230px 170px at 24.5% 50%, rgba(198,159,86,0.22), transparent 68%),
+      radial-gradient(ellipse 230px 170px at 75.5% 50%, rgba(198,159,86,0.22), transparent 68%),
+      radial-gradient(ellipse 260px 150px at 50% 46%, rgba(255,252,243,0.65), transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+    filter: blur(1.5px);
+  }
+  .central-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+  .medallion-hit {
+    cursor: pointer;
+    transition: opacity 0.2s ease, filter 0.2s ease;
+  }
+  .medallion-hit:hover .oval-rim { stroke: var(--accent); filter: drop-shadow(0 4px 10px rgba(61, 84, 107, 0.28)); }
+  .medallion-hit:hover .nameplate-scroll path { stroke: var(--accent); }
+  .medallion-hit image { filter: saturate(1.12) contrast(1.05) brightness(1.03); }
+  .medallion-hit .oval-rim { filter: drop-shadow(0 3px 6px rgba(72, 56, 30, 0.30)); transition: stroke 0.2s ease, filter 0.2s ease; }
+  #centralRibbon { transition: filter 0.2s ease; }
+  #centralRibbon:hover .union-face { stroke: var(--accent); }
+  .ribbon-top {
+    font-family: var(--serif);
+    font-size: 9.0px;
+    font-weight: 700;
+    letter-spacing: 0.015em;
+    fill: #241e18;
+  }
+  .ribbon-bot {
+    font-family: var(--sans);
+    font-size: 5.7px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    fill: #7d4c3b;
+  }
+  .plate-name {
+    font-family: var(--serif);
+    font-size: 10.6px;
+    font-weight: 700;
+    letter-spacing: 0.012em;
+    fill: #231d17;
+  }
+  .plate-years {
+    font-family: var(--sans);
+    font-size: 7.4px;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    fill: #5f5446;
+  }
+
+  /* TIER 4: DESCENDING BRANCHES (6 CARDS) */
+  .desc-scroll {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+  .tier-desc {
+    margin-top: 34px;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(185px, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+  .desc-card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 10px 9px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .desc-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-hover);
+  }
+  .desc-head {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 6px;
+    color: var(--ink);
+    font-family: var(--sans);
+    width: 100%;
+  }
+  .desc-head:hover { background: rgba(61, 84, 107, 0.05); }
+  .desc-head .avatar { width: 54px; height: 54px; }
+  .dh-info { display: flex; flex-direction: column; min-width: 0; }
+  .dh-name { font-size: 0.76rem; font-weight: 700; line-height: 1.22; color: var(--ink); }
+  .dh-years { font-size: 0.68rem; color: var(--ink-muted); margin-top: 1px; }
+
+  .spouse-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    padding-left: 10px;
+  }
+  .spouse-elbow {
+    width: 12px;
+    height: 16px;
+    border-left: 1.25px solid #bcb4a7;
+    border-bottom: 1.25px solid #bcb4a7;
+    border-bottom-left-radius: 6px;
+    flex: none;
+    margin-bottom: 8px;
+  }
+  .spouse-pill {
+    appearance: none;
+    flex: 1;
+    min-width: 0;
+    background: var(--card-soft);
+    border: 1px dashed var(--border-dashed);
+    border-radius: 7px;
+    padding: 4px 7px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    text-align: left;
+    cursor: pointer;
+    font-family: var(--sans);
+    color: var(--ink-soft);
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .spouse-pill:hover {
+    border-color: var(--accent);
+    background: #fff;
+    color: var(--ink);
+  }
+  .sp-badge {
+    font-size: 0.64rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    background: var(--pill-bg);
+    border: 1px solid #dbd4c6;
+    border-radius: 999px;
+    padding: 0 5px;
+    line-height: 1.5;
+    flex: none;
+  }
+  .sp-text {
+    font-size: 0.72rem;
+    line-height: 1.22;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sp-text strong { font-weight: 600; color: var(--ink); }
+  .sp-yr { font-size: 0.65rem; color: var(--ink-muted); display: block; }
+
+  .branch-toggle-btn {
+    appearance: none;
+    width: 100%;
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: background 0.14s, border-color 0.14s, color 0.14s;
+  }
+  .branch-toggle-btn:hover {
+    background: var(--accent-bg);
+    border-color: #b5c6d6;
+    color: #223548;
+  }
+  .branch-toggle-btn[aria-expanded="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .branch-toggle-btn.sm {
+    padding: 4px 7px;
+    font-size: 0.69rem;
+    margin-top: 2px;
+  }
+  .bt-sym { font-weight: 700; font-size: 0.84rem; line-height: 1; }
+
+  /* SUB-BRANCH PANELS */
+  .sub-branch-panel {
+    margin-top: 14px;
+    padding: 16px 18px 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 2.5px solid var(--accent);
+    border-radius: 10px;
+    box-shadow: var(--shadow-card);
+  }
+  .sub-branch-panel[hidden] { display: none; }
+  .sib-panel { margin-top: 34px; }
+  .sib-diagram { position: relative; padding-top: 46px; }
+  .sib-connectors { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
+  .sub-branch-grid.sib-grid { position: relative; z-index: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 18px; row-gap: 36px; }
+  /* Sibling panels sit beside the profile; connector exits the medallion's side, never below */
+  .sib-block { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding-top: 68px; }
+  .sib-block .sib-row { display: flex; align-items: center; gap: 12px; }
+  .sib-block-left .sib-row { justify-content: flex-end; }
+  .sib-block-right .sib-row { justify-content: flex-start; }
+  .sib-expand-box { width: 158px; flex: 0 0 158px; }
+  .sib-block .sib-panel { margin-top: 0; padding: 0; background: transparent; border: 0; box-shadow: none; }
+  .sib-block .sib-diagram { padding-top: 0; }
+  .sib-block .sub-branch-grid.sib-grid { grid-template-columns: 1fr; row-gap: 10px; column-gap: 0; }
+  .sib-block .sub-card { width: 100%; }
+  .sib-block .sub-card .desc-head { text-align: left; }
+  .sub-branch-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .sub-branch-title {
+    font-family: var(--serif);
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .sub-branch-sub {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+    font-style: italic;
+  }
+  .sb-gen-chip {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 0.54rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--stamp);
+    border-radius: 4px;
+    padding: 1px 5px;
+    margin-right: 6px;
+    vertical-align: 2px;
+  }
+  .sub-branch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+    gap: 12px;
+    align-items: start;
+  }
+  .sub-card {
+    position: relative;
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .sub-note {
+    font-size: 0.68rem;
+    color: var(--ink-muted);
+    font-style: italic;
+    padding-left: 4px;
+  }
+  .nested-kids {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 4px;
+    border-top: 1px dashed var(--border);
+  }
+  .nested-kids[hidden] { display: none; }
+  .mini-kid-card {
+    appearance: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 6px 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+    cursor: pointer;
+    font-family: var(--sans);
+    color: var(--ink);
+  }
+  .mini-kid-card:hover { border-color: var(--accent); }
+  .mini-kid-card .avatar { width: 40px; height: 40px; }
+  .mk-info { display: flex; flex-direction: column; }
+  .mk-name { font-size: 0.73rem; font-weight: 600; }
+  .mk-yr { font-size: 0.65rem; color: var(--ink-muted); }
+
+  /* SUGGESTED EDIT */
+  .modal-pencil {
+    position: absolute;
+    top: 14px;
+    right: 54px;
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    height: 30px;
+    cursor: pointer;
+    color: var(--ink-soft);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 10px 0 8px;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .modal-pencil:hover { background: var(--accent-bg); color: var(--accent); border-color: var(--accent); }
+  .modal-pencil svg { width: 14px; height: 14px; flex: none; }
+  #dossierModal .modal-title,
+  #dossierModal .modal-dates { padding-right: 118px; }
+  .suggest-hp { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; opacity: 0 !important; }
+  .suggest-row { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+  .suggest-row label { font-size: 0.76rem; font-weight: 600; color: var(--ink-soft); }
+  .suggest-row label span { font-weight: 400; color: var(--ink-muted); }
+  .suggest-input {
+    width: 100%;
+    font-family: var(--sans);
+    font-size: 0.86rem;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 8px 10px;
+  }
+  .suggest-input:focus { outline: 2px solid var(--accent-bg); border-color: var(--accent); }
+  .suggest-textarea { min-height: 104px; resize: vertical; line-height: 1.45; }
+  .suggest-file { font-size: 0.78rem; color: var(--ink-soft); max-width: 100%; }
+  .suggest-filelist { list-style: none; font-size: 0.72rem; color: var(--ink-muted); display: flex; flex-direction: column; gap: 2px; }
+  .suggest-actions { display: flex; gap: 8px; justify-content: flex-end; align-items: center; margin-top: 4px; }
+  .suggest-send {
+    background: var(--accent);
+    color: #fff;
+    border: 1px solid var(--accent);
+    border-radius: 7px;
+    padding: 8px 14px;
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .suggest-send:hover { filter: brightness(0.92); }
+  .suggest-send[disabled] { opacity: 0.6; cursor: wait; }
+  .suggest-cancel {
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 8px 12px;
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .suggest-cancel:hover { border-color: var(--border-strong); }
+  .suggest-status { margin-top: 8px; font-size: 0.78rem; min-height: 1.1em; line-height: 1.4; }
+  .suggest-status.error { color: #a13d2d; }
+  .suggest-status.ok { color: #2f6b3a; }
+
+  /* SEARCH / FILTER DIMMING */
+  .dimmed { opacity: 0.22 !important; }
+  .matched {
+    box-shadow: 0 0 0 2px var(--accent), var(--shadow-hover) !important;
+    background: #f5f9fc !important;
+  }
+
+  /* TOOLTIP */
+  .tooltip {
+    position: absolute;
+    z-index: 60;
+    width: 230px;
+    padding: 9px 12px;
+    background: #ffffff;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(30, 25, 18, 0.14);
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.14s ease, transform 0.14s ease;
+  }
+  .tooltip.visible { opacity: 1; transform: translateY(0); }
+  .tt-name { font-weight: 700; font-size: 0.82rem; color: var(--ink); line-height: 1.2; }
+  .tt-years { font-size: 0.73rem; color: var(--ink-soft); margin-top: 2px; }
+  .tt-source {
+    font-family: var(--mono);
+    font-size: 0.63rem;
+    color: var(--accent);
+    margin-top: 5px;
+    padding-top: 4px;
+    border-top: 1px solid #ece7dc;
+  }
+
+  /* SECONDARY VIEWS (DOCUMENTS, MAPS, CHRONOLOGY, SOURCES) */
+  .section-heading {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e5dfd3;
+  }
+  .tab-with-side {
+    display: grid;
+    grid-template-columns: 290px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .maps-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 16px;
+  }
+  .panel-title {
+    font-family: var(--serif);
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--ink);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #ece6da;
+  }
+  .cit-list { list-style: none; }
+  .cit-item {
+    padding: 7px 6px;
+    border-bottom: 1px solid #f0ebe0;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background 0.14s;
+  }
+  .cit-item:hover { background: var(--accent-bg); }
+  .cit-item:last-child { border-bottom: 0; }
+  .cit-head { font-size: 0.79rem; font-weight: 600; color: var(--ink); }
+  .cit-id { font-family: var(--mono); font-size: 0.68rem; color: var(--accent); font-weight: 600; }
+  .cit-desc { font-size: 0.74rem; color: var(--ink-muted); margin-top: 2px; }
+
+  .place-list { list-style: none; }
+  .place-list li {
+    padding: 9px 0;
+    border-bottom: 1px solid #f0ebe0;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+  .place-list li:last-child { border-bottom: 0; }
+  .place-list strong { color: var(--ink); font-weight: 600; }
+
+  .chrono-list { list-style: none; }
+  .chrono-list li {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px solid #f0ebe0;
+    font-size: 0.77rem;
+    line-height: 1.3;
+  }
+  .chrono-list li:last-child { border-bottom: 0; }
+  .ch-yr { font-family: var(--mono); font-weight: 600; font-size: 0.71rem; color: var(--accent); }
+  .ch-ev { color: var(--ink-soft); }
+
+  .map-inset {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f1eadb;
+  }
+  .map-inset svg { width: 100%; height: auto; display: block; }
+  .map-caption {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .marginalia {
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.84rem;
+    line-height: 1.4;
+    color: var(--ink-soft);
+  }
+
+  /* HISTORICAL MAPS VIEW */
+  .origins-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+  .origins-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .origins-photos figure { margin: 0; }
+  .origins-photos img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    filter: saturate(0.82) contrast(0.97);
+    background: #e9e2d4;
+  }
+  .origins-photos figcaption {
+    margin-top: 3px;
+    font-size: 0.64rem;
+    line-height: 1.3;
+    color: var(--ink-muted);
+    letter-spacing: 0.02em;
+  }
+  .origins-text p {
+    font-size: 0.82rem;
+    line-height: 1.56;
+    color: var(--ink-soft);
+    margin-bottom: 9px;
+  }
+  .origins-lede { color: var(--ink); }
+  .origins-text strong { color: var(--ink); font-weight: 600; }
+  .origins-caveat {
+    border-left: 3px solid var(--stamp);
+    background: var(--card-soft);
+    border-radius: 0 6px 6px 0;
+    padding: 9px 12px;
+    margin: 10px 0;
+    font-size: 0.79rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .origins-credit {
+    font-size: 0.65rem !important;
+    line-height: 1.4 !important;
+    color: var(--ink-muted) !important;
+    margin-top: 10px;
+  }
+  .map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 22px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #ece6da;
+    font-size: 0.74rem;
+    color: var(--ink-soft);
+  }
+  .lg-item { display: inline-flex; align-items: center; gap: 7px; }
+  .lg-item svg { display: block; flex: none; }
+  .route-list {
+    list-style: none;
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px;
+  }
+  .route-list li {
+    padding: 6px 0;
+    border-bottom: 1px solid #f0ebe0;
+    font-size: 0.76rem;
+    line-height: 1.42;
+    color: var(--ink-soft);
+  }
+  .route-list .rl-name {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .route-list .rl-year {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .route-list .rl-maybe .rl-name,
+  .route-list .rl-maybe .rl-year { color: var(--stamp); }
+
+  .ledger-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    text-align: center;
+  }
+  .stat-cell {
+    border: 1px solid #ece6da;
+    border-radius: 8px;
+    background: var(--card-soft);
+    padding: 8px 6px;
+  }
+  .stat-num {
+    display: block;
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .stat-lbl {
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+
+  .ledger-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    box-shadow: var(--shadow-card);
+  }
+  .ledger-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+  .ledger-table th {
+    background: var(--card-soft);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink-soft);
+  }
+  .ledger-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #f0ebe0;
+    vertical-align: top;
+    color: var(--ink-soft);
+  }
+  .ledger-table tbody tr:hover { background: #faf8f4; }
+  .tl-date, .src-id, .src-reg, .src-date {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+  .tl-type { font-weight: 600; color: var(--accent); white-space: nowrap; }
+  .tl-who { font-weight: 600; color: var(--ink); }
+  .src-sub { font-size: 0.73rem; color: var(--ink-muted); margin-top: 2px; }
+
+  /* MODAL */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(25, 22, 18, 0.48);
+    backdrop-filter: blur(2px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    position: relative;
+    width: min(580px, 100%);
+    max-height: 86vh;
+    overflow-y: auto;
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    box-shadow: 0 24px 60px rgba(20, 16, 12, 0.25);
+    padding: 24px 26px;
+  }
+  .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    display: inline-grid;
+    place-items: center;
+  }
+  .modal-close:hover { background: var(--accent-bg); color: var(--ink); }
+  .modal-kicker {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  .modal-title {
+    font-family: var(--serif);
+    font-size: 1.38rem;
+    font-weight: 600;
+    margin: 5px 0 3px;
+    color: var(--ink);
+    padding-right: 36px;
+  }
+  .modal-dates {
+    color: var(--ink-muted);
+    font-size: 0.88rem;
+    border-bottom: 1px solid #ece6da;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .modal-section { margin-bottom: 14px; }
+  .modal-section h4 {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 5px;
+  }
+  .modal-section p, .modal-section li {
+    font-size: 0.85rem;
+    line-height: 1.48;
+    color: var(--ink-soft);
+  }
+  .modal-events { list-style: none; }
+  .modal-events li {
+    padding: 5px 0;
+    border-bottom: 1px solid #f2ede3;
+  }
+
+  /* FOOTER */
+  .site-footer {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 14px 24px 24px;
+    border-top: 1px solid #e6e0d4;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+  .site-footer a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .site-footer a:hover { text-decoration: underline; }
+
+  /* FAMILY TRIVIA & FUN FACTS PARTY GAME */
+  .trivia-shell {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .trivia-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-card);
+  }
+  .trivia-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .trivia-brand h2 {
+    font-family: var(--serif);
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .trivia-brand p {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+  .trivia-mode-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .trivia-mode-toggle {
+    display: inline-flex;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .trivia-mode-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .trivia-mode-btn.active {
+    background: var(--accent);
+    color: #fff;
+  }
+  .trivia-mode-btn.active.sip-active {
+    background: var(--stamp);
+    color: #fff;
+  }
+  .trivia-btn-ghost {
+    appearance: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 13px;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .trivia-btn-ghost:hover {
+    border-color: var(--border-strong);
+    color: var(--ink);
+    background: var(--card-soft);
+  }
+
+  /* Players / Scoreboard strip */
+  .trivia-players-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+  }
+  .trivia-scores {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .trivia-player-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    transition: all 0.15s;
+  }
+  .trivia-player-pill.is-turn {
+    border-color: var(--accent);
+    background: var(--accent-bg);
+    color: var(--ink);
+    font-weight: 600;
+    box-shadow: 0 0 0 2px rgba(45, 74, 102, 0.12);
+  }
+  .trivia-player-pill .tp-pts {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .trivia-player-pill .tp-sips {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--stamp);
+  }
+  .trivia-player-pill .tp-rm {
+    appearance: none;
+    border: none;
+    background: none;
+    color: var(--ink-muted);
+    cursor: pointer;
+    font-size: 0.85rem;
+    line-height: 1;
+    padding: 0 2px;
+  }
+  .trivia-player-pill .tp-rm:hover { color: var(--stamp); }
+  .trivia-add-player {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .trivia-add-player input {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    color: var(--ink);
+    width: 145px;
+    outline: none;
+  }
+  .trivia-add-player input:focus { border-color: var(--accent); }
+
+  /* Progress bar */
+  .trivia-progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .trivia-progress-track {
+    flex: 1;
+    height: 7px;
+    background: #e6dfd1;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .trivia-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--stamp) 100%);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+    width: 5%;
+  }
+  .trivia-progress-label {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  /* Main Game Stage Card */
+  .trivia-stage {
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    box-shadow: var(--shadow-hover);
+    padding: 28px 30px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .trivia-stage.is-fact {
+    background: linear-gradient(180deg, #fdfbf6 0%, #f8f3e9 100%);
+  }
+  .trivia-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .trivia-type-badge {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+  .trivia-type-badge.badge-trivia {
+    background: var(--accent-bg);
+    color: var(--accent);
+    border: 1px solid #cbd9e6;
+  }
+  .trivia-type-badge.badge-fact {
+    background: #f4ebe6;
+    color: var(--stamp);
+    border: 1px solid #e4d2c8;
+  }
+  .trivia-era {
+    font-family: var(--mono);
+    font-size: 0.73rem;
+    color: var(--ink-muted);
+  }
+  .trivia-turn-banner {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .trivia-question {
+    font-family: var(--serif);
+    font-size: 1.65rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  .trivia-fact-body {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+  }
+  .trivia-fact-body strong { color: var(--ink); font-weight: 600; }
+
+  /* Multiple-choice options */
+  .trivia-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+    margin-bottom: 18px;
+  }
+  .trivia-opt {
+    appearance: none;
+    text-align: left;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-family: var(--sans);
+    font-size: 0.94rem;
+    line-height: 1.4;
+    color: var(--ink);
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    transition: all 0.15s;
+  }
+  .trivia-opt:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--card);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-card);
+  }
+  .trivia-opt:disabled { cursor: default; }
+  .trivia-opt-key {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .trivia-opt.opt-correct {
+    background: #e6f2ea;
+    border-color: #2f7a49;
+    color: #163d24;
+    font-weight: 600;
+  }
+  .trivia-opt.opt-correct .trivia-opt-key {
+    background: #2f7a49;
+    border-color: #2f7a49;
+    color: #fff;
+  }
+  .trivia-opt.opt-wrong {
+    background: #f9e8e5;
+    border-color: #b44332;
+    color: #6b2116;
+  }
+  .trivia-opt.opt-wrong .trivia-opt-key {
+    background: #b44332;
+    border-color: #b44332;
+    color: #fff;
+  }
+  .trivia-opt.opt-dim { opacity: 0.55; }
+
+  /* Feedback / Sip Callout Box */
+  .trivia-reveal {
+    border-radius: 10px;
+    padding: 15px 18px;
+    margin-bottom: 18px;
+    border: 1px solid var(--border);
+    background: var(--card-soft);
+    animation: fadeIn 0.2s ease;
+  }
+  .trivia-reveal.rev-right {
+    background: #edf6f0;
+    border-color: #b5d8c1;
+  }
+  .trivia-reveal.rev-wrong {
+    background: #fbf0ee;
+    border-color: #e4bdb6;
+  }
+  .trivia-reveal-head {
+    font-family: var(--serif);
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .trivia-sip-pill {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--stamp);
+    color: #fff;
+  }
+  .trivia-sip-pill.sip-cheer {
+    background: #2f7a49;
+  }
+  .trivia-reveal p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .trivia-toast-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f4ebe6;
+    border: 1px solid #e4d2c8;
+    border-radius: 9px;
+    padding: 11px 15px;
+    margin-bottom: 18px;
+    font-size: 0.9rem;
+    color: #5c2a1b;
+    font-weight: 500;
+  }
+
+  /* Actions + Asterisk Reference Footnote */
+  .trivia-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .trivia-actions-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .trivia-person-btn {
+    appearance: none;
+    background: var(--pill-bg);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 6px 12px;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .trivia-person-btn:hover {
+    background: var(--accent-bg);
+    border-color: var(--accent);
+  }
+  .trivia-next-btn {
+    appearance: none;
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    color: #fff;
+    border-radius: 8px;
+    padding: 10px 22px;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .trivia-next-btn:hover {
+    background: #21384e;
+    transform: translateY(-1px);
+  }
+  .trivia-next-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .trivia-footnote {
+    border-top: 1px solid #ece5d8;
+    padding-top: 12px;
+    font-size: 0.77rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+  .trivia-footnote strong {
+    color: var(--stamp);
+    font-weight: 700;
+  }
+  .trivia-footnote .tf-lore-note {
+    display: inline-block;
+    margin-left: 6px;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #f4ebe6;
+    color: var(--stamp);
+  }
+
+  /* Final Scorecard */
+  .trivia-end {
+    text-align: center;
+    padding: 14px 10px 10px;
+  }
+  .trivia-end h3 {
+    font-family: var(--serif);
+    font-size: 1.85rem;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .trivia-end .te-sub {
+    font-size: 0.96rem;
+    color: var(--ink-muted);
+    margin-bottom: 20px;
+  }
+  .trivia-end-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+    text-align: left;
+  }
+  .trivia-end-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .trivia-end-card .tec-name {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .trivia-end-card .tec-stat {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-top: 4px;
+  }
+  .trivia-end-card .tec-title {
+    font-size: 0.78rem;
+    color: var(--stamp);
+    margin-top: 6px;
+    font-weight: 600;
+  }
+  @media (max-width: 720px) {
+    .trivia-options { grid-template-columns: 1fr; }
+    .trivia-stage { padding: 20px 18px 18px; }
+    .trivia-question { font-size: 1.32rem; }
+  }
+
+  /* VIDEO EXPLAINER */
+  .explainer-wrap { max-width: 960px; }
+  .explainer-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: #14110c;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .explainer-caption {
+    font-size: 0.78rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+    margin-top: 10px;
+  }
+
+  /* SOURCE READING (BIOGRAPHY) */
+  .bio-wrap { max-width: 820px; }
+  .bio-panel { padding: 22px 26px; }
+  .bio-source, .bio-note, .bio-credit { font-size: 0.82rem; line-height: 1.55; color: var(--ink-muted); }
+  .bio-note { margin-top: 10px; padding: 9px 12px; background: #f7f3ea; border-left: 3px solid var(--border); border-radius: 4px; }
+  .bio-body { margin-top: 16px; }
+  .bio-body p { font-size: 0.95rem; line-height: 1.68; color: var(--ink); margin-bottom: 0.85em; }
+  .bio-credit { margin-top: 18px; padding-top: 10px; border-top: 1px solid #ece6da; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1180px) {
+    .tier-gg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tier-par { grid-template-columns: 1fr 1fr; max-width: 760px; }
+    .tier-union { grid-template-columns: 1fr; justify-items: center; }
+    .sib-pair { max-width: 440px; width: 100%; }
+    .tree-connectors { display: none; }
+    .tab-with-side, .maps-grid { grid-template-columns: 1fr; }
+    .origins-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    .route-list { grid-template-columns: 1fr; }
+    .tier-gg, .tier-par { grid-template-columns: 1fr; }
+    .page-container { padding: 16px 14px 28px; }
+    .nav-inner { padding: 0 12px; }
+  }
+
+  /* ── EXPORT PDF SCOPE MENU ──────────────────────────────────── */
+  .export-dd { position: relative; display: inline-flex; }
+  .export-dd .nav-dd-caret { font-size: 0.58rem; opacity: 0.7; margin-left: 2px; display: inline-block; transition: transform .15s; }
+  .export-dd.open .nav-dd-caret { transform: rotate(180deg); }
+  .export-menu { left: auto; right: 0; top: calc(100% + 5px); border-radius: 10px; min-width: 330px; }
+  .export-dd.open .export-menu { display: flex; }
+  .export-item { align-items: flex-start; gap: 12px; padding: 8px 10px; }
+  .export-item .ex-lbl { display: flex; flex-direction: column; gap: 2px; text-align: left; }
+  .export-item .ex-lbl small { font-size: 0.67rem; font-weight: 400; color: var(--ink-muted); line-height: 1.3; }
+  .export-item .nav-dd-tag { margin-top: 1px; flex: none; }
+  a.export-item { text-decoration: none; }
+
+  /* ── DESCENDANT WALL CHART (A3 print sheet, built at export) ── */
+  #descPrintSheetWrap { display: none; }
+  #descPrintSheetWrap.ready { display: block; position: absolute; left: -99999px; top: 0; overflow: hidden; }
+  #descPrintSheet {
+    width: 1250px; box-sizing: border-box; transform-origin: 0 0;
+    background: #fff; color: var(--ink);
+    padding: 26px 30px 18px;
+    font-family: var(--sans);
+  }
+  #descPrintSheet .ps-head { display: flex; align-items: center; gap: 20px; border-bottom: 2px solid #6b5a3e; padding-bottom: 12px; }
+  #descPrintSheet .ps-crest { width: 62px; height: auto; flex: none; }
+  #descPrintSheet .ps-titles { flex: 1 1 auto; min-width: 0; }
+  #descPrintSheet .ps-kicker { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--stamp); }
+  #descPrintSheet .ps-titles h1 { font-family: var(--serif); font-size: 1.95rem; font-weight: 600; color: var(--ink); line-height: 1.12; margin: 2px 0 0; }
+  #descPrintSheet .ps-titles h1 em { font-style: italic; color: var(--stamp); font-weight: 500; padding: 0 3px; }
+  #descPrintSheet .ps-meta { margin-top: 5px; font-size: 0.76rem; color: var(--ink-soft); }
+  #descPrintSheet .ps-couple { display: flex; gap: 12px; flex: none; }
+  #descPrintSheet .ps-couple figure { margin: 0; text-align: center; width: 104px; }
+  #descPrintSheet .ps-couple img { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 2px solid #b7a887; display: block; margin: 0 auto 4px; }
+  #descPrintSheet .ps-couple figcaption strong { display: block; font-size: 0.64rem; line-height: 1.25; color: var(--ink); }
+  #descPrintSheet .ps-couple figcaption span { display: block; font-size: 0.62rem; color: var(--ink-muted); }
+  #descPrintSheet .ps-key { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; margin: 9px 0 12px; font-size: 0.68rem; color: var(--ink-soft); }
+  #descPrintSheet .ps-key-item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  #descPrintSheet .ps-key-item b { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.04em; color: #fff; background: #6b5a3e; border-radius: 4px; padding: 1px 5px; }
+  #descPrintSheet .ps-key-note { margin-left: auto; font-style: italic; color: var(--ink-muted); font-size: 0.66rem; }
+  /* Flex row of six columns (not CSS grid: WebKit/Safari print fragments a grid row and
+     displaces later columns' content onto a separate band; flex columns keep each family together) */
+  #descPrintSheet .ps-branches { display: flex; align-items: flex-start; gap: 11px; }
+  #descPrintSheet .ps-branch { flex: 1 1 0; min-width: 0; border-top: 2px solid var(--border-strong); padding-top: 8px; }
+  #descPrintSheet .ps-branch, #descPrintSheet .ps-gc, #descPrintSheet .ps-ggc { -webkit-column-break-inside: avoid; break-inside: avoid; }
+  #descPrintSheet .ps-card {
+    display: flex; align-items: center; gap: 7px;
+    border: 1px solid var(--border); border-radius: 7px;
+    padding: 5px 7px; background: var(--card);
+  }
+  #descPrintSheet .ps-gen1 { border-color: #9a8560; }
+  #descPrintSheet .ps-gen2 { background: #fbf9f4; }
+  #descPrintSheet .ps-gen3 { background: #f7f3ea; border-style: dashed; padding: 4px 6px; }
+  #descPrintSheet .avatar { width: 30px; height: 30px; flex: none; }
+  #descPrintSheet .ps-gen3 .avatar { width: 22px; height: 22px; }
+  #descPrintSheet .ps-txt { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  #descPrintSheet .ps-name { font-size: 0.7rem; font-weight: 600; line-height: 1.2; }
+  #descPrintSheet .ps-yrs { font-size: 0.6rem; color: var(--ink-muted); }
+  #descPrintSheet .ps-sps { display: flex; flex-direction: column; gap: 1px; margin-top: 2px; }
+  #descPrintSheet .ps-sp { font-size: 0.6rem; color: var(--ink-soft); line-height: 1.25; }
+  #descPrintSheet .ps-sp i { font-style: normal; font-weight: 700; color: var(--ink-muted); margin-right: 3px; }
+  #descPrintSheet .ps-sp em { font-style: normal; color: var(--ink-muted); }
+  #descPrintSheet .ps-note { font-size: 0.58rem; font-style: italic; color: var(--ink-muted); margin: 2px 0 0 8px; }
+  #descPrintSheet .ps-kids { margin: 7px 0 0 9px; padding-left: 10px; border-left: 1.5px solid #c0b49c; display: flex; flex-direction: column; gap: 7px; }
+  #descPrintSheet .ps-gc { position: relative; }
+  #descPrintSheet .ps-gc::before { content: ""; position: absolute; left: -10px; top: 15px; width: 10px; border-top: 1.5px solid #c0b49c; }
+  #descPrintSheet .ps-ggc { margin: 5px 0 1px 6px; padding-left: 8px; border-left: 1px dotted #bfb49d; display: flex; flex-direction: column; gap: 4px; }
+  #descPrintSheet .ps-ggc .ps-card { position: relative; }
+  #descPrintSheet .ps-ggc .ps-card::before { content: ""; position: absolute; left: -8px; top: 50%; width: 8px; border-top: 1px dotted #bfb49d; }
+  #descPrintSheet .ps-foot { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 6px; font-size: 0.62rem; color: var(--ink-muted); display: flex; justify-content: space-between; gap: 16px; }
+
+  /* Fix the tree printing width so JS connector geometry stays aligned */
+  body.print-prep .page-container { width: 1360px !important; max-width: none !important; }
+
+  @media print {
+    @page { size: A3 landscape; margin: 8mm; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+    /* The preview bar's 96px bottom padding (and the 10px preview top pad) must not survive
+       into print. Needs higher specificity than the html.preview-print body rule further down
+       the stylesheet, which is equally !important. */
+    html.preview-print[data-print-scope] body { padding: 0 !important; }
+    #descPrintSheetWrap { margin: 0 auto !important; overflow: hidden !important; break-inside: avoid; page-break-inside: avoid; }
+    .nav-shell, .site-footer, .site-visits, .branch-toggle-btn, .card-plus, .drawer-close,
+    .site-flags, .sib-expand-box, .search-wrap, .modal-backdrop, .person-tooltip { display: none !important; }
+    .tree-connectors path { stroke: #8b7f6a !important; }
+    .sub-branch-panel, .sib-panel { break-inside: avoid; page-break-inside: avoid; }
+    .tier-union { break-inside: avoid; page-break-inside: avoid; }
+    .page-container { padding: 0 !important; }
+    .desc-scroll { overflow: visible !important; }
+    .desc-card, .sub-card, .mini-kid-card, .couple-card, .anc-card, .gcard, .pcard { break-inside: avoid; page-break-inside: avoid; }
+    .tier-gg { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+    .tier-par { grid-template-columns: 1fr 1fr !important; max-width: 760px !important; margin-left: auto; margin-right: auto; }
+    .tree-connectors { display: block !important; }
+
+    /* Scope: All ancestors — pedigree above Clyde & Mildred only */
+    html[data-print-scope="ancestors"] .desc-scroll,
+    html[data-print-scope="ancestors"] .sib-block,
+    html[data-print-scope="ancestors"] .sub-branch-panel { display: none !important; }
+    html[data-print-scope="ancestors"] .earlier-roots { display: block !important; }
+
+    /* Scope: All descendants — dedicated wall-chart sheet */
+    html[data-print-scope="descendants"] .site-header,
+    html[data-print-scope="descendants"] .site-footer,
+    html[data-print-scope="descendants"] .view-panel { display: none !important; }
+    /* Safari paginates on the UNTRANSFORMED layout box of the 1250px sheet even when it is
+       scaled with transform + overflow:hidden, so it spills onto a blank second page. In print
+       we drop the transform and use zoom (which genuinely shrinks layout in WebKit), let the
+       wrapper size itself from the content, and block phantom trailing pages. */
+    html[data-print-scope="descendants"],
+    html[data-print-scope="descendants"] body { overflow: hidden !important; }
+    html[data-print-scope="descendants"] #descPrintSheetWrap.ready {
+      display: block !important; position: relative !important; left: auto !important;
+      width: auto !important; height: auto !important; margin: 0 auto !important;
+      overflow: hidden !important;
+      break-inside: avoid; page-break-inside: avoid; break-after: avoid; page-break-after: avoid;
+    }
+    html[data-print-scope="descendants"] #descPrintSheet {
+      position: static !important; transform: none !important;
+      zoom: var(--sheet-zoom, 0.61) !important; margin: 0 auto !important;
+    }
+  }
+
+  /* ── PRINT PREVIEW MODE ──────────────────────────────────────────
+     Selecting an export option prepares the print layout (prepareExport)
+     and shows it on screen — exactly what will print — with a fixed
+     bottom bar whose Print button opens the print software.
+     The html.preview-print rules below mirror the @media print block. */
+  html.preview-print body { background: #fff !important; padding-bottom: 96px; padding-top: 10px; }
+  html.preview-print .nav-shell,
+  html.preview-print .site-footer,
+  html.preview-print .site-visits,
+  html.preview-print .branch-toggle-btn,
+  html.preview-print .card-plus,
+  html.preview-print .drawer-close,
+  html.preview-print .site-flags,
+  html.preview-print .sib-expand-box,
+  html.preview-print .search-wrap,
+  html.preview-print .modal-backdrop,
+  html.preview-print .person-tooltip { display: none !important; }
+  html.preview-print .page-container { padding: 0 !important; }
+  html.preview-print .desc-scroll { overflow: visible !important; }
+  html.preview-print .tree-connectors { display: block !important; }
+  html.preview-print .tier-gg { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  html.preview-print .tier-par { grid-template-columns: 1fr 1fr !important; max-width: 760px !important; margin-left: auto; margin-right: auto; }
+
+  /* Scope mirrors — identical to the @media print scoping above */
+  html.preview-print[data-print-scope="ancestors"] .desc-scroll,
+  html.preview-print[data-print-scope="ancestors"] .sib-block,
+  html.preview-print[data-print-scope="ancestors"] .sub-branch-panel { display: none !important; }
+  html.preview-print[data-print-scope="ancestors"] .earlier-roots { display: block !important; }
+
+  html.preview-print[data-print-scope="descendants"] .site-header,
+  html.preview-print[data-print-scope="descendants"] .site-footer,
+  html.preview-print[data-print-scope="descendants"] .view-panel { display: none !important; }
+  html.preview-print[data-print-scope="descendants"] #descPrintSheetWrap.ready { display: block !important; position: relative !important; left: auto !important; margin: 0 auto; }
+
+  /* The preview bar itself */
+  .print-preview-bar {
+    display: none;
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
+    z-index: 500;
+    align-items: center; gap: 16px;
+    width: max-content; max-width: min(94vw, 760px);
+    background: var(--card); border: 1px solid var(--border-strong);
+    border-radius: 14px; padding: 10px 12px 10px 18px;
+    box-shadow: 0 12px 32px rgba(20, 16, 8, 0.22);
+  }
+  html.preview-print .print-preview-bar { display: flex; }
+  .ppb-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .ppb-text strong { font-size: 0.8rem; font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .ppb-text span { font-size: 0.67rem; color: var(--ink-muted); line-height: 1.3; }
+  .ppb-actions { display: flex; gap: 8px; flex: none; }
+  .ppb-btn {
+    font-family: var(--sans); font-size: 0.78rem; font-weight: 600; line-height: 1;
+    border-radius: 9px; padding: 9px 14px; cursor: pointer;
+    border: 1px solid var(--border-strong); background: transparent; color: var(--ink);
+    transition: background .15s, opacity .15s;
+  }
+  .ppb-btn:hover { background: rgba(60, 50, 30, 0.07); }
+  .ppb-primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .ppb-primary:hover { background: var(--ink); opacity: 0.88; }
+  @media print { .print-preview-bar { display: none !important; } }
+
+
+  /* --- Heaton additions on top of the de Courcey stylesheet --- */
+  :root { color-scheme: only light; }
+  .site-footer { display: flex !important; }
+  /* the footer (normally flexed above) must stay hidden when printing / in print preview */
+  @media print { html body .site-footer { display: none !important; } html body .site-visits { display: none !important; } }
+  html.preview-print body .site-footer { display: none !important; }
+  html.preview-print body .site-visits { display: none !important; }
+  /* visit counter — deliberately faint, one small line under the footer */
+  .site-visits {
+    max-width: 1360px; margin: -12px auto 0; padding: 0 24px 18px;
+    text-align: center; font-size: 0.62rem; letter-spacing: 0.11em; text-transform: uppercase;
+    color: var(--ink-muted); opacity: 0.5;
+  }
+  .site-footer .sf-mid { display: inline-flex; gap: 8px; align-items: center; }
+  .anc-top {
+    display: flex; justify-content: center;
+    max-width: 920px; margin: 6px auto 8px; align-items: end;
+  }
+  .dc-link-slot {
+    display: flex; align-items: center; justify-content: center;
+  }
+  .dc-link-card {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 12px 20px; text-decoration: none; color: var(--ink);
+    background: var(--card); border: 1px dashed var(--border-strong); border-radius: 10px;
+    box-shadow: var(--shadow-card); transition: border-color .15s, color .15s, box-shadow .15s;
+  }
+  .dc-link-card .rl-t { font-family: var(--serif); font-size: 15px; font-weight: 600; white-space: nowrap; }
+  a.dc-link-card:hover { border-color: var(--accent); color: var(--accent); box-shadow: var(--shadow-hover); }
+  .desc-card--living .desc-head { align-items: center; }
+  .spouse-pill--living { display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px 5px 6px; }
+  .spouse-pill--living .avatar { width: 28px; height: 28px; flex: none; }
+  .spouse-pill--living .avatar img, .spouse-pill--living .avatar svg { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; display: block; }
+    .spouse-row--wrap { flex-wrap: wrap; gap: 6px; }
+  .tree-link-pill { display: inline-flex; align-items: center; padding: 3px 8px; font-family: var(--serif); font-size: 0.70rem; font-weight: 600; color: var(--ink); background: var(--card-soft, #f5efe2); border: 1px dashed var(--border-strong, #c7bba5); border-radius: 999px; text-decoration: none; white-space: nowrap; }
+  .tree-link-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .privacy-note-bar {
+    max-width: 1360px; margin: 0 auto; padding: 0 24px 10px;
+    text-align: center; font-size: 0.74rem; color: var(--ink-muted);
+  }
+  #descRow { grid-template-columns: repeat(4, minmax(185px, 1fr)); }
+    @media (max-width: 720px) {
+    .anc-top { width: 100%; overflow-x: visible; grid-template-columns: 1fr; }
+    .anc-tier { width: 100%; min-width: 0; max-width: 100%; }
+    .anc-duo { left: 0; width: 100%; gap: 14px; }
+    .anc-headrow, .anc-genrow { grid-template-columns: 1fr !important; row-gap: 8px; justify-items: center; }
+    .anc-headrow .anc-rail, .anc-genrow .anc-rail { grid-column: 1 !important; text-align: center; padding: 0; }
+    .anc-headrow .anc-cell, .anc-genrow .anc-cell { grid-column: 1 !important; width: 100%; display: flex; justify-content: center; }
+    .anc-headrow .anc-toggle { width: auto; max-width: 92vw; }
+    .anc-duo .hea-anc-pair { flex-wrap: nowrap; justify-content: center; margin: 4px 0; }
+    .anc-duo .hea-anc-card { width: 140px; max-width: 41vw; box-sizing: border-box; }
+    .anc-headrow .anc-toggle { width: 100%; max-width: calc(100vw - 32px); font-size: 0.68rem; }
+    .couple-card.parent-card { width: 100% !important; max-width: calc(100vw - 24px) !important; min-width: 0 !important; box-sizing: border-box; padding: 14px 8px !important; }
+    .couple-card.parent-card .person-half { min-width: 0; flex: 1 1 0; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .site-header, .site-nav, .tree-stage, .tier-parents, .parents-row, .anc-top, .anc-tier, .anc-duo { max-width: 100%; overflow-x: hidden; box-sizing: border-box; }
+    .site-header { padding: 14px 12px 10px !important; }
+    .site-title { font-size: 1.6rem !important; }
+    .site-subtitle { font-size: 0.72rem !important; white-space: normal !important; }
+    .anc-headrow .anc-toggle { width: 100% !important; max-width: 100% !important; box-sizing: border-box; }
+    .couple-card.parent-card { width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box; padding: 12px 6px !important; }
+    .anc-duo .hea-anc-pair { width: 100%; max-width: 100%; gap: 6px; box-sizing: border-box; }
+    .anc-duo .hea-anc-card { flex: 1 1 0; width: auto !important; min-width: 0; max-width: 46%; }
+    .tier-central, .central-union { max-width: 100%; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .medallion { width: 136px !important; height: 136px !important; }
+    .person-half { min-width: 0 !important; padding: 8px 4px !important; }
+    .anc-duo { left: 0 !important; width: 100% !important; transform: none !important; }
+  }
+  @media (max-width: 900px) { #descRow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .sib-block .sib-row a.sib-card { text-decoration: none; color: inherit; }
+  /* the full Heaton ancestor line above Clyde (every relative, oldest first) */
+  .anc-tier { grid-column: 1; justify-self: center; width: max-content; max-width: none; margin: 0; text-align: center; }
+  .anc-duo { display: flex; flex-direction: column; gap: 30px; position: relative; left: -66px; }
+  .anc-connectors { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 1; }
+  #conn-par path.traced { stroke-width: 4; }
+  .anc-connectors path.traced { stroke-width: 4; }
+  .sib-connectors path.traced { stroke-width: 4; }
+  .anc-duo .hea-anc-card.traced, .anc-duo .hea-anc-pair.traced, .anc-pedigree .anc-card.traced { outline: 2px solid var(--kin, #554737); box-shadow: 0 0 0 2px var(--kin, #554737); }
+  .anc-duo .hea-anc-card.traced { background: #f5f0e4; }
+  .anc-headrow, .anc-genrow { display: grid; grid-template-columns: 132px 26px 250px 56px 250px 26px; column-gap: 0; align-items: center; }
+  .anc-headrow .anc-toggle { justify-self: center; max-width: 100%; width: 100%; white-space: normal; text-align: left; line-height: 1.22; padding: 6px 10px; box-sizing: border-box; }
+  .anc-headrow .anc-toggle-txt { font-size: 9px; letter-spacing: .09em; }
+  .anc-gut { min-width: 0; }
+  .anc-rail { font-size: 8px; font-weight: 600; letter-spacing: .07em; white-space: nowrap; text-transform: uppercase;
+    color: var(--muted); line-height: 1.35; text-align: right; padding-right: 2px; }
+  .anc-cell { min-width: 0; }
+  .anc-duo .hea-anc-pairs { grid-column: auto; display: block; text-align: center; }
+  .anc-duo .hea-anc-pair { display: inline-flex; align-items: stretch; gap: 4px; margin: 10px 5px; vertical-align: top; }
+  .anc-duo .hea-anc-solo { display: flex; justify-content: center; }
+  .anc-duo .hea-anc-card { width: 98px; padding: 4px 6px; border-radius: 6px; height: auto; }
+  .anc-duo .hea-anc-card .dh-name { font-size: .62rem; line-height: 1.12; }
+  .anc-duo .hea-anc-card .dh-years { font-size: .54rem; }
+  .anc-duo[data-open-heaton="0"] .anc-genrow:not([data-always-open="1"]) .anc-cell[data-fam="heaton"],
+  .anc-duo[data-open-reed="0"] .anc-genrow:not([data-always-open="1"]) .anc-cell[data-fam="reed"] { display: none; }
+  .anc-duo[data-open-heaton="0"] .anc-genrow:not([data-always-open="1"]):not([data-has-reed]),
+  .anc-duo[data-open-reed="0"] .anc-genrow:not([data-always-open="1"]):not([data-has-heaton]),
+  .anc-duo[data-open-heaton="0"][data-open-reed="0"] .anc-genrow:not([data-always-open="1"]) { display: none; }
+  /* the rail sits left of the panels, so the grid is mirrored with an equal empty
+     right column — that keeps the two ancestor panels centered over the couple card */
+  @media (max-width: 1481px) {
+    .anc-duo { left: 0; }
+    .anc-headrow, .anc-genrow { grid-template-columns: 96px 14px 226px 48px 226px 14px 110px; }
+  }
+  @media (max-width: 1399px) {
+    .anc-headrow, .anc-genrow { grid-template-columns: 132px 214px 214px 132px; }
+    .anc-gut { display: none; }
+  }
+  @media (max-width: 1180px) {
+    .anc-top { grid-template-columns: 1fr; max-width: 760px; gap: 10px; }
+    .anc-tier { width: 100%; }
+    .anc-duo { left: 0; }
+    .anc-headrow, .anc-genrow { grid-template-columns: 132px minmax(0, 1fr) minmax(0, 1fr); }
+    .anc-gut { display: none; }
+  }
+  .anc-toggle { display: inline-flex; align-items: center; gap: 8px; margin: 0 auto 8px;
+    padding: 6px 13px 6px 10px; border: 1px dashed var(--border-strong); border-radius: 999px;
+    background: var(--card); color: inherit; font: inherit; cursor: pointer; text-align: left; }
+  .anc-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .anc-toggle-mark { font-size: 17px; line-height: 1; font-weight: 600; width: 12px; text-align: center; }
+  .anc-toggle-txt { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+  .anc-toggle-txt span { display: block; font-size: 9.5px; letter-spacing: .01em;
+    text-transform: none; color: var(--muted); }
+  .hea-anc.is-collapsed { display: none; }
+  .hea-anc { display: flex; flex-direction: column; gap: 30px; padding-top: 2px; }
+  .hea-anc-head { text-align: center; font-size: 9.5px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--muted); }
+  .hea-anc-head span { text-transform: none; letter-spacing: .01em; color: var(--ink-soft); }
+  .hea-anc-gen { display: grid; grid-template-columns: 78px minmax(0, 1fr);
+    column-gap: 10px; align-items: center; }
+  .hea-anc-cap { grid-column: 1; text-align: right; font-size: 8.5px; font-weight: 600;
+    letter-spacing: .10em; text-transform: uppercase; color: var(--muted); line-height: 1.3; }
+  .hea-anc-pairs { grid-column: 2; min-width: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; }
+  .hea-anc-pair { display: flex; align-items: stretch; gap: 4px; }
+  .hea-anc-amp { align-self: center; font-size: 9px; color: var(--muted); }
+  .hea-anc .hea-anc-card { width: 98px; padding: 4px 6px; border-radius: 6px; }
+  .hea-anc .hea-anc-card .dh-name { font-size: .62rem; line-height: 1.12; }
+  .hea-anc .hea-anc-card .dh-years { font-size: .54rem; }
+  .hea-anc-card.hea-anc-soft { border-style: dashed; }
+  @media (max-width: 760px) {
+    .anc-headrow, .anc-genrow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 4px; }
+    .anc-rail { grid-column: 1 / -1; text-align: center; }
+    .anc-rail-head { display: none; }
+    .anc-duo .hea-anc-card { width: 132px; }
+  }
+
+  /* Person dossier modal — de Courcey-style in-page profile, no navigation */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(25, 22, 18, 0.48); backdrop-filter: blur(2px);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    position: relative; width: min(620px, 100%); max-height: 86vh; overflow-y: auto;
+    background: var(--card); border: 1px solid var(--border-strong); border-radius: 12px;
+    box-shadow: 0 24px 60px rgba(20, 16, 12, 0.25); padding: 24px 28px;
+  }
+  .modal-close {
+    position: absolute; top: 12px; right: 14px; width: 30px; height: 30px;
+    border: 1px solid var(--border); border-radius: 50%; background: var(--card-soft);
+    color: var(--ink-soft); font-size: 20px; line-height: 1; cursor: pointer;
+  }
+  .modal-close:hover { border-color: var(--accent); color: var(--accent); }
+  .modal-kicker { font: 600 .68rem var(--mono); letter-spacing: .1em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .modal-title { font-family: var(--serif); font-size: 1.7rem; font-weight: 600;
+    line-height: 1.2; color: var(--ink); padding-right: 34px; }
+  .modal-dates { font-size: .9rem; color: var(--ink-muted); margin-top: 5px; }
+  .modal-hero { margin: 16px 0 10px; }
+  .modal-hero img { width: 132px; height: 176px; object-fit: cover; object-position: center 20%;
+    border-radius: 8px; border: 1px solid var(--border); display: block; }
+  .modal-section { margin-top: 16px; padding-top: 13px; border-top: 1px solid var(--border); }
+  .modal-section h4 { font: 600 .7rem var(--sans); letter-spacing: .11em;
+    text-transform: uppercase; color: var(--ink-muted); margin-bottom: 8px; }
+  .modal-section p { font-size: .9rem; line-height: 1.6; color: var(--ink-soft); white-space: pre-line; }
+  .modal-events { list-style: none; display: grid; gap: 7px; }
+  .modal-events li { font-size: .84rem; line-height: 1.5; color: var(--ink-soft); }
+  .modal-events strong { color: var(--ink); }
+  .modal-events em { color: var(--accent); font-style: normal; }
+  .modal-sources { list-style: none; display: grid; gap: 5px; }
+  .modal-sources li { font-size: .8rem; line-height: 1.45; color: var(--ink-soft); }
+  .modal-sources a { color: var(--accent); text-decoration: none; }
+  .modal-sources a:hover { text-decoration: underline; }
+  .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .modal-btn { display: inline-block; padding: 7px 14px; border-radius: 999px;
+    border: 1px solid var(--border-strong); background: var(--card-soft);
+    color: var(--ink-soft); font: 500 .78rem var(--sans); text-decoration: none; cursor: pointer; }
+  .modal-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .modal-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .modal-btn.primary:hover { opacity: .9; color: #fff; }
+  @media print { .modal-backdrop { display: none !important; } }
+
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-masthead">
+    <div class="site-title-block">
+      <h1>The Heaton Family</h1>
+      <p class="site-subtitle">The Chronicle &amp; Genealogy of the Heaton Family &mdash; Archival Record 1490&ndash;2026</p>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-shell" aria-label="Archive navigation">
+  <div class="nav-inner">
+    <div class="nav-tabs" role="tablist">
+      <a class="nav-tab active" href="index.html" role="tab" aria-selected="true">Explore Lineage</a>
+      <div class="nav-dd" data-dd="story">
+      <button class="nav-tab" type="button" aria-haspopup="true" aria-expanded="false">Story <span class="nav-dd-caret">&#9662;</span></button>
+      <div class="nav-dd-menu" role="menu">
+        <a class="nav-dd-item" href="story.html?story=heaton-film"><span>The Heatons — A Family and a Country</span><span class="nav-dd-tag">Video</span></a>
+        <a class="nav-dd-item" href="story.html?story=mildred-film"><span>Mildred — A Mother&#x27;s Line</span><span class="nav-dd-tag">Video</span></a>
+        <a class="nav-dd-item" href="story.html?story=heaton-side"><span>Dean&#x27;s side — the Heaton family</span><span class="nav-dd-tag">Heaton</span></a>
+        <a class="nav-dd-item" href="story.html?story=mildred-side"><span>Mildred&#x27;s side — Reed, Hamilton, Simmerman, Redington</span><span class="nav-dd-tag">Reed</span></a>
+      </div>
+    </div>
+      <a class="nav-tab" href="explorer.html" role="tab">Fan Chart</a>
+      <a class="nav-tab" href="explorer.html#places" role="tab">Map</a>
+      <a class="nav-tab" href="explorer.html#timeline" role="tab">Timeline</a>
+      <a class="nav-tab" href="explorer.html#summary" role="tab">Summary</a>
+      <a class="nav-tab" href="explorer.html#sources" role="tab">Sources</a>
+    </div>
+    <div class="nav-controls">
+      <div class="export-dd" id="exportDD">
+      <button class="ctrl-btn" id="btnExportPdf" type="button" aria-haspopup="true" aria-expanded="false" title="Print, save as PDF, or open the advanced tree">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Export <span class="nav-dd-caret" aria-hidden="true">&#9662;</span>
+      </button>
+      <div class="nav-dd-menu export-menu" role="menu" aria-label="Export options">
+        <button type="button" class="nav-dd-item export-item" data-export="screen" role="menuitem">
+          <span class="ex-lbl">What's on screen<small>Print the current view exactly as shown</small></span>
+          <span class="nav-dd-tag">Screen</span>
+        </button>
+        <button type="button" class="nav-dd-item export-item" data-export="family" role="menuitem">
+          <span class="ex-lbl">All family members<small>Ancestors and every descendant, all branches open</small></span>
+          <span class="nav-dd-tag">Full tree</span>
+        </button>
+        <button type="button" class="nav-dd-item export-item" data-export="ancestors" role="menuitem">
+          <span class="ex-lbl">All ancestors<small>The recorded pedigree above Clyde &amp; Mildred</small></span>
+          <span class="nav-dd-tag">Pedigree</span>
+        </button>
+        <button type="button" class="nav-dd-item export-item" data-export="descendants" role="menuitem">
+          <span class="ex-lbl">All descendants<small>Dean &amp; Louise's line as a wall chart</small></span>
+          <span class="nav-dd-tag">Poster</span>
+        </button>
+        <a class="nav-dd-item export-item" href="family-book.pdf" target="_blank" rel="noopener" role="menuitem">
+          <span class="ex-lbl">Family book<small>Every person's biography from the archive notes, with an alphabetical index</small></span>
+          <span class="nav-dd-tag">Book</span>
+        </a>
+        <a class="nav-dd-item export-item" href="family-wallchart.pdf" target="_blank" rel="noopener" role="menuitem">
+          <span class="ex-lbl">A3 wall chart<small>Direct line, descendants and kinship labels on one A3 sheet</small></span>
+          <span class="nav-dd-tag">Poster</span>
+        </a>
+        <a class="nav-dd-item export-item" href="genealib-tree.html" target="_blank" rel="noopener" role="menuitem">
+          <span class="ex-lbl">Advanced tree explorer<small>Offline Genealib viewer — relationship paths, Y/mtDNA lines, map, search</small></span>
+          <span class="nav-dd-tag">Advanced</span>
+        </a>
+        <a class="nav-dd-item export-item" href="family.ged" download role="menuitem">
+          <span class="ex-lbl">Family tree &middot; GEDCOM<small>family.ged — open in any genealogy program</small></span>
+          <span class="nav-dd-tag">Data</span>
+        </a>
+      </div>
+    </div>
+<div class="search-wrap">
+<input class="search-input" id="globalSearch" type="search" placeholder="Search names..." aria-label="Search names" autocomplete="off" />
+</div>
+    </div>
+  </div>
+</nav>
+
+<section class="view-panel active" id="view-lineage">
+  <div class="page-container">
+    <main class="tree-stage" id="treeWrap">
+      <svg class="tree-connectors" id="conn-par" aria-hidden="true"></svg>
+      <div class="tree-content">
+
+        <!-- ANCESTORS: Grandparents open by default; older generations behind expand buttons -->
+        <div class="anc-top" data-tier="anc">
+          <div class="anc-tier">
+<div class="anc-duo" data-open-heaton="0" data-open-reed="0">
+<div class="anc-headrow"><div class="anc-rail-head"></div><div class="anc-gut"></div><button type="button" class="anc-toggle" id="ancToggle" data-anc-toggle="heaton" data-label-open="Collapse older Heaton generations" data-label-closed="Expand older Heaton generations" aria-expanded="false"><span class="anc-toggle-mark">+</span><span class="anc-toggle-txt">Expand older Heaton generations<span>&middot; 11 generations &middot; 45 ancestors</span></span></button><div class="anc-gut"></div><button type="button" class="anc-toggle" id="reedAncToggle" data-anc-toggle="reed" data-label-open="Collapse older Reed generations" data-label-closed="Expand older Reed generations" aria-expanded="false"><span class="anc-toggle-mark">+</span><span class="anc-toggle-txt">Expand older Reed generations<span>&middot; 7 generations &middot; 22 ancestors</span></span></button><div class="anc-gut"></div></div>
+<div class="anc-genrow" data-has-heaton="1"><div class="anc-rail">11&times; great-grandparents</div><div class="anc-gut"></div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0143" data-person="PER-0143" data-lineage="heaton"><span class="dh-info"><span class="dh-name">John Heaton</span><span class="dh-years">c. 1490&ndash;1552</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0144" data-person="PER-0144" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Alice</span><span class="dh-years"></span></span></button></div></div></div><div class="anc-gut"></div></div>
+<div class="anc-genrow" data-has-heaton="1"><div class="anc-rail">10&times; great-grandparents</div><div class="anc-gut"></div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0141" data-person="PER-0141" data-lineage="heaton" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Thomas Heaton</span><span class="dh-years">b. c. 1531</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0142" data-person="PER-0142" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Elizabeth</span><span class="dh-years"></span></span></button></div></div></div><div class="anc-gut"></div></div>
+<div class="anc-genrow" data-has-heaton="1"><div class="anc-rail">9&times; great-grandparents</div><div class="anc-gut"></div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0139" data-person="PER-0139" data-lineage="heaton"><span class="dh-info"><span class="dh-name">William Heaton</span><span class="dh-years">1567&ndash;1616</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0140" data-person="PER-0140" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Elizabeth Sedgwick</span><span class="dh-years">b. 1570</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0137" data-person="PER-0137" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Robert Wight</span><span class="dh-years"></span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0138" data-person="PER-0138" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Elizabeth Fulshaw</span><span class="dh-years"></span></span></button></div></div></div><div class="anc-gut"></div></div>
+<div class="anc-genrow" data-has-heaton="1"><div class="anc-rail">8&times; great-grandparents</div><div class="anc-gut"></div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0135" data-person="PER-0135" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Nathaniel Heaton</span><span class="dh-years">1602&ndash;1648/50</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0136" data-person="PER-0136" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Elizabeth Wight</span><span class="dh-years">1606&ndash;1682/83</span></span></button></div></div></div><div class="anc-gut"></div></div>
+<div class="anc-genrow" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">7&times; great-grandparents</div><div class="anc-gut"></div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0131" data-person="PER-0131" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Nathaniel Heaton II</span><span class="dh-years">1639&ndash;bef. 1714</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0132" data-person="PER-0132" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Mary</span><span class="dh-years"></span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0133" data-person="PER-0133" data-lineage="heaton"><span class="dh-info"><span class="dh-name">John Hawes</span><span class="dh-years">1656&ndash;bef. 1742</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0134" data-person="PER-0134" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Sarah Deering</span><span class="dh-years"></span></span></button></div></div></div><div class="anc-gut"></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0169" data-person="PER-0169" data-lineage="reed"><span class="dh-info"><span class="dh-name">John Redington</span><span class="dh-years">bef. 1619&ndash;1690</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0170" data-person="PER-0170" data-lineage="reed"><span class="dh-info"><span class="dh-name">Mary Gould</span><span class="dh-years"></span></span></button></div></div></div><div class="anc-gut"></div></div>
+<div class="anc-genrow" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">6&times; great-grandparents</div><div class="anc-gut"></div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0129" data-person="PER-0129" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Samuel Heaton</span><span class="dh-years">1681/82&ndash;aft. 1747</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0130" data-person="PER-0130" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Sarah Hawes</span><span class="dh-years">1686&ndash;c. 1769</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0126" data-person="PER-0126" data-lineage="heaton"><span class="dh-info"><span class="dh-name">David Sutton</span><span class="dh-years"></span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0127" data-person="PER-0127" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Elizabeth Cox</span><span class="dh-years"></span></span></button></div><div class="hea-anc-pair hea-anc-solo"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0128" data-person="PER-0128" data-lineage="heaton"><span class="dh-info"><span class="dh-name">William Chenowith</span><span class="dh-years"></span></span></button></div></div></div><div class="anc-gut"></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0171" data-person="PER-0171" data-lineage="reed"><span class="dh-info"><span class="dh-name">Deacon Daniel Redington</span><span class="dh-years">1657&ndash;1732</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0172" data-person="PER-0172" data-lineage="reed"><span class="dh-info"><span class="dh-name">Elizabeth Davison</span><span class="dh-years">d. 1732</span></span></button></div><div class="hea-anc-pair hea-anc-solo"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0180" data-person="PER-0180" data-lineage="reed"><span class="dh-info"><span class="dh-name">Sarah (Warren) Prince Osborne</span><span class="dh-years">d. 1692</span></span></button></div></div></div><div class="anc-gut"></div></div>
+<div class="anc-genrow" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">5&times; great-grandparents</div><div class="anc-gut"></div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0122" data-person="PER-0122" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Daniel Heaton</span><span class="dh-years">1717&ndash;1796</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0123" data-person="PER-0123" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Ruth</span><span class="dh-years">d. 1800</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0124" data-person="PER-0124" data-lineage="heaton" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Abraham Sutton</span><span class="dh-years">1739&ndash;1800</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0125" data-person="PER-0125" data-lineage="heaton" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Mary Chenowith</span><span class="dh-years">1744&ndash;1790</span></span></button></div></div></div><div class="anc-gut"></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0173" data-person="PER-0173" data-lineage="reed"><span class="dh-info"><span class="dh-name">Daniel Redington</span><span class="dh-years">1687&ndash;1750</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0174" data-person="PER-0174" data-lineage="reed"><span class="dh-info"><span class="dh-name">Philadelphia Peabody</span><span class="dh-years">1698&ndash;1743</span></span></button></div><div class="hea-anc-pair hea-anc-solo"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0179" data-person="PER-0179" data-lineage="reed" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Joseph Prince</span><span class="dh-years">1673&ndash;1723</span></span></button></div></div></div><div class="anc-gut"></div></div>
+<div class="anc-genrow" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">4&times; great-grandparents</div><div class="anc-gut"></div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0119" data-person="PER-0119" data-lineage="heaton" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Ebenezer Heaton</span><span class="dh-years">1750&ndash;1837</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0120" data-person="PER-0120" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Joannah Sutton</span><span class="dh-years">1761&ndash;1836/37</span></span></button></div><div class="hea-anc-pair hea-anc-solo"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0121" data-person="PER-0121" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Jacob Heinrich Goodlander</span><span class="dh-years">1748&ndash;1829</span></span></button></div><div class="hea-anc-pair hea-anc-solo"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0117" data-person="PER-0117" data-lineage="heaton"><span class="dh-info"><span class="dh-name">John Kennedy Sr.</span><span class="dh-years"></span></span></button></div></div></div><div class="anc-gut"></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0175" data-person="PER-0175" data-lineage="reed"><span class="dh-info"><span class="dh-name">Daniel Redington</span><span class="dh-years">1739&ndash;1779</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0176" data-person="PER-0176" data-lineage="reed"><span class="dh-info"><span class="dh-name">Esther (Brown?) Redington</span><span class="dh-years"></span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0177" data-person="PER-0177" data-lineage="reed" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Joseph Prince</span><span class="dh-years">1702&ndash;1789</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0178" data-person="PER-0178" data-lineage="reed"><span class="dh-info"><span class="dh-name">Elizabeth Rollins</span><span class="dh-years">1728&ndash;1823</span></span></button></div></div></div><div class="anc-gut"></div></div>
+<div class="anc-genrow" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">3&times; great-grandparents</div><div class="anc-gut"></div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0112" data-person="PER-0112" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Ebenezer Heaton Jr.</span><span class="dh-years">1787&ndash;1868</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0113" data-person="PER-0113" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Nancy Ross</span><span class="dh-years">c. 1787&ndash;1828</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0114" data-person="PER-0114" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Jacob Goodlander</span><span class="dh-years">1777&ndash;1836</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0115" data-person="PER-0115" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Mary Oller</span><span class="dh-years">1779&ndash;1862</span></span></button></div><div class="hea-anc-pair hea-anc-solo"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0116" data-person="PER-0116" data-lineage="heaton" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">John Kennedy Jr.</span><span class="dh-years"></span></span></button></div><div class="hea-anc-pair hea-anc-solo"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0118" data-person="PER-0118" data-lineage="heaton"><span class="dh-info"><span class="dh-name">George Newsome</span><span class="dh-years"></span></span></button></div></div></div><div class="anc-gut"></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0149" data-person="PER-0149" data-lineage="reed"><span class="dh-info"><span class="dh-name">Daniel Redington</span><span class="dh-years">1763&ndash;1834</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0150" data-person="PER-0150" data-lineage="reed"><span class="dh-info"><span class="dh-name">Anna Prince</span><span class="dh-years">c. 1768&ndash;1846</span></span></button></div></div></div><div class="anc-gut"></div></div>
+<div class="anc-genrow" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">2&times; great-grandparents</div><div class="anc-gut"></div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0104" data-person="PER-0104" data-lineage="heaton" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Eli H. Heaton</span><span class="dh-years">1814&ndash;1899</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0105" data-person="PER-0105" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Margaret Oller Goodlander</span><span class="dh-years">1817&ndash;1908</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0106" data-person="PER-0106" data-lineage="heaton" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Lewis G. Kennedy</span><span class="dh-years">c. 1820&ndash;1896</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0107" data-person="PER-0107" data-lineage="heaton" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Isabel Newsome</span><span class="dh-years">d. c. 1891</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0108" data-person="PER-0108" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Hezekiah Blount</span><span class="dh-years">1795&ndash;1870</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0109" data-person="PER-0109" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Mary Ann &quot;Anna&quot; Prather</span><span class="dh-years">1801&ndash;1867</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0110" data-person="PER-0110" data-lineage="heaton"><span class="dh-info"><span class="dh-name">James Colliver</span><span class="dh-years">1796&ndash;1863</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0111" data-person="PER-0111" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Nancy Yates</span><span class="dh-years">1805&ndash;1851</span></span></button></div></div></div><div class="anc-gut"></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0145" data-person="PER-0145" data-lineage="reed" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">James Hamilton</span><span class="dh-years">1808&ndash;1866</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0146" data-person="PER-0146" data-lineage="reed" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Sarah (Redington) Hamilton</span><span class="dh-years">c. 1801&ndash;1882</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0147" data-person="PER-0147" data-lineage="reed"><span class="dh-info"><span class="dh-name">Nimrod Sallee</span><span class="dh-years">c. 1809&ndash;1889</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0148" data-person="PER-0148" data-lineage="reed"><span class="dh-info"><span class="dh-name">Catherine (Sutton?) Sallee</span><span class="dh-years">c. 1807&ndash;1891</span></span></button></div></div></div><div class="anc-gut"></div></div>
+<div class="anc-genrow" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">Great-grandparents</div><div class="anc-gut"></div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0096" data-person="PER-0096" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Jacob Goodlander Heaton</span><span class="dh-years">1838&ndash;1900</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0097" data-person="PER-0097" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Lutitia Kennedy</span><span class="dh-years">1846&ndash;1937</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0098" data-person="PER-0098" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Jonathan Prather Blount</span><span class="dh-years">1828&ndash;1911</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0099" data-person="PER-0099" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Sarah Elizabeth Colliver</span><span class="dh-years">1835&ndash;1915</span></span></button></div></div></div><div class="anc-gut"></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0100" data-person="PER-0100" data-lineage="reed"><span class="dh-info"><span class="dh-name">William A. Reed</span><span class="dh-years">1846&ndash;1917</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0101" data-person="PER-0101" data-lineage="reed"><span class="dh-info"><span class="dh-name">Nancy O. Simmerman</span><span class="dh-years">1853&ndash;1911</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0102" data-person="PER-0102" data-lineage="reed"><span class="dh-info"><span class="dh-name">George W. Hamilton</span><span class="dh-years">1839&ndash;1908</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0103" data-person="PER-0103" data-lineage="reed" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Amanda C. Sallee</span><span class="dh-years">1846&ndash;1940</span></span></button></div></div></div><div class="anc-gut"></div></div>
+<div class="anc-genrow" data-always-open="1" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">Grandparents</div><div class="anc-gut"></div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0092" data-person="PER-0092" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Lewis Kennedy Heaton</span><span class="dh-years">1866&ndash;1935</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0093" data-person="PER-0093" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Mary Frances &quot;Fannie&quot; Blount</span><span class="dh-years">1871&ndash;1942</span></span></button></div></div></div><div class="anc-gut"></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0094" data-person="PER-0094" data-lineage="reed"><span class="dh-info"><span class="dh-name">Charles A. Reed</span><span class="dh-years">1877&ndash;1963</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0095" data-person="PER-0095" data-lineage="reed"><span class="dh-info"><span class="dh-name">Katherine Florence &quot;Katie&quot; Hamilton</span><span class="dh-years">1882&ndash;1966</span></span></button></div></div></div><div class="anc-gut"></div></div>
+</div>
+          </div>
+        </div>
+
+        <!-- PARENTS: Clyde & Mildred | compact de Courcey family tree link above Anne Louise -->
+        <div class="tier-par anc-couples-2" data-tier="par">
+          <div class="couple-card parent-card" id="par-1" title="Married 25 Jul 1928 &middot; Fountain County, Indiana">
+            <button type="button" class="person-half" data-person="PER-0086" data-lineage="heaton">
+              <span class="avatar avatar-m" aria-hidden="true"><img src="assets/photos/avatars/PER-0086.jpg" alt="" loading="lazy"/></span>
+              <span class="p-name">Clyde Jacob Heaton</span>
+              <span class="p-years">1904&ndash;1999</span>
+            </button>
+            <span class="amp">&amp;</span>
+            <button type="button" class="person-half" data-person="PER-0087" data-lineage="reed">
+              <span class="avatar avatar-f" aria-hidden="true"><img src="assets/photos/avatars/PER-0087.jpg" alt="" loading="lazy"/></span>
+              <span class="p-name">Mildred Ruth (Reed) Heaton</span>
+              <span class="p-years">1908&ndash;1997</span>
+            </button>
+            <span class="marriage-pill" id="pill-par-1" title="Married 25 Jul 1928 &middot; Fountain County, Indiana">m. 25 Jul 1928</span>
+          </div>
+          <div class="dc-link-slot" id="par-dc-slot">
+            <a class="dc-link-card" id="root-dc" href="https://cycle-vlog.github.io/deCourcey-family/" target="_blank" rel="noopener">
+              <span class="rl-t">de Courcey family tree &rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- SIBLINGS & CENTRAL UNION -->
+        <div class="tier-union union-tier" data-tier="central">
+          <div class="sib-block sib-block-left" id="sibs-left" data-side="left"><div class="sib-row">
+            <button type="button" class="sib-card sib-card--sm tree-node sib-expand-box" id="sib-exp-dean" data-toggle-branch="sib-panel-dean" data-lineage="heaton" aria-expanded="false" title="Dean's brothers & sisters">
+              <span class="tn-photo"><span class="avatar avatar-m" aria-hidden="true"><span class="ph-plus" aria-hidden="true">+</span></span></span>
+              <span class="p-name">Brothers &amp; Sisters</span>
+              <span class="p-years">expand view</span>
+            </button>
+          </div>
+          <div class="sub-branch-panel sib-panel" id="sib-panel-dean" data-side="left" hidden>
+            <div class="sib-diagram">
+              <svg class="sib-connectors" id="conn-sib-panel-dean" aria-hidden="true"></svg>
+              <div class="sub-branch-grid sib-grid">
+                <div class="sub-card">
+                  <button type="button" class="desc-head" id="sib-bob" data-person="PER-0088" data-lineage="heaton">
+                    <span class="avatar avatar-m" aria-hidden="true"><img src="assets/photos/avatars/PER-0088.jpg" alt="" loading="lazy"/></span>
+                    <span class="dh-name">Robert &ldquo;Bob&rdquo; Clyde Heaton</span>
+                    <span class="dh-years">1933&ndash;2026</span>
+                  </button>
+                </div>
+                <div class="sub-card">
+                  <button type="button" class="desc-head" id="sib-nancy" data-person="PER-0089" data-lineage="heaton">
+                    <span class="avatar avatar-f" aria-hidden="true"><img src="assets/photos/avatars/PER-0089.jpg" alt="" loading="lazy"/></span>
+                    <span class="dh-name">Nancy Ann (Heaton) Schneck</span>
+                    <span class="dh-years">1930&ndash;2019</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="central-stage" id="centralStage">
+<svg class="central-svg" viewBox="0 0 490 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Central Union: Dean Reed Heaton and Anne Louise DeCourcey, Married August 19, 1957">
+              <defs>
+                <radialGradient id="ovalBg" cx="50%" cy="38%" r="68%">
+                  <stop offset="0%" stop-color="#f6f1e6"/>
+                  <stop offset="100%" stop-color="#d8ccb6"/>
+                </radialGradient>
+                <radialGradient id="photoVig" cx="50%" cy="46%" r="54%">
+                  <stop offset="64%" stop-color="#d9ccb3" stop-opacity="0"/>
+                  <stop offset="91%" stop-color="#4e4030" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#2c2319" stop-opacity="0.44"/>
+                </radialGradient>
+                <linearGradient id="frameMetal" x1="0.12" y1="0" x2="0.88" y2="1">
+                  <stop offset="0%" stop-color="#f4ead3"/>
+                  <stop offset="22%" stop-color="#d9c8a4"/>
+                  <stop offset="52%" stop-color="#ae9b76"/>
+                  <stop offset="80%" stop-color="#7c6b4e"/>
+                  <stop offset="100%" stop-color="#c3b18d"/>
+                </linearGradient>
+                <linearGradient id="frameInnerBevel" x1="0.85" y1="0" x2="0.15" y2="1">
+                  <stop offset="0%" stop-color="#6b5c44"/>
+                  <stop offset="50%" stop-color="#b8a786"/>
+                  <stop offset="100%" stop-color="#efe3c9"/>
+                </linearGradient>
+                <linearGradient id="parchmentScroll" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#e9dec9"/>
+                  <stop offset="14%" stop-color="#fbf7ee"/>
+                  <stop offset="50%" stop-color="#fffdf8"/>
+                  <stop offset="86%" stop-color="#fbf7ee"/>
+                  <stop offset="100%" stop-color="#e7dbc5"/>
+                </linearGradient>
+                <linearGradient id="ribbonTailGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ede3cf"/>
+                  <stop offset="100%" stop-color="#d7c9ae"/>
+                </linearGradient>
+                <radialGradient id="crownJewel" cx="38%" cy="32%" r="65%">
+                  <stop offset="0%" stop-color="#fff9eb"/>
+                  <stop offset="55%" stop-color="#d5c29d"/>
+                  <stop offset="100%" stop-color="#8b795a"/>
+                </radialGradient>
+                <filter id="softDrop" x="-25%" y="-25%" width="150%" height="150%">
+                  <feDropShadow dx="0" dy="2.6" stdDeviation="2.8" flood-color="#292014" flood-opacity="0.18"/>
+                </filter>
+                <filter id="ribbonShadow" x="-15%" y="-20%" width="130%" height="150%">
+                  <feDropShadow dx="0" dy="2.2" stdDeviation="2.2" flood-color="#292014" flood-opacity="0.16"/>
+                </filter>
+                <g id="laurelLeafOut">
+                  <path d="M0 0 C5 -4.4 13.5 -4.0 19.5 0 C13.5 4.0 5 4.4 0 0 Z" fill="#a5987e" stroke="#6f634d" stroke-width="0.45"/>
+                  <path d="M2 0 L16.8 0" stroke="#5d523f" stroke-width="0.55" opacity="0.5"/>
+                </g>
+                <g id="laurelLeafIn">
+                  <path d="M0 0 C4.5 -3.8 12 -3.6 17.5 0 C12 3.6 4.5 3.8 0 0 Z" fill="#897d65" stroke="#5d523f" stroke-width="0.42"/>
+                  <path d="M2 0 L14.8 0" stroke="#4f4535" stroke-width="0.5" opacity="0.45"/>
+                </g>
+                <clipPath id="clipG"><ellipse cx="118" cy="106" rx="60" ry="74"/></clipPath>
+                <clipPath id="clipA"><ellipse cx="372" cy="106" rx="60" ry="74"/></clipPath>
+                <!-- Curved textPaths matching exact ribbon arcs -->
+                <path id="nameArcG" d="M38 192.5 Q118 199.5 198 192.5"/>
+                <path id="yearsArcG" d="M44 204.2 Q118 211.0 192 204.2"/>
+                <path id="nameArcA" d="M292 192.5 Q372 199.5 452 192.5"/>
+                <path id="yearsArcA" d="M298 204.2 Q372 211.0 446 204.2"/>
+                <path id="unionKickerArc" d="M186 114.2 Q245 103.0 304 114.2"/>
+                <path id="unionDateArc" d="M185 133.4 Q245 122.0 305 133.4"/>
+              </defs>
+
+              <!-- Engraved botanical laurel wreaths -->
+              <g opacity="0.94">
+                <path d="M100.0 20.4 L94.0 22.5 L88.2 25.2 L82.5 28.5 L77.1 32.4 L72.0 36.8 L67.3 41.6 L62.9 47.0 L58.9 52.7 L55.3 58.9 L52.1 65.4 L49.5 72.1 L47.3 79.2 L45.7 86.4 L44.5 93.7 L43.9 101.2 L43.8 108.6 L44.3 116.1 L45.3 123.5 L46.8 130.7 L48.8 137.8 L51.3 144.7 L54.3 151.2 L57.8 157.5 L61.6 163.4 L65.9 168.8 L70.6 173.8 L75.6 178.4 L80.9 182.4" fill="none" stroke="#857860" stroke-width="0.9" stroke-linecap="round" opacity="0.82"/>
+                <use href="#laurelLeafOut" transform="translate(72.3,175.5) rotate(-161.1) scale(0.59)"/>
+                <use href="#laurelLeafIn" transform="translate(72.3,175.5) rotate(-118.1) scale(0.46)"/>
+                <use href="#laurelLeafOut" transform="translate(59.5,160.3) rotate(-147.3) scale(0.63)"/>
+                <use href="#laurelLeafIn" transform="translate(59.5,160.3) rotate(-104.3) scale(0.49)"/>
+                <circle cx="56.4" cy="162.8" r="1.45" fill="#dfd0ae" stroke="#6f6149" stroke-width="0.45"/>
+                <use href="#laurelLeafOut" transform="translate(50.2,141.9) rotate(-134.5) scale(0.66)"/>
+                <use href="#laurelLeafIn" transform="translate(50.2,141.9) rotate(-91.5) scale(0.51)"/>
+                <use href="#laurelLeafOut" transform="translate(44.9,121.3) rotate(-122.4) scale(0.68)"/>
+                <use href="#laurelLeafIn" transform="translate(44.9,121.3) rotate(-79.4) scale(0.53)"/>
+                <circle cx="41.0" cy="122.0" r="1.45" fill="#dfd0ae" stroke="#6f6149" stroke-width="0.45"/>
+                <use href="#laurelLeafOut" transform="translate(44.0,99.8) rotate(-110.6) scale(0.68)"/>
+                <use href="#laurelLeafIn" transform="translate(44.0,99.8) rotate(-67.6) scale(0.53)"/>
+                <use href="#laurelLeafOut" transform="translate(47.4,78.7) rotate(-98.7) scale(0.67)"/>
+                <use href="#laurelLeafIn" transform="translate(47.4,78.7) rotate(-55.7) scale(0.52)"/>
+                <circle cx="43.6" cy="77.5" r="1.45" fill="#dfd0ae" stroke="#6f6149" stroke-width="0.45"/>
+                <use href="#laurelLeafOut" transform="translate(55.1,59.3) rotate(-86.3) scale(0.64)"/>
+                <use href="#laurelLeafIn" transform="translate(55.1,59.3) rotate(-43.3) scale(0.50)"/>
+                <use href="#laurelLeafOut" transform="translate(66.5,42.6) rotate(-72.9) scale(0.61)"/>
+                <use href="#laurelLeafIn" transform="translate(66.5,42.6) rotate(-29.9) scale(0.47)"/>
+                <circle cx="63.7" cy="39.7" r="1.45" fill="#dfd0ae" stroke="#6f6149" stroke-width="0.45"/>
+                <use href="#laurelLeafOut" transform="translate(80.9,29.6) rotate(-58.5) scale(0.56)"/>
+                <use href="#laurelLeafIn" transform="translate(80.9,29.6) rotate(-15.5) scale(0.44)"/>
+                <use href="#laurelLeafOut" transform="translate(93.8,22.6) rotate(-46.3) scale(0.52)"/>
+                <path d="M136.0 20.4 L142.0 22.5 L147.8 25.2 L153.5 28.5 L158.9 32.4 L164.0 36.8 L168.7 41.6 L173.1 47.0 L177.1 52.7 L180.7 58.9 L183.9 65.4 L186.5 72.1 L188.7 79.2 L190.3 86.4 L191.5 93.7 L192.1 101.2 L192.2 108.6 L191.7 116.1 L190.7 123.5 L189.2 130.7 L187.2 137.8 L184.7 144.7 L181.7 151.2 L178.2 157.5 L174.4 163.4 L170.1 168.8 L165.4 173.8 L160.4 178.4 L155.1 182.4" fill="none" stroke="#857860" stroke-width="0.9" stroke-linecap="round" opacity="0.82"/>
+                <use href="#laurelLeafOut" transform="translate(163.7,175.5) rotate(-18.9) scale(0.59)"/>
+                <use href="#laurelLeafIn" transform="translate(163.7,175.5) rotate(-61.9) scale(0.46)"/>
+                <use href="#laurelLeafOut" transform="translate(176.5,160.3) rotate(-32.7) scale(0.63)"/>
+                <use href="#laurelLeafIn" transform="translate(176.5,160.3) rotate(-75.7) scale(0.49)"/>
+                <circle cx="179.6" cy="162.8" r="1.45" fill="#dfd0ae" stroke="#6f6149" stroke-width="0.45"/>
+                <use href="#laurelLeafOut" transform="translate(185.8,141.9) rotate(-45.5) scale(0.66)"/>
+                <use href="#laurelLeafIn" transform="translate(185.8,141.9) rotate(-88.5) scale(0.51)"/>
+                <use href="#laurelLeafOut" transform="translate(191.1,121.3) rotate(-57.6) scale(0.68)"/>
+                <use href="#laurelLeafIn" transform="translate(191.1,121.3) rotate(-100.6) scale(0.53)"/>
+                <circle cx="195.0" cy="122.0" r="1.45" fill="#dfd0ae" stroke="#6f6149" stroke-width="0.45"/>
+                <use href="#laurelLeafOut" transform="translate(192.0,99.8) rotate(-69.4) scale(0.68)"/>
+                <use href="#laurelLeafIn" transform="translate(192.0,99.8) rotate(-112.4) scale(0.53)"/>
+                <use href="#laurelLeafOut" transform="translate(188.6,78.7) rotate(-81.3) scale(0.67)"/>
+                <use href="#laurelLeafIn" transform="translate(188.6,78.7) rotate(-124.3) scale(0.52)"/>
+                <circle cx="192.4" cy="77.5" r="1.45" fill="#dfd0ae" stroke="#6f6149" stroke-width="0.45"/>
+                <use href="#laurelLeafOut" transform="translate(180.9,59.3) rotate(-93.7) scale(0.64)"/>
+                <use href="#laurelLeafIn" transform="translate(180.9,59.3) rotate(-136.7) scale(0.50)"/>
+                <use href="#laurelLeafOut" transform="translate(169.5,42.6) rotate(-107.1) scale(0.61)"/>
+                <use href="#laurelLeafIn" transform="translate(169.5,42.6) rotate(-150.1) scale(0.47)"/>
+                <circle cx="172.3" cy="39.7" r="1.45" fill="#dfd0ae" stroke="#6f6149" stroke-width="0.45"/>
+                <use href="#laurelLeafOut" transform="translate(155.1,29.6) rotate(-121.5) scale(0.56)"/>
+                <use href="#laurelLeafIn" transform="translate(155.1,29.6) rotate(-164.5) scale(0.44)"/>
+                <use href="#laurelLeafOut" transform="translate(142.2,22.6) rotate(-133.7) scale(0.52)"/>
+                <path d="M354.0 20.4 L348.0 22.5 L342.2 25.2 L336.5 28.5 L331.1 32.4 L326.0 36.8 L321.3 41.6 L316.9 47.0 L312.9 52.7 L309.3 58.9 L306.1 65.4 L303.5 72.1 L301.3 79.2 L299.7 86.4 L298.5 93.7 L297.9 101.2 L297.8 108.6 L298.3 116.1 L299.3 123.5 L300.8 130.7 L302.8 137.8 L305.3 144.7 L308.3 151.2 L311.8 157.5 L315.6 163.4 L319.9 168.8 L324.6 173.8 L329.6 178.4 L334.9 182.4" fill="none" stroke="#857860" stroke-width="0.9" stroke-linecap="round" opacity="0.82"/>
+                <use href="#laurelLeafOut" transform="translate(326.3,175.5) rotate(-161.1) scale(0.59)"/>
+                <use href="#laurelLeafIn" transform="translate(326.3,175.5) rotate(-118.1) scale(0.46)"/>
+                <use href="#laurelLeafOut" transform="translate(313.5,160.3) rotate(-147.3) scale(0.63)"/>
+                <use href="#laurelLeafIn" transform="translate(313.5,160.3) rotate(-104.3) scale(0.49)"/>
+                <circle cx="310.4" cy="162.8" r="1.45" fill="#dfd0ae" stroke="#6f6149" stroke-width="0.45"/>
+                <use href="#laurelLeafOut" transform="translate(304.2,141.9) rotate(-134.5) scale(0.66)"/>
+                <use href="#laurelLeafIn" transform="translate(304.2,141.9) rotate(-91.5) scale(0.51)"/>
+                <use href="#laurelLeafOut" transform="translate(298.9,121.3) rotate(-122.4) scale(0.68)"/>
+                <use href="#laurelLeafIn" transform="translate(298.9,121.3) rotate(-79.4) scale(0.53)"/>
+                <circle cx="295.0" cy="122.0" r="1.45" fill="#dfd0ae" stroke="#6f6149" stroke-width="0.45"/>
+                <use href="#laurelLeafOut" transform="translate(298.0,99.8) rotate(-110.6) scale(0.68)"/>
+                <use href="#laurelLeafIn" transform="translate(298.0,99.8) rotate(-67.6) scale(0.53)"/>
+                <use href="#laurelLeafOut" transform="translate(301.4,78.7) rotate(-98.7) scale(0.67)"/>
+                <use href="#laurelLeafIn" transform="translate(301.4,78.7) rotate(-55.7) scale(0.52)"/>
+                <circle cx="297.6" cy="77.5" r="1.45" fill="#dfd0ae" stroke="#6f6149" stroke-width="0.45"/>
+                <use href="#laurelLeafOut" transform="translate(309.1,59.3) rotate(-86.3) scale(0.64)"/>
+                <use href="#laurelLeafIn" transform="translate(309.1,59.3) rotate(-43.3) scale(0.50)"/>
+                <use href="#laurelLeafOut" transform="translate(320.5,42.6) rotate(-72.9) scale(0.61)"/>
+                <use href="#laurelLeafIn" transform="translate(320.5,42.6) rotate(-29.9) scale(0.47)"/>
+                <circle cx="317.7" cy="39.7" r="1.45" fill="#dfd0ae" stroke="#6f6149" stroke-width="0.45"/>
+                <use href="#laurelLeafOut" transform="translate(334.9,29.6) rotate(-58.5) scale(0.56)"/>
+                <use href="#laurelLeafIn" transform="translate(334.9,29.6) rotate(-15.5) scale(0.44)"/>
+                <use href="#laurelLeafOut" transform="translate(347.8,22.6) rotate(-46.3) scale(0.52)"/>
+                <path d="M390.0 20.4 L396.0 22.5 L401.8 25.2 L407.5 28.5 L412.9 32.4 L418.0 36.8 L422.7 41.6 L427.1 47.0 L431.1 52.7 L434.7 58.9 L437.9 65.4 L440.5 72.1 L442.7 79.2 L444.3 86.4 L445.5 93.7 L446.1 101.2 L446.2 108.6 L445.7 116.1 L444.7 123.5 L443.2 130.7 L441.2 137.8 L438.7 144.7 L435.7 151.2 L432.2 157.5 L428.4 163.4 L424.1 168.8 L419.4 173.8 L414.4 178.4 L409.1 182.4" fill="none" stroke="#857860" stroke-width="0.9" stroke-linecap="round" opacity="0.82"/>
+                <use href="#laurelLeafOut" transform="translate(417.7,175.5) rotate(-18.9) scale(0.59)"/>
+                <use href="#laurelLeafIn" transform="translate(417.7,175.5) rotate(-61.9) scale(0.46)"/>
+                <use href="#laurelLeafOut" transform="translate(430.5,160.3) rotate(-32.7) scale(0.63)"/>
+                <use href="#laurelLeafIn" transform="translate(430.5,160.3) rotate(-75.7) scale(0.49)"/>
+                <circle cx="433.6" cy="162.8" r="1.45" fill="#dfd0ae" stroke="#6f6149" stroke-width="0.45"/>
+                <use href="#laurelLeafOut" transform="translate(439.8,141.9) rotate(-45.5) scale(0.66)"/>
+                <use href="#laurelLeafIn" transform="translate(439.8,141.9) rotate(-88.5) scale(0.51)"/>
+                <use href="#laurelLeafOut" transform="translate(445.1,121.3) rotate(-57.6) scale(0.68)"/>
+                <use href="#laurelLeafIn" transform="translate(445.1,121.3) rotate(-100.6) scale(0.53)"/>
+                <circle cx="449.0" cy="122.0" r="1.45" fill="#dfd0ae" stroke="#6f6149" stroke-width="0.45"/>
+                <use href="#laurelLeafOut" transform="translate(446.0,99.8) rotate(-69.4) scale(0.68)"/>
+                <use href="#laurelLeafIn" transform="translate(446.0,99.8) rotate(-112.4) scale(0.53)"/>
+                <use href="#laurelLeafOut" transform="translate(442.6,78.7) rotate(-81.3) scale(0.67)"/>
+                <use href="#laurelLeafIn" transform="translate(442.6,78.7) rotate(-124.3) scale(0.52)"/>
+                <circle cx="446.4" cy="77.5" r="1.45" fill="#dfd0ae" stroke="#6f6149" stroke-width="0.45"/>
+                <use href="#laurelLeafOut" transform="translate(434.9,59.3) rotate(-93.7) scale(0.64)"/>
+                <use href="#laurelLeafIn" transform="translate(434.9,59.3) rotate(-136.7) scale(0.50)"/>
+                <use href="#laurelLeafOut" transform="translate(423.5,42.6) rotate(-107.1) scale(0.61)"/>
+                <use href="#laurelLeafIn" transform="translate(423.5,42.6) rotate(-150.1) scale(0.47)"/>
+                <circle cx="426.3" cy="39.7" r="1.45" fill="#dfd0ae" stroke="#6f6149" stroke-width="0.45"/>
+                <use href="#laurelLeafOut" transform="translate(409.1,29.6) rotate(-121.5) scale(0.56)"/>
+                <use href="#laurelLeafIn" transform="translate(409.1,29.6) rotate(-164.5) scale(0.44)"/>
+                <use href="#laurelLeafOut" transform="translate(396.2,22.6) rotate(-133.7) scale(0.52)"/>
+              </g>
+
+              <!-- Symmetrical Victorian crown crest finials -->
+              <g>
+                <g transform="translate(118,18.2)">
+                  <path d="M-12 5 C-8 1 -4 0 -1 3 C-4 5 -8 6 -12 5 Z" fill="#a89a7e" stroke="#695c46" stroke-width="0.55"/>
+                  <path d="M12 5 C8 1 4 0 1 3 C4 5 8 6 12 5 Z" fill="#a89a7e" stroke="#695c46" stroke-width="0.55"/>
+                  <path d="M-7 1.5 C-5 -3 -2 -4 0 -1 C-2 1 -5 2 -7 1.5 Z" fill="#c9b896" stroke="#695c46" stroke-width="0.5"/>
+                  <path d="M7 1.5 C5 -3 2 -4 0 -1 C2 1 5 2 7 1.5 Z" fill="#c9b896" stroke="#695c46" stroke-width="0.5"/>
+                  <ellipse cx="0" cy="-1.2" rx="3.1" ry="4.5" fill="url(#crownJewel)" stroke="#5c4e3a" stroke-width="0.65"/>
+                  <circle cx="0" cy="-7.1" r="1.35" fill="#dfd0ae" stroke="#5c4e3a" stroke-width="0.5"/>
+                </g>
+                <g transform="translate(372,18.2)">
+                  <path d="M-12 5 C-8 1 -4 0 -1 3 C-4 5 -8 6 -12 5 Z" fill="#a89a7e" stroke="#695c46" stroke-width="0.55"/>
+                  <path d="M12 5 C8 1 4 0 1 3 C4 5 8 6 12 5 Z" fill="#a89a7e" stroke="#695c46" stroke-width="0.55"/>
+                  <path d="M-7 1.5 C-5 -3 -2 -4 0 -1 C-2 1 -5 2 -7 1.5 Z" fill="#c9b896" stroke="#695c46" stroke-width="0.5"/>
+                  <path d="M7 1.5 C5 -3 2 -4 0 -1 C2 1 5 2 7 1.5 Z" fill="#c9b896" stroke="#695c46" stroke-width="0.5"/>
+                  <ellipse cx="0" cy="-1.2" rx="3.1" ry="4.5" fill="url(#crownJewel)" stroke="#5c4e3a" stroke-width="0.65"/>
+                  <circle cx="0" cy="-7.1" r="1.35" fill="#dfd0ae" stroke="#5c4e3a" stroke-width="0.5"/>
+                </g>
+              </g>
+
+              <!-- Back-folds of central marriage ribbon tucked behind medallion frames -->
+              <g>
+                <path d="M174 108 L192 104 L192 139 L174 143 Z" fill="#9a896c" stroke="#63543e" stroke-width="0.75"/>
+                <path d="M316 108 L298 104 L298 139 L316 143 Z" fill="#9a896c" stroke="#63543e" stroke-width="0.75"/>
+              </g>
+
+              <!-- Left Medallion: Dean Reed Heaton -->
+              <g class="medallion-hit" id="med-dean" data-person="PER-0027" data-lineage="heaton" tabindex="0">
+                <ellipse id="oval-dean" class="oval-rim" cx="118" cy="106" rx="68" ry="82" fill="url(#frameMetal)" stroke="#5c4e3a" stroke-width="1.2" filter="url(#softDrop)"/>
+                <ellipse cx="118" cy="106" rx="66.2" ry="80.2" fill="none" stroke="#fbf6ea" stroke-width="0.9" opacity="0.8"/>
+                <ellipse cx="118" cy="106" rx="64.0" ry="78.0" fill="none" stroke="#6c5d46" stroke-width="0.8" opacity="0.55"/>
+                <ellipse cx="118" cy="106" rx="62.4" ry="76.4" fill="none" stroke="#f5ead2" stroke-width="1.15" stroke-dasharray="0.1 3.35" stroke-linecap="round" opacity="0.88"/>
+                <ellipse cx="118" cy="106" rx="60.8" ry="74.8" fill="none" stroke="url(#frameInnerBevel)" stroke-width="1.35"/>
+                <ellipse cx="118" cy="106" rx="60" ry="74" fill="#d9ccb3"/>
+                <g clip-path="url(#clipG)">
+                  <image href="assets/photos/PER-0027.jpg" x="58" y="32" width="120" height="148" preserveAspectRatio="xMidYMid slice"/>
+                  <ellipse cx="118" cy="106" rx="60" ry="74" fill="url(#photoVig)" opacity="0.6"/>
+                </g>
+                <ellipse cx="118" cy="106" rx="60" ry="74" fill="none" stroke="#473c2e" stroke-width="1.05"/>
+                <g class="nameplate-scroll" filter="url(#ribbonShadow)">
+                  <path d="M40 182 L21 185 L27 197.5 L21 210 L42 213 Z" fill="url(#ribbonTailGrad)" stroke="#685942" stroke-width="0.85" stroke-linejoin="round"/>
+                  <path d="M39 185 L24.5 187.5 L29.5 197.5 L24.5 207.5 L40.5 210" fill="none" stroke="#baa98b" stroke-width="0.45"/>
+                  <path d="M196 182 L215 185 L209 197.5 L215 210 L194 213 Z" fill="url(#ribbonTailGrad)" stroke="#685942" stroke-width="0.85" stroke-linejoin="round"/>
+                  <path d="M197 185 L211.5 187.5 L206.5 197.5 L211.5 207.5 L195.5 210" fill="none" stroke="#baa98b" stroke-width="0.45"/>
+                  <polygon points="36,211 42,213.2 42,208" fill="#9a886b" stroke="#685942" stroke-width="0.65" stroke-linejoin="round"/>
+                  <polygon points="200,211 194,213.2 194,208" fill="#9a886b" stroke="#685942" stroke-width="0.65" stroke-linejoin="round"/>
+                  <path d="M34 177 Q118 184 202 177 L200 211 Q118 218 36 211 Z" fill="url(#parchmentScroll)" stroke="#63543e" stroke-width="0.98" stroke-linejoin="round"/>
+                  <path d="M37.2 180.2 Q118 186.8 198.8 180.2 L197 207.8 Q118 214.4 39 207.8 Z" fill="none" stroke="#c3b394" stroke-width="0.65"/>
+                  <text class="plate-name"><textPath href="#nameArcG" startOffset="50%" text-anchor="middle">Dean Reed Heaton</textPath></text>
+                  <text class="plate-years"><textPath href="#yearsArcG" startOffset="50%" text-anchor="middle">1936 &ndash; 2019</textPath></text>
+                  <path d="M111.5 215.5 Q118 218.5 124.5 215.5 Q118 222.5 111.5 215.5 Z" fill="#a8997c" stroke="#63543e" stroke-width="0.6"/>
+                  <circle cx="118" cy="221.5" r="1.55" fill="#dfd0ae" stroke="#63543e" stroke-width="0.55"/>
+                </g>
+              </g>
+
+              <!-- Right Medallion: Anne Louise DeCourcey -->
+              <g class="medallion-hit" id="med-louise" data-person="PER-0026" data-lineage="decourcey" tabindex="0">
+                <ellipse id="oval-louise" class="oval-rim" cx="372" cy="106" rx="68" ry="82" fill="url(#frameMetal)" stroke="#5c4e3a" stroke-width="1.2" filter="url(#softDrop)"/>
+                <ellipse cx="372" cy="106" rx="66.2" ry="80.2" fill="none" stroke="#fbf6ea" stroke-width="0.9" opacity="0.8"/>
+                <ellipse cx="372" cy="106" rx="64.0" ry="78.0" fill="none" stroke="#6c5d46" stroke-width="0.8" opacity="0.55"/>
+                <ellipse cx="372" cy="106" rx="62.4" ry="76.4" fill="none" stroke="#f5ead2" stroke-width="1.15" stroke-dasharray="0.1 3.35" stroke-linecap="round" opacity="0.88"/>
+                <ellipse cx="372" cy="106" rx="60.8" ry="74.8" fill="none" stroke="url(#frameInnerBevel)" stroke-width="1.35"/>
+                <ellipse cx="372" cy="106" rx="60" ry="74" fill="url(#ovalBg)"/>
+                <g clip-path="url(#clipA)">
+                  <image href="assets/photos/PER-0026.jpg" x="312" y="32" width="120" height="148" preserveAspectRatio="xMidYMid slice"/>
+                  <ellipse cx="372" cy="106" rx="60" ry="74" fill="url(#photoVig)" opacity="0.55"/>
+                </g>
+                <ellipse cx="372" cy="106" rx="60" ry="74" fill="none" stroke="#473c2e" stroke-width="1.05"/>
+                <g class="nameplate-scroll" filter="url(#ribbonShadow)">
+                  <path d="M294 182 L275 185 L281 197.5 L275 210 L296 213 Z" fill="url(#ribbonTailGrad)" stroke="#685942" stroke-width="0.85" stroke-linejoin="round"/>
+                  <path d="M293 185 L278.5 187.5 L283.5 197.5 L278.5 207.5 L294.5 210" fill="none" stroke="#baa98b" stroke-width="0.45"/>
+                  <path d="M450 182 L469 185 L463 197.5 L469 210 L448 213 Z" fill="url(#ribbonTailGrad)" stroke="#685942" stroke-width="0.85" stroke-linejoin="round"/>
+                  <path d="M451 185 L465.5 187.5 L460.5 197.5 L465.5 207.5 L449.5 210" fill="none" stroke="#baa98b" stroke-width="0.45"/>
+                  <polygon points="290,211 296,213.2 296,208" fill="#9a886b" stroke="#685942" stroke-width="0.65" stroke-linejoin="round"/>
+                  <polygon points="454,211 448,213.2 448,208" fill="#9a886b" stroke="#685942" stroke-width="0.65" stroke-linejoin="round"/>
+                  <path d="M288 177 Q372 184 456 177 L454 211 Q372 218 290 211 Z" fill="url(#parchmentScroll)" stroke="#63543e" stroke-width="0.98" stroke-linejoin="round"/>
+                  <path d="M291.2 180.2 Q372 186.8 452.8 180.2 L451 207.8 Q372 214.4 293 207.8 Z" fill="none" stroke="#c3b394" stroke-width="0.65"/>
+                  <text class="plate-name"><textPath href="#nameArcA" startOffset="50%" text-anchor="middle">Anne Louise DeCourcey</textPath></text>
+                  <text class="plate-years"><textPath href="#yearsArcA" startOffset="50%" text-anchor="middle">1938 &ndash; 2026</textPath></text>
+                  <path d="M365.5 215.5 Q372 218.5 378.5 215.5 Q372 222.5 365.5 215.5 Z" fill="#a8997c" stroke="#63543e" stroke-width="0.6"/>
+                  <circle cx="372" cy="221.5" r="1.55" fill="#dfd0ae" stroke="#63543e" stroke-width="0.55"/>
+                </g>
+              </g>
+
+              <!-- Symmetrical Arched Central Marriage Banner -->
+              <g id="centralRibbon" filter="url(#ribbonShadow)" style="cursor:pointer;" title="Married 19 August 1957 · Vancouver, British Columbia">
+                <!-- Delicate intertwined wedding-rings crest perched atop arch -->
+                <g opacity="0.95">
+                  <circle cx="242.2" cy="91.6" r="3.4" fill="none" stroke="#5e4f3a" stroke-width="1.45"/>
+                  <circle cx="242.2" cy="91.6" r="3.4" fill="none" stroke="#e9dab7" stroke-width="0.65"/>
+                  <circle cx="247.8" cy="91.6" r="3.4" fill="none" stroke="#5e4f3a" stroke-width="1.45"/>
+                  <circle cx="247.8" cy="91.6" r="3.4" fill="none" stroke="#e9dab7" stroke-width="0.65"/>
+                </g>
+                <!-- Main symmetrical arched banner face -->
+                <path class="union-face" d="M180 103 Q245 91 310 103 L308 140 Q245 128 182 140 Z" fill="url(#parchmentScroll)" stroke="#63543e" stroke-width="1.0" stroke-linejoin="round"/>
+                <!-- Fine engraved inner hairline frame -->
+                <path d="M183.2 106.2 Q245 94.8 306.8 106.2 L305.0 136.8 Q245 125.4 185.0 136.8 Z" fill="none" stroke="#c3b394" stroke-width="0.65"/>
+                <!-- Curved upper kicker -->
+                <text class="ribbon-bot"><textPath href="#unionKickerArc" startOffset="50%" text-anchor="middle">THE CENTRAL UNION</textPath></text>
+                <!-- Arched hairline divider matching banner curve with center antique diamond -->
+                <path d="M198 119.0 Q218 115.6 239.2 114.8" fill="none" stroke="#c3b394" stroke-width="0.65"/>
+                <path d="M250.8 114.8 Q272 115.6 292 119.0" fill="none" stroke="#c3b394" stroke-width="0.65"/>
+                <polygon points="245,112.9 247.1,114.8 245,116.7 242.9,114.8" fill="#9a7d56" stroke="#63543e" stroke-width="0.4"/>
+                <!-- Main curved serif marriage date -->
+                <text class="ribbon-top"><textPath href="#unionDateArc" startOffset="50%" text-anchor="middle">Married August 19, 1957</textPath></text>
+                <!-- Sculpted bottom pendant finial & connector stem anchor -->
+                <path d="M239 134.5 Q245 136.8 251 134.5 Q245 141.5 239 134.5 Z" fill="#a8997c" stroke="#63543e" stroke-width="0.6"/>
+                <circle id="unionStemAnchor" cx="245" cy="140.5" r="1.9" fill="#dfd0ae" stroke="#63543e" stroke-width="0.6"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="sib-block sib-block-right" id="sibs-right" data-side="right"><div class="sib-row">
+            <button type="button" class="sib-card sib-card--sm tree-node sib-expand-box" id="sib-exp-louise" data-toggle-branch="sib-panel-louise" data-lineage="decourcey" aria-expanded="false" title="Louise's brothers & sisters">
+              <span class="tn-photo"><span class="avatar avatar-f" aria-hidden="true"><span class="ph-plus" aria-hidden="true">+</span></span></span>
+              <span class="p-name">Brothers &amp; Sisters</span>
+              <span class="p-years">expand view</span>
+            </button>
+          </div>
+          <div class="sub-branch-panel sib-panel" id="sib-panel-louise" data-side="right" hidden>
+            <div class="sib-diagram">
+              <svg class="sib-connectors" id="conn-sib-panel-louise" aria-hidden="true"></svg>
+              <div class="sub-branch-grid sib-grid">
+                <div class="sub-card">
+                  <button type="button" class="desc-head" id="sib-delores" data-person="" data-lineage="decourcey">
+                    <span class="avatar avatar-f" aria-hidden="true"><img src="assets/photos/avatars/REF-LOUISE-DELORES.jpg" alt="" loading="lazy"/></span>
+                    <span class="dh-name">Delores Glory de Courcey</span>
+                    <span class="dh-years">1936&ndash;2025</span>
+                  </button>
+                </div>
+                <div class="sub-card">
+                  <button type="button" class="desc-head" id="sib-cheryl" data-person="" data-lineage="decourcey">
+                    <span class="avatar avatar-f" aria-hidden="true"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="agf" cx="50%" cy="38%" r="65%"><stop offset="0%" stop-color="#eee7d9"/><stop offset="100%" stop-color="#d2c7b1"/></radialGradient></defs><rect width="40" height="40" fill="url(#agf)"/><path d="M12.5 16.5 C12.5 10 15.6 7.4 20 7.4 C24.4 7.4 27.5 10 27.5 16.5 C27.5 20.5 26 23 24.2 24 L15.8 24 C14 23 12.5 20.5 12.5 16.5 Z" fill="#564a3e"/><circle cx="20" cy="15.2" r="5.6" fill="#766858"/><path d="M14.6 13.8 C15.8 10.6 18 9.8 20 9.8 C22 9.8 24.2 10.6 25.4 13.8 C23.6 12.2 21.8 11.8 20 11.8 C18.2 11.8 16.4 12.2 14.6 13.8 Z" fill="#4f4438"/><path d="M7.5 39 C8.5 29.8 13.2 25.2 20 25.2 C26.8 25.2 31.5 29.8 32.5 39 Z" fill="#645448"/><path d="M16.2 25.5 Q20 29.2 23.8 25.5 L20 24.8 Z" fill="#e8dfd0"/></svg></span>
+                    <span class="dh-name">Cheryl</span>
+                    <span class="dh-years"></span>
+                  </button>
+                </div>
+                <div class="sub-card">
+                  <button type="button" class="desc-head" id="sib-ian" data-person="" data-lineage="decourcey">
+                    <span class="avatar avatar-m" aria-hidden="true"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="agm" cx="50%" cy="38%" r="65%"><stop offset="0%" stop-color="#ebe4d5"/><stop offset="100%" stop-color="#cfc4ae"/></radialGradient></defs><rect width="40" height="40" fill="url(#agm)"/><circle cx="20" cy="14.5" r="6.2" fill="#6b5e4f"/><path d="M13.5 13.5 C13.8 9.2 16.5 7.5 20 7.5 C23.5 7.5 26.2 9.2 26.5 13.5 C25.2 11.4 23 10.6 20 10.6 C17 10.6 14.8 11.4 13.5 13.5 Z" fill="#4f4438"/><path d="M7 39 C7.8 29.5 12.8 24.5 20 24.5 C27.2 24.5 32.2 29.5 33 39 Z" fill="#52483e"/><path d="M16.5 24.8 L20 31.5 L23.5 24.8 Z" fill="#e5dcc9"/><path d="M19.2 26.8 L20 31.2 L20.8 26.8 Z" fill="#6b5e4f"/></svg></span>
+                    <span class="dh-name">Ian</span>
+                    <span class="dh-years"></span>
+                  </button>
+                </div>
+                <div class="sub-card">
+                  <button type="button" class="desc-head" id="sib-susan" data-person="" data-lineage="decourcey">
+                    <span class="avatar avatar-f" aria-hidden="true"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="agf" cx="50%" cy="38%" r="65%"><stop offset="0%" stop-color="#eee7d9"/><stop offset="100%" stop-color="#d2c7b1"/></radialGradient></defs><rect width="40" height="40" fill="url(#agf)"/><path d="M12.5 16.5 C12.5 10 15.6 7.4 20 7.4 C24.4 7.4 27.5 10 27.5 16.5 C27.5 20.5 26 23 24.2 24 L15.8 24 C14 23 12.5 20.5 12.5 16.5 Z" fill="#564a3e"/><circle cx="20" cy="15.2" r="5.6" fill="#766858"/><path d="M14.6 13.8 C15.8 10.6 18 9.8 20 9.8 C22 9.8 24.2 10.6 25.4 13.8 C23.6 12.2 21.8 11.8 20 11.8 C18.2 11.8 16.4 12.2 14.6 13.8 Z" fill="#4f4438"/><path d="M7.5 39 C8.5 29.8 13.2 25.2 20 25.2 C26.8 25.2 31.5 29.8 32.5 39 Z" fill="#645448"/><path d="M16.2 25.5 Q20 29.2 23.8 25.5 L20 24.8 Z" fill="#e8dfd0"/></svg></span>
+                    <span class="dh-name">Susan</span>
+                    <span class="dh-years"></span>
+                  </button>
+                </div>
+                <div class="sub-card">
+                  <button type="button" class="desc-head" id="sib-phillip" data-person="" data-lineage="decourcey">
+                    <span class="avatar avatar-m" aria-hidden="true"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="agm" cx="50%" cy="38%" r="65%"><stop offset="0%" stop-color="#ebe4d5"/><stop offset="100%" stop-color="#cfc4ae"/></radialGradient></defs><rect width="40" height="40" fill="url(#agm)"/><circle cx="20" cy="14.5" r="6.2" fill="#6b5e4f"/><path d="M13.5 13.5 C13.8 9.2 16.5 7.5 20 7.5 C23.5 7.5 26.2 9.2 26.5 13.5 C25.2 11.4 23 10.6 20 10.6 C17 10.6 14.8 11.4 13.5 13.5 Z" fill="#4f4438"/><path d="M7 39 C7.8 29.5 12.8 24.5 20 24.5 C27.2 24.5 32.2 29.5 33 39 Z" fill="#52483e"/><path d="M16.5 24.8 L20 31.5 L23.5 24.8 Z" fill="#e5dcc9"/><path d="M19.2 26.8 L20 31.2 L20.8 26.8 Z" fill="#6b5e4f"/></svg></span>
+                    <span class="dh-name">Phillip</span>
+                    <span class="dh-years"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <!-- DESCENDANTS -->
+        <div class="desc-scroll" data-tier="desc">
+          <div class="tier-desc" id="descRow">
+            <div class="desc-card desc-card--living" id="desc-1">
+              <button type="button" class="desc-head" data-person="CHART-JAMES-DEAN" data-lineage="descendant">
+                <span class="avatar avatar-m" aria-hidden="true"><img src="assets/photos/living/james.jpg" alt="" loading="lazy"/></span>
+                <span class="dh-info">
+                  <span class="dh-name">James</span>
+                </span>
+              </button>
+            </div>
+            <div class="desc-card desc-card--living" id="desc-2">
+              <button type="button" class="desc-head" data-person="CHART-JOHN" data-lineage="descendant">
+                <span class="avatar avatar-m" aria-hidden="true"><img src="assets/photos/living/john.jpg" alt="" loading="lazy"/></span>
+                <span class="dh-info">
+                  <span class="dh-name">John</span>
+                </span>
+              </button>
+              <div class="spouse-row spouse-row--wrap">
+                <span class="spouse-elbow" aria-hidden="true"></span>
+                <button type="button" class="spouse-pill spouse-pill--living" data-person="CHART-JUNE" data-lineage="descendant">
+                  <span class="avatar avatar-f" aria-hidden="true"><img src="assets/photos/living/june.jpg" alt="" loading="lazy"/></span>
+                  <span class="sp-text"><strong>June</strong></span>
+                </button>
+                <a class="tree-link-pill" href="https://cycle-vlog.github.io/marenco-family/" target="_blank" rel="noopener">Marenco family tree &rarr;</a>
+              </div>
+              <div class="spouse-row">
+                <span class="spouse-elbow" aria-hidden="true"></span>
+                <button type="button" class="spouse-pill spouse-pill--living" data-person="CHART-MELISSA" data-lineage="descendant">
+                  <span class="avatar avatar-f" aria-hidden="true"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="agf" cx="50%" cy="38%" r="65%"><stop offset="0%" stop-color="#eee7d9"/><stop offset="100%" stop-color="#d2c7b1"/></radialGradient></defs><rect width="40" height="40" fill="url(#agf)"/><path d="M12.5 16.5 C12.5 10 15.6 7.4 20 7.4 C24.4 7.4 27.5 10 27.5 16.5 C27.5 20.5 26 23 24.2 24 L15.8 24 C14 23 12.5 20.5 12.5 16.5 Z" fill="#564a3e"/><circle cx="20" cy="15.2" r="5.6" fill="#766858"/><path d="M14.6 13.8 C15.8 10.6 18 9.8 20 9.8 C22 9.8 24.2 10.6 25.4 13.8 C23.6 12.2 21.8 11.8 20 11.8 C18.2 11.8 16.4 12.2 14.6 13.8 Z" fill="#4f4438"/><path d="M7.5 39 C8.5 29.8 13.2 25.2 20 25.2 C26.8 25.2 31.5 29.8 32.5 39 Z" fill="#645448"/><path d="M16.2 25.5 Q20 29.2 23.8 25.5 L20 24.8 Z" fill="#e8dfd0"/></svg></span>
+                  <span class="sp-text"><strong>Melissa</strong></span>
+                </button>
+              </div>
+            </div>
+            <div class="desc-card" id="desc-3">
+              <button type="button" class="desc-head" data-person="PER-0030" data-lineage="descendant">
+                <span class="avatar avatar-m" aria-hidden="true"><img src="assets/photos/avatars/PER-0030.jpg" alt="" loading="lazy"/></span>
+                <span class="dh-info">
+                  <span class="dh-name">Michael Lindsay Heaton</span>
+                  <span class="dh-years">1961&ndash;2020</span>
+                </span>
+              </button>
+            </div>
+            <div class="desc-card desc-card--living" id="desc-4">
+              <button type="button" class="desc-head" data-person="CHART-LESLIE" data-lineage="descendant">
+                <span class="avatar avatar-f" aria-hidden="true"><img src="assets/photos/living/leslie.jpg" alt="" loading="lazy"/></span>
+                <span class="dh-info">
+                  <span class="dh-name">Leslie</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <span class="action-meta">THE HEATON FAMILY &middot; 102 Persons &middot; 123 Events &middot; 90 Sources &middot; 4 Stories</span>
+  <span class="sf-mid"><a class="ctrl-btn" href="explorer.html">Fan chart &amp; explorer</a></span>
+  <span><a href="https://cycle-vlog.github.io/deCourcey-family/" target="_blank" rel="noopener">de Courcey family tree</a> &middot; Heaton Families II (1999)</span>
+</footer>
+<div class="privacy-note-bar">Privacy: living relatives are shown by first name, photo (or silhouette), and position in the tree only.</div>
+
+<!-- ── PRINT PREVIEW BAR (shown when an export selection is previewed) ── -->
+<div class="print-preview-bar" id="printPreviewBar" role="toolbar" aria-label="Print preview controls">
+  <div class="ppb-text">
+    <strong id="ppbTitle">Print preview</strong>
+    <span id="ppbHint">This is what will print &middot; press Print to open the print dialog &middot; Esc to go back</span>
+  </div>
+  <div class="ppb-actions">
+    <button type="button" class="ppb-btn" id="ppbCancel">&larr; Back</button>
+    <button type="button" class="ppb-btn ppb-primary" id="ppbPrint">Print</button>
+  </div>
+</div>
+
+<div class="site-visits" id="siteVisits" hidden></div>
+<script>
+(function(){
+  var el = document.getElementById('siteVisits');
+  if(!el || !window.fetch) return;
+  fetch('https://abacus.jasoncameron.dev/hit/heaton-family-archive/visits', {cache: 'no-store', referrerPolicy: 'no-referrer'})
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      var n = d && d.value;
+      if(typeof n === 'number'){
+        el.textContent = n.toLocaleString('en-US') + (n === 1 ? ' visit' : ' visits');
+        el.hidden = false;
+      }
+    })
+    .catch(function(){});
+})();
+</script>
+
+<div class="modal-backdrop" id="dossierModal" role="dialog" aria-modal="true" aria-labelledby="dossierTitle">
+  <div class="modal-card">
+    <button type="button" class="modal-close" id="dossierClose" aria-label="Close">&times;</button>
+    <div class="modal-kicker" id="dossierKicker"></div>
+    <h2 class="modal-title" id="dossierTitle"></h2>
+    <div class="modal-dates" id="dossierDates"></div>
+    <div id="dossierBody"></div>
+  </div>
+</div>
+<script src="explorer-data.js"></script>
+
+<script>
+(function(){
+  function R(el, o){
+    var r = el.getBoundingClientRect();
+    return {l:r.left-o.left, t:r.top-o.top, r:r.right-o.left, b:r.bottom-o.top,
+            cx:(r.left+r.right)/2-o.left, cy:(r.top+r.bottom)/2-o.top};
+  }
+  var ANC_BLOCKS = [{"fam": "heaton", "edges": [["PER-0092", "PER-0096", "PER-0097"], ["PER-0093", "PER-0098", "PER-0099"], ["PER-0096", "PER-0104", "PER-0105"], ["PER-0097", "PER-0106", "PER-0107"], ["PER-0098", "PER-0108", "PER-0109"], ["PER-0099", "PER-0110", "PER-0111"], ["PER-0104", "PER-0112", "PER-0113"], ["PER-0105", "PER-0114", "PER-0115"], ["PER-0106", "PER-0116", ""], ["PER-0107", "PER-0118", ""], ["PER-0112", "PER-0119", "PER-0120"], ["PER-0114", "PER-0121", ""], ["PER-0116", "PER-0117", ""], ["PER-0119", "PER-0122", "PER-0123"], ["PER-0120", "PER-0124", "PER-0125"], ["PER-0122", "PER-0129", "PER-0130"], ["PER-0124", "PER-0126", "PER-0127"], ["PER-0125", "PER-0128", ""], ["PER-0129", "PER-0131", "PER-0132"], ["PER-0130", "PER-0133", "PER-0134"], ["PER-0131", "PER-0135", "PER-0136"], ["PER-0135", "PER-0139", "PER-0140"], ["PER-0136", "PER-0137", "PER-0138"], ["PER-0139", "PER-0141", "PER-0142"], ["PER-0141", "PER-0143", "PER-0144"], ["PER-0086", "PER-0092", "PER-0093"]]}, {"fam": "reed", "edges": [["PER-0094", "PER-0100", "PER-0101"], ["PER-0095", "PER-0102", "PER-0103"], ["PER-0102", "PER-0145", "PER-0146"], ["PER-0103", "PER-0147", "PER-0148"], ["PER-0146", "PER-0149", "PER-0150"], ["PER-0149", "PER-0175", "PER-0176"], ["PER-0150", "PER-0177", "PER-0178"], ["PER-0175", "PER-0173", "PER-0174"], ["PER-0177", "PER-0179", ""], ["PER-0173", "PER-0171", "PER-0172"], ["PER-0179", "", "PER-0180"], ["PER-0171", "PER-0169", "PER-0170"], ["PER-0087", "PER-0094", "PER-0095"]]}];
+  /* Marenco-style connector language: one smooth per-child curve from the
+     parent couple's centre to the child's centre, coloured by line, dashed
+     for unproven links.  The lane fallback keeps the same detours as before
+     but rounds every corner instead of using sharp 90-degree elbows. */
+  var LINE_COLOR = {
+    heaton: '#8a5a34',
+    decourcey: '#3d546b',
+    alloway: '#4a6b3a',
+    reed: '#6d3d5c',
+    descendant: '#1e1b18'
+  };
+  function cubicPath(px, py, cx, cy){
+    var top = py + 6;
+    var bottom = cy - 9;
+    return 'M' + px + ' ' + py + ' V' + top
+      + ' C' + px + ' ' + (top + 18) + ',' + cx + ' ' + (bottom - 18) + ',' + cx + ' ' + bottom
+      + ' V' + cy;
+  }
+  function dashByCertainty(cert){
+    if(cert === 'Probable') return ' stroke-dasharray="6 5"';
+    if(cert === 'Possible') return ' stroke-dasharray="1.5 5" stroke-linecap="round"';
+    return '';
+  }
+  function polyRounded(pts, r){
+    if(!pts || pts.length < 2) return '';
+    var d = 'M' + pts[0][0] + ' ' + pts[0][1];
+    for(var i = 1; i < pts.length - 1; i++){
+      var p0 = pts[i-1], p1 = pts[i], p2 = pts[i+1];
+      var v1x = p1[0]-p0[0], v1y = p1[1]-p0[1];
+      var v2x = p2[0]-p1[0], v2y = p2[1]-p1[1];
+      var l1 = Math.sqrt(v1x*v1x + v1y*v1y), l2 = Math.sqrt(v2x*v2x + v2y*v2y);
+      if(l1 < 0.001 || l2 < 0.001) continue;
+      var rr = Math.min(r, l1/2, l2/2);
+      var a = {x: p1[0] - v1x/l1*rr, y: p1[1] - v1y/l1*rr};
+      var b = {x: p1[0] + v2x/l2*rr, y: p1[1] + v2y/l2*rr};
+      d += ' L' + a.x.toFixed(2) + ' ' + a.y.toFixed(2)
+        + ' Q' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2) + ' ' + b.x.toFixed(2) + ' ' + b.y.toFixed(2);
+    }
+    d += ' L' + pts[pts.length-1][0] + ' ' + pts[pts.length-1][1];
+    return d;
+  }
+  function lineageColor(el){
+    if(!el) return '#554737';
+    var l = el.getAttribute && el.getAttribute('data-lineage');
+    return LINE_COLOR[l] || '#554737';
+  }
+  function coupleColor(el){
+    if(!el) return '#554737';
+    var half = el.querySelector && el.querySelector('[data-lineage]');
+    return lineageColor(half);
+  }
+  function dashFor(els){
+    for(var i = 0; i < els.length; i++){
+      if(els[i] && els[i].classList && els[i].classList.contains('hea-anc-soft'))
+        return ' stroke-dasharray="1.5 5" stroke-linecap="round"';
+    }
+    return '';
+  }
+    function bindTrace(path, childEl, parentEl, color, childId){
+    if(!path) return;
+    path.setAttribute('data-child', childId || '');
+    function trace(active){
+      if(childEl) childEl.classList.toggle('traced', active);
+      if(parentEl) parentEl.classList.toggle('traced', active);
+      path.classList.toggle('traced', active);
+    }
+    [childEl, parentEl].filter(Boolean).forEach(function(el){
+      el.style.setProperty('--kin', color || '#554737');
+      if(el._onEnter) el.removeEventListener('mouseenter', el._onEnter);
+      if(el._onLeave) el.removeEventListener('mouseleave', el._onLeave);
+      if(el._onFocus) el.removeEventListener('focus', el._onFocus);
+      if(el._onBlur) el.removeEventListener('blur', el._onBlur);
+      el._onEnter = function(){ trace(true); };
+      el._onLeave = function(){ trace(false); };
+      el._onFocus = function(){ trace(true); };
+      el._onBlur = function(){ trace(false); };
+      el.addEventListener('mouseenter', el._onEnter);
+      el.addEventListener('mouseleave', el._onLeave);
+      el.addEventListener('focus', el._onFocus);
+      el.addEventListener('blur', el._onBlur);
+    });
+  }
+  function drawAncBlock(blk, o, add){
+    var duo = document.querySelector('.anc-duo');
+    if(!duo) return;
+    if(!blk.edges || !blk.edges.length) return;
+    var colMid = 0;
+    var laneUse = {};                               // lane occupancy per family+side, so two
+                                                    // routes never share a lane where they overlap
+    function pickLane(key, a, b){
+      var arr = laneUse[key] || (laneUse[key] = []);
+      for(var i = 0; i < 4; i++){
+        var occ = arr[i] || (arr[i] = []);
+        var clash = false;
+        for(var k = 0; k < occ.length; k++){
+          if(!(b < occ[k][0] - 2 || a > occ[k][1] + 2)){ clash = true; break; }
+        }
+        if(!clash){ occ.push([a, b]); return i; }
+      }
+      (arr[3] = arr[3] || []).push([a, b]);
+      return 3;
+    }
+    var gut = duo.querySelector('.anc-gut');
+    var gutHidden = !gut || window.getComputedStyle(gut).display === 'none';
+    var cards = Array.prototype.slice.call(duo.querySelectorAll('.hea-anc-card'))
+      .filter(function(c){ return c.offsetParent !== null; })
+      .map(function(c){ return {el: c, r: R(c, o)}; });
+    var cardL = Math.min.apply(null, cards.map(function(c){ return c.r.l; }));
+    var cardR = Math.max.apply(null, cards.map(function(c){ return c.r.r; }));
+    colMid = (cardL + cardR) / 2;
+    function blockedBox(x1, x2, y1, y2, self){
+      if(y2 <= y1) return false;
+      var l = Math.min(x1, x2), r = Math.max(x1, x2);
+      for(var k = 0; k < cards.length; k++){
+        var q = cards[k].r;
+        if(cards[k].el === self) continue;
+        if(r > q.l - 1 && l < q.r + 1 && q.b > y1 + 1 && q.t < y2 - 1) return true;
+      }
+      return false;
+    }
+    function parentBox(e, pEls){
+      if(e[1] && e[2]){
+        var p1 = document.getElementById('anc-' + e[1]);
+        var p2 = document.getElementById('anc-' + e[2]);
+        if(p1 && p2 && p1.offsetParent !== null && p2.offsetParent !== null){
+          var couple = p1.closest('.hea-anc-pair');
+          if(couple && couple.contains(p2)) return {el: couple, r: R(couple, o)};
+        }
+      }
+      var r = R(pEls[0], o);
+      for(var i = 1; i < pEls.length; i++){
+        var q = R(pEls[i], o);
+        r.l = Math.min(r.l, q.l); r.r = Math.max(r.r, q.r);
+        r.t = Math.min(r.t, q.t); r.b = Math.max(r.b, q.b);
+        r.cx = (r.l + r.r) / 2;
+      }
+      return {el: null, r: r};
+    }
+    function addPath(d, els, childEl, parentEl, childId, width){
+          var path = add(d, {color: lineageColor(els[0]), dash: dashFor(els), width: width || 1.8, opacity: 0.5});
+          bindTrace(path, childEl, parentEl, lineageColor(els[0]), childId || (els[0] && els[0].id ? els[0].id : els[0]));
+        }
+    blk.edges.forEach(function(e){
+      var chEl = document.getElementById('anc-' + e[0]);
+      var ch = chEl || document.querySelector('#par-1 [data-person="' + e[0] + '"]') || document.querySelector('#par-2 [data-person="' + e[0] + '"]');
+      if(!ch) return;
+      if(chEl && (chEl.offsetParent === null)) return;   // hidden cell
+      var C = R(ch, o);
+      var pEls = [e[1], e[2]].filter(Boolean)
+        .map(function(p){ return document.getElementById('anc-' + p); })
+        .filter(function(p){ return p && p.offsetParent !== null; });
+      if(!pEls.length) return;
+      var pb = Math.max.apply(null, pEls.map(function(p){ return R(p, o).b; }));
+      var y0 = pb + 6;
+      var parent = parentBox(e, pEls);
+      var childEls = [ch].concat(pEls);
+      if(!chEl){
+        // Panel root: the child is one half of the Clyde / Mildred (or
+        // George & Annie) card.  The gap below the parent row is clear, so
+        // the couple centre drops straight to that half.
+        addPath(cubicPath(parent.r.cx, parent.r.b, C.cx, C.t), childEls, ch, parent.el, e[0], 2.2);
+        return;
+      }
+      // Ancestors are oldest-first, so a person's parents sit in the row ABOVE.
+      // Couple -> child.  A smooth per-child curve in the clear gap; if the
+      // drop would cross a card of a later couple in the same generation, the
+      // curve detours down the column's gutter with rounded corners.
+      if(!blockedBox(parent.r.cx, C.cx, y0, C.t, chEl)){
+        addPath(cubicPath(parent.r.cx, parent.r.b, C.cx, C.t), childEls, chEl, parent.el, 2.2);
+        return;
+      }
+      var side = C.cx < colMid ? 'L' : 'R';          // route on the child's own side
+      var yl = C.t - 5;
+      var laneIdx = pickLane(blk.fam + side, y0, yl);
+      var lane = side === 'L' ? cardL - 6 - laneIdx * 6 : cardR + 6 + laneIdx * 6;
+      var d = polyRounded([
+        [parent.r.cx, parent.r.b],
+        [parent.r.cx, y0],
+        [lane, y0],
+        [lane, yl],
+        [C.cx, yl],
+        [C.cx, C.t]
+      ], 9);
+      addPath(d, childEls, chEl, parent.el, e[0], 1.8);
+    });
+  }
+  function drawConnectors(){
+    var wrap = document.getElementById('treeWrap');
+    var svg = document.getElementById('conn-par');
+    if(!wrap || !svg) return;
+    var o = svg.getBoundingClientRect();
+    if(!o.width || !o.height) return;
+    svg.setAttribute('viewBox', '0 0 ' + Math.ceil(o.width) + ' ' + Math.ceil(o.height));
+    svg.innerHTML = '';
+    document.querySelectorAll('.anc-duo .traced, .anc-pedigree .traced').forEach(function(el){ el.classList.remove('traced'); });
+    function add(d, opts){
+      opts = opts || {};
+      svg.insertAdjacentHTML('beforeend',
+        '<path d="' + d + '" fill="none" stroke="' + (opts.color || '#6b5a42') + '" ' +
+        (opts.dash || '') + ' stroke-opacity="' + (opts.opacity == null ? 0.45 : opts.opacity) + '" ' +
+        'stroke-width="' + (opts.width || 1.25) + '"/>');
+      return svg.lastElementChild;
+    }
+    function pairColor(b){
+      var c = lineageColor(b);
+      return c !== '#554737' ? c : coupleColor(b);
+    }
+    function drawPair(a, b){
+      if(!a || !b) return;
+      var A = R(a, o), B = R(b, o);
+      var path = add(cubicPath(A.cx, A.b, B.cx, B.t), {color: pairColor(b), width: 2.0, opacity: 0.55});
+      bindTrace(path, b, a, pairColor(b), b.id);
+    }
+    drawPair(document.getElementById('par-1'), document.getElementById('med-dean'));
+    drawPair(document.getElementById('root-dc'), document.getElementById('med-louise'));
+    if(ANC_BLOCKS) ANC_BLOCKS.forEach(function(blk){ drawAncBlock(blk, o, add); });
+    var stem = document.getElementById('unionStemAnchor');
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#descRow .desc-card'));
+    if(stem && cards.length){
+      var S = R(stem, o), tops = cards.map(function(c){ return R(c, o); });
+      var busY = Math.min.apply(null, tops.map(function(t){ return t.t; })) - 18;
+      var col = LINE_COLOR.descendant, leftX = tops[0].cx, rightX = tops[tops.length-1].cx;
+      var lead = polyRounded([[S.cx, S.b], [S.cx, busY - 16], [leftX, busY - 16], [leftX, busY]], 9);
+      add(lead, {color: col, width: 2.0, opacity: 0.5});
+      add('M' + leftX.toFixed(1) + ' ' + busY.toFixed(1) + ' H' + rightX.toFixed(1),
+          {color: col, width: 2.0, opacity: 0.5});
+      tops.forEach(function(t, i){
+        var p = add(cubicPath(t.cx, busY, t.cx, t.t), {color: col, width: 2.0, opacity: 0.5});
+        bindTrace(p, cards[i], stem, col, cards[i].id);
+      });
+    }
+    /* SIBLINGS: horizontal bracket out of the side of the medallion — never downward,
+       because a downward connector denotes offspring. */
+    document.querySelectorAll('.sib-panel:not([hidden])').forEach(function(panel){
+      var side = panel.getAttribute('data-side') === 'right' ? 'right' : 'left';
+      var oval = document.getElementById(side === 'left' ? 'oval-dean' : 'oval-louise');
+      var toggle = document.querySelector('[data-toggle-branch="' + panel.id + '"]');
+      var cardEls = Array.prototype.slice.call(panel.querySelectorAll('.sub-card'))
+        .filter(function(el){ return el.getClientRects().length; });
+      if(!oval || !toggle || !cardEls.length) return;
+      var ov = R(oval, o), tg = R(toggle, o), cards = cardEls.map(function(c){ return R(c, o); });
+      var col = side === 'left' ? LINE_COLOR.heaton : LINE_COLOR.decourcey;
+      var dash = dashByCertainty(panel.getAttribute('data-certainty'));
+      var f = function(n){ return n.toFixed(1); };
+      var segs = [];
+      if(side === 'left'){
+        var railX = Math.min.apply(null, cards.map(function(c){ return c.l; })) - 14;
+        var lift = cards[cards.length - 1].cy;
+        var ay = tg.cy;
+        segs.push([polyRounded([[ov.l, ov.cy], [ov.l - 12, ay], [tg.r, ay]], 8), toggle]);
+        segs.push(['M' + f(tg.l) + ' ' + f(ay) + ' H' + f(railX), toggle]);
+        segs.push([polyRounded([[railX, ay], [railX, lift]], 9), toggle]);
+        cards.forEach(function(c, i){
+          segs.push(['M' + f(railX) + ' ' + f(c.cy) + ' H' + f(c.l), cardEls[i]]);
+        });
+      } else {
+        var railX2 = Math.max.apply(null, cards.map(function(c){ return c.r; })) + 14;
+        var lift2 = cards[cards.length - 1].cy;
+        var ay2 = tg.cy;
+        segs.push([polyRounded([[ov.r, ov.cy], [ov.r + 12, ay2], [tg.l, ay2]], 8), toggle]);
+        segs.push(['M' + f(tg.r) + ' ' + f(ay2) + ' H' + f(railX2), toggle]);
+        segs.push([polyRounded([[railX2, ay2], [railX2, lift2]], 9), toggle]);
+        cards.forEach(function(c, i){
+          segs.push(['M' + f(c.r) + ' ' + f(c.cy) + ' H' + f(railX2), cardEls[i]]);
+        });
+      }
+      segs.forEach(function(sg){
+        var p = add(sg[0], {color: col, width: 1.8, opacity: 0.55, dash: dash});
+        bindTrace(p, sg[1], toggle, col, sg[1].id || panel.id);
+      });
+    });
+  }
+  var OPEN_PANELS = [];
+  function setBranchState(btn, open){
+    var panel = document.getElementById(btn.getAttribute('data-toggle-branch'));
+    if(!panel) return;
+    if(open){
+      panel.removeAttribute('hidden');
+      btn.setAttribute('aria-expanded', 'true');
+      var plus = btn.querySelector('.ph-plus');
+      if(plus) plus.textContent = '\u2212';
+      if(OPEN_PANELS.indexOf(panel.id) === -1) OPEN_PANELS.push(panel.id);
+    } else {
+      panel.setAttribute('hidden', '');
+      btn.setAttribute('aria-expanded', 'false');
+      var plus2 = btn.querySelector('.ph-plus');
+      if(plus2) plus2.textContent = '+';
+      OPEN_PANELS = OPEN_PANELS.filter(function(id){ return id !== panel.id; });
+    }
+  }
+  document.querySelectorAll('[data-toggle-branch]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var panel = document.getElementById(btn.getAttribute('data-toggle-branch'));
+      if(!panel) return;
+      var opening = panel.hasAttribute('hidden');
+      if(opening){
+        document.querySelectorAll('.sub-branch-panel:not([hidden])').forEach(function(o){
+          if(o === panel || o.parentElement !== panel.parentElement) return;
+          var ob = document.querySelector('[data-toggle-branch="' + o.id + '"]');
+          if(ob) setBranchState(ob, false);
+        });
+      }
+      setBranchState(btn, opening);
+      setTimeout(drawConnectors, 30);
+    });
+  });
+  function dossierEsc(s){
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function openDossier(pid){
+    var modal = document.getElementById('dossierModal');
+    var data = window.EXPLORER_DATA;
+    if(!modal || !data || !data.persons || !data.persons[pid]) return;
+    var p = data.persons[pid];
+    var card = document.querySelector('[data-person="' + pid + '"]');
+    var cardImg = card && card.querySelector('img');
+    var imgSrc = p.avatar || p.photo || (cardImg && cardImg.getAttribute('src'));
+    document.getElementById('dossierKicker').textContent = p.living ? (p.relation || 'Living relative') : ('The Heaton Family · ' + p.id + ' · ' + (p.relation || ''));
+    document.getElementById('dossierTitle').textContent = p.name || p.short_name || pid;
+    document.getElementById('dossierDates').textContent = p.living ? '' : (p.lifespan || '');
+    var h = '';
+    if(imgSrc) h += '<figure class="modal-hero"><img src="' + dossierEsc(imgSrc) + '" alt="' + dossierEsc(p.name) + '"/></figure>';
+    if(p.living){
+      h += '<div class="modal-section"><p>Living relative — shown by first name, photo (or silhouette), and position in the tree only.</p></div>';
+      h += '<div class="modal-actions"><button type="button" class="modal-btn primary" id="dossierDismiss">Close</button></div>';
+      document.getElementById('dossierBody').innerHTML = h;
+      document.getElementById('dossierDismiss').addEventListener('click', closeDossier);
+      modal.classList.add('open');
+      return;
+    }
+    if(p.summary) h += '<div class="modal-section"><h4>Overview</h4><p>' + dossierEsc(p.summary) + '</p></div>';
+    if(p.events && p.events.length){
+      h += '<div class="modal-section"><h4>Documented Events</h4><ul class="modal-events">' +
+        p.events.map(function(ev){ return '<li><strong>' + dossierEsc(ev.date || ev.year || 'Undated') + '</strong> · <em>' + dossierEsc(ev.type || '') + '</em>' +
+        (ev.title ? ' — ' + dossierEsc(ev.title) : '') + (ev.desc ? ' — ' + dossierEsc(ev.desc) : '') +
+        (ev.place_name ? ' (' + dossierEsc(ev.place_name) + ')' : '') + '</li>'; }).join('') + '</ul></div>';
+    }
+    if(p.notes) h += '<div class="modal-section"><h4>Archival Notes</h4><p>' + dossierEsc(p.notes) + '</p></div>';
+    var srcs = p.source_ids || [];
+    if(srcs.length && data.sources){
+      h += '<div class="modal-section"><h4>Sources</h4><ul class="modal-sources">' +
+        srcs.slice(0, 12).map(function(sid){
+          var s = data.sources[sid]; if(!s) return '';
+          return '<li>' + dossierEsc(sid) + ' — ' + (s.url ? '<a href="' + dossierEsc(s.url) + '" target="_blank" rel="noopener">' + dossierEsc(s.title) + '</a>' : dossierEsc(s.title)) + '</li>';
+        }).join('') + '</ul></div>';
+    }
+    h += '<div class="modal-actions"><button type="button" class="modal-btn primary" id="dossierDismiss">Close</button>' +
+         '<a class="modal-btn" href="explorer.html?person=' + encodeURIComponent(pid) + '">Full dossier &rarr;</a></div>';
+    document.getElementById('dossierBody').innerHTML = h;
+    document.getElementById('dossierDismiss').addEventListener('click', closeDossier);
+    modal.classList.add('open');
+  }
+  function closeDossier(){
+    var modal = document.getElementById('dossierModal');
+    if(modal) modal.classList.remove('open');
+  }
+  document.querySelectorAll('[data-person]').forEach(function(el){
+    el.addEventListener('click', function(){
+      var pid = el.getAttribute('data-person');
+      if(pid) openDossier(pid);
+    });
+  });
+  var dm = document.getElementById('dossierModal');
+  if(dm){
+    document.getElementById('dossierClose').addEventListener('click', closeDossier);
+    dm.addEventListener('click', function(e){ if(e.target === dm) closeDossier(); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeDossier(); });
+  }
+  var inp = document.getElementById('globalSearch');
+  if(inp){
+    inp.addEventListener('input', function(){
+      var q = inp.value.trim().toLowerCase();
+      document.querySelectorAll('.couple-card, .desc-card, .sib-card').forEach(function(c){
+        c.style.opacity = (!q || c.textContent.toLowerCase().indexOf(q) !== -1) ? '' : '0.25';
+      });
+    });
+  }
+  window.addEventListener('load', function(){ drawConnectors(); setTimeout(drawConnectors, 250); });
+  window.addEventListener('resize', function(){
+    drawConnectors();
+    OPEN_PANELS.forEach(function(id){ layoutSiblingLines(document.getElementById(id)); });
+  });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(drawConnectors);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-anc-toggle]'), function(ancTgl){
+    ancTgl.addEventListener('click', function(){
+      var duo = document.querySelector('.anc-duo');
+      if(!duo) return;
+      var fam = ancTgl.getAttribute('data-anc-toggle');
+      var key = 'data-open-' + fam;
+      var open = duo.getAttribute(key) !== '1';
+      duo.setAttribute(key, open ? '1' : '0');
+      ancTgl.classList.toggle('is-open', open);
+      ancTgl.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var mk = ancTgl.querySelector('.anc-toggle-mark');
+      if(mk) mk.textContent = open ? '\u2212' : '+';
+      var lbl = ancTgl.querySelector('.anc-toggle-txt');
+      if(lbl && lbl.firstChild) lbl.firstChild.nodeValue =
+        open ? ancTgl.getAttribute('data-label-open') : ancTgl.getAttribute('data-label-closed');
+      drawConnectors();
+      setTimeout(drawConnectors, 60);
+    });
+  });
+
+  // ── EXPORT: 4 print scopes + print preview (ported from the de Courcey site) ──
+  var exportDD = document.getElementById('exportDD');
+  var btnExport = document.getElementById('btnExportPdf');
+  var printBackup = null;
+
+  function closeExportMenu(){
+    if(exportDD) exportDD.classList.remove('open');
+    if(btnExport) btnExport.setAttribute('aria-expanded', 'false');
+  }
+  if(btnExport){
+    btnExport.addEventListener('click', function(e){
+      e.stopPropagation();
+      var open = exportDD.classList.toggle('open');
+      btnExport.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+  document.addEventListener('click', function(e){
+    if(exportDD && !e.target.closest('#exportDD')) closeExportMenu();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      if(document.documentElement.classList.contains('preview-print')){ exitPrintPreview(); return; }
+      closeExportMenu();
+    }
+  });
+
+  function relayoutTree(){
+    var panels = document.querySelectorAll('.sub-branch-panel:not([hidden])');
+    Array.prototype.forEach.call(panels, function(p){ try { layoutSiblingLines(p); } catch (err) {} });
+    drawConnectors();
+  }
+
+  function setAncState(fam, open){
+    var duo = document.querySelector('.anc-duo');
+    if(!duo) return;
+    var cur = duo.getAttribute('data-open-' + fam) === '1';
+    if(cur === open) return;
+    var tgl = document.querySelector('[data-anc-toggle="' + fam + '"]');
+    if(tgl) tgl.click();
+  }
+
+  function snapshotLineageState(){
+    var duo = document.querySelector('.anc-duo');
+    return {
+      ancHeaton: duo ? duo.getAttribute('data-open-heaton') === '1' : false,
+      ancReed: duo ? duo.getAttribute('data-open-reed') === '1' : false,
+      branches: Array.prototype.map.call(document.querySelectorAll('[data-toggle-branch]'), function(b){
+        return { btn: b, open: b.getAttribute('aria-expanded') === 'true' };
+      }),
+      scrollY: window.scrollY
+    };
+  }
+
+  function whenImagesReady(root, cb, maxWait){
+    var done = false;
+    function finish(){ if(done) return; done = true; cb(); }
+    var imgs = Array.prototype.filter.call(root.querySelectorAll('img'), function(img){
+      return img.closest('#descPrintSheet') || img.getClientRects().length;
+    });
+    var left = 0;
+    Array.prototype.forEach.call(imgs, function(img){
+      if(!img.complete){
+        left++;
+        img.addEventListener('load', function(){ if(--left === 0) finish(); }, { once: true });
+        img.addEventListener('error', function(){ if(--left === 0) finish(); }, { once: true });
+      }
+    });
+    if(left === 0) finish();
+    setTimeout(finish, maxWait || 1200);
+  }
+
+  // ── descendants wall chart sheet (built at export time from the page) ──
+  function psEsc(s){
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function psAvatar(source){
+    var av = source.querySelector('.avatar');
+    if(!av) return '';
+    var clone = av.cloneNode(true);
+    Array.prototype.forEach.call(clone.querySelectorAll('img'), function(img){
+      img.removeAttribute('loading'); img.setAttribute('loading', 'eager');
+    });
+    return clone.outerHTML;
+  }
+  function psSpouseHtml(list){
+    if(!list.length) return '';
+    return '<div class="ps-sps">' + list.map(function(s){
+      return '<span class="ps-sp"><i>' + psEsc(s.badge) + '</i>' + psEsc(s.name) +
+        (s.yr ? ' <em>' + psEsc(s.yr) + '</em>' : '') + '</span>';
+    }).join('') + '</div>';
+  }
+  function buildDescendantSheet(){
+    var oldWrap = document.getElementById('descPrintSheetWrap');
+    if(oldWrap) oldWrap.remove();
+    var oldSheet = document.getElementById('descPrintSheet');
+    if(oldSheet) oldSheet.remove();
+
+    var childEls = document.querySelectorAll('#descRow .desc-card');
+    var children = Array.prototype.map.call(childEls, function(card){
+      var head = card.querySelector('.desc-head');
+      var nEl = head ? head.querySelector('.dh-name') : null;
+      var yEl = head ? head.querySelector('.dh-years') : null;
+      var sps = [], kids = [];
+      Array.prototype.forEach.call(card.querySelectorAll('.spouse-row .spouse-pill'), function(pill){
+        var badgeEl = pill.querySelector('.sp-badge');
+        var nmEl = pill.querySelector('.sp-text strong');
+        var yrEl = pill.querySelector('.sp-yr');
+        var badge = badgeEl ? badgeEl.textContent.trim() : '';
+        var nm = nmEl ? nmEl.textContent.trim() : '';
+        var yr = yrEl ? yrEl.textContent.trim().replace(/^m\.\s*/, '') : '';
+        if(!nm) return;
+        if(/^ch\.?$/i.test(badge)) kids.push({ name: nm, yr: yr });
+        else sps.push({ badge: badge || 'm.', name: nm, yr: yr });
+      });
+      return {
+        name: nEl ? nEl.textContent.trim() : '',
+        yrs: yEl ? yEl.textContent.trim() : '',
+        avatar: head ? psAvatar(head) : '',
+        sps: sps,
+        kids: kids
+      };
+    });
+
+    var nKids = children.length, nGc = 0, nGgc = 0;
+    if(!nKids) return;
+    children.forEach(function(c){ nGc += c.kids.length; });
+
+    var branchHtml = children.map(function(c){
+      var card = '<div class="ps-card ps-gen1">' + c.avatar +
+        '<div class="ps-txt"><span class="ps-name">' + psEsc(c.name) + '</span>' +
+        (c.yrs ? '<span class="ps-yrs">' + psEsc(c.yrs) + '</span>' : '') +
+        psSpouseHtml(c.sps) + '</div></div>';
+      var kidHtml = c.kids.length ? '<div class="ps-kids">' + c.kids.map(function(k){
+        return '<div class="ps-gc"><div class="ps-card ps-gen2"><div class="ps-txt">' +
+          '<span class="ps-name">' + psEsc(k.name) + '</span>' +
+          (k.yr ? '<span class="ps-yrs">' + psEsc(k.yr) + '</span>' : '') +
+          '</div></div></div>';
+      }).join('') + '</div>' : '';
+      return '<div class="ps-branch"><div class="ps-child">' + card + '</div>' + kidHtml + '</div>';
+    }).join('');
+
+    var total = nKids + nGc + nGgc;
+    var compiled = new Date().toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' });
+    var parts = ['<b>' + nKids + '</b> child' + (nKids === 1 ? '' : 'ren')];
+    if(nGc) parts.push('<b>' + nGc + '</b> grandchild' + (nGc === 1 ? '' : 'ren'));
+    if(nGgc) parts.push('<b>' + nGgc + '</b> great-grandchild' + (nGgc === 1 ? '' : 'ren'));
+
+    var sheet = document.createElement('section');
+    sheet.id = 'descPrintSheet';
+    sheet.innerHTML =
+      '<header class="ps-head">' +
+        '<div class="ps-titles">' +
+          '<p class="ps-kicker">The Descendants of</p>' +
+          '<h1>Dean Reed Heaton <em>&amp;</em> Anne Louise DeCourcey</h1>' +
+          '<p class="ps-meta">Married 19 August 1957 &middot; Vancouver, British Columbia &nbsp;|&nbsp; ' + parts.join(' &middot; ') + ' &mdash; <b>' + total + ' descendant' + (total === 1 ? '' : 's') + '</b></p>' +
+        '</div>' +
+        '<div class="ps-couple">' +
+          '<figure><img src="assets/photos/avatars/PER-0027.jpg" alt="Dean Reed Heaton"><figcaption><strong>Dean Reed<br>Heaton</strong><span>1936 &ndash; 2019</span></figcaption></figure>' +
+          '<figure><img src="assets/photos/avatars/PER-0026.jpg" alt="Anne Louise DeCourcey"><figcaption><strong>Anne Louise<br>DeCourcey</strong><span>1938 &ndash; 2026</span></figcaption></figure>' +
+        '</div>' +
+      '</header>' +
+      '<div class="ps-key">' +
+        '<span class="ps-key-item"><b>G1</b>Children</span>' +
+        (nGc ? '<span class="ps-key-item"><b>G2</b>Grandchildren</span>' : '') +
+        '<span class="ps-key-note">Every person in the chart descends from Dean &amp; Louise; married-in spouses appear in smaller type beside each descendant.</span>' +
+      '</div>' +
+      '<div class="ps-branches">' + branchHtml + '</div>' +
+      '<footer class="ps-foot"><span>The Heaton Family Archive &middot; descendants wall chart</span><span>' + total + ' descendant' + (total === 1 ? '' : 's') + ' &middot; compiled ' + compiled + '</span></footer>';
+    document.body.appendChild(sheet);
+    sheet.classList.add('ready');
+
+    // Fit inside one A3 landscape page box (same scaling approach as the de Courcey site).
+    var ua = navigator.userAgent || '';
+    var isSafari = /Safari/.test(ua) && !/Chrome|Chromium|CriOS|Edg|OPR|Android/.test(ua);
+    var boxW = isSafari ? 800 : 1520, boxH = isSafari ? 530 : 1040;
+    var h = sheet.offsetHeight, w = sheet.offsetWidth;
+    var k = Math.min(boxW / Math.max(1, w), boxH / Math.max(1, h));
+    sheet.style.transform = 'scale(' + k.toFixed(4) + ')';
+    sheet.style.transformOrigin = '0 0';
+    var wrap = document.createElement('div');
+    wrap.id = 'descPrintSheetWrap';
+    wrap.style.width = Math.ceil(w * k) + 'px';
+    wrap.style.height = Math.ceil(h * k) + 'px';
+    wrap.style.setProperty('--sheet-zoom', k.toFixed(4));
+    document.body.appendChild(wrap);
+    wrap.appendChild(sheet);
+    wrap.style.position = 'relative';
+    sheet.style.position = 'absolute';
+    sheet.style.top = '0';
+    sheet.style.left = '0';
+    wrap.classList.add('ready');
+  }
+
+  function prepareExport(scope){
+    closeExportMenu();
+    document.documentElement.setAttribute('data-print-scope', scope);
+
+    // force-load lazy avatars so nothing prints blank
+    Array.prototype.forEach.call(document.querySelectorAll('#view-lineage img[loading="lazy"]'), function(img){
+      img.setAttribute('loading', 'eager');
+    });
+
+    if(scope === 'screen'){
+      document.body.classList.add('print-prep');
+      return;
+    }
+
+    if(!printBackup) printBackup = snapshotLineageState();
+    document.body.classList.add('print-prep');
+
+    if(scope === 'ancestors'){
+      setAncState('heaton', true);
+      setAncState('reed', true);
+      Array.prototype.forEach.call(document.querySelectorAll('[data-toggle-branch]'), function(btn){ setBranchState(btn, false); });
+      drawConnectors();
+    } else if(scope === 'family'){
+      setAncState('heaton', true);
+      setAncState('reed', true);
+      Array.prototype.forEach.call(document.querySelectorAll('[data-toggle-branch]'), function(btn){ setBranchState(btn, true); });
+      relayoutTree();
+      requestAnimationFrame(function(){ requestAnimationFrame(relayoutTree); });
+      setTimeout(relayoutTree, 60);
+    } else if(scope === 'descendants'){
+      buildDescendantSheet();
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function cleanupExport(){
+    document.documentElement.classList.remove('preview-print');
+    document.documentElement.removeAttribute('data-print-scope');
+    document.body.classList.remove('print-prep');
+    var w1 = document.getElementById('descPrintSheetWrap'); if(w1) w1.remove();
+    var s1 = document.getElementById('descPrintSheet'); if(s1) s1.remove();
+    if(printBackup){
+      var b = printBackup;
+      printBackup = null;
+      setAncState('heaton', b.ancHeaton);
+      setAncState('reed', b.ancReed);
+      b.branches.forEach(function(x){ setBranchState(x.btn, x.open); });
+      setTimeout(function(){ relayoutTree(); window.scrollTo(0, b.scrollY); }, 40);
+    } else {
+      setTimeout(drawConnectors, 40);
+    }
+  }
+  window.addEventListener('afterprint', function(){
+    document.documentElement.classList.remove('preview-print');
+    cleanupExport();
+  });
+
+  var EXPORT_PREVIEW_TITLES = {
+    screen: "Print preview — what's on screen",
+    family: 'Print preview — all family members',
+    ancestors: 'Print preview — all ancestors',
+    descendants: 'Print preview — descendants wall chart'
+  };
+
+  function runExport(scope){
+    prepareExport(scope);
+    var titleEl = document.getElementById('ppbTitle');
+    if(titleEl) titleEl.textContent = EXPORT_PREVIEW_TITLES[scope] || 'Print preview';
+    var fired = false;
+    function go(){
+      if(fired) return;
+      fired = true;
+      try { relayoutTree(); } catch (err) {}
+      document.documentElement.classList.add('preview-print');
+      window.scrollTo(0, 0);
+    }
+    var root = scope === 'descendants' ? document.getElementById('descPrintSheet') : document.body;
+    setTimeout(function(){ if(root) whenImagesReady(root, go, 1000); else go(); }, 90);
+  }
+
+  function exitPrintPreview(){
+    document.documentElement.classList.remove('preview-print');
+    cleanupExport();
+  }
+
+  var ppbPrint = document.getElementById('ppbPrint');
+  if(ppbPrint) ppbPrint.addEventListener('click', function(){ window.print(); });
+  var ppbCancel = document.getElementById('ppbCancel');
+  if(ppbCancel) ppbCancel.addEventListener('click', exitPrintPreview);
+
+  Array.prototype.forEach.call(document.querySelectorAll('.export-item'), function(item){
+    item.addEventListener('click', function(e){
+      e.stopPropagation();
+      if(!item.getAttribute('data-export')){ closeExportMenu(); return; }
+      runExport(item.getAttribute('data-export'));
+    });
+  });
+  window.__heatonExport = runExport;
+  window.__heatonExit = exitPrintPreview;
+})();
+</script>
+
+<script>
+
+(function(){
+  var dd = document.querySelector('.nav-dd[data-dd="story"]');
+  if(!dd) return;
+  var btn = dd.querySelector('.nav-tab');
+  btn.addEventListener('click', function(e){
+    e.preventDefault();
+    var open = dd.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', function(e){
+    if(!dd.contains(e.target)) dd.classList.remove('open');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') dd.classList.remove('open');
+  });
+})();
+
+</script>
+<!-- wst17 back-link -->
+<style>#wst17-back{position:fixed;left:14px;bottom:14px;z-index:2147483647;display:flex;align-items:center;gap:7px;padding:7px 12px 7px 10px;border-radius:999px;background:rgba(12,10,8,.72);border:1px solid rgba(255,190,110,.28);color:#f3d9a8;font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;text-decoration:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:.65;transition:opacity .2s,border-color .2s,box-shadow .2s}#wst17-back:hover,#wst17-back:focus-visible{opacity:1;border-color:rgba(255,200,120,.8);box-shadow:0 0 22px rgba(255,170,70,.25);outline:none}</style>
+<a id="wst17-back" href="/" aria-label="Back to wst17"><span aria-hidden="true">&#8592;</span> wst17</a>
+</body>
+</html>

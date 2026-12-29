@@ -1,0 +1,2342 @@
+0 HEAD
+1 SOUR FAMILYARCHIVE
+2 NAME Heaton Family Archive
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+1 SUBM @U1@
+0 @U1@ SUBM
+1 NAME Heaton Family Research
+0 @CHART-JAMES-DEAN@ INDI
+1 NAME James
+1 SEX U
+1 FAMC @F3@
+
+0 @CHART-JOHN@ INDI
+1 NAME John
+1 SEX M
+1 FAMC @F3@
+1 FAMS @F1@
+
+0 @CHART-JUNE@ INDI
+1 NAME June
+1 SEX F
+1 FAMS @F1@
+
+0 @CHART-LESLIE@ INDI
+1 NAME Leslie
+1 SEX U
+1 FAMC @F3@
+
+0 @CHART-MELISSA@ INDI
+1 NAME Melissa
+1 SEX U
+1 FAMC @F1@
+
+0 @PER-0026@ INDI
+1 NAME Anne Louise DeCourcey
+1 SEX F
+1 BIRT
+2 DATE 19 FEB 1938
+2 PLAC Brisbane, Queensland
+3 MAP
+4 LATI S27.4698
+4 LONG E153.0251
+1 DEAT
+2 DATE 30 MAY 2026
+1 MARR
+2 DATE 19 AUG 1957
+2 PLAC Vancouver, British Columbia
+3 MAP
+4 LATI N49.2827
+4 LONG W123.1207
+2 NOTE Married at Vancouver, British Columbia (Heaton Families II, 1999).
+1 FAMS @F3@
+1 NOTE Mother of the submitter. Daughter of George Phillip de Courcey (D01) and Annie Alloway (D01W). Born Brisbane. Married Dean Reed Heaton 19 Aug 1957, Vancouver. Died 30 May 2026.
+1 NOTE Legacy ID M01. Birth Probable — chart (S123) gives 19 Feb 1938; book (S1) says 'native of Brisbane'. QLD births after 1926 not in free index. Death Probable — chart (S139) gives 30 May 2026; no Ryerson notice found. Marriage Probable — book + second chart.
+1 SOUR @SRC-0025@
+1 SOUR @SRC-0017@
+1 SOUR @SRC-0012@
+1 SOUR @SRC-0023@
+1 SOUR @SRC-0043@
+
+0 @PER-0027@ INDI
+1 NAME Dean Reed Heaton
+1 SEX M
+1 BIRT
+2 DATE 1936
+2 PLAC Larned, Pawnee County
+3 MAP
+4 LATI N38.1806
+4 LONG W99.0987
+1 DEAT
+2 DATE 2019
+2 PLAC Mesa, Arizona
+3 MAP
+4 LATI N33.4152
+4 LONG W111.8315
+1 CENS
+2 DATE 1 APR 1950
+2 PLAC Larned, Pawnee County
+3 MAP
+4 LATI N38.1806
+4 LONG W99.0987
+2 NOTE 530 Larned, Kansas: Clyde J., 46, barber (51 hours that week); Mildred R., 41, keeping house; Robert Clyde, 16, grocery salesman; Dean Reed, 13.
+1 MARR
+2 DATE 19 AUG 1957
+2 PLAC Vancouver, British Columbia
+3 MAP
+4 LATI N49.2827
+4 LONG W123.1207
+2 NOTE Married at Vancouver, British Columbia (Heaton Families II, 1999).
+1 FAMC @F4@
+1 FAMS @F3@
+1 NOTE Husband of Anne Louise DeCourcey (M01). Born 21 Jun 1936. Died 26 Mar 2019, Mesa, Arizona.
+1 NOTE Legacy ID P02. Birth/death from obituary (S15). Father of the submitter's siblings per chart (S123).  Handoff 23 Dec 2026 (row P02): Handoff ID P02. Evidence: Records; link to parents: Proven. Author of Heaton Families II. Navy; electrical engineer; published family histories in 1982 and 1999.
+1 SOUR @SRC-0018@
+1 SOUR @SRC-0221@
+1 SOUR @SRC-0228@
+1 SOUR @SRC-0224@
+
+0 @PER-0030@ INDI
+1 NAME Michael Lindsay Heaton
+1 SEX U
+1 BIRT
+2 DATE 12 DEC 1961
+1 DEAT
+2 DATE 9 JUL 2020
+1 FAMC @F3@
+1 NOTE Son of Dean Reed Heaton and Anne Louise DeCourcey; brother of James, John, and Leslie. US Army veteran (Specialist, SPC). Buried at Sacramento Valley National Cemetery, Dixon, CA (Section 22, Row 0, Site 387).
+1 NOTE Born 12 December 1961; died 9 July 2020. Military service: US Army, Specialist (SPC). Buried at Sacramento Valley National Cemetery, 5810 Midway Road, Dixon, CA 95620 (Section 22, Row 0, Site 387; interred 23 March 2021). VA Veterans Legacy Memorial: https://www.vlm.cem.va.gov/MICHAELLINDSAYHEATON/9a7c18 (SRC-0326). Legacy ID P02B. Earlier handwritten family chart (S139 / SRC-0012) recorded death as 19 May 2021 (superseded by VA record) and noted 'NIL ISSUE'.
+1 SOUR @SRC-0326@
+1 SOUR @SRC-0012@
+
+0 @PER-0086@ INDI
+1 NAME Clyde Jacob Heaton
+1 SEX M
+1 BIRT
+2 DATE 29 JAN 1904
+2 PLAC Larned, Pawnee County
+3 MAP
+4 LATI N38.1806
+4 LONG W99.0987
+1 DEAT
+2 DATE 9 DEC 1999
+2 PLAC Mesa, Arizona
+3 MAP
+4 LATI N33.4152
+4 LONG W111.8315
+1 MARR
+2 DATE 25 JUL 1928
+2 PLAC Fountain County, Indiana
+3 MAP
+4 LATI N40.1200
+4 LONG W87.2400
+2 NOTE Fountain County, Indiana; licence 24 Jul 1928 gives both birth dates and all four parents.
+1 CENS
+2 DATE 1 APR 1950
+2 PLAC Larned, Pawnee County
+3 MAP
+4 LATI N38.1806
+4 LONG W99.0987
+2 NOTE 530 Larned, Kansas: Clyde J., 46, barber (51 hours that week); Mildred R., 41, keeping house; Robert Clyde, 16, grocery salesman; Dean Reed, 13.
+1 FAMC @F5@
+1 FAMS @F4@
+1 NOTE Father of Dean Reed Heaton, Robert ("Bob") Clyde Heaton and Nancy Ann (Heaton) Schneck; husband of Mildred Ruth (Reed) Heaton. Heaton family of Ash Creek, Pawnee County, Kansas.
+1 NOTE Name from son Robert's obituary (SRC-0221): 'son of Clyde Jacob Heaton and Mildred Ruth (Reed) Heaton'. Birth c. 1909 inferred from family photo labels ('clyde heaton 4 months', 'clyde heaton 1909', SRC-0222) - Possible only. Death before 26 Mar 2019 ('preceded his death by many years', SRC-0018). Parents not yet identified; a 1919 history of Pawnee County names a grandson Clyde in the family of Lewis K. Heaton (Jacob G. Heaton line) - unproven lead. Heaton line above Clyde to be taken from Dean Heaton's book when supplied.  Handoff 23 Dec 2026 (row P03): Handoff ID P03. Evidence: Records; link to parents: Proven. Barber in Larned.
+1 SOUR @SRC-0221@
+1 SOUR @SRC-0222@
+1 SOUR @SRC-0018@
+1 SOUR @SRC-0261@
+1 SOUR @SRC-0224@
+1 SOUR @SRC-0228@
+1 SOUR @SRC-0294@
+
+0 @PER-0087@ INDI
+1 NAME Mildred Ruth (Reed) Heaton
+1 SEX F
+1 BIRT
+2 DATE 8 JUL 1908
+2 PLAC Fountain County, Indiana
+3 MAP
+4 LATI N40.1200
+4 LONG W87.2400
+1 DEAT
+2 DATE 20 SEP 1997
+2 PLAC Mesa, Arizona
+3 MAP
+4 LATI N33.4152
+4 LONG W111.8315
+1 MARR
+2 DATE 25 JUL 1928
+2 PLAC Fountain County, Indiana
+3 MAP
+4 LATI N40.1200
+4 LONG W87.2400
+2 NOTE Fountain County, Indiana; licence 24 Jul 1928 gives both birth dates and all four parents.
+1 CENS
+2 DATE 1 APR 1950
+2 PLAC Larned, Pawnee County
+3 MAP
+4 LATI N38.1806
+4 LONG W99.0987
+2 NOTE 530 Larned, Kansas: Clyde J., 46, barber (51 hours that week); Mildred R., 41, keeping house; Robert Clyde, 16, grocery salesman; Dean Reed, 13.
+1 FAMC @F6@
+1 FAMS @F4@
+1 NOTE Wife of Clyde Jacob Heaton; mother of Dean Reed Heaton, Robert ("Bob") Clyde Heaton and Nancy Ann (Heaton) Schneck. Maiden name Reed.
+1 NOTE Name and maiden name from son Robert's obituary (SRC-0221): 'Mildred Ruth (Reed) Heaton'. 'Mildred' in Dean's obituary (SRC-0018). Died before 26 Mar 2019 ('preceded his death by many years', SRC-0018). No birth date or parents found yet.  Handoff 23 Dec 2026 (row W03): Handoff ID W03. Evidence: Records; link to parents: Proven. Cemetery list gives 24 Sep 1997; the gravestone gives 20 Sep.
+1 SOUR @SRC-0221@
+1 SOUR @SRC-0018@
+1 SOUR @SRC-0262@
+1 SOUR @SRC-0224@
+1 SOUR @SRC-0294@
+1 SOUR @SRC-0292@
+
+0 @PER-0088@ INDI
+1 NAME Robert "Bob" Clyde Heaton
+1 SEX U
+1 BIRT
+2 DATE 24 MAY 1933
+2 PLAC Pawnee County, Kansas
+3 MAP
+4 LATI N38.1500
+4 LONG W99.0900
+1 DEAT
+2 DATE 10 FEB 2026
+2 PLAC Olathe, Kansas
+3 MAP
+4 LATI N38.8814
+4 LONG W94.8191
+1 CENS
+2 DATE 1 APR 1950
+2 PLAC Larned, Pawnee County
+3 MAP
+4 LATI N38.1806
+4 LONG W99.0987
+2 NOTE 530 Larned, Kansas: Clyde J., 46, barber (51 hours that week); Mildred R., 41, keeping house; Robert Clyde, 16, grocery salesman; Dean Reed, 13.
+1 FAMC @F4@
+1 NOTE Son of Clyde Jacob Heaton and Mildred Ruth (Reed) Heaton; brother of Dean Reed Heaton and Nancy Ann (Heaton) Schneck. Born Pawnee County, Kansas; Larned High School 1951; US Army (Korean War era, Austria); 42 years with Petroleum, Inc., Wichita; died 10 Feb 2026 at Olathe, Kansas.
+1 NOTE All facts from his own obituary (SRC-0221). Married Mary Louise Newcomb 28 Dec 1952; children Mark Bradley (dec. before 2026) and a living daughter (not recorded).
+1 SOUR @SRC-0221@
+
+0 @PER-0089@ INDI
+1 NAME Nancy Ann (Heaton) Schneck
+1 SEX U
+1 BIRT
+2 DATE 1930
+2 PLAC Pawnee County, Kansas
+3 MAP
+4 LATI N38.1500
+4 LONG W99.0900
+1 DEAT
+2 DATE 2019
+2 PLAC Pawnee County, Kansas
+3 MAP
+4 LATI N38.1500
+4 LONG W99.0900
+1 FAMC @F4@
+1 NOTE Sister of Dean Reed Heaton and Robert ("Bob") Clyde Heaton; daughter of Clyde Jacob Heaton and Mildred Ruth (Reed) Heaton. Died about a week before her brother Dean (c. mid-March 2019).
+1 NOTE Named 'Nancy Ann (Heaton) Schneck' in her brother Robert's obituary (SRC-0221); 'his beloved sister Nancy' in Dean's obituary (SRC-0018), who says she had died about a week before 26 Mar 2019. Birth 1930 from family photo label 'nancy heaton schneck 1930' (SRC-0222) - Possible only. Spouse (Schneck) not yet identified.
+1 SOUR @SRC-0221@
+1 SOUR @SRC-0018@
+1 SOUR @SRC-0222@
+
+0 @PER-0092@ INDI
+1 NAME Lewis Kennedy Heaton
+1 SEX M
+1 BIRT
+2 DATE 22 OCT 1866
+2 PLAC Lee County, Iowa
+3 MAP
+4 LATI N40.7400
+4 LONG W91.3700
+1 DEAT
+2 DATE 20 FEB 1935
+2 PLAC Larned, Pawnee County
+3 MAP
+4 LATI N38.1806
+4 LONG W99.0987
+1 MARR
+2 DATE 21 AUG 1892
+2 PLAC Pawnee County, Kansas
+3 MAP
+4 LATI N38.1500
+4 LONG W99.0900
+1 FAMC @F7@
+1 FAMS @F5@
+1 NOTE Farmer and carpenter. Also recorded as Louis. Of Lee, Iowa.
+1 NOTE Handoff ID P04. Evidence: Records; link to parents: Proven. Farmer and carpenter. Also recorded as Louis.
+1 SOUR @SRC-0228@
+1 SOUR @SRC-0224@
+
+0 @PER-0093@ INDI
+1 NAME Mary Frances "Fannie" Blount
+1 SEX F
+1 BIRT
+2 DATE 17 SEP 1871
+2 PLAC Nicholas County, Kentucky
+3 MAP
+4 LATI N38.3300
+4 LONG W84.0200
+1 DEAT
+2 DATE 10 SEP 1942
+2 PLAC Larned, Pawnee County
+3 MAP
+4 LATI N38.1806
+4 LONG W99.0987
+1 MARR
+2 DATE 21 AUG 1892
+2 PLAC Pawnee County, Kansas
+3 MAP
+4 LATI N38.1500
+4 LONG W99.0900
+1 FAMC @F8@
+1 FAMS @F5@
+1 NOTE 1900 census index and shared tree say 1872; age 8 in the 1880 census fits 1871. Of Nicholas, Kentucky.
+1 NOTE Handoff ID W04. Evidence: Records; link to parents: Proven. 1900 census index and shared tree say 1872; age 8 in the 1880 census fits 1871.
+1 SOUR @SRC-0263@
+1 SOUR @SRC-0224@
+
+0 @PER-0094@ INDI
+1 NAME Charles A. Reed
+1 SEX M
+1 BIRT
+2 DATE 23 SEP 1877
+1 DEAT
+2 DATE NOV 1963
+2 PLAC Fountain County, Indiana
+3 MAP
+4 LATI N40.1200
+4 LONG W87.2400
+1 MARR
+2 DATE 21 SEP 1902
+2 PLAC Fountain County, Indiana
+3 MAP
+4 LATI N40.1200
+4 LONG W87.2400
+2 NOTE Fountain County marriage book page 523; justice Franklin M. Dice.
+1 FAMC @F9@
+1 FAMS @F6@
+1 NOTE Brick mason and builder. Death was 7 or 8 Nov 1963. Not the Charles Reed born 10 Apr 1881. Of Fountain, Indiana.
+1 NOTE Handoff ID W03F. Evidence: Records; link to parents: Probable. Brick mason and builder. Death was 7 or 8 Nov 1963. Not the Charles Reed born 10 Apr 1881. His obituary (SRC-0295) says he 'had built a number of business buildings and homes in Veedersburg and in other cities', and that he and Katie were members of the Sterling Christian Church, Veedersburg.
+1 SOUR @SRC-0264@
+1 SOUR @SRC-0224@
+1 SOUR @SRC-0288@
+1 SOUR @SRC-0295@
+
+0 @PER-0095@ INDI
+1 NAME Katherine Florence "Katie" Hamilton
+1 SEX F
+1 BIRT
+2 DATE 14 MAY 1882
+1 DEAT
+2 DATE MAY 1966
+2 PLAC Fountain County, Indiana
+3 MAP
+4 LATI N40.1200
+4 LONG W87.2400
+1 MARR
+2 DATE 21 SEP 1902
+2 PLAC Fountain County, Indiana
+3 MAP
+4 LATI N40.1200
+4 LONG W87.2400
+2 NOTE Fountain County marriage book page 523; justice Franklin M. Dice.
+1 FAMC @F10@
+1 FAMS @F6@
+1 NOTE Birthplace: Darlington, Montgomery County (obituary) or Clinton County (shared tree). Death: 20 May (shared tree) or 21 May 1966 (earlier research). Of Indiana.
+1 NOTE Handoff ID W03M. Evidence: Records; link to parents: Probable. Birthplace: Darlington, Montgomery County (obituary) or Clinton County (shared tree). Death: 20 May (shared tree) or 21 May 1966 (earlier research).
+1 SOUR @SRC-0265@
+1 SOUR @SRC-0224@
+1 SOUR @SRC-0288@
+1 SOUR @SRC-0295@
+
+0 @PER-0096@ INDI
+1 NAME Jacob Goodlander Heaton
+1 SEX M
+1 BIRT
+2 DATE 30 JAN 1838
+2 PLAC Fayette County, Indiana
+3 MAP
+4 LATI N39.6400
+4 LONG W85.1700
+1 DEAT
+2 DATE 29 APR 1900
+2 PLAC Larned, Pawnee County
+3 MAP
+4 LATI N38.1806
+4 LONG W99.0987
+1 MARR
+2 DATE 22 JUN 1865
+2 PLAC Lee County, Iowa
+3 MAP
+4 LATI N40.7400
+4 LONG W91.3700
+2 NOTE Lee County, Iowa; the index gives only 1865; the shared tree says 21 July.
+1 FAMC @F11@
+1 FAMS @F7@
+1 NOTE Second Sergeant, Company E, 45th Iowa Infantry, 1 May to 16 Sep 1864. County commissioner, Pawnee County. Of Rush or Henry, Indiana.
+1 NOTE Handoff ID P05. Evidence: Records; link to parents: Proven. Second Sergeant, Company E, 45th Iowa Infantry, 1 May to 16 Sep 1864. County commissioner, Pawnee County.
+1 SOUR @SRC-0266@
+1 SOUR @SRC-0224@
+1 SOUR @SRC-0229@
+1 SOUR @SRC-0238@
+
+0 @PER-0097@ INDI
+1 NAME Lutitia Kennedy
+1 SEX F
+1 BIRT
+2 DATE 3 AUG 1846
+2 PLAC Lee County, Iowa
+3 MAP
+4 LATI N40.7400
+4 LONG W91.3700
+1 DEAT
+2 DATE 20 APR 1937
+2 PLAC Larned, Pawnee County
+3 MAP
+4 LATI N38.1806
+4 LONG W99.0987
+1 MARR
+2 DATE 22 JUN 1865
+2 PLAC Lee County, Iowa
+3 MAP
+4 LATI N40.7400
+4 LONG W91.3700
+2 NOTE Lee County, Iowa; the index gives only 1865; the shared tree says 21 July.
+1 FAMC @F12@
+1 FAMS @F7@
+1 NOTE Larned cemetery list has her wrongly as "Lutitia Kennedy Blount". Of Lee, Iowa.
+1 NOTE Handoff ID W05. Evidence: Records; link to parents: Probable. Larned cemetery list has her wrongly as "Lutitia Kennedy Blount".
+1 SOUR @SRC-0267@
+1 SOUR @SRC-0224@
+
+0 @PER-0098@ INDI
+1 NAME Jonathan Prather Blount
+1 SEX M
+1 BIRT
+2 DATE 16 JUL 1828
+2 PLAC Nicholas County, Kentucky
+3 MAP
+4 LATI N38.3300
+4 LONG W84.0200
+1 DEAT
+2 DATE 9 JUN 1911
+2 PLAC Larned, Pawnee County
+3 MAP
+4 LATI N38.1806
+4 LONG W99.0987
+1 MARR
+2 DATE 8 SEP 1851
+2 PLAC Nicholas County, Kentucky
+3 MAP
+4 LATI N38.3300
+4 LONG W84.0200
+2 NOTE Kentucky; date from the memorial text.
+1 FAMC @F13@
+1 FAMS @F8@
+1 NOTE 10th Kentucky Cavalry (Union), discharged at Maysville 17 Sep 1863 per memorial text; not yet found on a roster. Not the Jonathan P. Blount of 1862-1904. Of Nicholas, Kentucky.
+1 NOTE Handoff ID W04F. Evidence: Records; link to parents: Probable. 10th Kentucky Cavalry (Union), discharged at Maysville 17 Sep 1863 per memorial text; not yet found on a roster. Not the Jonathan P. Blount of 1862-1904.
+1 SOUR @SRC-0268@
+1 SOUR @SRC-0224@
+1 SOUR @SRC-0253@
+1 SOUR @SRC-0254@
+
+0 @PER-0099@ INDI
+1 NAME Sarah Elizabeth Colliver
+1 SEX F
+1 BIRT
+2 DATE 29 SEP 1835
+2 PLAC Nicholas County, Kentucky
+3 MAP
+4 LATI N38.3300
+4 LONG W84.0200
+1 DEAT
+2 DATE 28 OCT 1915
+2 PLAC Pawnee County, Kansas
+3 MAP
+4 LATI N38.1500
+4 LONG W99.0900
+1 MARR
+2 DATE 8 SEP 1851
+2 PLAC Nicholas County, Kentucky
+3 MAP
+4 LATI N38.3300
+4 LONG W84.0200
+2 NOTE Kentucky; date from the memorial text.
+1 FAMC @F14@
+1 FAMS @F8@
+1 NOTE Dates from the shared tree; the 1880 census proves her as Fannie's mother. Of Nicholas, Kentucky.
+1 NOTE Handoff ID W04M. Evidence: Records; link to parents: Probable. Dates from the shared tree; the 1880 census proves her as Fannie's mother.
+1 SOUR @SRC-0269@
+1 SOUR @SRC-0224@
+
+0 @PER-0100@ INDI
+1 NAME William A. Reed
+1 SEX M
+1 BIRT
+2 DATE 1846
+1 DEAT
+2 DATE 1917
+2 PLAC Fountain County, Indiana
+3 MAP
+4 LATI N40.1200
+4 LONG W87.2400
+1 MARR
+2 DATE 16 APR 1873
+2 PLAC Fountain County, Indiana
+3 MAP
+4 LATI N40.1200
+4 LONG W87.2400
+2 NOTE Fountain County marriage book 7, page 41.
+1 FAMS @F9@
+1 NOTE Named in his son's obituary; dates from the shared tree.
+1 NOTE Handoff ID W03FF. Evidence: Compiled; link to parents: —. Named in his son's obituary; dates from the shared tree.
+1 SOUR @SRC-0264@
+1 SOUR @SRC-0224@
+1 SOUR @SRC-0317@
+1 SOUR @SRC-0292@
+
+0 @PER-0101@ INDI
+1 NAME Nancy O. Simmerman
+1 SEX F
+1 BIRT
+2 DATE 1853
+1 DEAT
+2 DATE 1911
+2 PLAC Fountain County, Indiana
+3 MAP
+4 LATI N40.1200
+4 LONG W87.2400
+1 MARR
+2 DATE 16 APR 1873
+2 PLAC Fountain County, Indiana
+3 MAP
+4 LATI N40.1200
+4 LONG W87.2400
+2 NOTE Fountain County marriage book 7, page 41.
+1 FAMS @F9@
+1 NOTE Named in her son's obituary; dates from the shared tree. Perhaps Zimmerman.
+1 NOTE Handoff ID W03FM. Evidence: Compiled; link to parents: —. Named in her son's obituary; dates from the shared tree. Perhaps Zimmerman. Note (handoff B5, 29 Dec 2026): an 1893 county biography of James Simmerman (SRC-0342) names his wife Margaret Shaffer and their children; Nancy is not among them — do not attach her to that couple.
+1 SOUR @SRC-0264@
+1 SOUR @SRC-0224@
+1 SOUR @SRC-0317@
+1 SOUR @SRC-0302@
+1 SOUR @SRC-0347@
+
+0 @PER-0102@ INDI
+1 NAME George W. Hamilton
+1 SEX M
+1 BIRT
+2 DATE 1839
+2 PLAC Burlington, Carroll County, Indiana
+3 MAP
+4 LATI N40.4803
+4 LONG W86.3947
+1 DEAT
+2 DATE 1908
+2 PLAC Darlington, Montgomery County, Indiana
+3 MAP
+4 LATI N40.1087
+4 LONG W86.7669
+1 FAMC @F34@
+1 FAMS @F10@
+1 NOTE Named in his daughter's obituary; dates from the shared tree.
+1 NOTE Handoff ID W03MF. Evidence: Compiled; link to parents: —. Named in his daughter's obituary; dates from the shared tree.
+1 SOUR @SRC-0270@
+1 SOUR @SRC-0224@
+1 SOUR @SRC-0308@
+1 SOUR @SRC-0303@
+1 SOUR @SRC-0292@
+1 SOUR @SRC-0347@
+
+0 @PER-0103@ INDI
+1 NAME Amanda C. Sallee
+1 SEX F
+1 BIRT
+2 DATE 1846
+1 DEAT
+2 DATE 1940
+1 FAMC @F35@
+1 FAMS @F10@
+1 NOTE The obituary names her Amanda but not Sallee; the surname is from the shared tree.
+1 NOTE Handoff ID W03MM. Evidence: Compiled; link to parents: —. The obituary names her Amanda but not Sallee; the surname is from the shared tree.
+1 SOUR @SRC-0271@
+1 SOUR @SRC-0224@
+1 SOUR @SRC-0304@
+1 SOUR @SRC-0319@
+1 SOUR @SRC-0322@
+1 SOUR @SRC-0292@
+
+0 @PER-0104@ INDI
+1 NAME Eli H. Heaton
+1 SEX M
+1 BIRT
+2 DATE 17 JAN 1814
+2 PLAC Warren County, Ohio
+3 MAP
+4 LATI N39.4200
+4 LONG W84.1400
+1 DEAT
+2 DATE 26 APR 1899
+2 PLAC Lee County, Iowa
+3 MAP
+4 LATI N40.7400
+4 LONG W91.3700
+1 MARR
+2 DATE 29 DEC 1836
+2 PLAC Fayette County, Indiana
+3 MAP
+4 LATI N39.6400
+4 LONG W85.1700
+2 NOTE Fayette County, Indiana.
+1 FAMC @F15@
+1 FAMS @F11@
+1 NOTE Farmer and postmaster at Big Mound. Link to his father is not proven by any original record. Of Ohio.
+1 NOTE Handoff ID P06. Evidence: Records; link to parents: Not proven. Farmer and postmaster at Big Mound. Link to his father is not proven by any original record.
+1 SOUR @SRC-0272@
+1 SOUR @SRC-0224@
+1 SOUR @SRC-0239@
+1 SOUR @SRC-0248@
+1 SOUR @SRC-0289@
+
+0 @PER-0105@ INDI
+1 NAME Margaret Oller Goodlander
+1 SEX F
+1 BIRT
+2 DATE 6 MAY 1817
+1 DEAT
+2 DATE 4 JUN 1908
+1 MARR
+2 DATE 29 DEC 1836
+2 PLAC Fayette County, Indiana
+3 MAP
+4 LATI N39.6400
+4 LONG W85.1700
+2 NOTE Fayette County, Indiana.
+1 FAMC @F16@
+1 FAMS @F11@
+1 NOTE Of Ohio.
+1 NOTE Handoff ID W06. Evidence: Records; link to parents: Probable.
+1 SOUR @SRC-0273@
+1 SOUR @SRC-0224@
+1 SOUR @SRC-0289@
+
+0 @PER-0106@ INDI
+1 NAME Lewis G. Kennedy
+1 SEX M
+1 BIRT
+2 DATE ABT. 1820
+1 DEAT
+2 DATE 13 JAN 1896
+1 FAMC @F17@
+1 FAMS @F12@
+1 NOTE Company C, 37th Iowa Infantry, the "Graybeards"; enlisted 13 Sep 1862 as Second Corporal, later sergeant. Of Green, Kentucky.
+1 NOTE Handoff ID W05F. Evidence: Compiled; link to parents: Not proven. Company C, 37th Iowa Infantry, the "Graybeards"; enlisted 13 Sep 1862 as Second Corporal, later sergeant.
+1 SOUR @SRC-0274@
+1 SOUR @SRC-0224@
+1 SOUR @SRC-0230@
+
+0 @PER-0107@ INDI
+1 NAME Isabel Newsome
+1 SEX F
+1 DEAT
+2 DATE ABT. 1891
+1 FAMC @F19@
+1 FAMS @F12@
+1 NOTE Also spelled Newsam. Death date is weak.
+1 NOTE Handoff ID W05M. Evidence: Compiled; link to parents: Not proven. Also spelled Newsam. Death date is weak.
+1 SOUR @SRC-0266@
+1 SOUR @SRC-0224@
+
+0 @PER-0108@ INDI
+1 NAME Hezekiah Blount
+1 SEX M
+1 BIRT
+2 DATE 1795
+1 DEAT
+2 DATE 1870
+1 MARR
+2 DATE 12 AUG 1817
+2 PLAC Bourbon County, Kentucky
+3 MAP
+4 LATI N38.3400
+4 LONG W84.1100
+2 NOTE Bourbon County, Kentucky; bond of 6 Aug backed by Jonathan Prather.
+1 FAMS @F13@
+1 NOTE Life dates from the shared tree; marriage backed by the county bond.
+1 NOTE Handoff ID W04FF. Evidence: Compiled; link to parents: —. Life dates from the shared tree; marriage backed by the county bond.
+1 SOUR @SRC-0275@
+1 SOUR @SRC-0224@
+1 SOUR @SRC-0290@
+
+0 @PER-0109@ INDI
+1 NAME Mary Ann "Anna" Prather
+1 SEX F
+1 BIRT
+2 DATE 1801
+1 DEAT
+2 DATE 1867
+1 MARR
+2 DATE 12 AUG 1817
+2 PLAC Bourbon County, Kentucky
+3 MAP
+4 LATI N38.3400
+4 LONG W84.1100
+2 NOTE Bourbon County, Kentucky; bond of 6 Aug backed by Jonathan Prather.
+1 FAMS @F13@
+1 NOTE "Anna" in the 1817 bond, "Mary Ann" in the shared tree.
+1 NOTE Handoff ID W04FM. Evidence: Compiled; link to parents: —. "Anna" in the 1817 bond, "Mary Ann" in the shared tree.
+1 SOUR @SRC-0276@
+1 SOUR @SRC-0224@
+1 SOUR @SRC-0290@
+
+0 @PER-0110@ INDI
+1 NAME James Colliver
+1 SEX M
+1 BIRT
+2 DATE 1 OCT 1796
+1 DEAT
+2 DATE 24 JAN 1863
+1 MARR
+2 DATE 24 MAR 1822
+2 PLAC Montgomery County, Kentucky
+3 MAP
+4 LATI N38.0500
+4 LONG W84.0400
+2 NOTE Montgomery County, Kentucky; married by “Raccoon” John Smith.
+1 FAMS @F14@
+1 NOTE Life dates from the shared tree; marriage backed by the minister's records.
+1 NOTE Handoff ID W04MF. Evidence: Compiled; link to parents: —. Life dates from the shared tree; marriage backed by the minister's records.
+1 SOUR @SRC-0277@
+1 SOUR @SRC-0224@
+1 SOUR @SRC-0291@
+
+0 @PER-0111@ INDI
+1 NAME Nancy Yates
+1 SEX F
+1 BIRT
+2 DATE 1805
+1 DEAT
+2 DATE 1851
+1 MARR
+2 DATE 24 MAR 1822
+2 PLAC Montgomery County, Kentucky
+3 MAP
+4 LATI N38.0500
+4 LONG W84.0400
+2 NOTE Montgomery County, Kentucky; married by “Raccoon” John Smith.
+1 FAMS @F14@
+1 NOTE Spelled Yeates in the minister's index.
+1 NOTE Handoff ID W04MM. Evidence: Compiled; link to parents: —. Spelled Yeates in the minister's index.
+1 SOUR @SRC-0278@
+1 SOUR @SRC-0224@
+1 SOUR @SRC-0291@
+
+0 @PER-0112@ INDI
+1 NAME Ebenezer Heaton Jr.
+1 SEX M
+1 BIRT
+2 DATE 1787
+2 PLAC Washington County, Pennsylvania
+3 MAP
+4 LATI N40.1800
+4 LONG W80.2500
+1 DEAT
+2 DATE 15 APR 1868
+1 MARR
+2 DATE 6 JAN 1812
+2 PLAC Warren County, Ohio
+3 MAP
+4 LATI N39.4200
+4 LONG W84.1400
+2 NOTE Warren County, Ohio; her brother John swore she was of age.
+1 FAMC @F20@
+1 FAMS @F15@
+1 NOTE Birthday: 30 May (book) or about 1 March (gravestone age).
+1 NOTE Handoff ID P07. Evidence: Records; link to parents: Probable. Birthday: 30 May (book) or about 1 March (gravestone age).
+1 SOUR @SRC-0279@
+1 SOUR @SRC-0224@
+
+0 @PER-0113@ INDI
+1 NAME Nancy Ross
+1 SEX F
+1 BIRT
+2 DATE ABT. 1787
+1 DEAT
+2 DATE 25 FEB 1828
+1 MARR
+2 DATE 6 JAN 1812
+2 PLAC Warren County, Ohio
+3 MAP
+4 LATI N39.4200
+4 LONG W84.1400
+2 NOTE Warren County, Ohio; her brother John swore she was of age.
+1 FAMS @F15@
+1 NOTE PARENTS UNKNOWN. Brother John Ross is proven by the 1812 licence book. Of Virginia.
+1 NOTE Handoff ID W07. Evidence: Records; link to parents: —. PARENTS UNKNOWN. Brother John Ross is proven by the 1812 licence book.
+1 SOUR @SRC-0279@
+1 SOUR @SRC-0224@
+1 SOUR @SRC-0235@
+
+0 @PER-0114@ INDI
+1 NAME Jacob Goodlander
+1 SEX M
+1 BIRT
+2 DATE 15 JUL 1777
+1 DEAT
+2 DATE 1 AUG 1836
+1 FAMC @F21@
+1 FAMS @F16@
+1 NOTE Of Berks, Pennsylvania.
+1 NOTE Handoff ID W06F. Evidence: Compiled; link to parents: Probable.
+1 SOUR @SRC-0260@
+1 SOUR @SRC-0224@
+
+0 @PER-0115@ INDI
+1 NAME Mary Oller
+1 SEX F
+1 BIRT
+2 DATE 1779
+1 DEAT
+2 DATE 1 JUL 1862
+1 FAMS @F16@
+1 NOTE Also spelled Aller. Of Maryland.
+1 NOTE Handoff ID W06M. Evidence: Compiled; link to parents: —. Also spelled Aller.
+1 SOUR @SRC-0280@
+1 SOUR @SRC-0224@
+
+0 @PER-0116@ INDI
+1 NAME John Kennedy Jr.
+1 SEX M
+1 FAMC @F18@
+1 FAMS @F17@
+1 NOTE A generation may be missing between him and John Sr.
+1 NOTE Handoff ID W05FF. Evidence: Unproven; link to parents: Not proven. A generation may be missing between him and John Sr.
+1 SOUR @SRC-0224@
+
+0 @PER-0117@ INDI
+1 NAME John Kennedy Sr.
+1 SEX M
+1 FAMS @F18@
+1 NOTE Said to have served in the Continental Army, Virginia. The 1918 biography calls him Lutitia's great-great-grandfather.
+1 NOTE Handoff ID W05FFF. Evidence: Unproven; link to parents: —. Said to have served in the Continental Army, Virginia. The 1918 biography calls him Lutitia's great-great-grandfather.
+1 SOUR @SRC-0238@
+
+0 @PER-0118@ INDI
+1 NAME George Newsome
+1 SEX M
+1 FAMS @F19@
+1 NOTE Came from Pennsylvania.
+1 NOTE Handoff ID W05MF. Evidence: Unproven; link to parents: —. Came from Pennsylvania.
+
+0 @PER-0119@ INDI
+1 NAME Ebenezer Heaton
+1 SEX M
+1 BIRT
+2 DATE 18 JUN 1750
+2 PLAC Morris County, New Jersey
+3 MAP
+4 LATI N40.8300
+4 LONG W74.6000
+1 DEAT
+2 DATE JAN 1837
+2 PLAC Fayette County, Indiana
+3 MAP
+4 LATI N39.6400
+4 LONG W85.1700
+1 MARR
+2 DATE ABT 1777
+2 PLAC Morris County, New Jersey
+3 MAP
+4 LATI N40.8300
+4 LONG W74.6000
+2 NOTE A 1781 tax list puts Ebenezer in the same township as her father.
+1 FAMC @F22@
+1 FAMS @F20@
+1 NOTE Birth is from his own sworn 1832 statement. Paid substitutes for two drafts; pension file R. 4834, claim refused. Death: 2 or 12 Jan 1837. Link to his father is not proven. Of Morris, New Jersey.
+1 NOTE Handoff ID P08. Evidence: Compiled; link to parents: Not proven. Birth is from his own sworn 1832 statement. Paid substitutes for two drafts; pension file R. 4834, claim refused. Death: 2 or 12 Jan 1837. Link to his father is not proven.
+1 SOUR @SRC-0281@
+1 SOUR @SRC-0224@
+1 SOUR @SRC-0231@
+1 SOUR @SRC-0252@
+
+0 @PER-0120@ INDI
+1 NAME Joannah Sutton
+1 SEX F
+1 BIRT
+2 DATE MAY 1761
+1 DEAT
+2 DATE 1836/1837
+1 MARR
+2 DATE ABT 1777
+2 PLAC Morris County, New Jersey
+3 MAP
+4 LATI N40.8300
+4 LONG W74.6000
+2 NOTE A 1781 tax list puts Ebenezer in the same township as her father.
+1 FAMC @F23@
+1 FAMS @F20@
+1 NOTE Handoff ID W08. Evidence: Compiled; link to parents: Probable.
+1 SOUR @SRC-0279@
+1 SOUR @SRC-0224@
+
+0 @PER-0121@ INDI
+1 NAME Jacob Heinrich Goodlander
+1 SEX M
+1 BIRT
+2 DATE 1748
+1 DEAT
+2 DATE 1829
+1 FAMS @F21@
+1 NOTE Handoff ID W06FF. Evidence: Compiled; link to parents: —.
+1 SOUR @SRC-0260@
+1 SOUR @SRC-0224@
+
+0 @PER-0122@ INDI
+1 NAME Daniel Heaton
+1 SEX M
+1 BIRT
+2 DATE 2 APR 1717
+2 PLAC Wrentham, Massachusetts
+3 MAP
+4 LATI N42.0668
+4 LONG W71.3281
+1 DEAT
+2 DATE 1796
+2 PLAC Greene County, Pennsylvania
+3 MAP
+4 LATI N39.8500
+4 LONG W80.2500
+1 MARR
+2 DATE ABT 1736
+2 PLAC Wrentham, Massachusetts
+3 MAP
+4 LATI N42.0668
+4 LONG W71.3281
+2 NOTE Her surname is unknown; the Wadsworth identification has been disproved.
+1 FAMC @F26@
+1 FAMS @F22@
+1 NOTE Of Wrentham, Norfolk, Massachusetts.
+1 NOTE Handoff ID P09. Evidence: Records; link to parents: Proven.
+1 SOUR @SRC-0282@
+1 SOUR @SRC-0224@
+
+0 @PER-0123@ INDI
+1 NAME Ruth
+1 SEX F
+1 DEAT
+2 DATE 1800
+2 PLAC Greene County, Pennsylvania
+3 MAP
+4 LATI N39.8500
+4 LONG W80.2500
+1 MARR
+2 DATE ABT 1736
+2 PLAC Wrentham, Massachusetts
+3 MAP
+4 LATI N42.0668
+4 LONG W71.3281
+2 NOTE Her surname is unknown; the Wadsworth identification has been disproved.
+1 FAMS @F22@
+1 NOTE SURNAME UNKNOWN. The Wadsworth identity in the book is disproved.
+1 NOTE Handoff ID W09. Evidence: Unproven; link to parents: —. SURNAME UNKNOWN. The Wadsworth identity in the book is disproved.
+1 SOUR @SRC-0283@
+1 SOUR @SRC-0224@
+
+0 @PER-0124@ INDI
+1 NAME Abraham Sutton
+1 SEX M
+1 BIRT
+2 DATE 12 MAR 1739
+1 DEAT
+2 DATE 1800
+1 FAMC @F24@
+1 FAMS @F23@
+1 NOTE Of Somerset, New Jersey.
+1 NOTE Handoff ID W08F. Evidence: Compiled; link to parents: Not proven.
+1 SOUR @SRC-0257@
+1 SOUR @SRC-0224@
+
+0 @PER-0125@ INDI
+1 NAME Mary Chenowith
+1 SEX F
+1 BIRT
+2 DATE 22 MAR 1744
+1 DEAT
+2 DATE 1790
+1 FAMC @F25@
+1 FAMS @F23@
+1 NOTE Of New Jersey.
+1 NOTE Handoff ID W08M. Evidence: Compiled; link to parents: Not proven.
+1 SOUR @SRC-0257@
+1 SOUR @SRC-0224@
+
+0 @PER-0126@ INDI
+1 NAME David Sutton
+1 SEX M
+1 FAMS @F24@
+1 NOTE Handoff ID W08FF. Evidence: Unproven; link to parents: —.
+1 SOUR @SRC-0224@
+
+0 @PER-0127@ INDI
+1 NAME Elizabeth Cox
+1 SEX F
+1 FAMS @F24@
+1 NOTE Handoff ID W08FM. Evidence: Unproven; link to parents: —.
+1 SOUR @SRC-0224@
+
+0 @PER-0128@ INDI
+1 NAME William Chenowith
+1 SEX M
+1 FAMS @F25@
+1 NOTE Handoff ID W08MF. Evidence: Unproven; link to parents: —.
+
+0 @PER-0129@ INDI
+1 NAME Samuel Heaton
+1 SEX M
+1 BIRT
+2 DATE 1681/1682
+2 PLAC Dedham, Massachusetts
+3 MAP
+4 LATI N42.2418
+4 LONG W71.1662
+1 DEAT
+2 DATE AFTER 1747
+1 MARR
+2 DATE 10 DEC 1706
+2 PLAC Dedham, Massachusetts
+3 MAP
+4 LATI N42.2418
+4 LONG W71.1662
+2 NOTE Married 37 years before she left him.
+1 FAMC @F27@
+1 FAMS @F26@
+1 NOTE Birthday: 23 Nov, 28 Nov or 28 Jan 1681/82. Petitioned for divorce in 1747, so the book's 1730s death is wrong. Of Dedham, Norfolk, Massachusetts.
+1 NOTE Handoff ID P10. Evidence: Records; link to parents: Proven. Birthday: 23 Nov, 28 Nov or 28 Jan 1681/82. Petitioned for divorce in 1747, so the book's 1730s death is wrong.
+1 SOUR @SRC-0284@
+1 SOUR @SRC-0224@
+
+0 @PER-0130@ INDI
+1 NAME Sarah Hawes
+1 SEX F
+1 BIRT
+2 DATE 1686
+2 PLAC Dedham, Massachusetts
+3 MAP
+4 LATI N42.2418
+4 LONG W71.1662
+1 DEAT
+2 DATE ABT. 1769
+1 MARR
+2 DATE 10 DEC 1706
+2 PLAC Dedham, Massachusetts
+3 MAP
+4 LATI N42.2418
+4 LONG W71.1662
+2 NOTE Married 37 years before she left him.
+1 FAMC @F28@
+1 FAMS @F26@
+1 NOTE Left Samuel in November 1743. Another source gives birth as 13 Aug 1689. Of Dedham, Norfolk, Massachusetts.
+1 NOTE Handoff ID W10. Evidence: Records; link to parents: Probable. Left Samuel in November 1743. Another source gives birth as 13 Aug 1689.
+1 SOUR @SRC-0284@
+1 SOUR @SRC-0224@
+
+0 @PER-0131@ INDI
+1 NAME Nathaniel Heaton II
+1 SEX M
+1 BIRT
+2 DATE 31 AUG 1639
+2 PLAC Boston, Massachusetts
+3 MAP
+4 LATI N42.3601
+4 LONG W71.0589
+1 DEAT
+2 DATE BEFORE 1714
+1 FAMC @F29@
+1 FAMS @F27@
+1 NOTE Baptised 1 Sep 1639. Of Boston, Suffolk, Massachusetts.
+1 NOTE Handoff ID P11. Evidence: Records; link to parents: Probable. Baptised 1 Sep 1639.
+1 SOUR @SRC-0285@
+1 SOUR @SRC-0224@
+1 SOUR @SRC-0233@
+
+0 @PER-0132@ INDI
+1 NAME Mary
+1 SEX F
+1 FAMS @F27@
+1 NOTE SURNAME UNKNOWN. Living in April 1714.
+1 NOTE Handoff ID W11. Evidence: Unproven; link to parents: —. SURNAME UNKNOWN. Living in April 1714.
+1 SOUR @SRC-0224@
+
+0 @PER-0133@ INDI
+1 NAME John Hawes
+1 SEX M
+1 BIRT
+2 DATE 17 DEC 1656
+1 DEAT
+2 DATE BEFORE 1742
+1 FAMS @F28@
+1 NOTE Of Dedham, Norfolk, Massachusetts.
+1 NOTE Handoff ID W10F. Evidence: Compiled; link to parents: —.
+1 SOUR @SRC-0284@
+1 SOUR @SRC-0224@
+
+0 @PER-0134@ INDI
+1 NAME Sarah Deering
+1 SEX F
+1 FAMS @F28@
+1 NOTE Handoff ID W10M. Evidence: Compiled; link to parents: —.
+1 SOUR @SRC-0224@
+
+0 @PER-0135@ INDI
+1 NAME Nathaniel Heaton
+1 SEX M
+1 BIRT
+2 DATE 22 DEC 1602
+1 DEAT
+2 DATE 1648/1650
+1 BAPM
+2 DATE 22 DEC 1602
+2 PLAC Habrough, Lincolnshire
+3 MAP
+4 LATI N53.6570
+4 LONG W0.2560
+2 NOTE Son of William Heaton and Elizabeth Sedgwick.
+1 MARR
+2 DATE 21 APR 1630
+2 PLAC Alford, Lincolnshire
+3 MAP
+4 LATI N53.2810
+4 LONG E0.1270
+2 NOTE Their first children were baptised at Alford.
+1 FAMC @F31@
+1 FAMS @F29@
+1 NOTE Immigrant, on the ship Griffin, Boston 18 Sep 1634. Living 14 Jun 1648. Of Habrough, Lincolnshire, England.
+1 NOTE Handoff ID P12. Evidence: Records; link to parents: Probable. Immigrant, on the ship Griffin, Boston 18 Sep 1634. Living 14 Jun 1648.
+1 SOUR @SRC-0286@
+1 SOUR @SRC-0224@
+1 SOUR @SRC-0232@
+1 SOUR @SRC-0234@
+
+0 @PER-0136@ INDI
+1 NAME Elizabeth Wight
+1 SEX F
+1 BIRT
+2 DATE 2 NOV 1606
+1 DEAT
+2 DATE 1682/1683
+1 MARR
+2 DATE 21 APR 1630
+2 PLAC Alford, Lincolnshire
+3 MAP
+4 LATI N53.2810
+4 LONG E0.1270
+2 NOTE Their first children were baptised at Alford.
+1 FAMC @F30@
+1 FAMS @F29@
+1 NOTE Later married Joseph Pell, then John Minor or Maynard. Of Hareby, Lincolnshire, England.
+1 NOTE Handoff ID W12. Evidence: Compiled; link to parents: Probable. Later married Joseph Pell, then John Minor or Maynard.
+1 SOUR @SRC-0287@
+1 SOUR @SRC-0224@
+1 SOUR @SRC-0232@
+
+0 @PER-0137@ INDI
+1 NAME Robert Wight
+1 SEX M
+1 FAMS @F30@
+1 NOTE Handoff ID W12F. Evidence: Compiled; link to parents: —.
+1 SOUR @SRC-0224@
+
+0 @PER-0138@ INDI
+1 NAME Elizabeth Fulshaw
+1 SEX F
+1 FAMS @F30@
+1 NOTE Handoff ID W12M. Evidence: Compiled; link to parents: —.
+1 SOUR @SRC-0224@
+
+0 @PER-0139@ INDI
+1 NAME William Heaton
+1 SEX M
+1 BIRT
+2 DATE 31 JUL 1567
+1 DEAT
+2 DATE 1616
+1 BAPM
+2 DATE 31 JUL 1567
+2 PLAC Habrough, Lincolnshire
+3 MAP
+4 LATI N53.6570
+4 LONG W0.2560
+2 NOTE Son of Thomas Heaton; buried at Limber Magna on 5 Jul 1616.
+1 MARR
+2 DATE 12 NOV 1592
+2 PLAC Habrough, Lincolnshire
+3 MAP
+4 LATI N53.6570
+4 LONG W0.2560
+2 NOTE Habrough, Lincolnshire.
+1 FAMC @F32@
+1 FAMS @F31@
+1 NOTE The book names a different father for Nathaniel; a 1998 article corrects it. Of Habrough, Lincolnshire, England.
+1 NOTE Handoff ID P13. Evidence: Compiled; link to parents: Probable. The book names a different father for Nathaniel; a 1998 article corrects it.
+1 SOUR @SRC-0287@
+1 SOUR @SRC-0224@
+1 SOUR @SRC-0234@
+
+0 @PER-0140@ INDI
+1 NAME Elizabeth Sedgwick
+1 SEX F
+1 BIRT
+2 DATE 24 FEB 1570
+1 MARR
+2 DATE 12 NOV 1592
+2 PLAC Habrough, Lincolnshire
+3 MAP
+4 LATI N53.6570
+4 LONG W0.2560
+2 NOTE Habrough, Lincolnshire.
+1 FAMS @F31@
+1 NOTE Daughter of Francis Sedgwick and Joan.
+1 NOTE Handoff ID W13. Evidence: Compiled; link to parents: —. Daughter of Francis Sedgwick and Joan.
+1 SOUR @SRC-0256@
+1 SOUR @SRC-0224@
+
+0 @PER-0141@ INDI
+1 NAME Thomas Heaton
+1 SEX M
+1 BIRT
+2 DATE ABT. 1531
+1 FAMC @F33@
+1 FAMS @F32@
+1 NOTE The book says he died in 1592.
+1 NOTE Handoff ID P14. Evidence: Unproven; link to parents: Not proven. The book says he died in 1592.
+1 SOUR @SRC-0256@
+1 SOUR @SRC-0224@
+
+0 @PER-0142@ INDI
+1 NAME Elizabeth
+1 SEX F
+1 FAMS @F32@
+1 NOTE The book gives a different wife, Alissa Lusbye.
+1 NOTE Handoff ID W14. Evidence: Unproven; link to parents: —. The book gives a different wife, Alissa Lusbye.
+1 SOUR @SRC-0224@
+
+0 @PER-0143@ INDI
+1 NAME John Heaton
+1 SEX M
+1 BIRT
+2 DATE ABT. 1490
+2 PLAC Fotherby, Lincolnshire
+3 MAP
+4 LATI N53.3730
+4 LONG W0.0180
+1 DEAT
+2 DATE 1552
+1 FAMS @F33@
+1 NOTE Will dated 17 Jun 1552, proved 6 Oct 1552.
+1 NOTE Handoff ID P15. Evidence: Unproven; link to parents: —. Will dated 17 Jun 1552, proved 6 Oct 1552.
+1 SOUR @SRC-0256@
+1 SOUR @SRC-0224@
+
+0 @PER-0144@ INDI
+1 NAME Alice
+1 SEX F
+1 FAMS @F33@
+1 NOTE Named in her husband's will.
+1 NOTE Handoff ID W15. Evidence: Unproven; link to parents: —. Named in her husband's will.
+1 SOUR @SRC-0224@
+
+0 @PER-0145@ INDI
+1 NAME James Hamilton
+1 SEX M
+1 BIRT
+2 DATE 8 JUN 1808
+1 DEAT
+2 DATE 15 FEB 1866
+2 PLAC Burlington, Carroll County, Indiana
+3 MAP
+4 LATI N40.4803
+4 LONG W86.3947
+1 MARR
+2 DATE 28 SEP 1830
+2 PLAC Franklin County, Indiana
+3 MAP
+4 LATI N39.4145
+4 LONG W85.0593
+2 NOTE Franklin County, Indiana. They farmed in Franklin and Decatur counties, then near Burlington, Carroll County.
+1 FAMS @F34@
+1 NOTE Sarah Redington's second husband and the father of George W. Hamilton; lived in Franklin and Decatur counties, then near Burlington, Carroll County, Indiana.
+1 NOTE Handoff ID W03MFF. Link to George: Possible (Find a Grave only).
+1 SOUR @SRC-0303@
+1 SOUR @SRC-0306@
+1 SOUR @SRC-0292@
+1 SOUR @SRC-0305@
+1 SOUR @SRC-0333@
+
+0 @PER-0146@ INDI
+1 NAME Sarah (Redington) Hamilton
+1 SEX F
+1 BIRT
+2 DATE ABT 1801
+1 DEAT
+2 DATE 1882
+2 PLAC Burlington, Carroll County, Indiana
+3 MAP
+4 LATI N40.4803
+4 LONG W86.3947
+1 MARR
+2 DATE 31 DEC 1820
+2 PLAC Clinton County, Ohio
+3 MAP
+4 LATI N39.4049
+4 LONG W83.8045
+2 NOTE Clinton County, Ohio. Jewett died in May 1827, leaving Sarah with two children, Josiah and Nancy.
+1 MARR
+2 DATE 28 SEP 1830
+2 PLAC Franklin County, Indiana
+3 MAP
+4 LATI N39.4145
+4 LONG W85.0593
+2 NOTE Franklin County, Indiana. They farmed in Franklin and Decatur counties, then near Burlington, Carroll County.
+1 FAMC @F36@
+1 FAMS @F34@
+1 FAMS @F38@
+1 NOTE Born in Vermont about 1801; widow of Josiah Jewett, then wife of James Hamilton from 1830; said (Find a Grave only) to be a daughter of Daniel Redington and Anna Prince.
+1 NOTE Handoff ID W03MFM. Birth year given as 1800, 1801 or 1810. Link to Daniel and Anna: Possible (Find a Grave only); the weakest link in the line.
+1 SOUR @SRC-0292@
+1 SOUR @SRC-0305@
+
+0 @PER-0147@ INDI
+1 NAME Nimrod Sallee
+1 SEX M
+1 BIRT
+2 DATE ABT 1809
+1 DEAT
+2 DATE 1 SEP 1889
+2 PLAC Burlington, Carroll County, Indiana
+3 MAP
+4 LATI N40.4803
+4 LONG W86.3947
+1 FAMS @F35@
+1 NOTE Said (Find a Grave and 2010 message-board posts) to be Amanda Hamilton's father; buried at Burlington, Carroll County, Indiana.
+1 NOTE Handoff ID W03MMF. Possible link; aged 80 at death per the Burlington Cemetery list.
+1 SOUR @SRC-0319@
+
+0 @PER-0148@ INDI
+1 NAME Catherine (Sutton?) Sallee
+1 SEX F
+1 BIRT
+2 DATE ABT 1807
+1 DEAT
+2 DATE 11 NOV 1891
+2 PLAC Burlington, Carroll County, Indiana
+3 MAP
+4 LATI N40.4803
+4 LONG W86.3947
+1 FAMS @F35@
+1 NOTE Said to be Amanda Hamilton's mother; her maiden name Sutton comes only from message-board posts.
+1 NOTE Handoff ID W03MMM. Possible link; aged 84 at death per the Burlington Cemetery list.
+1 SOUR @SRC-0319@
+
+0 @PER-0149@ INDI
+1 NAME Daniel Redington
+1 SEX M
+1 BIRT
+2 DATE 1763
+2 PLAC Topsfield, Massachusetts
+3 MAP
+4 LATI N42.6382
+4 LONG W70.9538
+1 DEAT
+2 DATE 17 AUG 1834
+2 PLAC Franklin County, Indiana
+3 MAP
+4 LATI N39.4145
+4 LONG W85.0593
+1 MARR
+2 DATE 5 MAY 1786
+2 PLAC Amherst, New Hampshire
+3 MAP
+4 LATI N42.8614
+4 LONG W71.6073
+2 NOTE Town clerk's extract: “Seventeen Hundred Eighty Six, May the fifth, Daniel Readington to Anna Prince” — kept in his pension file.
+1 FAMC @F44@
+1 FAMS @F36@
+1 NOTE Revolutionary War private of the Massachusetts Continental Line, privateer of the Essex, prisoner at Old Mill Prison, and later a pensioner in Ohio and Indiana.
+1 NOTE Handoff ID W03MFMF. Born about August 1763 (aged 56 next August in 1819). Link to Sarah: Possible (Find a Grave only).
+1 SOUR @SRC-0293@
+1 SOUR @SRC-0292@
+1 SOUR @SRC-0313@
+1 SOUR @SRC-0330@
+1 SOUR @SRC-0335@
+1 SOUR @SRC-0336@
+1 SOUR @SRC-0347@
+1 SOUR @SRC-0344@
+1 SOUR @SRC-0345@
+
+0 @PER-0150@ INDI
+1 NAME Anna Prince
+1 SEX F
+1 BIRT
+2 DATE ABT 1768
+1 DEAT
+2 DATE 1846
+2 PLAC Decatur County, Indiana
+3 MAP
+4 LATI N39.3390
+4 LONG W85.4730
+1 MARR
+2 DATE 5 MAY 1786
+2 PLAC Amherst, New Hampshire
+3 MAP
+4 LATI N42.8614
+4 LONG W71.6073
+2 NOTE Town clerk's extract: “Seventeen Hundred Eighty Six, May the fifth, Daniel Readington to Anna Prince” — kept in his pension file.
+1 FAMC @F45@
+1 FAMS @F36@
+1 NOTE Wife of Daniel Redington from 5 May 1786 at Amherst, New Hampshire; awarded a widow's pension in 1845.
+1 NOTE Handoff ID W03MFMM. Aged 77 on 17 June 1845.
+1 SOUR @SRC-0293@
+1 SOUR @SRC-0292@
+1 SOUR @SRC-0331@
+1 SOUR @SRC-0340@
+1 SOUR @SRC-0337@
+
+0 @PER-0151@ INDI
+1 NAME Clifford Reed
+1 SEX M
+1 BIRT
+2 DATE 14 MAR 1874
+2 PLAC Fountain County, Indiana
+3 MAP
+4 LATI N40.1200
+4 LONG W87.2400
+1 DEAT
+2 DATE 12 JAN 1916
+2 PLAC New Castle, Indiana
+3 MAP
+4 LATI N39.9314
+4 LONG W85.3702
+1 FAMC @F9@
+1 FAMS @F37@
+1 NOTE Cigar manufacturer of Danville, Illinois and New Castle, Indiana, maker of the “Natural Leaf” cigar; a brother of Charles A. Reed.
+1 NOTE Mildred's uncle. Died of a gunshot wound in his rented room in New Castle; the coroner's verdict has not been found.
+1 SOUR @SRC-0301@
+1 SOUR @SRC-0292@
+1 SOUR @SRC-0302@
+1 SOUR @SRC-0307@
+1 SOUR @SRC-0297@
+
+0 @PER-0152@ INDI
+1 NAME Fred Reed
+1 SEX U
+1 FAMC @F9@
+1 NOTE Brother of Charles A. Reed and Clifford Reed; living at Veedersburg in January 1916 and at Mobile, Alabama by 1963.
+1 NOTE Dates not found; outlived Charles.
+1 SOUR @SRC-0297@
+1 SOUR @SRC-0295@
+
+0 @PER-0153@ INDI
+1 NAME Sina Reed Hyde
+1 SEX U
+1 BIRT
+2 DATE 1898
+1 DEAT
+2 DATE 1952
+1 FAMC @F37@
+1 NOTE Daughter of Clifford Reed and Mildred's first cousin; about 17 when her father died.
+1 NOTE Find a Grave lists her as Clifford's child, matching the 1916 newspaper report of a daughter in Danville.
+1 SOUR @SRC-0307@
+1 SOUR @SRC-0297@
+
+0 @PER-0154@ INDI
+1 NAME Mabel (Reed) Spencer Olsen
+1 SEX U
+1 BIRT
+2 DATE 1903
+1 DEAT
+2 DATE 1999
+1 FAMC @F6@
+1 NOTE Mildred's eldest sister; Mrs. Olsen of Miami, Florida in 1966; her gravestone appears to read “Mabel Reed Spencer Olsen”.
+1 NOTE Two marriages suggested by the gravestone. No surviving dates found for either husband.
+1 SOUR @SRC-0296@
+
+0 @PER-0155@ INDI
+1 NAME Alta Mae (Reed) Paxton
+1 SEX U
+1 BIRT
+2 DATE 1916
+1 DEAT
+2 DATE 1968
+2 PLAC Danville, Illinois
+3 MAP
+4 LATI N40.1245
+4 LONG W87.6300
+1 FAMC @F6@
+1 NOTE Mildred's sister; Mrs. Paxton of Danville, Illinois in 1966, formerly of Covington, Indiana.
+1 NOTE Dates from Find a Grave.
+1 SOUR @SRC-0296@
+
+0 @PER-0156@ INDI
+1 NAME Zelma Reed
+1 SEX U
+1 BIRT
+2 DATE 1922
+1 DEAT
+2 DATE 1936
+2 PLAC Fountain County, Indiana
+3 MAP
+4 LATI N40.1200
+4 LONG W87.2400
+1 FAMC @F6@
+1 NOTE Mildred's youngest sister; died at 13 or 14 when Mildred was in her late twenties.
+1 NOTE Dates from Find a Grave.
+1 SOUR @SRC-0296@
+
+0 @PER-0157@ INDI
+1 NAME Glenn Reed
+1 SEX U
+1 FAMC @F6@
+1 NOTE Mildred's brother; living in Indianapolis in 1966. Misspelled “Blenn” in one obituary and “Glen” in another.
+1 NOTE Dates not found.
+1 SOUR @SRC-0295@
+1 SOUR @SRC-0296@
+
+0 @PER-0158@ INDI
+1 NAME Milo Reed
+1 SEX U
+1 FAMC @F6@
+1 NOTE Mildred's brother; died before his parents.
+1 NOTE Dates not found.
+1 SOUR @SRC-0296@
+
+0 @PER-0159@ INDI
+1 NAME Elisha Hamilton
+1 SEX U
+1 BIRT
+2 DATE 1866
+1 DEAT
+2 DATE 1916
+1 FAMC @F10@
+1 NOTE Kate Hamilton Reed's eldest brother, and George and Amanda Hamilton's first son.
+1 NOTE Find a Grave lists him among George's children; an Elisha Sallee born 1851 is on the Burlington Cemetery list.
+1 SOUR @SRC-0303@
+
+0 @PER-0160@ INDI
+1 NAME J. B. Hamilton
+1 SEX U
+1 BIRT
+2 DATE 1869
+1 DEAT
+2 DATE 1931
+1 FAMC @F10@
+1 NOTE Kate Hamilton Reed's brother.
+1 NOTE Find a Grave lists him among George's children; initials only on the page.
+1 SOUR @SRC-0303@
+
+0 @PER-0161@ INDI
+1 NAME Ada Alice (Hamilton) Nogle
+1 SEX U
+1 BIRT
+2 DATE 1871
+1 DEAT
+2 DATE 1948
+1 FAMC @F10@
+1 NOTE Kate Hamilton Reed's eldest sibling and sister; born eleven years before Kate.
+1 NOTE Find a Grave lists her among George's children.
+1 SOUR @SRC-0303@
+
+0 @PER-0162@ INDI
+1 NAME Josiah Jewett
+1 SEX U
+1 DEAT
+2 DATE MAY 1827
+2 PLAC Clinton County, Ohio
+3 MAP
+4 LATI N39.4049
+4 LONG W83.8045
+1 MARR
+2 DATE 31 DEC 1820
+2 PLAC Clinton County, Ohio
+3 MAP
+4 LATI N39.4049
+4 LONG W83.8045
+2 NOTE Clinton County, Ohio. Jewett died in May 1827, leaving Sarah with two children, Josiah and Nancy.
+1 FAMS @F38@
+1 NOTE Sarah Redington's first husband; married at Clinton County, Ohio on 31 December 1820 and dead by May 1827, leaving her with two children, Josiah and Nancy.
+1 NOTE Dates of birth unknown.
+
+0 @PER-0163@ INDI
+1 NAME Daniel Redington Jr.
+1 SEX U
+1 FAMC @F36@
+1 NOTE Brother of Sarah Redington; said by one researcher to have been convicted of counterfeiting in Cincinnati in 1818 and to have broken out of jail before sentencing.
+1 NOTE Rests on a single message-board post (William Mulgrew, 2019) with no named record. What became of him is not known.
+1 SOUR @SRC-0316@
+
+0 @PER-0164@ INDI
+1 NAME John Reddington
+1 SEX U
+1 BIRT
+2 PLAC Amherst, New Hampshire
+3 MAP
+4 LATI N42.8614
+4 LONG W71.6073
+1 DEAT
+2 DATE 1885
+1 FAMC @F36@
+1 NOTE Brother of Sarah Redington; left Decatur County, Indiana in 1853 for Iowa with ten horses, eleven cows and the household goods in covered wagons; died in Iowa aged 91.
+1 NOTE Surname spelled with a double d on his Find a Grave memorial.
+1 SOUR @SRC-0292@
+
+0 @PER-0165@ INDI
+1 NAME Hannah Hamilton
+1 SEX U
+1 BIRT
+2 DATE 1832
+1 DEAT
+2 DATE 1907
+1 FAMC @F34@
+1 NOTE Daughter of James Hamilton and Sarah Redington; sister of George W. Hamilton.
+1 NOTE Find a Grave lists her among James and Sarah's five children.
+1 SOUR @SRC-0306@
+
+0 @PER-0166@ INDI
+1 NAME James W. Hamilton
+1 SEX U
+1 BIRT
+2 DATE 1835
+1 DEAT
+2 DATE 1916
+1 FAMC @F34@
+1 NOTE Son of James Hamilton and Sarah Redington; brother of George W. Hamilton.
+1 NOTE Find a Grave lists him among James and Sarah's five children.
+1 SOUR @SRC-0306@
+
+0 @PER-0167@ INDI
+1 NAME Delilah Hamilton
+1 SEX U
+1 BIRT
+2 DATE 1841
+1 DEAT
+2 DATE 1864
+1 FAMC @F34@
+1 NOTE Daughter of James Hamilton and Sarah Redington; sister of George W. Hamilton.
+1 NOTE Find a Grave lists her among James and Sarah's five children.
+1 SOUR @SRC-0306@
+
+0 @PER-0168@ INDI
+1 NAME Amos James Hamilton
+1 SEX U
+1 BIRT
+2 DATE 1843
+1 DEAT
+2 DATE 1866
+1 FAMC @F34@
+1 NOTE Son of James Hamilton and Sarah Redington; brother of George W. Hamilton; died the year after their father.
+1 NOTE Find a Grave lists him among James and Sarah's five children.
+1 SOUR @SRC-0306@
+
+0 @PER-0169@ INDI
+1 NAME John Redington
+1 SEX M
+1 BIRT
+2 DATE BEFORE 1619
+1 DEAT
+2 DATE 15 NOV 1690
+1 FAMS @F39@
+1 NOTE A founder of Topsfield, Massachusetts and its first town clerk, 1648–1671. His house burned in the autumn of 1658 and the town's first ten years of records with it.
+1 NOTE Born in Hertfordshire, England, before May 1619 (aged 71 at his death in 1690). Married Mary Gould, daughter of Zaccheus Gould. Father of Deacon Daniel Redington (1657–1732). Links from Carter (1909) and Rowell, NEHGR 109 (1955).
+1 SOUR @SRC-0330@
+
+0 @PER-0170@ INDI
+1 NAME Mary Gould
+1 SEX F
+1 FAMS @F39@
+1 NOTE Daughter of Zaccheus Gould, who asked that the new settlement be called Hempstead, after his English home; married John Redington of Topsfield.
+1 NOTE Dates not recorded in the sources seen.
+1 SOUR @SRC-0330@
+1 SOUR @SRC-0347@
+
+0 @PER-0171@ INDI
+1 NAME Deacon Daniel Redington
+1 SEX M
+1 BIRT
+2 DATE 17 MAR 1657
+1 DEAT
+2 DATE SEP 1732
+1 FAMC @F39@
+1 FAMS @F40@
+1 FAMS @F41@
+1 NOTE Constable in 1682, selectman 1688–1706, member of the Massachusetts General Court 1704–05, militia lieutenant and church deacon 1716–29; died at Topsfield in September 1732.
+1 NOTE Married Elizabeth Davison in 1681; she died days after him in October 1732. In 1731 he signed a boundary settlement 'to end strife' with the son of Sarah Wildes, executed at Salem in 1692.
+1 SOUR @SRC-0330@
+1 SOUR @SRC-0347@
+
+0 @PER-0172@ INDI
+1 NAME Elizabeth Davison
+1 SEX F
+1 DEAT
+2 DATE OCT 1732
+1 FAMS @F40@
+1 FAMS @F41@
+1 NOTE Wife of Deacon Daniel Redington from 1681; died days after her husband in October 1732.
+1 NOTE Maiden name Davison from Carter (1909).
+1 SOUR @SRC-0330@
+1 SOUR @SRC-0347@
+
+0 @PER-0173@ INDI
+1 NAME Daniel Redington
+1 SEX M
+1 BIRT
+2 DATE 27 SEP 1687
+1 DEAT
+2 DATE 29 JUN 1750
+2 PLAC Topsfield, Massachusetts
+3 MAP
+4 LATI N42.6382
+4 LONG W70.9538
+1 FAMC @F40@
+1 FAMS @F42@
+1 FAMS @F43@
+1 NOTE Topsfield farmer, born a twin on 27 September 1687 and died 29 June 1750. Married Philadelphia Peabody, granddaughter of Lieutenant Francis Peabody.
+1 NOTE Lost four children, aged 11, 8, 6 and 2, between 5 and 28 October 1736, during the New England throat distemper epidemic. His son Daniel was born in 1739.
+1 SOUR @SRC-0330@
+1 SOUR @SRC-0347@
+
+0 @PER-0174@ INDI
+1 NAME Philadelphia Peabody
+1 SEX F
+1 BIRT
+2 DATE 1698
+1 DEAT
+2 DATE 1743
+2 PLAC Topsfield, Massachusetts
+3 MAP
+4 LATI N42.6382
+4 LONG W70.9538
+1 FAMS @F42@
+1 FAMS @F43@
+1 NOTE Granddaughter of Lieutenant Francis Peabody of Topsfield; married Daniel Redington (1687–1750).
+1 NOTE Dates from Carter (1909).
+1 SOUR @SRC-0330@
+1 SOUR @SRC-0347@
+
+0 @PER-0175@ INDI
+1 NAME Daniel Redington
+1 SEX M
+1 BIRT
+2 DATE 24 MAR 1739
+2 PLAC Topsfield, Massachusetts
+3 MAP
+4 LATI N42.6382
+4 LONG W70.9538
+1 DEAT
+2 DATE 1779
+1 FAMC @F42@
+1 FAMS @F44@
+1 NOTE Called 'late of Topsfield, deceased' in May 1779, when a guardian was named for his eldest son. Family tradition says he died a soldier in the Revolution.
+1 NOTE Born 24 March 1739, Topsfield. Wife Esther, surname unknown; 'Brown' is Possible (Brown-118630). Father of Daniel Redington (1763–1834).
+1 SOUR @SRC-0330@
+
+0 @PER-0176@ INDI
+1 NAME Esther (Brown?) Redington
+1 SEX F
+1 FAMS @F44@
+1 NOTE Wife of Daniel Redington (1739–before 1779); her surname is unknown, 'Brown' by one shared tree only.
+1 NOTE Surname Possible only (WikiTree Brown-118630); Carter leaves her as 'Esther'.
+1 SOUR @SRC-0336@
+1 SOUR @SRC-0330@
+1 SOUR @SRC-0347@
+
+0 @PER-0177@ INDI
+1 NAME Joseph Prince
+1 SEX M
+1 BIRT
+2 DATE 1702
+1 DEAT
+2 DATE 28 NOV 1789
+2 PLAC Amherst, New Hampshire
+3 MAP
+4 LATI N42.8614
+4 LONG W71.6073
+1 FAMC @F46@
+1 FAMS @F45@
+1 NOTE Of Amherst, New Hampshire; died 28 November 1789. Probably Anna (Prince) Redington's father. Possibly the Joseph baptised at Salem Village in 1704.
+1 NOTE The 1899 Prince genealogy warns there is 'some room for doubt concerning the Prince pedigree as given in the History of Amherst'. The link to the Salem Village family is Possible only.
+1 SOUR @SRC-0338@
+1 SOUR @SRC-0331@
+1 SOUR @SRC-0337@
+
+0 @PER-0178@ INDI
+1 NAME Elizabeth Rollins
+1 SEX F
+1 BIRT
+2 DATE 15 MAR 1728
+1 DEAT
+2 DATE 29 JUN 1823
+2 PLAC Amherst, New Hampshire
+3 MAP
+4 LATI N42.8614
+4 LONG W71.6073
+1 FAMS @F45@
+1 NOTE Born at Gloucester, Massachusetts, 15 March 1728; died at Amherst, New Hampshire, 29 June 1823, aged 95. Wife of Joseph Prince.
+1 NOTE Dates from the Prince genealogy and WikiTree Rollins-764.
+1 SOUR @SRC-0337@
+1 SOUR @SRC-0331@
+1 SOUR @SRC-0347@
+
+0 @PER-0179@ INDI
+1 NAME Joseph Prince
+1 SEX M
+1 BIRT
+2 DATE 1673
+1 DEAT
+2 DATE 1723
+1 FAMC @F2@
+1 FAMS @F46@
+1 NOTE Said, on shared-tree evidence only, to be the father of Joseph Prince (1702–1789) of Amherst and a son of Sarah (Warren) Prince Osborne.
+1 NOTE Possible link only; the 1899 Prince genealogy doubts the Amherst pedigree.
+1 SOUR @SRC-0339@
+1 SOUR @SRC-0331@
+1 SOUR @SRC-0347@
+
+0 @PER-0180@ INDI
+1 NAME Sarah (Warren) Prince Osborne
+1 SEX F
+1 DEAT
+2 DATE 10 MAY 1692
+1 FAMS @F2@
+1 NOTE One of the first three women arrested in the Salem witch trials of 1692, with Tituba and Sarah Good; died in the Boston jail on 10 May 1692. Said to have been Anna Prince's great-grandmother — a possible link, not proven.
+1 NOTE Possible link only (Prince genealogy; WikiTree Prince-1109/1111).
+1 SOUR @SRC-0331@
+1 SOUR @SRC-0347@
+
+0 @PER-0181@ INDI
+1 NAME Joseph R. Sallee
+1 SEX U
+1 DEAT
+2 DATE 13 MAY 1877
+2 PLAC Burlington, Carroll County, Indiana
+3 MAP
+4 LATI N40.4803
+4 LONG W86.3947
+1 FAMC @F35@
+1 NOTE Son of Nimrod and Catherine Sallee; buried with them in Burlington Cemetery, Carroll County, Indiana.
+1 NOTE From Find a Grave memorial 44294082 (S283). Brother of Amanda C. Sallee.
+1 SOUR @SRC-0341@
+
+0 @F1@ FAM
+1 HUSB @CHART-JOHN@
+1 WIFE @CHART-JUNE@
+1 CHIL @CHART-MELISSA@
+
+0 @F2@ FAM
+1 WIFE @PER-0180@
+1 CHIL @PER-0179@
+
+0 @F3@ FAM
+1 HUSB @PER-0027@
+1 WIFE @PER-0026@
+1 CHIL @CHART-JAMES-DEAN@
+1 CHIL @CHART-JOHN@
+1 CHIL @CHART-LESLIE@
+1 CHIL @PER-0030@
+
+0 @F4@ FAM
+1 HUSB @PER-0086@
+1 WIFE @PER-0087@
+1 CHIL @PER-0027@
+1 CHIL @PER-0088@
+1 CHIL @PER-0089@
+
+0 @F5@ FAM
+1 HUSB @PER-0092@
+1 WIFE @PER-0093@
+1 CHIL @PER-0086@
+
+0 @F6@ FAM
+1 HUSB @PER-0094@
+1 WIFE @PER-0095@
+1 CHIL @PER-0087@
+1 CHIL @PER-0154@
+1 CHIL @PER-0155@
+1 CHIL @PER-0156@
+1 CHIL @PER-0157@
+1 CHIL @PER-0158@
+
+0 @F7@ FAM
+1 HUSB @PER-0096@
+1 WIFE @PER-0097@
+1 CHIL @PER-0092@
+
+0 @F8@ FAM
+1 HUSB @PER-0098@
+1 WIFE @PER-0099@
+1 CHIL @PER-0093@
+
+0 @F9@ FAM
+1 HUSB @PER-0100@
+1 WIFE @PER-0101@
+1 CHIL @PER-0094@
+1 CHIL @PER-0151@
+1 CHIL @PER-0152@
+
+0 @F10@ FAM
+1 HUSB @PER-0102@
+1 WIFE @PER-0103@
+1 CHIL @PER-0095@
+1 CHIL @PER-0159@
+1 CHIL @PER-0160@
+1 CHIL @PER-0161@
+
+0 @F11@ FAM
+1 HUSB @PER-0104@
+1 WIFE @PER-0105@
+1 CHIL @PER-0096@
+
+0 @F12@ FAM
+1 HUSB @PER-0106@
+1 WIFE @PER-0107@
+1 CHIL @PER-0097@
+
+0 @F13@ FAM
+1 HUSB @PER-0108@
+1 WIFE @PER-0109@
+1 CHIL @PER-0098@
+
+0 @F14@ FAM
+1 HUSB @PER-0110@
+1 WIFE @PER-0111@
+1 CHIL @PER-0099@
+
+0 @F15@ FAM
+1 HUSB @PER-0112@
+1 WIFE @PER-0113@
+1 CHIL @PER-0104@
+
+0 @F16@ FAM
+1 HUSB @PER-0114@
+1 WIFE @PER-0115@
+1 CHIL @PER-0105@
+
+0 @F17@ FAM
+1 HUSB @PER-0116@
+1 CHIL @PER-0106@
+
+0 @F18@ FAM
+1 HUSB @PER-0117@
+1 CHIL @PER-0116@
+
+0 @F19@ FAM
+1 HUSB @PER-0118@
+1 CHIL @PER-0107@
+
+0 @F20@ FAM
+1 HUSB @PER-0119@
+1 WIFE @PER-0120@
+1 CHIL @PER-0112@
+
+0 @F21@ FAM
+1 HUSB @PER-0121@
+1 CHIL @PER-0114@
+
+0 @F22@ FAM
+1 HUSB @PER-0122@
+1 WIFE @PER-0123@
+1 CHIL @PER-0119@
+
+0 @F23@ FAM
+1 HUSB @PER-0124@
+1 WIFE @PER-0125@
+1 CHIL @PER-0120@
+
+0 @F24@ FAM
+1 HUSB @PER-0126@
+1 WIFE @PER-0127@
+1 CHIL @PER-0124@
+
+0 @F25@ FAM
+1 HUSB @PER-0128@
+1 CHIL @PER-0125@
+
+0 @F26@ FAM
+1 HUSB @PER-0129@
+1 WIFE @PER-0130@
+1 CHIL @PER-0122@
+
+0 @F27@ FAM
+1 HUSB @PER-0131@
+1 WIFE @PER-0132@
+1 CHIL @PER-0129@
+
+0 @F28@ FAM
+1 HUSB @PER-0133@
+1 WIFE @PER-0134@
+1 CHIL @PER-0130@
+
+0 @F29@ FAM
+1 HUSB @PER-0135@
+1 WIFE @PER-0136@
+1 CHIL @PER-0131@
+
+0 @F30@ FAM
+1 HUSB @PER-0137@
+1 WIFE @PER-0138@
+1 CHIL @PER-0136@
+
+0 @F31@ FAM
+1 HUSB @PER-0139@
+1 WIFE @PER-0140@
+1 CHIL @PER-0135@
+
+0 @F32@ FAM
+1 HUSB @PER-0141@
+1 WIFE @PER-0142@
+1 CHIL @PER-0139@
+
+0 @F33@ FAM
+1 HUSB @PER-0143@
+1 WIFE @PER-0144@
+1 CHIL @PER-0141@
+
+0 @F34@ FAM
+1 HUSB @PER-0145@
+1 WIFE @PER-0146@
+1 CHIL @PER-0102@
+1 CHIL @PER-0165@
+1 CHIL @PER-0166@
+1 CHIL @PER-0167@
+1 CHIL @PER-0168@
+
+0 @F35@ FAM
+1 HUSB @PER-0147@
+1 WIFE @PER-0148@
+1 CHIL @PER-0103@
+1 CHIL @PER-0181@
+
+0 @F36@ FAM
+1 HUSB @PER-0149@
+1 WIFE @PER-0150@
+1 CHIL @PER-0146@
+1 CHIL @PER-0163@
+1 CHIL @PER-0164@
+
+0 @F37@ FAM
+1 HUSB @PER-0151@
+1 CHIL @PER-0153@
+
+0 @F38@ FAM
+1 HUSB @PER-0162@
+1 WIFE @PER-0146@
+
+0 @F39@ FAM
+1 HUSB @PER-0169@
+1 WIFE @PER-0170@
+1 CHIL @PER-0171@
+
+0 @F40@ FAM
+1 HUSB @PER-0171@
+1 WIFE @PER-0172@
+1 CHIL @PER-0173@
+
+0 @F41@ FAM
+1 HUSB @PER-0172@
+1 WIFE @PER-0171@
+
+0 @F42@ FAM
+1 HUSB @PER-0173@
+1 WIFE @PER-0174@
+1 CHIL @PER-0175@
+
+0 @F43@ FAM
+1 HUSB @PER-0174@
+1 WIFE @PER-0173@
+
+0 @F44@ FAM
+1 HUSB @PER-0175@
+1 WIFE @PER-0176@
+1 CHIL @PER-0149@
+
+0 @F45@ FAM
+1 HUSB @PER-0177@
+1 WIFE @PER-0178@
+1 CHIL @PER-0150@
+
+0 @F46@ FAM
+1 HUSB @PER-0179@
+1 CHIL @PER-0177@
+
+0 @SRC-0025@ SOUR
+1 TITL Handwritten family chart supplied by the submitter, 18 Dec 2026 (private attachment). Australian DD.MM.YYYY dates. Top couple: 'George Phillip de Courcey' b. 4.5.1912, d. 17.10.1998, m. 31.5.1936 'Annie Allowa
+
+0 @SRC-0017@ SOUR
+1 TITL Dean R. Heaton, Heaton Families II, Vol. 1 (Tempe, AZ: Graphics of Tempe, 1999). Local PDF /workspace/heaton/Heaton_Families_II_v1.pdf (printed page = PDF page - 12). Author states he did NOT show ref
+
+0 @SRC-0012@ SOUR
+1 TITL Second handwritten family chart (S139)
+
+0 @SRC-0023@ SOUR
+1 TITL Personal communication from the submitter (son of Dean & Anne Louise), 9 Dec 2026: mother is Anne Louise DeCourcey and she passed away recently
+
+0 @SRC-0043@ SOUR
+1 TITL Ryerson Index searches 18 Dec 2026 for death/funeral notices: Heaton 'Louise', Heaton 'Anne', Heaton 'Michael', Mason 'Delores', Basil 'Jure' - no notices matching the family members who died 2016-202
+
+0 @SRC-0018@ SOUR
+1 TITL Obituary: Dean Reed Heaton, Jun 21 1936 - Mar 26 2019, Meldrum Mortuary, Mesa AZ (Altogether Funeral)
+
+0 @SRC-0221@ SOUR
+1 TITL Obituary: Robert "Bob" Clyde Heaton, 24 May 1933 - 10 Feb 2026, Wichita KS (Resthaven Mortuary)
+
+0 @SRC-0228@ SOUR
+1 TITL Heaton Families II, volume 1 (1999)
+
+0 @SRC-0224@ SOUR
+1 TITL people.csv, marriages.csv, heaton.ged and tree chart
+
+0 @SRC-0326@ SOUR
+1 TITL Veterans Legacy Memorial: Michael Lindsay Heaton (1961–2020), US Army SPC — Sacramento Valley National Cemetery
+
+0 @SRC-0222@ SOUR
+1 TITL Heaton family photographs - caption labels taken from original filenames ('clyde heaton 1909', 'clyde and mildred 1928', 'nancy heaton schneck 1930', 'heaton family at ash creek, pawnee county kansas @ 1957')
+
+0 @SRC-0261@ SOUR
+1 TITL https://www.familysearch.org/ark:/61903/1:1:6KWC-TKMC
+
+0 @SRC-0294@ SOUR
+1 TITL 1950 census, Larned, Pawnee County, Kansas — district 73-13
+
+0 @SRC-0262@ SOUR
+1 TITL https://www.familysearch.org/ark:/61903/1:1:QV99-81PZ
+
+0 @SRC-0292@ SOUR
+1 TITL Mildred Ruth Reed: family history handoff
+
+0 @SRC-0263@ SOUR
+1 TITL https://www.familysearch.org/ark:/61903/1:1:MF5F-WGN
+
+0 @SRC-0264@ SOUR
+1 TITL https://www.familysearch.org/en/tree/person/details/LK98-LWY
+
+0 @SRC-0288@ SOUR
+1 TITL https://www.familysearch.org/ark:/61903/1:1:JCJR-WP7
+
+0 @SRC-0295@ SOUR
+1 TITL Obituaries of Charles A. Reed (1963) — three versions
+
+0 @SRC-0265@ SOUR
+1 TITL https://www.familysearch.org/en/tree/person/details/L64C-9KF
+
+0 @SRC-0266@ SOUR
+1 TITL https://ksgenweb.org/archives/1919ks/h/heatonjg.html
+
+0 @SRC-0229@ SOUR
+1 TITL Roster of the 45th Iowa Infantry, 1864
+
+0 @SRC-0238@ SOUR
+1 TITL Pawnee County History (1918) — Jacob G. Heaton biography
+
+0 @SRC-0267@ SOUR
+1 TITL https://www.findagrave.com/memorial/85093883/lutitia-heaton
+
+0 @SRC-0268@ SOUR
+1 TITL https://www.familysearch.org/en/tree/person/details/96ZV-NG3
+
+0 @SRC-0253@ SOUR
+1 TITL 10th Kentucky Cavalry muster-out
+
+0 @SRC-0254@ SOUR
+1 TITL 10th Kentucky Cavalry Regiment
+
+0 @SRC-0269@ SOUR
+1 TITL https://www.familysearch.org/en/tree/person/details/96ZV-NGW
+
+0 @SRC-0317@ SOUR
+1 TITL Fountain County marriages, R (post-1850)
+
+0 @SRC-0302@ SOUR
+1 TITL Nancy O. (Simmerman) Reed — memorial 44344229
+
+0 @SRC-0347@ SOUR
+1 TITL Reed, Hamilton, Sallee, and Redington Family Research & Story Material (29 Dec 2026)
+
+0 @SRC-0270@ SOUR
+1 TITL https://www.familysearch.org/en/tree/person/details/LW19-NW1
+
+0 @SRC-0308@ SOUR
+1 TITL History of the Forty-Sixth Regiment Indiana Volunteer Infantry (Logansport, 1888)
+
+0 @SRC-0303@ SOUR
+1 TITL George W. Hamilton — memorial 27836309
+
+0 @SRC-0271@ SOUR
+1 TITL https://www.familysearch.org/en/tree/person/details/LW19-N14
+
+0 @SRC-0304@ SOUR
+1 TITL Amanda G. (Sallee) Hamilton — memorial 27836307
+
+0 @SRC-0319@ SOUR
+1 TITL Burlington Cemetery list, Carroll County, Indiana
+
+0 @SRC-0322@ SOUR
+1 TITL Hamilton surname message-board posts (2010) — George Hamilton and Amanda Sallee
+
+0 @SRC-0272@ SOUR
+1 TITL https://iowawpagraves.org/view.php?id=558741
+
+0 @SRC-0239@ SOUR
+1 TITL Big Mound — Anna Heaton's talk
+
+0 @SRC-0248@ SOUR
+1 TITL Eli Heaton — WPA graves survey
+
+0 @SRC-0289@ SOUR
+1 TITL https://www.familysearch.org/ark:/61903/1:1:XFH3-KJH
+
+0 @SRC-0273@ SOUR
+1 TITL https://www.findagrave.com/memorial/37168375/margaret-oller-heaton
+
+0 @SRC-0274@ SOUR
+1 TITL http://iagenweb.org/civilwar/books/logan/mil706.htm
+
+0 @SRC-0230@ SOUR
+1 TITL Roster of the 37th Iowa Infantry (the 'Graybeards'), 1862
+
+0 @SRC-0275@ SOUR
+1 TITL https://www.familysearch.org/en/tree/person/details/LTSW-BYY
+
+0 @SRC-0290@ SOUR
+1 TITL https://kygenweb.net/bourbon/PeaseLP8.html
+
+0 @SRC-0276@ SOUR
+1 TITL https://www.familysearch.org/en/tree/person/details/LZN9-TYG
+
+0 @SRC-0277@ SOUR
+1 TITL https://www.familysearch.org/en/tree/person/details/LJ58-1T3
+
+0 @SRC-0291@ SOUR
+1 TITL http://kentuckyancestors.org/wp-content/uploads/2014/10/Raccoon-Smith-Index.pdf
+
+0 @SRC-0278@ SOUR
+1 TITL https://www.familysearch.org/en/tree/person/details/9SLH-68L
+
+0 @SRC-0279@ SOUR
+1 TITL https://www.heatonbrown.com/p295.htm
+
+0 @SRC-0235@ SOUR
+1 TITL Heaton project p295 — Ebenezer Heaton and Nancy Ross
+
+0 @SRC-0260@ SOUR
+1 TITL Find a Grave memorials — earlier research
+
+0 @SRC-0280@ SOUR
+1 TITL https://www.findagrave.com/memorial/95868148/mary-goodlander
+
+0 @SRC-0281@ SOUR
+1 TITL https://catalog.archives.gov/id/54844260
+
+0 @SRC-0231@ SOUR
+1 TITL Revolutionary War pension file R. 4834 — Ebenezer Heaton
+
+0 @SRC-0252@ SOUR
+1 TITL Indiana Revolutionary War roster
+
+0 @SRC-0282@ SOUR
+1 TITL https://ldsgenealogy.com/MA/books/Vital-records-of-Wrentham-Massachusetts-to-the-year-1850-births-part-10.htm
+
+0 @SRC-0283@ SOUR
+1 TITL https://heatonbrown.com/heatonexpanded.htm
+
+0 @SRC-0257@ SOUR
+1 TITL The Sutton Lineage (2011)
+
+0 @SRC-0284@ SOUR
+1 TITL https://www.heatonbrown.com/p310.htm
+
+0 @SRC-0285@ SOUR
+1 TITL https://www.wikitree.com/wiki/Heaton-125
+
+0 @SRC-0233@ SOUR
+1 TITL Heaton-125 — Nathaniel Heaton II (1639–1714)
+
+0 @SRC-0286@ SOUR
+1 TITL https://www.werelate.org/wiki/Person:Nathaniel_Heaton_%284%29
+
+0 @SRC-0232@ SOUR
+1 TITL Heaton-131 — Nathaniel Heaton (1602–c. 1649)
+
+0 @SRC-0234@ SOUR
+1 TITL Nathaniel Heaton (4)
+
+0 @SRC-0287@ SOUR
+1 TITL https://www.wikitree.com/wiki/Heaton-131
+
+0 @SRC-0256@ SOUR
+1 TITL NEHGR 152 — Habrough parish registers
+
+0 @SRC-0306@ SOUR
+1 TITL James Hamilton — memorial 142750836
+
+0 @SRC-0305@ SOUR
+1 TITL Sarah (Redington) Hamilton — memorial 218892962
+
+0 @SRC-0333@ SOUR
+1 TITL WikiTree — Sarah (Redington) Hamilton (Redington-119)
+
+0 @SRC-0293@ SOUR
+1 TITL Revolutionary War pension file W. 9,623 — Daniel Redington, Massachusetts
+
+0 @SRC-0313@ SOUR
+1 TITL Massachusetts Soldiers and Sailors of the Revolutionary War, vol. 13 — Redington entries
+
+0 @SRC-0330@ SOUR
+1 TITL Cornelia M. Redington Carter, John Redington of Topsfield, Massachusetts (NEHGS, 1909)
+
+0 @SRC-0335@ SOUR
+1 TITL WikiTree — Daniel Redington (1739–before 1779) (Redington-131)
+
+0 @SRC-0336@ SOUR
+1 TITL WikiTree — Ester (Brown) Redington (Brown-118630)
+
+0 @SRC-0344@ SOUR
+1 TITL DAR Genealogical Research Database — Ancestor A094152 (Daniel Redington)
+
+0 @SRC-0345@ SOUR
+1 TITL FamilySearch Ancestors — Daniel Reddington (1763–1834), PID K2Y2-6KR
+
+0 @SRC-0331@ SOUR
+1 TITL Frank A. Prince, The Genealogy of the Prince Family, 1660–1899 (1899)
+
+0 @SRC-0340@ SOUR
+1 TITL Find a Grave — Anna Prince Redington, memorial 178744987
+
+0 @SRC-0337@ SOUR
+1 TITL WikiTree — Elizabeth (Rollins) Prince (Rollins-764)
+
+0 @SRC-0301@ SOUR
+1 TITL William A. Reed — memorial 44344217
+
+0 @SRC-0307@ SOUR
+1 TITL Clifford Reed — memorial 44343990
+
+0 @SRC-0297@ SOUR
+1 TITL New Castle Daily Courier, 13 and 14 January 1916 — Clifford Reed reports
+
+0 @SRC-0296@ SOUR
+1 TITL Obituaries of Katherine Florence “Kate” Hamilton Reed (1966)
+
+0 @SRC-0316@ SOUR
+1 TITL “Reddingtons of Indiana and Ohio” — William Mulgrew, 27 Feb 2019
+
+0 @SRC-0338@ SOUR
+1 TITL WikiTree — Joseph Prince (1702–1789) (Prince-1111)
+
+0 @SRC-0339@ SOUR
+1 TITL WikiTree — Joseph Prince (1673–1723) (Prince-1109)
+
+0 @SRC-0341@ SOUR
+1 TITL Find a Grave — Joseph R. Sallee, memorial 44294082
+
+0 TRLR

@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>John's Kitchen — Recipes</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --card: #ffffff;
+  --ink: #171717;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --chip: #f3f4f6;
+  --chip-active: #171717;
+  --chip-active-ink: #ffffff;
+  --accent: #d95d39;
+  --accent-soft: #fff1ec;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111214;
+    --card: #1a1c20;
+    --ink: #f3f4f6;
+    --muted: #9ca3af;
+    --border: #2a2d34;
+    --chip: #23262d;
+    --chip-active: #f3f4f6;
+    --chip-active-ink: #111214;
+    --accent: #f07b58;
+    --accent-soft: #2b1d19;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  padding-bottom: 64px;
+}
+header {
+  position: sticky; top: 0; z-index: 30;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+.header-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 12px 16px;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.brand {
+  font-weight: 800; font-size: 19px; letter-spacing: -0.02em;
+  display: flex; align-items: center; gap: 8px; cursor: pointer;
+  white-space: nowrap;
+}
+.search-wrap {
+  flex: 1; min-width: 180px;
+}
+.search-wrap input {
+  width: 100%; padding: 9px 14px;
+  border-radius: 999px; border: 1px solid var(--border);
+  background: var(--card); color: var(--ink); font-size: 14px;
+  outline: none;
+}
+.search-wrap input:focus { border-color: var(--accent); }
+.btn {
+  border: 1px solid var(--border); background: var(--card); color: var(--ink);
+  padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  text-decoration: none; white-space: nowrap;
+}
+.btn-primary {
+  background: var(--accent); border-color: var(--accent); color: #fff;
+}
+.btn-danger { color: #ef4444; }
+.btn:active { transform: scale(0.98); }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 16px; }
+
+.chips {
+  display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 14px;
+  scrollbar-width: none;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  padding: 7px 14px; border-radius: 999px;
+  background: var(--chip); color: var(--ink);
+  font-size: 13px; font-weight: 500; cursor: pointer;
+  white-space: nowrap; border: none;
+}
+.chip.active { background: var(--chip-active); color: var(--chip-active-ink); }
+.chip span { opacity: 0.65; font-size: 11px; margin-left: 4px; }
+
+.count-bar { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease;
+  display: flex; flex-direction: column;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+.card-img {
+  aspect-ratio: 16 / 10; width: 100%; background: var(--chip);
+  position: relative; overflow: hidden;
+}
+.card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-placeholder {
+  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  font-size: 36px; opacity: 0.5;
+}
+.time-badge {
+  position: absolute; bottom: 8px; right: 8px;
+  background: rgba(0,0,0,0.72); color: #fff;
+  font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px;
+}
+.card-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card-title { font-size: 16px; font-weight: 700; line-height: 1.3; }
+.card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; }
+.tag-pill {
+  font-size: 11px; padding: 2px 8px; border-radius: 999px;
+  background: var(--chip); color: var(--muted); font-weight: 500;
+}
+
+/* Detail view */
+.detail { max-width: 900px; margin: 0 auto; }
+.detail-top {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 10px; margin-bottom: 16px; flex-wrap: wrap;
+}
+.detail-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.hero {
+  width: 100%; max-height: 400px; object-fit: cover;
+  border-radius: var(--radius); margin-bottom: 18px; display: block;
+}
+.detail h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+.meta-row {
+  display: flex; gap: 14px; flex-wrap: wrap; color: var(--muted);
+  font-size: 14px; margin-bottom: 14px;
+}
+.detail-desc { font-size: 15px; color: var(--muted); margin-bottom: 18px; }
+.detail-cols {
+  display: grid; grid-template-columns: 1fr 1.5fr; gap: 24px; margin-top: 18px;
+}
+@media (max-width: 760px) { .detail-cols { grid-template-columns: 1fr; } }
+.panel {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px;
+}
+.panel h2 { font-size: 17px; font-weight: 700; margin-bottom: 12px; }
+.ing-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.ing-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 6px 8px; border-radius: 8px; cursor: pointer; font-size: 14px;
+}
+.ing-item:hover { background: var(--chip); }
+.ing-item.checked span { text-decoration: line-through; opacity: 0.5; }
+.ing-box {
+  width: 18px; height: 18px; border-radius: 5px; border: 2px solid var(--muted);
+  flex-shrink: 0; margin-top: 2px; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800;
+}
+.ing-item.checked .ing-box { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.step-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.step-item {
+  display: flex; gap: 12px; padding: 10px 12px; border-radius: 10px;
+  cursor: pointer; border: 1px solid transparent; font-size: 15px;
+}
+.step-item.active { background: var(--accent-soft); border-color: var(--accent); }
+.step-num {
+  width: 26px; height: 26px; border-radius: 999px;
+  background: var(--chip); color: var(--ink); font-weight: 700; font-size: 13px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.step-item.active .step-num { background: var(--accent); color: #fff; }
+.notes-box {
+  margin-top: 20px; white-space: pre-wrap; font-size: 14px; color: var(--muted);
+}
+
+/* Printable Reference Table (Cooking-for-Engineers style) */
+.ref-wrap { margin-top: 28px; }
+.ref-head {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 10px; gap: 10px; flex-wrap: wrap;
+}
+.ref-head h2 { font-size: 16px; font-weight: 700; color: var(--muted); }
+.ref-panel {
+  background: #FFFFE3; color: #1B1B14;
+  border: 1px solid #E7E6B8; border-radius: 16px;
+  padding: 20px 20px 24px; margin-bottom: 22px;
+  box-shadow: 0 2px 10px rgba(80,70,20,.12);
+  font-family: Verdana, Tahoma, "Segoe UI", sans-serif;
+  line-height: 1.35;
+}
+.ref-panel h3, .ref-panel h1 { font-size: 23px; margin: 0 0 12px; color: #1B1B14; font-weight: 700; }
+.ref-panel h3 small, .ref-panel h1 small { font-size: 17px; font-weight: 400; color: #1B1B14; }
+.ref-scroll { overflow-x: auto; }
+.ref-panel table { border-collapse: collapse; width: 100%; min-width: 980px; font-size: 14.5px; }
+.ref-panel td {
+  border: 2px solid #5DB35D; padding: 9px 11px;
+  text-align: center; vertical-align: middle; color: #1B1B14;
+}
+.ref-panel td.ing { text-align: left; width: 19%; }
+.ref-panel td.pre { font-size: 15px; padding: 10px; }
+.ref-panel td.act { width: 9%; }
+.ref-panel td small { font-size: 12px; color: #444; }
+.ref-panel .note { font-size: 13px; color: #555; margin-top: 10px; white-space: pre-wrap; }
+
+@media print {
+  body { background: #fff !important; padding: 0 !important; }
+  header, #listView, .detail-top, .hero, .detail > h1, .detail > .card-tags,
+  .meta-row, .detail-desc, .detail-cols, .ref-head, .modal-backdrop { display: none !important; }
+  .container, .detail, .ref-wrap { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+  .ref-panel {
+    box-shadow: none !important; break-inside: avoid; page-break-inside: avoid;
+  }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .ref-scroll { overflow: visible !important; }
+  .ref-panel table { min-width: 0 !important; font-size: 11.5px !important; }
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+  display: none; align-items: center; justify-content: center;
+  z-index: 50; padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; width: 100%; max-width: 560px; max-height: 90vh;
+  overflow-y: auto; padding: 20px;
+}
+.modal-head {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;
+}
+.tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+.tab {
+  padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--ink); font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.tab.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.field { margin-bottom: 12px; }
+.field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.field input, .field textarea {
+  width: 100%; padding: 9px 11px; border-radius: 9px;
+  border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+  font-family: inherit; font-size: 14px;
+}
+.field textarea { min-height: 110px; resize: vertical; }
+.status-msg { font-size: 13px; margin-top: 8px; color: var(--accent); }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand" onclick="goHome()">🍳 John's Kitchen</div>
+    <div class="search-wrap">
+      <input id="searchInput" type="search" placeholder="Search recipes, ingredients, tags..." oninput="onSearch()">
+    </div>
+    <button class="btn btn-primary" onclick="openImportModal()">+ Import Recipe</button>
+  </div>
+</header>
+
+<main class="container">
+  <div id="listView">
+    <div id="chips" class="chips"></div>
+    <div id="countBar" class="count-bar"></div>
+    <div id="grid" class="grid"></div>
+  </div>
+  <div id="detailView" class="detail hidden"></div>
+</main>
+
+<div id="importModal" class="modal-backdrop" onclick="if(event.target===this)closeImportModal()">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="modalTitle">Import Recipe</h2>
+      <button class="btn" onclick="closeImportModal()">✕</button>
+    </div>
+    <div id="importTabs" class="tabs">
+      <button class="tab active" onclick="switchTab('url')">From URL</button>
+      <button class="tab" onclick="switchTab('text')">Paste Text</button>
+      <button class="tab" onclick="switchTab('manual')">Manual</button>
+    </div>
+
+    <form id="formUrl" onsubmit="submitUrl(event)">
+      <div class="field">
+        <label>Recipe URL (Cook Well, Serious Eats, NYT, food blogs)</label>
+        <input id="urlInput" type="url" required placeholder="https://app.cookwell.com/recipe/...">
+      </div>
+      <div class="field">
+        <label>Extra tags (comma-separated, optional)</label>
+        <input id="urlTags" type="text" placeholder="Chicken, Meal Prep">
+      </div>
+      <button class="btn btn-primary" type="submit">Import URL</button>
+    </form>
+
+    <form id="formText" class="hidden" onsubmit="submitText(event)">
+      <div class="field">
+        <label>Title (optional — uses first line if blank)</label>
+        <input id="textTitle" type="text" placeholder="Mom's Chili">
+      </div>
+      <div class="field">
+        <label>Paste recipe text (Ingredients / Instructions / Notes)</label>
+        <textarea id="textBody" required placeholder="Ingredients&#10;- 1 lb ground beef&#10;...&#10;&#10;Instructions&#10;1. Brown beef..."></textarea>
+      </div>
+      <div class="field">
+        <label>Tags (comma-separated, optional)</label>
+        <input id="textTags" type="text" placeholder="Beef, Soup & Stew">
+      </div>
+      <button class="btn btn-primary" type="submit">Parse & Save</button>
+    </form>
+
+    <form id="formManual" class="hidden" onsubmit="submitManual(event)">
+      <input id="editId" type="hidden">
+      <div class="field"><label>Title</label><input id="mTitle" required></div>
+      <div class="field"><label>Tags (comma-separated)</label><input id="mTags" placeholder="Chicken, Under 1 hr"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="field"><label>Total Time (minutes)</label><input id="mTime" type="number" min="0"></div>
+        <div class="field"><label>Servings</label><input id="mServings" placeholder="4 servings"></div>
+      </div>
+      <div class="field"><label>Source URL (optional)</label><input id="mSource"></div>
+      <div class="field"><label>Cover Image URL or local path (optional)</label><input id="mCover"></div>
+      <div class="field"><label>Ingredients (one per line)</label><textarea id="mIngs"></textarea></div>
+      <div class="field"><label>Instructions (one step per line)</label><textarea id="mSteps"></textarea></div>
+      <div class="field"><label>Notes</label><textarea id="mNotes" style="min-height:70px"></textarea></div>
+      <button class="btn btn-primary" type="submit">Save Recipe</button>
+    </form>
+
+    <div id="modalStatus" class="status-msg"></div>
+  </div>
+</div>
+
+<style>
+  /* wst17 static snapshot — no editing UI */
+  header .btn-primary, #detailView .detail-actions { display: none !important; }
+</style>
+<script>
+/* wst17 static snapshot of John's Kitchen (20 recipes) — the app's API is answered from embedded data; writes are disabled. */
+window.__RECIPES__ = {"recipes": [{"id": "efb12c28-a8a", "title": "Overnight Sourdough Pancakes", "description": "Fluffy, tangy overnight sourdough pancakes (big batch, ~20–24 pancakes) built from just 1 cup starter and 4 cups flour, with a same-day discard shortcut.", "tags": ["Breakfast", "Sourdough"], "prep_minutes": null, "cook_minutes": null, "total_minutes": 30, "servings": "20–24 pancakes", "ingredients": ["1 cup (240–280 g) sourdough starter or discard (unfed is fine)", "3 cups (720 ml) warm milk or water (+ ¼–½ cup milk in morning if needed to thin)", "4 cups (480–500 g) all-purpose flour", "4 large eggs (whole; separating optional for extra loft)", "6–8 tbsp (90–110 g) melted butter, cooled slightly", "¼ cup (4 tbsp) sugar or honey (honey browns faster on a griddle)", "2 tsp vanilla extract", "1½ tsp salt", "2½ tsp baking powder", "1 tsp baking soda", "Optional: 1 tsp cinnamon, ¼ tsp nutmeg, or zest of 1 orange"], "instructions": ["Night before: Whisk 1 cup starter/discard, 3 cups warm milk (or water), and 4 cups flour in a large bowl until smooth. Cover loosely and ferment at room temperature 8–12 hours until bubbly and tangy.", "Morning: Whisk eggs, slightly cooled melted butter, sugar/honey, and vanilla into the sponge. Sprinkle salt, baking powder, and baking soda over top and gently whisk just until combined.", "Adjust consistency: Add ¼–½ cup milk a splash at a time if too thick — batter should be thick enough to hold shape on the griddle but still pourable. (Optional: beat egg whites to soft peaks and fold in last for extra-tall pancakes.)", "Cook: Preheat lightly greased griddle/skillet to 350°F (medium-low to medium). Scoop ¼–⅓ cup batter per pancake; cook 2–3 minutes until bubbles form and pop around edges, flip, and cook 1–2 minutes more until golden.", "Hold warm on a wire rack in a 200°F oven until ready to serve."], "notes": "Scaled around 1 cup starter + 4 cups flour (~20–24 pancakes):\n• 1 cup starter easily ferments 4 cups flour overnight (8–12 h) without going overly sour.\n• 3 cups liquid in the sponge keeps the hydration matched to the original recipe.\n• 2½ tsp baking powder + 1 tsp baking soda gives reliable lift on an open griddle; cook at 350°F since sourdough and honey brown faster.\n\nSame-day discard shortcut (1 cup discard + 4 cups flour): Whisk 1 cup discard, 3–3½ cups milk, 4 eggs, 6 tbsp melted butter, ¼ cup sugar/honey, 2 tsp vanilla, 1½ tsp salt, 4 cups AP flour, 4 tsp baking powder, and ½ tsp baking soda. Rest 10–15 min, thin with milk if needed, cook at 350°F.\n\nMake-ahead: Cool completely, freeze flat on a sheet pan, then bag. Reheat in toaster or 350°F oven.", "source_url": "", "cover_image": "media/cover_pancakes.jpg", "attachment_url": "", "notion_id": "328e7388-7ac5-804a-b690-c546fa556fe8", "created_at": "2026-12-02 16:03:33", "updated_at": "2026-12-09 16:38:58", "table_html": "<div class=\"ref-panel\">\n<h1>Overnight Sourdough Pancakes <small>(20–24 pancakes)<\/small><\/h1>\n<div class=\"ref-scroll\">\n<table>\n  <tr><td colspan=\"5\" class=\"pre\">Night before: <b>8–12 h<\/b> sponge at room temp · Griddle at <b>350 °F<\/b> (medium-low/medium)<\/td><\/tr>\n  <tr>\n    <td class=\"ing\">1 cup starter or discard<\/td><td class=\"act\">into bowl<\/td>\n    <td class=\"act\" rowspan=\"3\">whisk smooth,<br>rest <b>8–12 h<\/b><\/td>\n    <td class=\"act\" rowspan=\"5\">morning: whisk in<br>wet, leaveners &amp;<br>milk to pourable<\/td>\n    <td class=\"act\" rowspan=\"5\">scoop ¼–⅓ cup at <b>350 °F<\/b>,<br>flip at bubbles (<b>2–3 min<\/b>),<br>finish <b>1–2 min<\/b> · hold <b>200 °F<\/b><\/td>\n  <\/tr>\n  <tr><td class=\"ing\">3 cups warm milk or water<\/td><td class=\"act\">add<\/td><\/tr>\n  <tr><td class=\"ing\">4 cups AP flour<\/td><td class=\"act\">add<\/td><\/tr>\n  <tr><td class=\"ing\">4 eggs + 6–8 tbsp melted butter + ¼ cup sugar/honey + 2 tsp vanilla<\/td><td class=\"act\">whisk in<\/td><td><\/td><\/tr>\n  <tr><td class=\"ing\">1½ tsp salt + 2½ tsp baking powder + 1 tsp baking soda (+ ¼–½ cup milk)<\/td><td class=\"act\">fold in gently<\/td><td><\/td><\/tr>\n<\/table>\n<\/div>\n<\/div>"}, {"id": "db66040b-d62", "title": "Vito Iacopelli Poolish Pizza Dough", "description": "Overnight honey-poolish pizza dough using Manitoba/bread flour and 00 flour.", "tags": ["Bread", "Pizza", "Baking"], "prep_minutes": null, "cook_minutes": null, "total_minutes": null, "servings": "4–5 dough balls (250–280 g)", "ingredients": ["Poolish: 200 g water, 5 g honey, 5 g yeast, 200 g 00 or AP flour", "Dough: All of the overnight poolish", "Dough: 300 g Manitoba or bread flour", "Dough: 200 g 00 or AP flour", "Dough: 300 g water", "Dough: 20 g salt"], "instructions": ["Poolish: mix water, honey, yeast, and 200 g flour. Rest 15 min uncovered, then 1 hr at room temp, then refrigerate 16–24 hours.", "Mix poolish with bread flour and 00 flour. Dissolve salt in 300 g water and add gradually while integrating.", "Dump wet dough onto counter and knead until cohesive, cover with a bit of oil and rest 15 minutes.", "Shape into a tight ball, cover with olive oil and a damp towel, and rest 1 hour.", "Cut into 250–280 g pieces, shape into tight balls, space 4 fingers apart on a tray, cover with plastic wrap, and proof 1–2 hours."], "notes": "", "source_url": "https://www.youtube.com/watch?v=u7Hd6ZzKgBM", "cover_image": "media/cover_best_recipe.jpg", "attachment_url": "", "notion_id": "2ef4ebf8-bc1f-45a8-b19f-ddb4431a8962", "created_at": "2026-12-02 16:03:33", "updated_at": "2026-12-03 13:33:42", "table_html": "<div class=\"ref-panel\">\n<h1>1. Poolish <small>(overnight · 16–24 h)<\/small><\/h1>\n<div class=\"ref-scroll\">\n<table>\n  <tr><td colspan=\"7\" class=\"pre\">Large container · do not exceed <b>24 h<\/b> in fridge or poolish turns acidic<\/td><\/tr>\n  <tr>\n    <td class=\"ing\">200 g water<\/td>\n    <td class=\"act\">pour in<\/td>\n    <td class=\"act\" rowspan=\"3\">mix to dissolve<br><b>yeast &amp; honey<\/b><\/td>\n    <td class=\"act\" rowspan=\"4\">add flour, mix until<br><b>no dry spots<\/b><\/td>\n    <td class=\"act\" rowspan=\"4\">rest <b>15 min<\/b><br>uncovered<\/td>\n    <td class=\"act\" rowspan=\"4\">seal, room temp<br><b>1 h<\/b><\/td>\n    <td class=\"act\" rowspan=\"4\">fridge overnight<br><b>16–24 h<\/b><\/td>\n  <\/tr>\n  <tr><td class=\"ing\">5 g honey<\/td><td class=\"act\">add<\/td><\/tr>\n  <tr><td class=\"ing\">5 g yeast<\/td><td class=\"act\">add<\/td><\/tr>\n  <tr><td class=\"ing\">200 g 00 or AP flour<\/td><td class=\"act\">weigh out<\/td><td><\/td><\/tr>\n<\/table>\n<\/div>\n<p class=\"note\">Use the poolish straight from the fridge when mixing the main dough.<\/p>\n<\/div>\n<div class=\"ref-panel\">\n<h1>2. Pizza Dough <small>(4–5 balls · 250–280 g each)<\/small><\/h1>\n<div class=\"ref-scroll\">\n<table>\n  <tr><td colspan=\"8\" class=\"pre\">Large bowl · clean counter · olive oil · damp towel<\/td><\/tr>\n  <tr>\n    <td class=\"ing\">overnight poolish<\/td>\n    <td class=\"act\">into large bowl<\/td>\n    <td class=\"act\" rowspan=\"3\">combine poolish<br>and flours<\/td>\n    <td class=\"act\" rowspan=\"5\">add salted water<br><b>little by little<\/b><br><small>very wet dough<\/small><\/td>\n    <td class=\"act\" rowspan=\"5\">dump on counter,<br>knead until<br><b>cohesive &amp; shaggy<\/b><\/td>\n    <td class=\"act\" rowspan=\"5\">light oil, rest <b>15 min<\/b>,<br>shape into <b>tight ball<\/b><\/td>\n    <td class=\"act\" rowspan=\"5\">olive oil + damp towel,<br>rest <b>1 h<\/b><\/td>\n    <td class=\"act\" rowspan=\"5\">cut <b>250–280 g<\/b> balls,<br>tray 4 fingers apart,<br>wrap <b>1–2 h<\/b><\/td>\n  <\/tr>\n  <tr><td class=\"ing\">300 g Manitoba / bread flour<\/td><td class=\"act\">add to bowl<\/td><\/tr>\n  <tr><td class=\"ing\">200 g 00 or AP flour<\/td><td class=\"act\">add to bowl<\/td><\/tr>\n  <tr><td class=\"ing\">300 g water<\/td><td class=\"act\">measure in cup<\/td><td class=\"act\" rowspan=\"2\">stir to<br><b>dissolve salt<\/b><\/td><\/tr>\n  <tr><td class=\"ing\">20 g salt<\/td><td class=\"act\">add to water<\/td><\/tr>\n<\/table>\n<\/div>\n<p class=\"note\">Space the dough balls four fingers apart on the tray so they don't fuse while proofing.<\/p>\n<\/div>\n<!-- VITO-SOURDOUGH-INFOGRAPHIC -->\n<style>\n.vsp-wrap{\n  margin-top:28px;\n  background:#FAF9F5;\n  color:#3D3D3A;\n  border:1.5px solid #D1CFC5;\n  border-radius:14px;\n  padding:28px 26px 30px;\n  font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;\n  line-height:1.55;\n  text-align:left;\n}\n.vsp-wrap *{box-sizing:border-box;}\n.vsp-eyebrow{font-family:ui-monospace,\"SF Mono\",Menlo,Consolas,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#87867F;}\n.vsp-h1{font-family:ui-serif,Georgia,\"Times New Roman\",serif;font-weight:500;letter-spacing:-.01em;font-size:32px;line-height:1.15;color:#141413;margin:4px 0 8px;}\n.vsp-h2{font-family:ui-serif,Georgia,\"Times New Roman\",serif;font-weight:500;letter-spacing:-.01em;font-size:21px;color:#141413;margin:24px 0 4px;}\n.vsp-sub{font-size:14.5px;color:#6E6D66;margin:0 0 18px;max-width:680px;}\n.vsp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px;}\n.vsp-stat{background:#FFFFFF;border:1.5px solid #D1CFC5;border-radius:10px;padding:12px 14px;}\n.vsp-stat .k{font-family:ui-monospace,\"SF Mono\",Menlo,Consolas,monospace;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:#87867F;}\n.vsp-stat .v{font-family:ui-serif,Georgia,\"Times New Roman\",serif;font-size:21px;font-weight:500;color:#141413;line-height:1.2;margin-top:2px;}\n.vsp-stat .u{font-family:ui-monospace,\"SF Mono\",Menlo,Consolas,monospace;font-size:10.5px;color:#87867F;}\n\n.vsp-tl{position:relative;padding-left:26px;margin:14px 0 22px;}\n.vsp-tl::before{content:\"\";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:#D1CFC5;}\n.vsp-tl-item{position:relative;padding:0 0 12px 0;font-size:14px;}\n.vsp-tl-item:last-child{padding-bottom:0;}\n.vsp-tl-item::before{content:\"\";position:absolute;left:-26px;top:5px;width:14px;height:14px;border-radius:50%;background:#FFFFFF;border:2.5px solid #D97757;}\n.vsp-tl-item.done::before{background:#788C5D;border-color:#788C5D;}\n.vsp-tl-when{font-family:ui-monospace,\"SF Mono\",Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#D97757;font-weight:600;}\n\n.vsp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;}\n.vsp-card{background:#FFFFFF;border:1.5px solid #D1CFC5;border-left:4px solid #D97757;border-radius:12px;padding:16px 18px;}\n.vsp-card.wide{grid-column:1 / -1;}\n.vsp-cardhead{display:flex;align-items:center;gap:10px;margin-bottom:10px;}\n.vsp-chip{width:28px;height:28px;border-radius:8px;background:#D97757;color:#FAF9F5;font-family:ui-monospace,\"SF Mono\",Menlo,Consolas,monospace;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none;}\n.vsp-cardhead h3{font-family:ui-serif,Georgia,\"Times New Roman\",serif;font-weight:500;font-size:17px;color:#141413;margin:0;}\n.vsp-tiny{font-family:ui-monospace,\"SF Mono\",Menlo,Consolas,monospace;font-size:10px;color:#87867F;letter-spacing:.05em;text-transform:uppercase;}\n.vsp-card ul,.vsp-card ol{margin:0;padding:0;list-style:none;}\n.vsp-card ul li{position:relative;padding-left:14px;margin-bottom:6px;font-size:13.8px;}\n.vsp-card ul li::before{content:\"\";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:#D1CFC5;}\n.vsp-card ol{counter-reset:vsp;}\n.vsp-card ol li{position:relative;padding-left:22px;margin-bottom:6px;font-size:13.8px;}\n.vsp-card ol li::before{counter-increment:vsp;content:counter(vsp);position:absolute;left:0;top:1px;font-family:ui-monospace,\"SF Mono\",Menlo,Consolas,monospace;font-size:10.5px;color:#87867F;width:15px;text-align:right;}\n.vsp-key{background:rgba(217,119,87,.12);border-radius:4px;padding:1px 5px;font-family:ui-monospace,\"SF Mono\",Menlo,Consolas,monospace;font-size:12px;color:#141413;}\n.vsp-hot{color:#D97757;font-weight:600;}\n\n.vsp-heat-row{display:grid;grid-template-columns:145px 1fr;gap:14px;padding:9px 0;border-bottom:1px dashed #D1CFC5;font-size:13.8px;}\n.vsp-heat-row:last-child{border-bottom:0;padding-bottom:0;}\n.vsp-heat-row:first-child{padding-top:0;}\n.vsp-heat-lbl{font-family:ui-monospace,\"SF Mono\",Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:#87867F;padding-top:2px;}\n.vsp-bar{height:9px;border-radius:999px;margin-top:6px;background:linear-gradient(90deg,#E3DACC,#D97757);}\n.vsp-bar.down{background:linear-gradient(90deg,#D97757,#788C5D);}\n\n.vsp-formula{margin-top:18px;background:#141413;color:#E8E6DF;border-radius:12px;padding:18px 20px;}\n.vsp-ramp{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:10px;}\n.vsp-ramp-item{background:rgba(255,255,255,.06);border-radius:8px;padding:10px 11px;}\n.vsp-ramp-n{font-family:ui-serif,Georgia,\"Times New Roman\",serif;font-size:20px;color:#FFFFFF;line-height:1.15;}\n.vsp-ramp-n small{font-family:ui-monospace,\"SF Mono\",Menlo,Consolas,monospace;font-size:10.5px;color:#9C9A91;margin-left:2px;}\n.vsp-ramp-l{font-family:ui-monospace,\"SF Mono\",Menlo,Consolas,monospace;font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:#9C9A91;margin-top:3px;}\n\n.vsp-table{width:100%;border-collapse:collapse;background:#FFFFFF;border:1.5px solid #D1CFC5;border-radius:12px;overflow:hidden;font-size:13.5px;margin-top:14px;}\n.vsp-table thead{background:#F0EEE6;}\n.vsp-table th{font-family:ui-monospace,\"SF Mono\",Menlo,Consolas,monospace;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:#87867F;text-align:left;padding:9px 14px;font-weight:500;}\n.vsp-table td{padding:9px 14px;border-top:1px solid #F0EEE6;vertical-align:top;color:#141413;}\n.vsp-table td.no{color:#B04A3F;width:42%;}\n\n@media (max-width:780px){\n  .vsp-stats,.vsp-grid,.vsp-ramp{grid-template-columns:1fr 1fr;}\n  .vsp-grid{grid-template-columns:1fr;}\n  .vsp-heat-row{grid-template-columns:1fr;gap:4px;}\n}\n<\/style>\n\n<div class=\"vsp-wrap\">\n  <div class=\"vsp-eyebrow\">John&#39;s Working Method · Sourdough Pizza<\/div>\n  <div class=\"vsp-h1\">Sourdough Pizza — The Vito Way<\/div>\n  <p class=\"vsp-sub\">Starter starts two days out. Dough gets mixed the morning before. Balls come out of the fridge at noon and the pies bake in the late afternoon.<\/p>\n\n  <div class=\"vsp-stats\">\n    <div class=\"vsp-stat\"><div class=\"k\">Yield<\/div><div class=\"v\">5 <span class=\"u\">pizzas<\/span><\/div><div class=\"u\">280 g balls<\/div><\/div>\n    <div class=\"vsp-stat\"><div class=\"k\">Batch<\/div><div class=\"v\">700 <span class=\"u\">g flour<\/span><\/div><div class=\"u\">AP preferred<\/div><\/div>\n    <div class=\"vsp-stat\"><div class=\"k\">Mix time<\/div><div class=\"v\">15–20 <span class=\"u\">min<\/span><\/div><div class=\"u\">spiral hook<\/div><\/div>\n    <div class=\"vsp-stat\"><div class=\"k\">Counter proof<\/div><div class=\"v\">3–4 <span class=\"u\">hours<\/span><\/div><div class=\"u\">noon → cook<\/div><\/div>\n  <\/div>\n\n  <div class=\"vsp-h2\">How the days run<\/div>\n  <div class=\"vsp-eyebrow\">Timeline<\/div>\n  <div class=\"vsp-tl\">\n    <div class=\"vsp-tl-item done\"><div class=\"vsp-tl-when\">Day −2<\/div><div><b>Feed the starter<\/b> — flour + water into the jar to ~¼ full. Fridge overnight.<\/div><\/div>\n    <div class=\"vsp-tl-item done\"><div class=\"vsp-tl-when\">Day −1 · AM<\/div><div><b>Feed again<\/b> — at ~½, add another ~¼ so the jar is nearly full. Fridge overnight again (multiple feeds if needed for activity).<\/div><\/div>\n    <div class=\"vsp-tl-item done\"><div class=\"vsp-tl-when\">Day −1 · Morning<\/div><div><b>Mix the dough<\/b> — 700 g flour / 400 mL water / 35 g salt. 1 h bulk, then 5 × 280 g balls into an oiled covered tray. <b>Fridge overnight.<\/b><\/div><\/div>\n    <div class=\"vsp-tl-item done\"><div class=\"vsp-tl-when\">Pizza day · Early AM<\/div><div><b>Re-ball them cold<\/b> — lift each flattened ball out, re-form tight, back in tray, covered.<\/div><\/div>\n    <div class=\"vsp-tl-item\"><div class=\"vsp-tl-when\">Pizza day · Noon<\/div><div><b>Out onto the counter<\/b> for the final 3–4 hour proof.<\/div><\/div>\n    <div class=\"vsp-tl-item\"><div class=\"vsp-tl-when\">Pizza day · ~2:45 PM<\/div><div><b>Prep the station<\/b> — flour tray, Costco marinara, string cheese into 5 piles, toppings as you go.<\/div><\/div>\n    <div class=\"vsp-tl-item\"><div class=\"vsp-tl-when\">Pizza day · ~3:00 PM<\/div><div><b>Stone on the kitchen gas stove<\/b> to ~400 °F, then slide into the pizza oven, flame high, stabilize.<\/div><\/div>\n    <div class=\"vsp-tl-item\"><div class=\"vsp-tl-when\">Pizza day · 3:30–4:00 PM<\/div><div><b>Bake<\/b> — by look and feel, not the clock.<\/div><\/div>\n  <\/div>\n\n  <div class=\"vsp-h2\">The six steps<\/div>\n  <div class=\"vsp-eyebrow\">Procedure<\/div>\n  <div class=\"vsp-grid\">\n    <div class=\"vsp-card\">\n      <div class=\"vsp-cardhead\"><div class=\"vsp-chip\">1<\/div><div><h3>Prepare the starter<\/h3><div class=\"vsp-tiny\">Quart jar · 2 feeds<\/div><\/div><\/div>\n      <ul>\n        <li><b>Fridge only — never the counter.<\/b> Counter = over-proofing.<\/li>\n        <li>Start with very little starter left at the bottom.<\/li>\n        <li><b>Feed 1:<\/b> flour + water + starter to <span class=\"vsp-key\">~¼ jar<\/span> → fridge overnight → grows to ~½.<\/li>\n        <li><b>Feed 2:<\/b> another <span class=\"vsp-key\">~¼<\/span> → fridge overnight → jar nearly full.<\/li>\n        <li><b>Ready when:<\/b> light, airy, <b>doubled in size<\/b> overnight.<\/li>\n        <li><span class=\"vsp-hot\">Chase activity, not the clock.<\/span> Multiple feeds are normal.<\/li>\n      <\/ul>\n    <\/div>\n\n    <div class=\"vsp-card\">\n      <div class=\"vsp-cardhead\"><div class=\"vsp-chip\">2<\/div><div><h3>Prepare the dough<\/h3><div class=\"vsp-tiny\">Spiral hook · scale<\/div><\/div><\/div>\n      <ol>\n        <li>Bowl on scale. <b>Most of the starter<\/b> in first (~7/8 jar; leave ~1/8).<\/li>\n        <li>Tare. Add <span class=\"vsp-key\">700 g flour<\/span> — <b>AP preferred<\/b>, bread flour fine, no high-gluten.<\/li>\n        <li><span class=\"vsp-key\">400 mL water<\/span> — pour <b>about half<\/b> in. Reserve the rest.<\/li>\n        <li>Let flour/water <b>sit to absorb<\/b>.<\/li>\n        <li>Dissolve <span class=\"vsp-key\">35 g sea salt<\/span> in the reserved water.<\/li>\n        <li>Mix — <b>very stiff dough<\/b>; watch for flying flour.<\/li>\n        <li>Add a <b>squirt of olive oil<\/b>.<\/li>\n        <li>Once shaggy, add <b>salt water gradually<\/b> until a ball forms.<\/li>\n        <li>Mix <b>15–20 min<\/b> for gluten. <b>Rest 5 min max<\/b> if mixer struggles.<\/li>\n      <\/ol>\n    <\/div>\n\n    <div class=\"vsp-card\">\n      <div class=\"vsp-cardhead\"><div class=\"vsp-chip\">3<\/div><div><h3>Ball it &amp; overnight<\/h3><div class=\"vsp-tiny\">5 × 280 g · fridge<\/div><\/div><\/div>\n      <ol>\n        <li>Out onto counter → <b>one large ball<\/b>, rest ~1 h.<\/li>\n        <li>Divide into <b>five 280 g balls<\/b>, wound tight.<\/li>\n        <li><b>Oil the covered tray<\/b>; roll each ball to coat fully.<\/li>\n        <li><b>Fridge overnight.<\/b><\/li>\n        <li>Balls flatten and spread — the known problem.<\/li>\n        <li><b>The fix:<\/b> while still <b>very cold<\/b>, lift each out and <b>re-form into a tight ball<\/b>. Back in tray, covered.<\/li>\n        <li><b>3–4 h on the counter.<\/b> Softens, but stays distinct balls — workable.<\/li>\n      <\/ol>\n    <\/div>\n\n    <div class=\"vsp-card\">\n      <div class=\"vsp-cardhead\"><div class=\"vsp-chip\">4<\/div><div><h3>Prep station &amp; oven<\/h3><div class=\"vsp-tiny\">The time-saving move<\/div><\/div><\/div>\n      <ul>\n        <li><b>Flour tray<\/b> filled with flour for initial press/flatten.<\/li>\n        <li><b>Costco marinara<\/b>, jar open, spoon in.<\/li>\n        <li><b>String cheese<\/b> cut up, divided into <b>5 piles<\/b>. Other toppings as you go.<\/li>\n        <li>Pull the <b>cast-iron stone<\/b> out, clean it, and <b>preheat on the kitchen gas stove<\/b> — saves waiting ~1 h on the pizza oven alone.<\/li>\n        <li>Stone to <b>~400 °F<\/b>, carry out, <b>slide into the pizza oven<\/b>. Block front a little; stabilize.<\/li>\n      <\/ul>\n    <\/div>\n\n    <div class=\"vsp-card wide\">\n      <div class=\"vsp-cardhead\"><div class=\"vsp-chip\">5<\/div><div><h3>Check the systems &amp; the heat<\/h3><div class=\"vsp-tiny\">Flame high → read the oven → turn it down<\/div><\/div><\/div>\n      <div class=\"vsp-heat-row\">\n        <div class=\"vsp-heat-lbl\">Stone off stove<\/div>\n        <div>Don&#39;t sweat the number. It re-heats in the pizza oven from that point — the stove step is a <b>head start<\/b>.<div class=\"vsp-bar\"><\/div><\/div>\n      <\/div>\n      <div class=\"vsp-heat-row\">\n        <div class=\"vsp-heat-lbl\">Oven, heating<\/div>\n        <div>Flame <b>on high<\/b>. When ready to bake, look for <b>something over <span class=\"vsp-key\">500–600 °F<\/span><\/b>.<div class=\"vsp-bar\"><\/div><\/div>\n      <\/div>\n      <div class=\"vsp-heat-row\">\n        <div class=\"vsp-heat-lbl\">Just before loading<\/div>\n        <div><b>Turn the temperature down.<\/b> More oven time cooks the dough better — too hot a stone <b>burns the bottom<\/b>. Feel-based, not a fixed setting.<div class=\"vsp-bar down\"><\/div><\/div>\n      <\/div>\n      <div class=\"vsp-heat-row\">\n        <div class=\"vsp-heat-lbl\">Why it works<\/div>\n        <div>The <b>cast-iron / steel stone transfers heat better than ceramic<\/b>, so it doesn&#39;t need to be as hot. Oven make and model don&#39;t matter.<\/div>\n      <\/div>\n    <\/div>\n\n    <div class=\"vsp-card wide\">\n      <div class=\"vsp-cardhead\"><div class=\"vsp-chip\">6<\/div><div><h3>Make the pizzas<\/h3><div class=\"vsp-tiny\">Open · top · one-shot peel pull · rotate<\/div><\/div><\/div>\n      <div class=\"vsp-grid\" style=\"margin-top:0;\">\n        <div>\n          <div class=\"vsp-tiny\" style=\"margin-bottom:6px;\">Open the ball<\/div>\n          <ol>\n            <li>Into <b>flour tray<\/b>, flatten, <b>leave air at the edges<\/b>. Flip and repeat.<\/li>\n            <li>Onto counter — stretch to <b>uniform thickness<\/b>. Thin spots burn through.<\/li>\n            <li><b>Thin spots = gluten tell.<\/b> If it happens, <b>make smaller pies and stretch less<\/b>.<\/li>\n            <li><b>Brush flour off underneath.<\/b> Too much flour burns in the oven.<\/li>\n          <\/ol>\n          <div class=\"vsp-tiny\" style=\"margin:10px 0 6px;\">The peel<\/div>\n          <ol start=\"5\">\n            <li><b>Perforated peel + rice flour<\/b> — doesn&#39;t burn like wheat, slides clean.<\/li>\n            <li>Build on counter: <b>sauce → cheese → toppings<\/b>.<\/li>\n            <li>Slide peel under fast; <b>pull at the side to stretch larger<\/b>.<\/li>\n          <\/ol>\n        <\/div>\n        <div>\n          <div class=\"vsp-tiny\" style=\"margin-bottom:6px;\">Into the oven<\/div>\n          <ol start=\"8\">\n            <li>In it goes, then <b>pull the peel out fast — one shot, be brave.<\/b><\/li>\n            <li>Use the <b>second peel<\/b> to move the pie inside the oven.<\/li>\n            <li>Once it firms up, pull and <b>squirt olive oil on the crust edge<\/b>.<\/li>\n            <li><b>In and out, rotating<\/b> so the edge cooks evenly; check the bottom.<\/li>\n            <li>Edges threatening to burn? <b>Pull it and do a second bake later.<\/b><\/li>\n          <\/ol>\n          <div class=\"vsp-tiny\" style=\"margin:10px 0 6px;\">Done-ness<\/div>\n          <ul>\n            <li><b>No fixed bake time<\/b> — go by <b>looking and feel<\/b>.<\/li>\n            <li>John likes his <b>a little more crunchy / more cooked than most<\/b>.<\/li>\n          <\/ul>\n        <\/div>\n      <\/div>\n    <\/div>\n  <\/div>\n\n  <div class=\"vsp-formula\">\n    <div class=\"vsp-eyebrow\" style=\"color:#9C9A91;\">Batch Formula · Yields 5 Pizzas<\/div>\n    <div class=\"vsp-ramp\">\n      <div class=\"vsp-ramp-item\"><div class=\"vsp-ramp-n\">700<small>g<\/small><\/div><div class=\"vsp-ramp-l\">Flour · AP<\/div><\/div>\n      <div class=\"vsp-ramp-item\"><div class=\"vsp-ramp-n\">400<small>mL<\/small><\/div><div class=\"vsp-ramp-l\">Water<\/div><\/div>\n      <div class=\"vsp-ramp-item\"><div class=\"vsp-ramp-n\">35<small>g<\/small><\/div><div class=\"vsp-ramp-l\">Sea salt<\/div><\/div>\n      <div class=\"vsp-ramp-item\"><div class=\"vsp-ramp-n\">⅞<small>jar<\/small><\/div><div class=\"vsp-ramp-l\">Active starter<\/div><\/div>\n      <div class=\"vsp-ramp-item\"><div class=\"vsp-ramp-n\">5<small>×280 g<\/small><\/div><div class=\"vsp-ramp-l\">Finished balls<\/div><\/div>\n    <\/div>\n    <div class=\"vsp-eyebrow\" style=\"margin-top:10px;color:#9C9A91;\">+ squirt of olive oil · spiral hook · 15–20 min mix<\/div>\n  <\/div>\n\n  <div class=\"vsp-h2\">Pitfalls &amp; the fix<\/div>\n  <div class=\"vsp-eyebrow\">What has bitten before<\/div>\n  <table class=\"vsp-table\">\n    <thead><tr><th>The pitfall<\/th><th>The fix<\/th><\/tr><\/thead>\n    <tbody>\n      <tr><td class=\"no\">Starter left on the counter<\/td><td>Fridge only — it over-proofs fast<\/td><\/tr>\n      <tr><td class=\"no\">Flat, lifeless dough<\/td><td>Starter wasn&#39;t active — keep feeding until light and doubled<\/td><\/tr>\n      <tr><td class=\"no\">Tray of merged, un-round dough<\/td><td>Never skip the <b>cold re-ball<\/b> out of the fridge<\/td><\/tr>\n      <tr><td class=\"no\">Burnt flour in the oven<\/td><td>Minimize bench flour · rice flour on the peel<\/td><\/tr>\n      <tr><td class=\"no\">Burnt bottom<\/td><td>Turn the flame down before loading — cast iron transfers hard<\/td><\/tr>\n      <tr><td class=\"no\">Thin spots / burnt holes<\/td><td>Weak stretch — make smaller pies, stretch less<\/td><\/tr>\n      <tr><td class=\"no\">Toppings everywhere<\/td><td>One fast peel pull — don&#39;t pull twice<\/td><\/tr>\n      <tr><td class=\"no\">Mixer bogging down<\/td><td>Rest 5 min max, then resume<\/td><\/tr>\n    <\/tbody>\n  <\/table>\n<\/div>"}, {"id": "b25c6e1c-f96", "title": "Dinner Rolls (Gram's Buns)", "description": "Fluffy and light enriched dinner rolls by Ethan Chlebowski.", "tags": ["Bread", "Baking", "Comfort Food"], "prep_minutes": null, "cook_minutes": null, "total_minutes": 160, "servings": "8 rolls", "ingredients": ["300 g all-purpose flour", "160 g milk, warmed (100°F)", "56 g (1/2 stick) butter, softened", "50 g sugar", "6 g instant yeast", "6 g salt", "1 egg, beaten", "Toppings: melted butter, flaky salt, finely chopped rosemary"], "instructions": ["Warm milk to lukewarm (100°F), dissolve yeast, and let stand 5–10 minutes until foamy. Mix flour, salt, and sugar in a large bowl.", "Pour yeast/milk and beaten egg into dry ingredients and mix until a shaggy dough forms. Knead in softened butter until fully incorporated (~5 minutes).", "Turn onto a floured surface, shape into a tight ball, cover in a bowl, and rise until doubled (60–90 minutes).", "Divide into 8 (~70 g) balls, shape tight, place on a greased baking sheet, cover, and rise again until doubled (60–90 minutes).", "Bake at 400°F for ~10 minutes until golden brown (internal temp ≥ 203°F). Brush with melted butter and garnish with flaky salt or rosemary."], "notes": "Video: https://www.youtube.com/watch?v=2B47Xo0nK8k\nNutrition (entire dough): 1803 kcal, 290g carbs, 50g fat, 43g protein.", "source_url": "https://app.cookwell.com/recipe/dinner-rolls-gram-s-buns", "cover_image": "media/cover_dinner_rolls.jpg", "attachment_url": "", "notion_id": "420e7388-7ac5-81be-8d69-eb89309eb090", "created_at": "2026-12-02 16:03:33", "updated_at": "2026-12-02 17:52:48", "table_html": "<div class=\"ref-panel\">\n<h1>Dinner Rolls (Gram's Buns) <small>(8 rolls · ~70 g each)<\/small><\/h1>\n<div class=\"ref-scroll\">\n<table>\n  <tr><td colspan=\"8\" class=\"pre\">Large bowl · greased baking sheet · preheat oven to <b>400 °F<\/b><\/td><\/tr>\n  <tr>\n    <td class=\"ing\">160 g milk<\/td><td class=\"act\">warm to <b>100 °F<\/b><\/td>\n    <td class=\"act\" rowspan=\"2\">dissolve, rest <b>5–10 min<\/b><br>until foamy<\/td>\n    <td class=\"act\" rowspan=\"6\">pour into dry mix,<br>stir to <b>shaggy dough<\/b><\/td>\n    <td class=\"act\" rowspan=\"7\">knead in softened butter<br>~<b>5 min<\/b> until smooth<\/td>\n    <td class=\"act\" rowspan=\"7\">shape tight ball,<br>cover &amp; rise <b>60–90 min<\/b><br><small>until doubled<\/small><\/td>\n    <td class=\"act\" rowspan=\"7\">divide into <b>8 balls<\/b>,<br>greased tray, rise<br><b>60–90 min<\/b><\/td>\n    <td class=\"act\" rowspan=\"8\">bake <b>400 °F · ~10 min<\/b><br><small>internal ≥ 203 °F<\/small>,<br>brush toppings<\/td>\n  <\/tr>\n  <tr><td class=\"ing\">6 g instant yeast<\/td><td class=\"act\">add to milk<\/td><\/tr>\n  <tr><td class=\"ing\">1 egg<\/td><td class=\"act\">beat<\/td><td><\/td><\/tr>\n  <tr><td class=\"ing\">300 g AP flour<\/td><td class=\"act\">add to bowl<\/td><td class=\"act\" rowspan=\"3\">whisk dry<br>ingredients<\/td><\/tr>\n  <tr><td class=\"ing\">50 g sugar<\/td><td class=\"act\">add to bowl<\/td><\/tr>\n  <tr><td class=\"ing\">6 g salt<\/td><td class=\"act\">add to bowl<\/td><\/tr>\n  <tr><td class=\"ing\">56 g butter <small>(½ stick)<\/small><\/td><td class=\"act\">soften<\/td><td colspan=\"2\"><\/td><\/tr>\n  <tr><td class=\"ing\">melted butter, flaky salt, rosemary<\/td><td class=\"act\">prep for finish<\/td><td colspan=\"5\"><\/td><\/tr>\n<\/table>\n<\/div>\n<p class=\"note\">Entire dough: 1803 kcal · 290g carbs · 50g fat · 43g protein.<\/p>\n<\/div>"}, {"id": "bfe1a153-abc", "title": "Sourdough Bread (2 Loaves · 75% Hydration)", "description": "Best breadmaking workflow: autolyse, lobster-claw starter mix, bulk ferment, cold proof, 500°F Dutch oven bake.", "tags": ["Bread", "Sourdough", "Baking"], "prep_minutes": null, "cook_minutes": null, "total_minutes": null, "servings": "2 loaves", "ingredients": ["1000 g flour (mostly white bread flour, some whole grain)", "750 g water (plus a little extra for salt)", "Ripe sourdough starter", "20 g kosher salt (2%)", "50/50 rice flour + wheat flour for dusting bannetons"], "instructions": ["Autolyse: mix 1000 g flour and 750 g water just until wet (no starter yet). Cover with a damp towel for ~1 hour.", "Work in ripe starter by hand ('lobster claw' pinch). Sprinkle salt + splash of water, rest covered 10 minutes, then lift-fold-press ~10 minutes until windowpane test passes.", "Bulk ferment 4–7 hours depending on room temp, doing 4 gentle folds every hour until ~doubled and airy.", "Turn out gently, divide in two, preshape tight rounds, rest 15 minutes, then final shape and place seam-side up in floured bannetons.", "Proof at room temp until a floured finger springs back slowly, then wrap and fridge-chill 8–48 hours.", "Preheat Dutch oven at 500°F. Invert cold loaf onto parchment, slash lengthwise, bake lid-on ~20 minutes, then lid-off until deep dark crust. Cool ~2 hours before slicing."], "notes": "Open the attached Sourdough Bread Recipe Table for the full visual workflow.", "source_url": "https://cooking.nytimes.com/article/sourdough-bread", "cover_image": "media/cover_sourdough_bread.jpg", "attachment_url": "media/sourdough_bread_table.html", "notion_id": "414e7388-7ac5-8074-af72-fab4388e9e50", "created_at": "2026-12-02 16:03:33", "updated_at": "2026-12-02 17:52:48", "table_html": "<div class=\"ref-panel\">\n<h1>Sourdough Bread: Mixing <small>(2 loaves · 75% hydration)<\/small><\/h1>\n<div class=\"ref-scroll\">\n<table>\n  <tr><td colspan=\"8\" class=\"pre\">Autolyse while the starter finishes ripening. The point is <b>gluten before anything else goes in.<\/b><\/td><\/tr>\n  <tr><td colspan=\"8\" class=\"pre\">Large bowl · scraper · damp towel · hands, not a mixer (you want to feel the dough)<\/td><\/tr>\n  <tr>\n    <td class=\"ing\">1000 g flour<br><small>mostly white bread flour, some whole grain<\/small><\/td>\n    <td class=\"act\">weigh into the bowl<\/td>\n    <td class=\"act\" rowspan=\"2\">scraper, <b>just get it wet<\/b><br>(don't knead)<\/td>\n    <td class=\"act\" rowspan=\"2\">damp towel,<br>about <b>1 h<\/b><br><small>no starter yet<\/small><\/td>\n    <td class=\"act\" rowspan=\"3\">work in the starter by hand: <b>\"lobster claw\"<\/b> pinch through so the two textures combine<\/td>\n    <td class=\"act\" rowspan=\"5\">sprinkle on the salt and extra water, damp towel <b>10 min<\/b><br><small>water absorbs, gluten relaxes<\/small><\/td>\n    <td class=\"act\" rowspan=\"5\">mix in the bowl: <b>lift, fold over, press down<\/b>, rotating, ~<b>10 min<\/b><br><small>start of bulk fermentation<\/small><\/td>\n    <td class=\"act\" rowspan=\"5\"><b>windowpane test:<\/b> a golf-ball piece stretches thin enough for light to pass<br><small>not perfect? good enough<\/small><\/td>\n  <\/tr>\n  <tr><td class=\"ing\">750 g water<\/td><td class=\"act\">pour in<\/td><\/tr>\n  <tr><td class=\"ing\">ripe starter<\/td><td class=\"act\">after the autolyse<\/td><td colspan=\"2\"><\/td><\/tr>\n  <tr><td class=\"ing\">20 g kosher salt <small>(2%)<\/small><\/td><td class=\"act\">weigh it<\/td><td colspan=\"3\" rowspan=\"2\"><\/td><\/tr>\n  <tr><td class=\"ing\">a little extra water<\/td><td class=\"act\">so the salt mixes in<\/td><\/tr>\n<\/table>\n<\/div>\n<p class=\"note\">At 75% hydration the dough is sticky. Imperfect is fine.<\/p>\n<\/div>\n<div class=\"ref-panel\">\n<h1>Bulk, Divide &amp; Shape<\/h1>\n<div class=\"ref-scroll\">\n<table>\n  <tr><td colspan=\"8\" class=\"pre\">Bulk takes <b>4–7 h<\/b> depending on the room. A cool room runs long.<\/td><\/tr>\n  <tr>\n    <td class=\"ing\">dough in the bowl<\/td>\n    <td class=\"act\">cover<\/td>\n    <td class=\"act\"><b>bulk ferment, fold every hour:<\/b> 4 gentle folds around the bowl. Don't knock the gas out.<br><small>Done: ~doubled, airy, almost whipped<\/small><\/td>\n    <td class=\"act\" rowspan=\"3\">turn out gently, <b>cut in two<\/b>, keep pieces apart<\/td>\n    <td class=\"act\" rowspan=\"3\">gather edges in and tuck under into <b>tight rounds<\/b><\/td>\n    <td class=\"act\" rowspan=\"3\">rest ~<b>15 min<\/b> until they relax and spread<\/td>\n    <td class=\"act\" rowspan=\"3\"><b>final shape:<\/b> flip, rough rectangle, fold sides in, roll up like a jelly roll<\/td>\n    <td class=\"act\" rowspan=\"3\"><b>seam side up<\/b> in the basket<br><small>surface tension = oven spring<\/small><\/td>\n  <\/tr>\n  <tr><td class=\"ing\">rice + wheat flour, 50/50<\/td><td class=\"act\">dust counter and dough<\/td><td rowspan=\"2\"><\/td><\/tr>\n  <tr><td class=\"ing\">2 bannetons <small>(useful, not required)<\/small><\/td><td class=\"act\">flour generously<\/td><\/tr>\n<\/table>\n<\/div>\n<p class=\"note\">Rice flour sticks less than wheat. Sticky and imperfect still bakes.<\/p>\n<\/div>\n<div class=\"ref-panel\">\n<h1>Proof, Chill &amp; Bake<\/h1>\n<div class=\"ref-scroll\">\n<table>\n  <tr><td colspan=\"8\" class=\"pre\">Bake from <b>cold<\/b>. Preheat the Dutch oven at <b>500 °F<\/b>, lid off the pot so it is easier to handle.<\/td><\/tr>\n  <tr>\n    <td class=\"ing\">shaped loaf in basket<\/td>\n    <td class=\"act\">cover, proof at room temp<br><small>floured finger springs back slowly<\/small><\/td>\n    <td class=\"act\">plastic-wrap,<br><b>fridge 8–48 h<\/b><br><small>bake anytime in window<\/small><\/td>\n    <td class=\"act\" rowspan=\"3\">dust top,<br><b>invert onto parchment<\/b>, peel liner<\/td>\n    <td class=\"act\" rowspan=\"3\"><b>one lengthwise slash<\/b> with lame or razor<\/td>\n    <td class=\"act\" rowspan=\"3\">lower in on parchment,<br><b>lid on, ~20 min<\/b><br><small>steam stays trapped<\/small><\/td>\n    <td class=\"act\" rowspan=\"3\"><b>lid off<\/b> at <b>500 °F<\/b> until crust is dark<br><small>blisters = good ferment<\/small><\/td>\n    <td class=\"act\" rowspan=\"3\">cool <b>completely<\/b>,<br>~<b>2 h<\/b><br><small>cut early = dries out<\/small><\/td>\n  <\/tr>\n  <tr><td class=\"ing\">parchment<\/td><td class=\"act\">to lift loaf in<\/td><td rowspan=\"2\"><\/td><\/tr>\n  <tr><td class=\"ing\">flour for top <small>(optional)<\/small><\/td><td class=\"act\">for contrast<\/td><\/tr>\n<\/table>\n<\/div>\n<p class=\"note\">Steam leaving the loaf softens the crust, then it hardens again as it cools. Going very dark is fine.<\/p>\n<\/div>"}, {"id": "6c0227e1-a1e", "title": "Salisbury Steak", "description": "Classic seared ground beef patties simmered in rich mushroom onion gravy.", "tags": ["Beef", "Comfort Food", "Under 1 hr"], "prep_minutes": null, "cook_minutes": null, "total_minutes": 45, "servings": "4 servings", "ingredients": ["1½ lb (680 g) ground beef (80/20 or 85/15)", "½ cup breadcrumbs (plain, panko, or crushed crackers)", "1 large egg", "½ small onion, finely minced", "1–2 garlic cloves, minced", "1–2 tbsp Worcestershire sauce (plus 1 tbsp for gravy)", "1 tbsp ketchup (plus 1 tsp tomato paste or ketchup for gravy)", "1 tsp kosher salt & ½ tsp black pepper", "2–3 tbsp butter or oil", "1 medium onion, sliced", "8 oz (225 g) mushrooms, sliced", "2–3 tbsp all-purpose flour", "2 cups (480 ml) low-sodium beef broth"], "instructions": ["Gently combine ground beef, breadcrumbs, egg, minced onion, garlic, Worcestershire, ketchup, salt, and pepper without overmixing. Form into 4 oval patties (~¾-inch thick).", "Brown patties in a large skillet over medium-high heat (3–4 min per side). Remove and set aside.", "In the same skillet, sauté sliced onion and mushrooms in butter until softened and lightly browned (5–8 min). Stir in flour and cook 1 minute.", "Gradually whisk in beef broth, Worcestershire, and tomato paste. Simmer until slightly thickened.", "Nestle patties back into gravy, cover, and simmer on medium-low 8–15 minutes until internal temp reaches 160°F."], "notes": "80/20 beef gives the best flavor. Optional: splash of red wine or Dijon mustard.", "source_url": "", "cover_image": "media/cover_salisbury_steak.jpg", "attachment_url": "", "notion_id": "402e7388-7ac5-8001-8351-eada8ba81ba0", "created_at": "2026-12-02 16:03:33", "updated_at": "2026-12-02 17:52:48", "table_html": "<div class=\"ref-panel\">\n<h1>Salisbury Steak <small>(4 servings · ~45 min)<\/small><\/h1>\n<div class=\"ref-scroll\">\n<table>\n  <tr><td colspan=\"7\" class=\"pre\">Large cast-iron or nonstick skillet · cook patties to <b>160 °F<\/b> internal<\/td><\/tr>\n  <tr>\n    <td class=\"ing\">1½ lb ground beef <small>(80/20)<\/small><\/td><td class=\"act\">into bowl<\/td>\n    <td class=\"act\" rowspan=\"5\">mix gently<br><small>(don't overwork)<\/small>,<br>form <b>4 oval patties<\/b><\/td>\n    <td class=\"act\" rowspan=\"5\">brown in skillet<br><b>3–4 min/side<\/b>,<br>set aside<\/td>\n    <td colspan=\"2\" rowspan=\"5\"><\/td>\n    <td class=\"act\" rowspan=\"11\">nestle patties back in,<br>cover &amp; simmer low<br><b>8–15 min<\/b> to <b>160 °F<\/b><\/td>\n  <\/tr>\n  <tr><td class=\"ing\">½ cup breadcrumbs<\/td><td class=\"act\">add<\/td><\/tr>\n  <tr><td class=\"ing\">1 egg + ½ minced onion + garlic<\/td><td class=\"act\">add<\/td><\/tr>\n  <tr><td class=\"ing\">1–2 tbsp Worcestershire + 1 tbsp ketchup<\/td><td class=\"act\">add<\/td><\/tr>\n  <tr><td class=\"ing\">1 tsp salt + ½ tsp pepper<\/td><td class=\"act\">add<\/td><\/tr>\n  <tr><td class=\"ing\">2–3 tbsp butter or oil<\/td><td class=\"act\">heat in same pan<\/td>\n    <td class=\"act\" rowspan=\"3\">sauté <b>5–8 min<\/b><br>until softened &amp;<br>lightly browned<\/td>\n    <td class=\"act\" rowspan=\"4\">stir in flour,<br>cook <b>1 min<\/b><\/td>\n    <td class=\"act\" rowspan=\"6\">whisk in broth &amp; seasonings,<br>simmer until thickened<\/td>\n  <\/tr>\n  <tr><td class=\"ing\">1 medium onion, sliced<\/td><td class=\"act\">add<\/td><\/tr>\n  <tr><td class=\"ing\">8 oz mushrooms, sliced<\/td><td class=\"act\">add<\/td><\/tr>\n  <tr><td class=\"ing\">2–3 tbsp AP flour<\/td><td class=\"act\">sprinkle in<\/td><td><\/td><\/tr>\n  <tr><td class=\"ing\">2 cups beef broth<\/td><td class=\"act\">whisk in<\/td><td colspan=\"2\" rowspan=\"2\"><\/td><\/tr>\n  <tr><td class=\"ing\">1 tbsp Worcestershire + 1 tsp tomato paste<\/td><td class=\"act\">stir in<\/td><\/tr>\n<\/table>\n<\/div>\n<p class=\"note\">Optional: chill formed patties 15–30 min before browning so they hold shape better.<\/p>\n<\/div>"}, {"id": "931e48d0-cc9", "title": "Texas Chili", "description": "Two-phase cubed beef chuck Texas chili (no beans), scaled for 1 lb beef.", "tags": ["Beef", "Soup & Stew", "Comfort Food"], "prep_minutes": null, "cook_minutes": null, "total_minutes": 120, "servings": "2–3 servings", "ingredients": ["1 lb beef chuck tender, cut in 3/8-inch cubes (or coarse-ground chuck)", "Phase I: 2 tsp onion powder", "Phase I: 2 tsp paprika", "Phase I: ½ tsp cayenne pepper (use ¼ tsp for mild)", "Phase I: 2/3 cube beef bouillon", "Phase I: 1 Tbsp + 2 tsp canned beef broth", "Phase I: 1 oz (2 Tbsp) tomato sauce", "Phase I: 1 tsp juice from cooked jalapeños", "Phase I: 1⅓ cups water", "Phase II: 1 Tbsp chili powder", "Phase II: 1 tsp cumin", "Phase II: ½ tsp garlic powder", "Phase II: scant ¼ tsp white pepper", "Phase II: ⅛ tsp salt"], "instructions": ["Brown the cubed beef chuck in a large, heavy Dutch oven.", "Add all Phase I ingredients (onion powder through water) to the browned meat.", "Cook over low heat, lid on, for 1½ to 2 hours until meat is tender, adding water if needed.", "Add all Phase II ingredients (chili powder through salt) and simmer uncovered for 30 minutes."], "notes": "Notes: Have the butcher grind chuck or rump roast (or cube it) — store-bought chili ground meat is too fat. Cook Phase I 1½ hours then add Phase II for 30 min.", "source_url": "", "cover_image": "media/cover_texas_chili.jpg", "attachment_url": "", "notion_id": "3ffe7388-7ac5-80e4-ad29-e2546d56bca8", "created_at": "2026-12-02 16:03:33", "updated_at": "2026-12-02 17:52:48", "table_html": "<div class=\"ref-panel\">\n<h1>Texas Chili <small>(scaled for 1 lb beef · no beans)<\/small><\/h1>\n<div class=\"ref-scroll\">\n<table>\n  <tr><td colspan=\"6\" class=\"pre\">Large, heavy Dutch oven · cut beef into <b>⅜-inch cubes<\/b> (or butcher-ground chuck)<\/td><\/tr>\n  <tr>\n    <td class=\"ing\">1 lb beef chuck tender<\/td><td class=\"act\">cube ⅜\" &amp; <b>brown<\/b><\/td>\n    <td class=\"act\" rowspan=\"9\">add all <b>Phase I<\/b><br>to browned meat<\/td>\n    <td class=\"act\" rowspan=\"9\">cover, cook <b>low heat<\/b><br><b>1½–2 h<\/b> until tender<br><small>add water if needed<\/small><\/td>\n    <td class=\"act\" rowspan=\"14\">add all <b>Phase II<\/b><br>spices<\/td>\n    <td class=\"act\" rowspan=\"14\">simmer<br><b>30 min<\/b><\/td>\n  <\/tr>\n  <tr><td class=\"ing\">2 tsp onion powder <small>(Phase I)<\/small><\/td><td class=\"act\">measure<\/td><\/tr>\n  <tr><td class=\"ing\">2 tsp paprika <small>(Phase I)<\/small><\/td><td class=\"act\">measure<\/td><\/tr>\n  <tr><td class=\"ing\">½ tsp cayenne <small>(half for mild)<\/small><\/td><td class=\"act\">measure<\/td><\/tr>\n  <tr><td class=\"ing\">⅔ cube beef bouillon <small>(Phase I)<\/small><\/td><td class=\"act\">add<\/td><\/tr>\n  <tr><td class=\"ing\">1 Tbsp + 2 tsp beef broth <small>(Phase I)<\/small><\/td><td class=\"act\">add<\/td><\/tr>\n  <tr><td class=\"ing\">1 oz (2 Tbsp) tomato sauce <small>(Phase I)<\/small><\/td><td class=\"act\">add<\/td><\/tr>\n  <tr><td class=\"ing\">1 tsp jalapeño juice <small>(Phase I)<\/small><\/td><td class=\"act\">add<\/td><\/tr>\n  <tr><td class=\"ing\">1⅓ cups water <small>(Phase I)<\/small><\/td><td class=\"act\">add<\/td><\/tr>\n  <tr><td class=\"ing\">1 Tbsp chili powder <small>(Phase II)<\/small><\/td><td class=\"act\">measure<\/td><td colspan=\"2\" rowspan=\"5\"><\/td><\/tr>\n  <tr><td class=\"ing\">1 tsp cumin <small>(Phase II)<\/small><\/td><td class=\"act\">measure<\/td><\/tr>\n  <tr><td class=\"ing\">½ tsp garlic powder <small>(Phase II)<\/small><\/td><td class=\"act\">measure<\/td><\/tr>\n  <tr><td class=\"ing\">scant ¼ tsp white pepper <small>(Phase II)<\/small><\/td><td class=\"act\">measure<\/td><\/tr>\n  <tr><td class=\"ing\">⅛ tsp salt <small>(Phase II)<\/small><\/td><td class=\"act\">measure<\/td><\/tr>\n<\/table>\n<\/div>\n<p class=\"note\">Store-bought chili meat is too fat — ask butcher to grind chuck/rump roast, or cube it yourself.<\/p>\n<\/div>"}, {"id": "71ce1c2f-bea", "title": "Carol’s Quick Cast Iron Drop Biscuits with Cheddar", "description": "Grated frozen butter, sharp cheddar, and cast-iron skillet drop biscuits.", "tags": ["Bread", "Baking", "Breakfast", "Under 1 hr"], "prep_minutes": null, "cook_minutes": null, "total_minutes": 30, "servings": "10–12 biscuits", "ingredients": ["3 cups (360 g) all-purpose flour", "1½ tbsp baking powder", "¾ tsp salt", "1 cup + 2 tbsp (255 g / 2¼ sticks) unsalted butter, frozen solid", "1½ cups (170 g) shredded sharp cheddar cheese", "1¼ to 1½ cups cold milk or buttermilk", "Bacon drippings or butter for greasing skillet"], "instructions": ["Preheat oven to 425°F.", "Whisk flour, baking powder, and salt in a large bowl.", "Grate frozen butter directly into flour with a box grater. Add shredded cheddar and toss lightly with a fork.", "Add 1¼ cups cold milk/buttermilk and stir just until a soft, shaggy dough forms (don't overmix).", "Grease a 10- or 12-inch cast-iron skillet with bacon fat or butter. Drop dough with an ice cream scoop close enough to touch.", "Bake 14–18 minutes until golden brown. Optionally brush hot tops with melted butter."], "notes": "Freshly shredded sharp/extra-sharp cheddar melts best.", "source_url": "", "cover_image": "media/cover_biscuits.jpg", "attachment_url": "", "notion_id": "3f6e7388-7ac5-806d-8f63-de4257dce6b9", "created_at": "2026-12-02 16:03:33", "updated_at": "2026-12-02 17:52:48", "table_html": "<div class=\"ref-panel\">\n<h1>Carol’s Cast Iron Drop Biscuits <small>(10–12 biscuits · 30 min)<\/small><\/h1>\n<div class=\"ref-scroll\">\n<table>\n  <tr><td colspan=\"6\" class=\"pre\">Preheat oven to <b>425 °F<\/b> · freeze butter solid before starting<\/td><\/tr>\n  <tr>\n    <td class=\"ing\">3 cups (360 g) AP flour<\/td><td class=\"act\">into large bowl<\/td>\n    <td class=\"act\" rowspan=\"3\">whisk dry<br>ingredients<\/td>\n    <td class=\"act\" rowspan=\"5\">toss lightly<br>with a fork<\/td>\n    <td class=\"act\" rowspan=\"6\">stir just until<br><b>shaggy dough<\/b> forms<br><small>(don't overmix)<\/small><\/td>\n    <td class=\"act\" rowspan=\"7\">scoop into skillet,<br>bake <b>425 °F · 14–18 min<\/b><br>until golden<\/td>\n  <\/tr>\n  <tr><td class=\"ing\">1½ tbsp baking powder<\/td><td class=\"act\">add<\/td><\/tr>\n  <tr><td class=\"ing\">¾ tsp salt<\/td><td class=\"act\">add<\/td><\/tr>\n  <tr><td class=\"ing\">2¼ sticks frozen butter<\/td><td class=\"act\">box-grate into flour<\/td><td><\/td><\/tr>\n  <tr><td class=\"ing\">1½ cups sharp cheddar<\/td><td class=\"act\">shred &amp; add<\/td><td><\/td><\/tr>\n  <tr><td class=\"ing\">1¼–1½ cups cold milk/buttermilk<\/td><td class=\"act\">pour in<\/td><td colspan=\"2\"><\/td><\/tr>\n  <tr><td class=\"ing\">bacon drippings or butter<\/td><td class=\"act\">grease 10–12\" cast iron<\/td><td colspan=\"3\"><\/td><\/tr>\n<\/table>\n<\/div>\n<p class=\"note\">Drop dough mounds close enough to touch for tall, tender sides.<\/p>\n<\/div>"}, {"id": "31854f4c-123", "title": "Sourdough Pretzel Buns & Pretzels (Freeze-to-Fridge)", "description": "Make-ahead sourdough pretzel dough you flash-freeze, thaw overnight, boil in baking soda, and bake.", "tags": ["Bread", "Sourdough", "Baking"], "prep_minutes": null, "cook_minutes": null, "total_minutes": null, "servings": "8 buns or pretzels", "ingredients": ["100 g active sourdough starter (fed and bubbly)", "250 g warm water", "500 g bread flour", "20 g honey or barley malt syrup", "30 g unsalted butter, softened", "10 g fine sea salt", "Boiling bath: 1 liter water + 50 g baking soda", "Coarse sea salt or pretzel salt for topping"], "instructions": ["Whisk starter, water, and honey until dissolved. Add flour and salt to form a shaggy dough. Add softened butter and knead 8–10 minutes until smooth and stiff.", "Bulk ferment covered 2–3 hours at room temp until slightly puffy.", "Divide into 8 pieces (~110 g each). Roll into tight spheres (buns) or 20-inch twisted ropes (pretzels). Flash freeze uncovered 1–2 hours, then bag up to 4 weeks.", "The night before baking, place frozen dough on a parchment-lined tray, cover tightly, and thaw in the fridge overnight.", "Preheat oven to 425°F. Boil 1 L water + 50 g baking soda. Drop cold dough straight from fridge into bath for 30 sec per side.", "Transfer to baking sheet, sprinkle with coarse salt, slash buns with an X, and bake 15–20 minutes until deep mahogany brown."], "notes": "", "source_url": "", "cover_image": "media/cover_sourdough_pretzel.jpg", "attachment_url": "", "notion_id": "330e7388-7ac5-8059-893e-e7c2470a8125", "created_at": "2026-12-02 16:03:33", "updated_at": "2026-12-02 17:52:48", "table_html": "<div class=\"ref-panel\">\n<h1>1. Dough &amp; Freeze <small>(8 buns or pretzels · 110 g each)<\/small><\/h1>\n<div class=\"ref-scroll\">\n<table>\n  <tr><td colspan=\"7\" class=\"pre\">Knead until smooth &amp; stiff · flash freeze uncovered, then bag up to <b>4 weeks<\/b><\/td><\/tr>\n  <tr>\n    <td class=\"ing\">100 g active starter<\/td><td class=\"act\">into bowl<\/td>\n    <td class=\"act\" rowspan=\"3\">whisk until<br>dissolved<\/td>\n    <td class=\"act\" rowspan=\"5\">mix to<br>shaggy dough<\/td>\n    <td class=\"act\" rowspan=\"6\">knead <b>8–10 min<\/b><br>until smooth &amp; stiff<\/td>\n    <td class=\"act\" rowspan=\"6\">bulk ferment<br><b>2–3 h<\/b><br>until puffy<\/td>\n    <td class=\"act\" rowspan=\"6\">divide <b>8 × 110 g<\/b>,<br>shape, flash-freeze<br><b>1–2 h<\/b> &amp; bag<\/td>\n  <\/tr>\n  <tr><td class=\"ing\">250 g warm water<\/td><td class=\"act\">pour in<\/td><\/tr>\n  <tr><td class=\"ing\">20 g honey or malt syrup<\/td><td class=\"act\">add<\/td><\/tr>\n  <tr><td class=\"ing\">500 g bread flour<\/td><td class=\"act\">weigh out<\/td><td><\/td><\/tr>\n  <tr><td class=\"ing\">10 g fine sea salt<\/td><td class=\"act\">add<\/td><td><\/td><\/tr>\n  <tr><td class=\"ing\">30 g unsalted butter<\/td><td class=\"act\">soften &amp; add<\/td><td colspan=\"2\"><\/td><\/tr>\n<\/table>\n<\/div>\n<\/div>\n<div class=\"ref-panel\">\n<h1>2. Thaw, Boil &amp; Bake<\/h1>\n<div class=\"ref-scroll\">\n<table>\n  <tr><td colspan=\"6\" class=\"pre\">Night before: thaw covered on parchment tray in <b>fridge overnight<\/b> · Preheat oven to <b>425 °F<\/b><\/td><\/tr>\n  <tr>\n    <td class=\"ing\">thawed cold dough<\/td><td class=\"act\">straight from fridge<\/td>\n    <td class=\"act\" rowspan=\"3\">boil <b>30 sec per side<\/b><br>in soda bath<\/td>\n    <td class=\"act\" rowspan=\"3\">transfer to<br>parchment sheet<\/td>\n    <td class=\"act\" rowspan=\"4\">top with salt,<br><b>slash X<\/b> on buns<\/td>\n    <td class=\"act\" rowspan=\"4\">bake <b>425 °F · 15–20 min<\/b><br>until deep mahogany<\/td>\n  <\/tr>\n  <tr><td class=\"ing\">1 L water<\/td><td class=\"act\">bring to boil<\/td><\/tr>\n  <tr><td class=\"ing\">50 g baking soda<\/td><td class=\"act\">dissolve in water<\/td><\/tr>\n  <tr><td class=\"ing\">coarse pretzel salt<\/td><td class=\"act\">prep for topping<\/td><td colspan=\"2\"><\/td><\/tr>\n<\/table>\n<\/div>\n<\/div>"}, {"id": "a85c1577-846", "title": "Sourdough Belgian Waffles", "description": "Crispy, fluffy Belgian waffles made with an overnight sourdough sponge and whipped egg whites.", "tags": ["Breakfast", "Sourdough"], "prep_minutes": null, "cook_minutes": null, "total_minutes": 25, "servings": "6 waffles", "ingredients": ["1 cup active sourdough starter (fed or discard)", "1 cup all-purpose flour", "1 cup whole milk", "1 tbsp sugar", "6 tbsp butter, melted and cooled", "2 eggs, separated", "1 tsp vanilla extract", "½ tsp salt", "½ tsp baking soda"], "instructions": ["Night before: stir starter, flour, milk, and sugar in a large bowl, cover loosely, and leave at room temp overnight.", "Morning: whisk egg yolks, melted butter, vanilla, salt, and baking soda into the bubbly sponge.", "Beat egg whites to stiff peaks in a clean bowl and gently fold into the batter in two additions.", "Cook in a preheated, well-greased Belgian waffle iron 4–5 minutes until deep golden brown and crisp.", "Hold finished waffles on a wire rack in a 200°F oven (never stack)."], "notes": "Freeze extras flat on a sheet pan and reheat in a toaster.", "source_url": "", "cover_image": "media/cover_belgiun_waffles.jpg", "attachment_url": "", "notion_id": "330e7388-7ac5-8080-af4f-eddcc78920ed", "created_at": "2026-12-02 16:03:33", "updated_at": "2026-12-02 17:52:48", "table_html": "<div class=\"ref-panel\">\n<h1>Sourdough Belgian Waffles <small>(6 waffles · overnight sponge)<\/small><\/h1>\n<div class=\"ref-scroll\">\n<table>\n  <tr><td colspan=\"7\" class=\"pre\">Belgian waffle iron · hold finished waffles on wire rack in <b>200 °F<\/b> oven (never stack)<\/td><\/tr>\n  <tr>\n    <td class=\"ing\">1 cup sourdough starter<\/td><td class=\"act\">into large bowl<\/td>\n    <td class=\"act\" rowspan=\"4\">stir &amp; cover loosely<br><b>overnight<\/b><br>at room temp<\/td>\n    <td class=\"act\" rowspan=\"7\">morning: whisk into<br>bubbly sponge<\/td>\n    <td class=\"act\" rowspan=\"8\"><b>gently fold<\/b> whites<br>in 2 additions<\/td>\n    <td class=\"act\" rowspan=\"8\">cook in greased iron<br><b>4–5 min<\/b><br>until deep golden<\/td>\n  <\/tr>\n  <tr><td class=\"ing\">1 cup AP flour<\/td><td class=\"act\">add<\/td><\/tr>\n  <tr><td class=\"ing\">1 cup whole milk<\/td><td class=\"act\">add<\/td><\/tr>\n  <tr><td class=\"ing\">1 tbsp sugar<\/td><td class=\"act\">add<\/td><\/tr>\n  <tr><td class=\"ing\">6 tbsp butter<\/td><td class=\"act\">melt &amp; cool<\/td><td><\/td><\/tr>\n  <tr><td class=\"ing\">1 tsp vanilla + ½ tsp salt + ½ tsp baking soda<\/td><td class=\"act\">measure<\/td><td><\/td><\/tr>\n  <tr><td class=\"ing\">2 egg yolks<\/td><td class=\"act\">separate<\/td><td><\/td><\/tr>\n  <tr><td class=\"ing\">2 egg whites<\/td><td class=\"act\">beat to <b>stiff peaks<\/b><\/td><td colspan=\"2\"><\/td><\/tr>\n<\/table>\n<\/div>\n<p class=\"note\">Freeze extras flat on a sheet pan and reheat in a toaster.<\/p>\n<\/div>"}, {"id": "d5e258a3-001", "title": "Overnight Sourdough Belgian Waffles (V2)", "description": "Flexible overnight sourdough waffle recipe with cinnamon/orange zest options and same-day discard shortcut.", "tags": ["Breakfast", "Sourdough"], "prep_minutes": null, "cook_minutes": null, "total_minutes": 25, "servings": "6–8 waffles", "ingredients": ["1 cup (240–280 g) sourdough starter or discard", "1 cup (240 ml) warm water or milk", "1½ cups (180–190 g) all-purpose flour", "2 large eggs (separated optional)", "5–6 tbsp (70–85 g) melted butter or oil", "2 tbsp honey or sugar", "1 tsp vanilla extract", "¾ tsp salt", "½ tsp baking soda", "Optional: ½ tsp cinnamon, pinch nutmeg, zest of ½ orange"], "instructions": ["Night before: whisk starter, warm water/milk, and flour until smooth. Cover loosely 8–12 hours at room temp.", "Morning: whisk melted butter, honey/sugar, vanilla, salt, egg yolks, and baking soda into sponge. (Beat whites to soft peaks and fold in for extra lift.)", "Cook ¾–1 cup batter per waffle in preheated Belgian waffle iron 4–6 minutes until crisp and golden.", "Keep warm on a wire rack at 200°F."], "notes": "Add 1–2 tbsp cornstarch to dry mix for extra crispiness.", "source_url": "", "cover_image": "media/cover_belgian_waffles.jpg", "attachment_url": "", "notion_id": "330e7388-7ac5-80e7-a896-dc27a558ebf5", "created_at": "2026-12-02 16:03:33", "updated_at": "2026-12-02 17:52:48", "table_html": "<div class=\"ref-panel\">\n<h1>Overnight Sourdough Waffles (V2) <small>(6–8 waffles)<\/small><\/h1>\n<div class=\"ref-scroll\">\n<table>\n  <tr><td colspan=\"6\" class=\"pre\">Night before: <b>8–12 h<\/b> sponge at room temp · optional: 1–2 tbsp cornstarch for extra crispiness<\/td><\/tr>\n  <tr>\n    <td class=\"ing\">1 cup starter or discard<\/td><td class=\"act\">into bowl<\/td>\n    <td class=\"act\" rowspan=\"3\">whisk smooth,<br>rest <b>8–12 h<\/b><\/td>\n    <td class=\"act\" rowspan=\"5\">morning: whisk in<br>wet &amp; leaveners<\/td>\n    <td class=\"act\" rowspan=\"6\">fold in whites<br>(if separated)<\/td>\n    <td class=\"act\" rowspan=\"6\">cook ¾–1 cup/waffle<br><b>4–6 min<\/b> until crisp,<br>hold at <b>200 °F<\/b><\/td>\n  <\/tr>\n  <tr><td class=\"ing\">1 cup warm water or milk<\/td><td class=\"act\">add<\/td><\/tr>\n  <tr><td class=\"ing\">1½ cups AP flour<\/td><td class=\"act\">add<\/td><\/tr>\n  <tr><td class=\"ing\">5–6 tbsp melted butter + 2 tbsp honey/sugar<\/td><td class=\"act\">mix in<\/td><td><\/td><\/tr>\n  <tr><td class=\"ing\">1 tsp vanilla + ¾ tsp salt + ½ tsp baking soda<\/td><td class=\"act\">measure<\/td><td><\/td><\/tr>\n  <tr><td class=\"ing\">2 large eggs<\/td><td class=\"act\">yolks in mix, whites whipped<\/td><td colspan=\"2\"><\/td><\/tr>\n<\/table>\n<\/div>\n<\/div>"}, {"id": "2c3a3cd9-55b", "title": "Cornish Pasties (Cook's Country)", "description": "Flaky sour-cream butter crust filled with skirt steak, potato, rutabaga, and thyme.", "tags": ["Beef", "Baking", "Comfort Food"], "prep_minutes": null, "cook_minutes": null, "total_minutes": 90, "servings": "6 pasties", "ingredients": ["Crust: ⅔ cup chilled sour cream + 1 large egg, beaten", "Crust: 3 cups (15 oz) all-purpose flour + 1¾ tsp salt", "Crust: 16 tbsp chilled unsalted butter, cubed", "Filling: 1 tbsp butter, 1 onion chopped fine, 2 garlic cloves minced, 1 tbsp fresh thyme", "Filling: 1¼ lb skirt steak, ½-inch cubes", "Filling: 10 oz russet potatoes & 10 oz rutabaga, ½-inch cubes", "Filling: ¼ cup flour, salt & pepper", "1 large egg for egg wash"], "instructions": ["Crust: whisk sour cream and egg. Pulse flour, salt, and butter to pea-size; pulse in sour cream mix. Knead into a disk and chill 30 min.", "Filling: cook onion in butter with salt until soft; add thyme and garlic, cool. Toss with steak, potatoes, rutabaga, salt, pepper, and flour.", "Preheat oven to 375°F. Divide dough into 6 pieces, roll to 10×8-inch ovals, fill, fold, crimp, vent, and brush with egg wash. Bake 45 minutes until golden."], "notes": "Substitute turnips for rutabaga. Serve with ketchup. Freezable.", "source_url": "", "cover_image": "media/cover_pastie.jpg", "attachment_url": "", "notion_id": "2e5e7388-7ac5-8011-9bfd-e71e35048aea", "created_at": "2026-12-02 16:03:33", "updated_at": "2026-12-02 17:52:48", "table_html": "<div class=\"ref-panel\">\n<h1>1. Sour-Cream Butter Crust <small>(6 pasties)<\/small><\/h1>\n<div class=\"ref-scroll\">\n<table>\n  <tr><td colspan=\"5\" class=\"pre\">Food processor · keep butter &amp; sour cream <b>chilled<\/b><\/td><\/tr>\n  <tr>\n    <td class=\"ing\">3 cups (15 oz) AP flour<\/td><td class=\"act\">into processor<\/td>\n    <td class=\"act\" rowspan=\"3\">pulse to<br><b>pea-size<\/b><\/td>\n    <td class=\"act\" rowspan=\"5\">pulse in wet mix<br>just until<br>dough forms<\/td>\n    <td class=\"act\" rowspan=\"5\">knead into disk,<br>wrap &amp; <b>chill 30 min<\/b><\/td>\n  <\/tr>\n  <tr><td class=\"ing\">1¾ tsp salt<\/td><td class=\"act\">add<\/td><\/tr>\n  <tr><td class=\"ing\">16 tbsp chilled butter, cubed<\/td><td class=\"act\">add<\/td><\/tr>\n  <tr><td class=\"ing\">⅔ cup chilled sour cream<\/td><td class=\"act\">into bowl<\/td><td class=\"act\" rowspan=\"2\">whisk together<\/td><\/tr>\n  <tr><td class=\"ing\">1 large egg<\/td><td class=\"act\">beat in<\/td><\/tr>\n<\/table>\n<\/div>\n<\/div>\n<div class=\"ref-panel\">\n<h1>2. Filling &amp; Bake<\/h1>\n<div class=\"ref-scroll\">\n<table>\n  <tr><td colspan=\"7\" class=\"pre\">Preheat oven to <b>375 °F<\/b> · roll dough into six <b>10×8\"<\/b> ovals<\/td><\/tr>\n  <tr>\n    <td class=\"ing\">1 tbsp butter<\/td><td class=\"act\">melt in skillet<\/td>\n    <td class=\"act\" rowspan=\"3\">cook onion <b>soft<\/b>,<br>add thyme &amp; garlic,<br>cool<\/td>\n    <td class=\"act\" rowspan=\"6\">toss together<br>evenly<\/td>\n    <td class=\"act\" rowspan=\"7\">fill ovals, fold,<br>crimp &amp; cut vents<\/td>\n    <td class=\"act\" rowspan=\"8\">brush with<br>egg wash<\/td>\n    <td class=\"act\" rowspan=\"8\">bake <b>375 °F · 45 min<\/b><br>until golden<\/td>\n  <\/tr>\n  <tr><td class=\"ing\">1 onion, chopped fine<\/td><td class=\"act\">sauté with salt<\/td><\/tr>\n  <tr><td class=\"ing\">2 cloves garlic + 1 tbsp thyme<\/td><td class=\"act\">add at end<\/td><\/tr>\n  <tr><td class=\"ing\">1¼ lb skirt steak, ½\" cubes<\/td><td class=\"act\">into large bowl<\/td><td><\/td><\/tr>\n  <tr><td class=\"ing\">10 oz potato + 10 oz rutabaga, ½\" cubes<\/td><td class=\"act\">add to bowl<\/td><td><\/td><\/tr>\n  <tr><td class=\"ing\">¼ cup flour, salt &amp; pepper<\/td><td class=\"act\">add to bowl<\/td><td><\/td><\/tr>\n  <tr><td class=\"ing\">chilled crust dough<\/td><td class=\"act\">divide 6×, roll ovals<\/td><td colspan=\"2\"><\/td><\/tr>\n  <tr><td class=\"ing\">1 egg<\/td><td class=\"act\">beat for wash<\/td><td colspan=\"3\"><\/td><\/tr>\n<\/table>\n<\/div>\n<p class=\"note\">Serve with ketchup. Freezes well.<\/p>\n<\/div>"}, {"id": "b7169206-9fc", "title": "Sheet Pan Benihana Fried Rice", "description": "Crispy oven-baked sheet pan fried rice with garlic butter and baked eggs.", "tags": ["Side", "Under 1 hr", "Meal Prep"], "prep_minutes": null, "cook_minutes": null, "total_minutes": 25, "servings": "4 servings", "ingredients": ["3 cups cooked, cooled jasmine rice", "⅓ cup finely chopped yellow onion", "¼ cup finely chopped carrot", "2 scallions, sliced", "½ tsp kosher salt & ¼ tsp pepper", "1 tbsp soy sauce", "1 tbsp sesame seeds", "2 tbsp toasted sesame oil", "2 eggs", "1–2 tbsp butter + 1 garlic clove, finely chopped"], "instructions": ["Preheat oven to 425°F and line a sheet pan with parchment.", "Spread rice evenly and top with onion, carrot, scallions, salt, pepper, soy sauce, sesame seeds, and sesame oil (drizzle oil around edges for crispiness).", "Melt garlic and butter together and drizzle evenly over the rice.", "Make two small wells in the rice with spoons and crack an egg into each.", "Bake 15 minutes until rice is crisp at the edges and eggs are cooked through. Chop eggs into small pieces and toss together."], "notes": "10 min prep + 15 min cook.", "source_url": "", "cover_image": "media/cover_sheet_fried_rice.jpg", "attachment_url": "", "notion_id": "225e7388-7ac5-80ac-8e14-d2e47bcd9bdd", "created_at": "2026-12-02 16:03:33", "updated_at": "2026-12-02 17:52:48", "table_html": "<div class=\"ref-panel\">\n<h1>Sheet Pan Benihana Fried Rice <small>(4 servings · 25 min)<\/small><\/h1>\n<div class=\"ref-scroll\">\n<table>\n  <tr><td colspan=\"7\" class=\"pre\">Preheat oven to <b>425 °F<\/b> · line sheet pan with parchment<\/td><\/tr>\n  <tr>\n    <td class=\"ing\">3 cups cooked, cooled jasmine rice<\/td><td class=\"act\">spread on sheet<\/td>\n    <td class=\"act\" rowspan=\"4\">top rice evenly<br><small>(drizzle sesame oil<br>on pan edges)<\/small><\/td>\n    <td class=\"act\" rowspan=\"6\">drizzle garlic butter<br>over rice<\/td>\n    <td class=\"act\" rowspan=\"7\">make 2 wells,<br>crack eggs in<\/td>\n    <td class=\"act\" rowspan=\"7\">bake <b>425 °F · 15 min<\/b><br>until edges crisp<\/td>\n    <td class=\"act\" rowspan=\"7\">chop baked eggs,<br>toss &amp; serve<\/td>\n  <\/tr>\n  <tr><td class=\"ing\">⅓ cup onion + ¼ cup carrot, minced<\/td><td class=\"act\">scatter<\/td><\/tr>\n  <tr><td class=\"ing\">2 scallions, sliced + 1 tbsp sesame seeds<\/td><td class=\"act\">scatter<\/td><\/tr>\n  <tr><td class=\"ing\">1 tbsp soy sauce + 2 tbsp sesame oil + S&amp;P<\/td><td class=\"act\">drizzle<\/td><\/tr>\n  <tr><td class=\"ing\">1–2 tbsp butter<\/td><td class=\"act\">melt<\/td><td class=\"act\" rowspan=\"2\">warm together<\/td><\/tr>\n  <tr><td class=\"ing\">1 clove garlic, minced<\/td><td class=\"act\">add to butter<\/td><\/tr>\n  <tr><td class=\"ing\">2 eggs<\/td><td class=\"act\">crack into wells<\/td><td colspan=\"2\"><\/td><\/tr>\n<\/table>\n<\/div>\n<\/div>"}, {"id": "05ed1182-5c1", "title": "French Onion Chicken & Rice Bake (No Mushrooms)", "description": "Creamy, cheesy 9×13 baked chicken and rice casserole made without mushrooms.", "tags": ["Chicken", "Comfort Food", "Meal Prep"], "prep_minutes": null, "cook_minutes": null, "total_minutes": 70, "servings": "6 servings", "ingredients": ["1 cup uncooked white rice", "1 can (10.5 oz) French onion soup (mushroom-free)", "1 can (10.5 oz) cream of chicken soup", "1½ cups low-sodium chicken broth", "1 stick (½ cup) unsalted butter, sliced", "1½–2 lb boneless skinless chicken thighs or breasts", "1 cup shredded cheddar cheese", "½ cup French fried onions (optional)", "Salt, pepper, 1 tsp garlic powder, fresh parsley"], "instructions": ["Preheat oven to 350°F.", "In a 9×13 baking dish, stir together uncooked rice, French onion soup, cream of chicken soup, and chicken broth. Lay butter slices over the top.", "Season chicken with salt, pepper, and garlic powder and place on top of the rice.", "Cover tightly with foil and bake 45 minutes.", "Uncover, top with cheddar cheese and fried onions, and bake uncovered 15–20 minutes until cheese is bubbly and chicken reaches 165°F. Rest 5 minutes."], "notes": "", "source_url": "", "cover_image": "media/cover_chicken_w_rice.jpg", "attachment_url": "", "notion_id": "224e7388-7ac5-805c-9862-d0fab166c0b8", "created_at": "2026-12-02 16:03:33", "updated_at": "2026-12-02 17:52:48", "table_html": "<div class=\"ref-panel\">\n<h1>French Onion Chicken &amp; Rice Bake <small>(6 servings · 70 min)<\/small><\/h1>\n<div class=\"ref-scroll\">\n<table>\n  <tr><td colspan=\"6\" class=\"pre\">Preheat oven to <b>350 °F<\/b> · 9×13 baking dish · foil<\/td><\/tr>\n  <tr>\n    <td class=\"ing\">1 cup uncooked white rice<\/td><td class=\"act\">into 9×13 dish<\/td>\n    <td class=\"act\" rowspan=\"3\">stir together<br>evenly<\/td>\n    <td class=\"act\" rowspan=\"5\">lay butter &amp; chicken<br>on top of rice<\/td>\n    <td class=\"act\" rowspan=\"5\">cover tight with foil,<br>bake <b>350 °F · 45 min<\/b><\/td>\n    <td class=\"act\" rowspan=\"6\">uncover, add toppings,<br>bake <b>15–20 min<\/b><br>to <b>165 °F<\/b> · rest 5 min<\/td>\n  <\/tr>\n  <tr><td class=\"ing\">1 can French onion + 1 can cream of chicken<\/td><td class=\"act\">pour in<\/td><\/tr>\n  <tr><td class=\"ing\">1½ cups chicken broth<\/td><td class=\"act\">pour in<\/td><\/tr>\n  <tr><td class=\"ing\">1 stick (½ cup) butter, sliced<\/td><td class=\"act\">dot over top<\/td><td><\/td><\/tr>\n  <tr><td class=\"ing\">1½–2 lb chicken thighs/breasts<\/td><td class=\"act\">season S&amp;P, garlic pwd<\/td><td><\/td><\/tr>\n  <tr><td class=\"ing\">1 cup cheddar + ½ cup fried onions<\/td><td class=\"act\">prep for finish<\/td><td colspan=\"3\"><\/td><\/tr>\n<\/table>\n<\/div>\n<\/div>"}, {"id": "98a160e4-9a7", "title": "Garlic Bread Lasagna Stuffed Crust Dip (Meatballs)", "description": "Josh Elkin's cheesy skillet dip ringed with mozzarella-stuffed sausage pizza-dough balls.", "tags": ["Comfort Food", "Under 1 hr"], "prep_minutes": null, "cook_minutes": null, "total_minutes": 45, "servings": "8 servings", "ingredients": ["16 oz Italian sausage, cut into 16 pieces", "16 mozzarella string cheese pieces (1-inch each)", "16 oz pizza dough, cut into 16 pieces", "1½ cups marinara sauce", "1½ cups shredded mozzarella cheese", "1 cup ricotta cheese", "¼ cup melted garlic butter", "½ cup grated parmesan cheese"], "instructions": ["Flatten sausage pieces, wrap around string cheese, and roll into balls.", "Wrap each sausage ball in flattened pizza dough, leaving sausage slightly visible.", "Arrange around the edge of a 14-inch skillet and pour marinara into the center.", "Top marinara with mozzarella, ricotta, and parsley; brush dough with garlic butter.", "Sprinkle parmesan over top and bake at 450°F for 25–30 minutes until golden."], "notes": "", "source_url": "", "cover_image": "media/cover_meatballs.jpg", "attachment_url": "", "notion_id": "1f9e7388-7ac5-8041-a505-f609939a8839", "created_at": "2026-12-02 16:03:33", "updated_at": "2026-12-02 17:52:48", "table_html": "<div class=\"ref-panel\">\n<h1>Garlic Bread Lasagna Stuffed Crust Dip <small>(8 servings · 45 min)<\/small><\/h1>\n<div class=\"ref-scroll\">\n<table>\n  <tr><td colspan=\"7\" class=\"pre\">14-inch oven-safe skillet · preheat oven to <b>450 °F<\/b><\/td><\/tr>\n  <tr>\n    <td class=\"ing\">16 oz Italian sausage <small>(16 pcs)<\/small><\/td><td class=\"act\">flatten<\/td>\n    <td class=\"act\" rowspan=\"2\">wrap cheese,<br>roll into balls<\/td>\n    <td class=\"act\" rowspan=\"3\">wrap in dough<br><small>(sausage visible)<\/small>,<br>ring 14\" skillet<\/td>\n    <td class=\"act\" rowspan=\"5\">top center with<br>mozzarella &amp; ricotta<\/td>\n    <td class=\"act\" rowspan=\"7\">brush dough with butter,<br>sprinkle parmesan<\/td>\n    <td class=\"act\" rowspan=\"7\">bake <b>450 °F · 25–30 min<\/b><br>until golden<\/td>\n  <\/tr>\n  <tr><td class=\"ing\">16 pcs mozzarella string cheese<\/td><td class=\"act\">1-inch pieces<\/td><\/tr>\n  <tr><td class=\"ing\">16 oz pizza dough <small>(16 pcs)<\/small><\/td><td class=\"act\">flatten<\/td><td><\/td><\/tr>\n  <tr><td class=\"ing\">1½ cups marinara sauce<\/td><td class=\"act\">pour in center<\/td><td colspan=\"2\"><\/td><\/tr>\n  <tr><td class=\"ing\">1½ cups mozzarella + 1 cup ricotta<\/td><td class=\"act\">layer over sauce<\/td><td colspan=\"2\"><\/td><\/tr>\n  <tr><td class=\"ing\">¼ cup melted garlic butter<\/td><td class=\"act\">melt<\/td><td colspan=\"3\" rowspan=\"2\"><\/td><\/tr>\n  <tr><td class=\"ing\">½ cup grated parmesan<\/td><td class=\"act\">measure<\/td><\/tr>\n<\/table>\n<\/div>\n<\/div>"}, {"id": "91027b7b-a38", "title": "French Onion Soup Mac & Cheese", "description": "Caramelized onions, Gruyère/cheddar mornay with beef bouillon depth, and crispy onion panko topping.", "tags": ["Comfort Food", "Baking"], "prep_minutes": null, "cook_minutes": null, "total_minutes": 85, "servings": "6–8 servings", "ingredients": ["1 lb elbow macaroni or cavatappi", "3 large yellow onions, thinly sliced", "4 tbsp butter (2 for onions, 2 for roux) + 1 tbsp olive oil", "2 cloves garlic, minced", "2 tbsp flour", "2 cups whole milk + 1 cup heavy cream", "2 cups shredded Gruyère + 1 cup shredded cheddar + ½ cup grated parmesan", "1 tsp beef bouillon paste (Better Than Bouillon)", "1 tsp fresh thyme, salt & black pepper", "Topping: 1 cup panko, ½ cup crispy fried onions, 2 tbsp melted butter, ¼ cup parmesan"], "instructions": ["Caramelize sliced onions in 2 tbsp butter + 1 tbsp olive oil with a pinch of salt over medium-low heat 30–40 min. Stir in garlic for the last 2 min.", "Boil pasta until 1–2 min shy of al dente; drain.", "Melt 2 tbsp butter, whisk in 2 tbsp flour 1–2 min, slowly whisk in milk and cream until thickened. Stir in beef bouillon, thyme, salt, and pepper.", "Over low heat, melt in 1½ cups Gruyère, cheddar, and parmesan. Combine pasta, sauce, onions, and remaining Gruyère cubes in a greased 9×13 dish.", "Top with panko/fried-onion/butter/parmesan mix and bake at 375°F for 20–25 minutes until golden and bubbly."], "notes": "", "source_url": "", "cover_image": "media/cover_french_onion_mac.jpg", "attachment_url": "", "notion_id": "1d6e7388-7ac5-803c-86d1-c28fa1007abb", "created_at": "2026-12-02 16:03:33", "updated_at": "2026-12-02 17:52:48", "table_html": "<div class=\"ref-panel\">\n<h1>French Onion Soup Mac &amp; Cheese <small>(6–8 servings · 85 min)<\/small><\/h1>\n<div class=\"ref-scroll\">\n<table>\n  <tr><td colspan=\"7\" class=\"pre\">Large skillet · stockpot · 9×13 baking dish · preheat oven to <b>375 °F<\/b><\/td><\/tr>\n  <tr>\n    <td class=\"ing\">3 large onions, thinly sliced<\/td><td class=\"act\">into skillet<\/td>\n    <td class=\"act\" rowspan=\"2\">caramelize med-low<br><b>30–40 min<\/b><br><small>garlic last 2 min<\/small><\/td>\n    <td colspan=\"2\" rowspan=\"2\"><\/td>\n    <td class=\"act\" rowspan=\"7\">combine pasta, sauce<br>&amp; onions in 9×13 dish<\/td>\n    <td class=\"act\" rowspan=\"8\">top with panko mix,<br>bake <b>375 °F · 20–25 min<\/b><br>until bubbly<\/td>\n  <\/tr>\n  <tr><td class=\"ing\">2 tbsp butter + 1 tbsp oil + 2 cloves garlic<\/td><td class=\"act\">heat<\/td><\/tr>\n  <tr><td class=\"ing\">1 lb elbow macaroni<\/td><td class=\"act\">boil 1–2 min shy<br>of al dente, drain<\/td><td colspan=\"3\"><\/td><\/tr>\n  <tr><td class=\"ing\">2 tbsp butter + 2 tbsp flour<\/td><td class=\"act\">whisk <b>1–2 min<\/b><\/td>\n    <td class=\"act\" rowspan=\"2\">slowly whisk in<br>until thickened<\/td>\n    <td class=\"act\" rowspan=\"3\">stir in bouillon,<br>thyme, S&amp;P<\/td>\n    <td class=\"act\" rowspan=\"4\">low heat:<br>melt cheeses in<\/td>\n  <\/tr>\n  <tr><td class=\"ing\">2 cups milk + 1 cup heavy cream<\/td><td class=\"act\">warm<\/td><\/tr>\n  <tr><td class=\"ing\">1 tsp beef bouillon + 1 tsp thyme<\/td><td class=\"act\">measure<\/td><td><\/td><\/tr>\n  <tr><td class=\"ing\">2 cups Gruyère + 1 cup cheddar + ½ cup parm<\/td><td class=\"act\">shred<\/td><td colspan=\"2\"><\/td><\/tr>\n  <tr><td class=\"ing\">1 cup panko + ½ cup fried onions + 2 tbsp butter<\/td><td class=\"act\">toss topping<\/td><td colspan=\"4\"><\/td><\/tr>\n<\/table>\n<\/div>\n<\/div>"}, {"id": "7defb660-cf0", "title": "Stove-Top Creamy Chicken & Egg Noodles", "description": "One-pot poached chicken breasts with cream of chicken soup and egg noodles.", "tags": ["Chicken", "Soup & Stew", "Comfort Food", "Under 1 hr"], "prep_minutes": null, "cook_minutes": null, "total_minutes": 50, "servings": "4–6 servings", "ingredients": ["3 large boneless chicken breasts", "4 cups (32 oz) chicken broth", "1 cup water", "½ cup butter", "1 tsp salt", "1 tsp pepper", "½ tsp garlic powder", "½ tsp onion powder", "2 cans (10 oz each) cream of chicken soup", "1 bag (12 oz) egg noodles"], "instructions": ["Add broth, water, salt, and remaining spices to a large pot or Dutch oven and mix well.", "Place chicken breasts and butter into broth, cover, bring to a boil over medium heat, then reduce to low and cook covered 30 minutes. Remove chicken to cool.", "Cut cooled chicken into bite-sized pieces or shred with two forks; set aside.", "Whisk cream of chicken soup into the broth until smooth. Bring to a boil, then add egg noodles and chicken.", "Simmer covered over medium heat 2–5 minutes until noodles are halfway done (bend without breaking).", "Turn off burner, keep covered, and let rest 5–20 minutes until noodles finish cooking and sauce thickens."], "notes": "", "source_url": "", "cover_image": "media/cover_chicken_noodle.jpg", "attachment_url": "", "notion_id": "4dfac6c5-807b-414a-9ce3-0e25f1200d7d", "created_at": "2026-12-02 16:03:33", "updated_at": "2026-12-02 17:52:48", "table_html": "<div class=\"ref-panel\">\n<h1>Creamy Chicken &amp; Egg Noodles <small>(4–6 servings · 50 min)<\/small><\/h1>\n<div class=\"ref-scroll\">\n<table>\n  <tr><td colspan=\"7\" class=\"pre\">Large pot or Dutch oven · stove-top one-pot method<\/td><\/tr>\n  <tr>\n    <td class=\"ing\">4 cups chicken broth + 1 cup water<\/td><td class=\"act\">into pot<\/td>\n    <td class=\"act\" rowspan=\"2\">mix well<\/td>\n    <td class=\"act\" rowspan=\"3\">boil, then cover &amp;<br>simmer low <b>30 min<\/b>.<br>Remove &amp; shred chicken<\/td>\n    <td class=\"act\" rowspan=\"4\">whisk soup into broth<br>until smooth, boil<\/td>\n    <td class=\"act\" rowspan=\"5\">cover, simmer med<br><b>2–5 min<\/b><br><small>noodles half-done<\/small><\/td>\n    <td class=\"act\" rowspan=\"5\"><b>burner OFF<\/b>, covered,<br>rest <b>5–20 min<\/b><br>until tender &amp; thick<\/td>\n  <\/tr>\n  <tr><td class=\"ing\">1 tsp salt, 1 tsp pepper, ½ tsp garlic &amp; onion pwd<\/td><td class=\"act\">add<\/td><\/tr>\n  <tr><td class=\"ing\">3 large chicken breasts + ½ cup butter<\/td><td class=\"act\">add to broth<\/td><td><\/td><\/tr>\n  <tr><td class=\"ing\">2 cans (10 oz) cream of chicken soup<\/td><td class=\"act\">open<\/td><td colspan=\"2\"><\/td><\/tr>\n  <tr><td class=\"ing\">1 bag (12 oz) egg noodles<\/td><td class=\"act\">add with shredded chicken<\/td><td colspan=\"3\"><\/td><\/tr>\n<\/table>\n<\/div>\n<\/div>"}, {"id": "e72e2d99-3bc", "title": "Homemade Chicken & Dumplings", "description": "Rich Dutch-oven chicken soup topped with tender herb drop dumplings.", "tags": ["Chicken", "Soup & Stew", "Comfort Food", "Under 1 hr"], "prep_minutes": null, "cook_minutes": null, "total_minutes": 50, "servings": "6 servings", "ingredients": ["Soup: 6 tbsp butter", "Soup: 1 cup chopped yellow onion, 1 cup matchstick carrots, 1 cup diced celery, 4 cloves minced garlic", "Soup: 3 tbsp all-purpose flour", "Soup: 12 oz (1 can) evaporated milk + 32 oz chicken stock", "Soup: 4 cups shredded cooked chicken", "Soup: 1 tbsp fresh thyme, 2 tsp black pepper, salt to taste", "Dumplings: 2 cups flour, 1 tbsp + 1 tsp baking powder, 1 tsp pepper, 1 tsp salt, 1 tbsp fresh thyme, ¾ cup whole milk, 4 tbsp melted butter"], "instructions": ["Melt butter in a Dutch oven over medium-high heat. Cook onion, carrots, and celery 5 minutes; add garlic 1 minute.", "Stir in flour and cook 1 minute. Quickly stir in evaporated milk and chicken stock.", "Bring to a boil, add chicken, thyme, pepper, and salt, and simmer uncovered while making dumplings.", "Whisk dumpling dry ingredients, pour milk and melted butter into center, and stir just until a dough ball forms.", "Drop dough by large cookie scoop around the simmering pot, gently press down so soup runs over tops.", "Cover, reduce to low simmer, and cook 15 minutes until dumplings are cooked through."], "notes": "Prep: 15 min · Cook: 35 min.", "source_url": "https://thenovicechefblog.com/homemade-chicken-and-dumplings-recipe/", "cover_image": "media/cover_chicken_dumpling.jpg", "attachment_url": "", "notion_id": "14b2810e-2ad6-4330-b041-ec614fd9c0be", "created_at": "2026-12-02 16:03:33", "updated_at": "2026-12-02 17:52:48", "table_html": "<div class=\"ref-panel\">\n<h1>Homemade Chicken &amp; Dumplings <small>(6 servings · 50 min)<\/small><\/h1>\n<div class=\"ref-scroll\">\n<table>\n  <tr><td colspan=\"7\" class=\"pre\">Large Dutch oven · 15 min prep · 35 min cook<\/td><\/tr>\n  <tr>\n    <td class=\"ing\">6 tbsp butter<\/td><td class=\"act\">melt med-high<\/td>\n    <td class=\"act\" rowspan=\"2\">cook <b>5 min<\/b>,<br>garlic last 1 min<\/td>\n    <td class=\"act\" rowspan=\"3\">stir flour <b>1 min<\/b><\/td>\n    <td class=\"act\" rowspan=\"4\">whisk in liquids,<br>boil &amp; simmer<br>with chicken<\/td>\n    <td colspan=\"2\" rowspan=\"4\"><\/td>\n  <\/tr>\n  <tr><td class=\"ing\">1 cup ea onion, carrot, celery + 4 garlic<\/td><td class=\"act\">chop &amp; add<\/td><\/tr>\n  <tr><td class=\"ing\">3 tbsp AP flour<\/td><td class=\"act\">sprinkle in<\/td><td><\/td><\/tr>\n  <tr><td class=\"ing\">12 oz evap milk + 32 oz stock + 4 cups chicken + thyme<\/td><td class=\"act\">measure<\/td><td colspan=\"2\"><\/td><\/tr>\n  <tr>\n    <td class=\"ing\">2 cups flour, 4 tsp baking pwd, thyme, S&amp;P<\/td><td class=\"act\">whisk dry<\/td>\n    <td class=\"act\" rowspan=\"2\">stir just until<br>dough ball forms<\/td>\n    <td colspan=\"2\" rowspan=\"2\"><\/td>\n    <td class=\"act\" rowspan=\"2\">scoop onto simmering soup,<br>press down slightly<\/td>\n    <td class=\"act\" rowspan=\"6\">cover, low simmer<br><b>15 min<\/b><br>until cooked through<\/td>\n  <\/tr>\n  <tr><td class=\"ing\">¾ cup whole milk + 4 tbsp melted butter<\/td><td class=\"act\">pour in center<\/td><\/tr>\n<\/table>\n<\/div>\n<\/div>"}, {"id": "1ea663d8-9ee", "title": "Instant Pot Beef Stew", "description": "Tender beef stew with carrots, potatoes, and rich tomato-Worcestershire broth in 50 minutes.", "tags": ["Beef", "Soup & Stew", "Comfort Food", "Under 1 hr"], "prep_minutes": null, "cook_minutes": null, "total_minutes": 50, "servings": "6 servings", "ingredients": ["1½ lb beef stew meat", "1 tbsp olive oil", "1 tsp salt, 1 tsp pepper, 1 tsp Italian seasoning", "2 tbsp Worcestershire sauce", "3 cloves garlic, minced", "1 large onion, chopped", "16 oz baby carrots, sliced", "1 lb potatoes, cubed", "2½ cups beef broth", "10 oz can tomato sauce", "2 tbsp cornstarch + 2 tbsp cold water"], "instructions": ["Turn Instant Pot to Sauté, heat olive oil, season beef with salt, pepper, and Italian seasoning, and brown on all sides.", "Add beef broth and scrape up browned bits from the bottom.", "Add Worcestershire, garlic, onion, carrots, potatoes, and tomato sauce.", "Close lid and pressure cook on High for 35 minutes, then natural release 10 minutes before quick release.", "Stir in cornstarch + cold water slurry until thickened."], "notes": "Prep: 15 min · Cook: 35 min.", "source_url": "https://thesaltymarshmallow.com/best-ever-instant-pot-beef-stew/", "cover_image": "media/cover_beef_stew.jpg", "attachment_url": "", "notion_id": "28710fa4-8878-49a2-86ea-6c959b3e01d2", "created_at": "2026-12-02 16:03:33", "updated_at": "2026-12-02 17:52:48", "table_html": "<div class=\"ref-panel\">\n<h1>Instant Pot Beef Stew <small>(6 servings · 50 min)<\/small><\/h1>\n<div class=\"ref-scroll\">\n<table>\n  <tr><td colspan=\"6\" class=\"pre\">Instant Pot · Sauté → High Pressure <b>35 min<\/b> → Natural Release <b>10 min<\/b><\/td><\/tr>\n  <tr>\n    <td class=\"ing\">1½ lb beef stew meat<\/td><td class=\"act\">season S&amp;P, Italian<\/td>\n    <td class=\"act\" rowspan=\"2\">Sauté: <b>brown all sides<\/b><\/td>\n    <td class=\"act\" rowspan=\"3\">deglaze &amp; scrape<br>browned bits<\/td>\n    <td class=\"act\" rowspan=\"4\">High Pressure <b>35 min<\/b>,<br>Natural Release <b>10 min<\/b><\/td>\n    <td class=\"act\" rowspan=\"5\">stir in slurry<br>until thickened<\/td>\n  <\/tr>\n  <tr><td class=\"ing\">1 tbsp olive oil<\/td><td class=\"act\">heat on Sauté<\/td><\/tr>\n  <tr><td class=\"ing\">2½ cups beef broth<\/td><td class=\"act\">pour in<\/td><td><\/td><\/tr>\n  <tr><td class=\"ing\">onion, carrots, potatoes, garlic, 10 oz tomato sauce, 2 tbsp Worc.<\/td><td class=\"act\">add to pot<\/td><td colspan=\"2\"><\/td><\/tr>\n  <tr><td class=\"ing\">2 tbsp cornstarch + 2 tbsp cold water<\/td><td class=\"act\">whisk slurry<\/td><td colspan=\"3\"><\/td><\/tr>\n<\/table>\n<\/div>\n<\/div>"}, {"id": "e211adfd-5b6", "title": "Nigerian Meat Pie", "description": "Crisp shortcrust hand pies stuffed with spiced minced beef, diced potato, and carrot.", "tags": ["Beef", "Baking", "Comfort Food"], "prep_minutes": null, "cook_minutes": null, "total_minutes": 90, "servings": "10–12 pies", "ingredients": ["Dough: 500 g (4 cups) all-purpose flour, 15 g (2 tsp) salt, 240 g (2 sticks) cubed unsalted butter, ½ cup + 2 tbsp cold water", "Filling: 450 g ground beef, 1 large potato diced, 1 carrot diced", "Filling: ½ tsp curry, ½ tsp thyme, ½ tsp chili pepper, 1 tsp garlic powder, ¼ tsp salt, 1 bouillon cube", "Filling: 2 tbsp flour + ¾ cup water", "1 egg for egg wash"], "instructions": ["Rub cubed butter into flour and salt until crumbly. Add cold water just until dough comes together (do not knead). Divide in two, wrap, and chill.", "Sauté chopped onions in a little oil, brown ground beef, add spices and bouillon, then diced potatoes, carrots, and flour.", "Add water, cover, and simmer on low ~15 minutes. Cool filling completely on a wide plate.", "Preheat oven to 350°F. Roll chilled dough to ¼ cm, cut circles, brush edges with egg wash, fill, fold, crimp with a fork, poke vent holes, and brush tops with egg wash.", "Bake on parchment at 350°F for 45 minutes until golden."], "notes": "", "source_url": "https://kikifoodies.com/meat-pie/", "cover_image": "media/cover_meat_pie.jpg", "attachment_url": "", "notion_id": "6567409f-5f85-4ce6-b089-477285d4e27a", "created_at": "2026-12-02 16:03:33", "updated_at": "2026-12-02 17:52:48", "table_html": "<div class=\"ref-panel\">\n<h1>1. Shortcrust Dough &amp; Filling <small>(10–12 pies)<\/small><\/h1>\n<div class=\"ref-scroll\">\n<table>\n  <tr><td colspan=\"6\" class=\"pre\">Preheat oven to <b>350 °F<\/b> · cool filling completely before assembling<\/td><\/tr>\n  <tr>\n    <td class=\"ing\">500 g AP flour + 15 g salt + 240 g cold butter<\/td><td class=\"act\">rub until crumbly<\/td>\n    <td class=\"act\" rowspan=\"2\">combine <b>without kneading<\/b>,<br>divide 2× &amp; chill<\/td>\n    <td colspan=\"2\" rowspan=\"2\"><\/td>\n    <td class=\"act\" rowspan=\"4\">roll ¼ cm, cut circles,<br>fill, crimp, vent, egg wash.<br>Bake <b>350 °F · 45 min<\/b><\/td>\n  <\/tr>\n  <tr><td class=\"ing\">½ cup + 2 tbsp cold water<\/td><td class=\"act\">add gradually<\/td><\/tr>\n  <tr><td class=\"ing\">450 g ground beef + onion + spices + bouillon<\/td><td class=\"act\">sauté &amp; brown<\/td>\n    <td class=\"act\" rowspan=\"2\">add potato, carrot,<br>2 tbsp flour + ¾ cup water<\/td>\n    <td class=\"act\" rowspan=\"2\">cover, simmer low<br><b>15 min<\/b>, cool flat<\/td>\n  <\/tr>\n  <tr><td class=\"ing\">1 egg<\/td><td class=\"act\">beat for wash<\/td><\/tr>\n<\/table>\n<\/div>\n<\/div>"}, {"id": "b6d42971-85d", "title": "Onion Chips", "description": "Crispy baked/parmesan onion chips (cover image saved; Notion inline screenshots returned 403).", "tags": ["Side", "Under 1 hr"], "prep_minutes": null, "cook_minutes": null, "total_minutes": null, "servings": "", "ingredients": [], "instructions": [], "notes": "Inline recipe screenshots in Notion returned 403 during migration; open Notion page to paste text if needed.", "source_url": "", "cover_image": "media/cover_onion_chips.jpg", "attachment_url": "", "notion_id": "1a6e7388-7ac5-8039-88c3-d8f88a4ac81f", "created_at": "2026-12-02 16:03:33", "updated_at": "2026-12-02 16:03:33", "table_html": ""}], "tags": [{"name": "Comfort Food", "count": 11}, {"name": "Baking", "count": 8}, {"name": "Under 1 hr", "count": 8}, {"name": "Beef", "count": 5}, {"name": "Bread", "count": 5}, {"name": "Sourdough", "count": 5}, {"name": "Breakfast", "count": 4}, {"name": "Soup & Stew", "count": 4}, {"name": "Chicken", "count": 3}, {"name": "Meal Prep", "count": 2}, {"name": "Side", "count": 2}, {"name": "Pizza", "count": 1}], "total": 20};
+(function () {
+  const SNAP = window.__RECIPES__;
+  const origFetch = window.fetch ? window.fetch.bind(window) : null;
+  const resp = (obj, status) => Promise.resolve(new Response(JSON.stringify(obj), {status: status || 200, headers: {'Content-Type': 'application/json'}}));
+  window.fetch = function (input, init) {
+    const url = typeof input === 'string' ? input : (input && input.url) || '';
+    const method = ((init && init.method) || 'GET').toUpperCase();
+    const m = url.match(/api\/recipes(?:\/([^?#]+))?(?:\?([^#]*))?/);
+    if (/api\/import\//.test(url) || (m && method !== 'GET')) {
+      return resp({detail: "Read-only snapshot — edit recipes in the John's Kitchen app at home."}, 403);
+    }
+    if (m) {
+      const id = m[1] ? decodeURIComponent(m[1]) : null;
+      if (id) {
+        const r = SNAP.recipes.find(x => x.id === id);
+        return r ? resp(r) : resp({detail: 'Recipe not found'}, 404);
+      }
+      const params = new URLSearchParams(m[2] || '');
+      const q = (params.get('q') || '').toLowerCase().trim();
+      const tag = (params.get('tag') || '').toLowerCase().trim();
+      let items = SNAP.recipes;
+      if (tag) items = items.filter(i => (i.tags || []).some(t => t.toLowerCase() === tag));
+      if (q) items = items.filter(i =>
+        (i.title || '').toLowerCase().includes(q) ||
+        (i.description || '').toLowerCase().includes(q) ||
+        (i.tags || []).some(t => t.toLowerCase().includes(q)) ||
+        (i.ingredients || []).some(x => String(x).toLowerCase().includes(q)));
+      return resp({recipes: items, tags: SNAP.tags, total: items.length});
+    }
+    return origFetch ? origFetch(input, init) : Promise.reject(new Error('offline'));
+  };
+})();
+</script>
+<script>
+if (location.pathname !== '/' && !location.pathname.endsWith('/')) {
+  location.replace(location.pathname + '/' + location.search + location.hash);
+}
+let state = { recipes: [], tags: [], activeTag: '', q: '', current: null, wakeLock: null };
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+async function loadRecipes() {
+  const params = new URLSearchParams();
+  if (state.q) params.set('q', state.q);
+  if (state.activeTag) params.set('tag', state.activeTag);
+  const res = await fetch(`api/recipes?${params.toString()}`);
+  const data = await res.json();
+  state.recipes = data.recipes;
+  state.tags = data.tags;
+  renderChips();
+  renderGrid();
+}
+
+function renderChips() {
+  const el = document.getElementById('chips');
+  const totalCount = state.tags.reduce((a, b) => Math.max(a, 0), 0);
+  let html = `<button class="chip ${!state.activeTag ? 'active' : ''}" onclick="setTag('')">All</button>`;
+  for (const t of state.tags) {
+    const act = state.activeTag.toLowerCase() === t.name.toLowerCase() ? 'active' : '';
+    html += `<button class="chip ${act}" onclick="setTag('${esc(t.name)}')">${esc(t.name)}<span>${t.count}</span></button>`;
+  }
+  el.innerHTML = html;
+}
+
+function renderGrid() {
+  const bar = document.getElementById('countBar');
+  bar.textContent = `Showing ${state.recipes.length} recipe${state.recipes.length === 1 ? '' : 's'}`;
+  const grid = document.getElementById('grid');
+  if (!state.recipes.length) {
+    grid.innerHTML = `<div style="color:var(--muted);padding:32px 0">No matching recipes.</div>`;
+    return;
+  }
+  grid.innerHTML = state.recipes.map(r => `
+    <div class="card" onclick="openRecipe('${esc(r.id)}')">
+      <div class="card-img">
+        ${r.cover_image ? `<img src="${esc(r.cover_image)}" alt="${esc(r.title)}" loading="lazy">` : `<div class="card-placeholder">🍽️</div>`}
+        ${r.total_minutes ? `<div class="time-badge">${r.total_minutes} min</div>` : ''}
+      </div>
+      <div class="card-body">
+        <div class="card-title">${esc(r.title)}</div>
+        <div class="card-tags">
+          ${(r.tags || []).slice(0, 4).map(t => `<span class="tag-pill">${esc(t)}</span>`).join('')}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function setTag(tag) {
+  state.activeTag = state.activeTag === tag ? '' : tag;
+  loadRecipes();
+}
+
+let searchTimer;
+function onSearch() {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    state.q = document.getElementById('searchInput').value.trim();
+    loadRecipes();
+  }, 150);
+}
+
+async function openRecipe(id) {
+  const res = await fetch(`api/recipes/${encodeURIComponent(id)}`);
+  if (!res.ok) return;
+  const r = await res.json();
+  state.current = r;
+  window.location.hash = `recipe=${id}`;
+  renderDetail(r);
+}
+
+function renderDetail(r) {
+  document.getElementById('listView').classList.add('hidden');
+  const dv = document.getElementById('detailView');
+  dv.classList.remove('hidden');
+
+  const meta = [];
+  if (r.total_minutes) meta.push(`⏱ ${r.total_minutes} min`);
+  if (r.servings) meta.push(`🍽 ${esc(r.servings)}`);
+  if (r.source_url) meta.push(`<a href="${esc(r.source_url)}" target="_blank" rel="noopener" style="color:var(--accent)">Original source ↗</a>`);
+  if (r.attachment_url) meta.push(`<a href="${esc(r.attachment_url)}" target="_blank" rel="noopener" style="color:var(--accent)">Open Recipe Table ↗</a>`);
+
+  dv.innerHTML = `
+    <div class="detail-top">
+      <button class="btn" onclick="goHome()">← Back to recipes</button>
+      <div class="detail-actions">
+        <button id="wakeBtn" class="btn" onclick="toggleWakeLock()">☀️ Keep Screen On</button>
+        <button class="btn" onclick="openEditModal()">Edit</button>
+        <button class="btn btn-danger" onclick="deleteCurrent()">Delete</button>
+      </div>
+    </div>
+    ${r.cover_image ? `<img class="hero" src="${esc(r.cover_image)}" alt="${esc(r.title)}">` : ''}
+    <h1>${esc(r.title)}</h1>
+    <div class="card-tags" style="margin-bottom:12px">
+      ${(r.tags || []).map(t => `<span class="tag-pill">${esc(t)}</span>`).join('')}
+    </div>
+    <div class="meta-row">${meta.join(' · ')}</div>
+    ${r.description ? `<div class="detail-desc">${esc(r.description)}</div>` : ''}
+    <div class="detail-cols">
+      <div class="panel">
+        <h2>Ingredients</h2>
+        <ul class="ing-list">
+          ${(r.ingredients || []).length ? r.ingredients.map((ing, i) => `
+            <li class="ing-item" onclick="this.classList.toggle('checked');this.querySelector('.ing-box').textContent=this.classList.contains('checked')?'✓':''">
+              <div class="ing-box"></div>
+              <span>${esc(ing)}</span>
+            </li>
+          `).join('') : '<li style="color:var(--muted);font-size:14px">No ingredients listed.</li>'}
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>Instructions</h2>
+        <ol class="step-list">
+          ${(r.instructions || []).length ? r.instructions.map((st, i) => `
+            <li class="step-item" onclick="toggleStep(this)">
+              <div class="step-num">${i + 1}</div>
+              <div>${esc(st)}</div>
+            </li>
+          `).join('') : '<li style="color:var(--muted);font-size:14px">No instructions listed.</li>'}
+        </ol>
+        ${r.notes ? `<div class="notes-box"><strong>Notes</strong>\n${esc(r.notes)}</div>` : ''}
+      </div>
+    </div>
+    ${buildRecipeTableHtml(r)}
+  `;
+  window.scrollTo(0, 0);
+}
+
+function buildRecipeTableHtml(r) {
+  const headerBar = `
+    <div class="ref-head">
+      <h2>Printable Recipe Table</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" onclick="window.print()">🖨 Print Table</button>
+      </div>
+    </div>`;
+
+  if (r.table_html && r.table_html.trim()) {
+    return `<div class="ref-wrap">${headerBar}${r.table_html}</div>`;
+  }
+
+  const ings = (r.ingredients && r.ingredients.length) ? r.ingredients : ['(No ingredients listed)'];
+  const steps = (r.instructions && r.instructions.length) ? r.instructions : ['(No instructions listed)'];
+  const totalCols = 1 + steps.length;
+  const subParts = [];
+  if (r.servings) subParts.push(esc(r.servings));
+  if (r.total_minutes) subParts.push(`${r.total_minutes} min`);
+  const subHtml = subParts.length ? ` <small>(${subParts.join(' · ')})</small>` : '';
+
+  const stepCells = steps.map(s =>
+    `<td class="act" rowspan="${ings.length}">${esc(s)}</td>`
+  ).join('');
+
+  const rowsHtml = ings.map((ing, idx) => {
+    if (idx === 0) return `<tr><td class="ing">${esc(ing)}</td>${stepCells}</tr>`;
+    return `<tr><td class="ing">${esc(ing)}</td></tr>`;
+  }).join('');
+
+  return `
+    <div class="ref-wrap">
+      ${headerBar}
+      <div class="ref-panel">
+        <h1>${esc(r.title)}${subHtml}</h1>
+        <div class="ref-scroll">
+          <table>
+            ${r.description ? `<tr><td colspan="${totalCols}" class="pre">${esc(r.description)}</td></tr>` : ''}
+            ${rowsHtml}
+          </table>
+        </div>
+        ${r.notes ? `<p class="note">${esc(r.notes)}</p>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function toggleStep(el) {
+  const was = el.classList.contains('active');
+  document.querySelectorAll('.step-item').forEach(x => x.classList.remove('active'));
+  if (!was) el.classList.add('active');
+}
+
+async function toggleWakeLock() {
+  const btn = document.getElementById('wakeBtn');
+  if (state.wakeLock) {
+    await state.wakeLock.release();
+    state.wakeLock = null;
+    btn.textContent = '☀️ Keep Screen On';
+    return;
+  }
+  try {
+    if ('wakeLock' in navigator) {
+      state.wakeLock = await navigator.wakeLock.request('screen');
+      btn.textContent = '☀️ Screen Awake (On)';
+    } else {
+      btn.textContent = 'Wake Lock unsupported';
+    }
+  } catch {
+    btn.textContent = 'Wake Lock unavailable';
+  }
+}
+
+function goHome() {
+  if (state.wakeLock) { state.wakeLock.release().catch(()=>{}); state.wakeLock = null; }
+  state.current = null;
+  window.location.hash = '';
+  document.getElementById('detailView').classList.add('hidden');
+  document.getElementById('listView').classList.remove('hidden');
+}
+
+function openImportModal() {
+  document.getElementById('modalTitle').textContent = 'Import Recipe';
+  document.getElementById('importTabs').classList.remove('hidden');
+  document.getElementById('editId').value = '';
+  document.getElementById('formManual').reset();
+  document.getElementById('modalStatus').textContent = '';
+  switchTab('url');
+  document.getElementById('importModal').classList.add('open');
+}
+
+function openEditModal() {
+  const r = state.current;
+  if (!r) return;
+  document.getElementById('modalTitle').textContent = 'Edit Recipe';
+  document.getElementById('importTabs').classList.add('hidden');
+  switchTab('manual');
+  document.getElementById('editId').value = r.id;
+  document.getElementById('mTitle').value = r.title || '';
+  document.getElementById('mTags').value = (r.tags || []).join(', ');
+  document.getElementById('mTime').value = r.total_minutes || '';
+  document.getElementById('mServings').value = r.servings || '';
+  document.getElementById('mSource').value = r.source_url || '';
+  document.getElementById('mCover').value = r.cover_image || '';
+  document.getElementById('mIngs').value = (r.ingredients || []).join('\n');
+  document.getElementById('mSteps').value = (r.instructions || []).join('\n');
+  document.getElementById('mNotes').value = r.notes || '';
+  document.getElementById('modalStatus').textContent = '';
+  document.getElementById('importModal').classList.add('open');
+}
+
+function closeImportModal() {
+  document.getElementById('importModal').classList.remove('open');
+}
+
+function switchTab(which) {
+  ['url', 'text', 'manual'].forEach((name, idx) => {
+    document.getElementById(`form${name[0].toUpperCase() + name.slice(1)}`).classList.toggle('hidden', name !== which);
+    document.querySelectorAll('#importTabs .tab')[idx].classList.toggle('active', name === which);
+  });
+}
+
+async function submitUrl(e) {
+  e.preventDefault();
+  const st = document.getElementById('modalStatus');
+  st.textContent = 'Fetching & extracting recipe...';
+  const tags = document.getElementById('urlTags').value.split(',').map(s => s.trim()).filter(Boolean);
+  const res = await fetch('api/import/url', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ url: document.getElementById('urlInput').value.trim(), tags })
+  });
+  const data = await res.json();
+  if (!res.ok) { st.textContent = data.detail || 'Import failed'; return; }
+  closeImportModal();
+  await loadRecipes();
+  openRecipe(data.id);
+}
+
+async function submitText(e) {
+  e.preventDefault();
+  const st = document.getElementById('modalStatus');
+  st.textContent = 'Parsing recipe...';
+  const tags = document.getElementById('textTags').value.split(',').map(s => s.trim()).filter(Boolean);
+  const res = await fetch('api/import/text', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      title: document.getElementById('textTitle').value.trim(),
+      text: document.getElementById('textBody').value,
+      tags
+    })
+  });
+  const data = await res.json();
+  if (!res.ok) { st.textContent = data.detail || 'Import failed'; return; }
+  closeImportModal();
+  await loadRecipes();
+  openRecipe(data.id);
+}
+
+async function submitManual(e) {
+  e.preventDefault();
+  const id = document.getElementById('editId').value;
+  const payload = {
+    title: document.getElementById('mTitle').value.trim(),
+    tags: document.getElementById('mTags').value.split(',').map(s => s.trim()).filter(Boolean),
+    total_minutes: document.getElementById('mTime').value ? parseInt(document.getElementById('mTime').value, 10) : null,
+    servings: document.getElementById('mServings').value.trim(),
+    source_url: document.getElementById('mSource').value.trim(),
+    cover_image: document.getElementById('mCover').value.trim(),
+    ingredients: document.getElementById('mIngs').value.split('\n').map(s => s.trim()).filter(Boolean),
+    instructions: document.getElementById('mSteps').value.split('\n').map(s => s.trim()).filter(Boolean),
+    notes: document.getElementById('mNotes').value.trim(),
+    attachment_url: state.current ? (state.current.attachment_url || '') : ''
+  };
+  const res = await fetch(id ? `api/recipes/${encodeURIComponent(id)}` : 'api/recipes', {
+    method: id ? 'PUT' : 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(payload)
+  });
+  const data = await res.json();
+  if (!res.ok) { document.getElementById('modalStatus').textContent = data.detail || 'Save failed'; return; }
+  closeImportModal();
+  await loadRecipes();
+  openRecipe(data.id);
+}
+
+async function deleteCurrent() {
+  if (!state.current || !confirm(`Delete "${state.current.title}"?`)) return;
+  await fetch(`api/recipes/${encodeURIComponent(state.current.id)}`, { method: 'DELETE' });
+  goHome();
+  loadRecipes();
+}
+
+window.addEventListener('hashchange', () => {
+  const m = window.location.hash.match(/^#recipe=([a-zA-Z0-9_-]+)/);
+  if (m) openRecipe(m[1]);
+  else goHome();
+});
+
+(async function init() {
+  await loadRecipes();
+  const m = window.location.hash.match(/^#recipe=([a-zA-Z0-9_-]+)/);
+  if (m) openRecipe(m[1]);
+})();
+</script>
+<!-- wst17 back-link -->
+<style>#wst17-back{position:fixed;left:14px;bottom:14px;z-index:2147483647;display:flex;align-items:center;gap:7px;padding:7px 12px 7px 10px;border-radius:999px;background:rgba(12,10,8,.72);border:1px solid rgba(255,190,110,.28);color:#f3d9a8;font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;text-decoration:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:.65;transition:opacity .2s,border-color .2s,box-shadow .2s}#wst17-back:hover,#wst17-back:focus-visible{opacity:1;border-color:rgba(255,200,120,.8);box-shadow:0 0 22px rgba(255,170,70,.25);outline:none}</style>
+<a id="wst17-back" href="/" aria-label="Back to wst17"><span aria-hidden="true">&#8592;</span> wst17</a>
+</body>
+</html>

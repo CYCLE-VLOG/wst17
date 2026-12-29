@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Heaton Family · Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="explorer-data.js?v=11"></script>
+<script src="birth-origins.js?v=2"></script>
+<style>
+:root{
+  color-scheme:only light;
+  --bg:#faf7f0;
+  --surface:rgba(255,255,255,0.93);
+  --surface-solid:#ffffff;
+  --ink:#1b1916;
+  --muted:#6d665c;
+  --soft:#9c9488;
+  --border:rgba(27,25,22,0.09);
+  --border-strong:rgba(27,25,22,0.16);
+  --shadow:0 10px 32px rgba(24,20,14,0.09), 0 1px 3px rgba(24,20,14,0.05);
+  --shadow-lg:0 22px 60px rgba(20,16,12,0.16), 0 2px 8px rgba(20,16,12,0.06);
+  --bronze:#7c5a38;
+  --accent-dark:#1f1d1a;
+  /* 4 Distinct Ancestor Family Lines (Top 50%) */
+  --dc-0:#c3dec0; --dc-1:#d8ebd5; --dc-2:#eaf4e8; --dc-3:#f3f9f2; --dc-ink:#2b5736;
+  --st-0:#ebc9be; --st-1:#f3ddd6; --st-2:#f9eee9; --st-3:#fcf6f4; --st-ink:#943d2d;
+  --al-0:#bfd8e9; --al-1:#d6e7f3; --al-2:#eaf3f9; --al-3:#f4f9fc; --al-ink:#245778;
+  --sc-0:#ecd9b3; --sc-1:#f4e8cd; --sc-2:#faf3e4; --sc-3:#fdfaf3; --sc-ink:#895c20;
+  /* Descendants (Bottom 50%) */
+  --ds-0:#dfd8e8; --ds-1:#ece7f2; --ds-2:#f5f2f8; --ds-ink:#524268;
+  --un-0:#f6f1e7; --un-ink:#4a3f32;
+  --serif:"Newsreader", Georgia, "Times New Roman", serif;
+  --sans:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;width:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+
+/* ===== FLOATING HUD ===== */
+.hud-top-left{position:fixed;top:16px;left:16px;z-index:500;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hud-top-right{position:fixed;top:16px;right:16px;z-index:500;display:flex;align-items:center;gap:8px}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--surface);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--border);border-radius:999px;
+  padding:8px 14px;font-size:13px;font-weight:500;color:var(--ink);
+  box-shadow:var(--shadow);cursor:pointer;text-decoration:none;
+  transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease;
+  user-select:none;
+}
+.pill:hover{border-color:var(--border-strong);background:#fff;box-shadow:0 12px 34px rgba(24,20,14,0.12)}
+.pill.brand{padding:7px 14px 7px 12px;gap:9px}
+.pill.brand .dot-row{display:flex;gap:3px}
+.pill.brand .dot-row span{width:7px;height:7px;border-radius:50%}
+.pill.brand strong{font-family:var(--serif);font-size:15.5px;font-weight:500;letter-spacing:-0.01em}
+.pill.subtle{color:var(--muted);font-weight:500;font-size:12.5px}
+.pill.subtle:hover{color:var(--ink)}
+.pill .kbd{font-size:11px;color:var(--soft);background:rgba(27,25,22,0.05);padding:1px 6px;border-radius:6px;margin-left:2px}
+.pill.dark{background:var(--accent-dark);color:#fff;border-color:var(--accent-dark)}
+.pill.dark:hover{background:#33302b}
+
+/* Bottom-left segmented navigation */
+.hud-bottom-left{
+  position:fixed;bottom:18px;left:18px;z-index:500;
+  display:flex;align-items:center;gap:2px;padding:4px;
+  background:var(--surface);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--border);border-radius:999px;box-shadow:var(--shadow);
+}
+.nav-tab{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 14px;border-radius:999px;border:none;background:transparent;
+  font-family:var(--sans);font-size:13px;font-weight:500;color:var(--muted);
+  cursor:pointer;transition:all .18s ease;
+}
+.nav-tab svg{width:14px;height:14px;opacity:.75;flex-shrink:0}
+.nav-tab:hover{color:var(--ink)}
+.nav-tab.active{background:var(--accent-dark);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.18)}
+.nav-tab.active svg{opacity:1}
+
+/* Bottom-right context controls */
+.hud-bottom-right{position:fixed;bottom:18px;right:18px;z-index:500;display:flex;align-items:center;gap:8px}
+.ctrl-group{
+  display:inline-flex;align-items:center;gap:2px;padding:4px;
+  background:var(--surface);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--border);border-radius:999px;box-shadow:var(--shadow);
+}
+.ctrl-btn{
+  border:none;background:transparent;color:var(--ink);font-family:var(--sans);
+  font-size:12.5px;font-weight:500;padding:6px 11px;border-radius:999px;cursor:pointer;
+  transition:background .15s ease, color .15s ease;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;
+}
+.ctrl-btn:hover{background:rgba(27,25,22,0.06)}
+.ctrl-btn.active{background:var(--accent-dark);color:#fff}
+.ctrl-btn.desc-on{background:#524268;color:#fff}
+.ctrl-btn.desc-on:hover{background:#433557}
+.ctrl-select{
+  border:none;background:transparent;color:var(--ink);font-family:var(--sans);
+  font-size:12.5px;font-weight:500;padding:6px 10px;border-radius:999px;cursor:pointer;outline:none;
+}
+.zoom-readout{font-size:12px;color:var(--muted);min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
+
+/* ===== MAIN VIEW CONTAINERS ===== */
+.view{position:fixed;inset:0;display:none;overflow:hidden}
+.view.active{display:block}
+
+/* ===== VIEW 1: TREE (SPLIT FAN CHART + PEDIGREE) ===== */
+#view-tree{background:radial-gradient(circle at 50% 48%, #fbfaf6 0%, #f4f1ea 100%);cursor:grab}
+#view-tree.dragging{cursor:grabbing}
+#tree-canvas{width:100%;height:100%;display:block}
+.fan-wedge{cursor:pointer;transition:filter .16s ease, opacity .2s ease}
+.fan-wedge path,.fan-wedge circle,.fan-wedge rect{transition:fill .18s ease, stroke .18s ease, stroke-width .18s ease}
+.fan-wedge:hover path{filter:brightness(0.955);stroke:#4e463b;stroke-width:1.3}
+.fan-wedge.selected path{stroke:#1b1916;stroke-width:2.2;filter:brightness(0.94)}
+.fan-wedge.dimmed{opacity:0.30}
+.fan-wedge.empty path{cursor:default;stroke-dasharray:3 3;opacity:0.48}
+.fan-wedge.empty:hover path{filter:none;stroke:rgba(27,25,22,0.12);stroke-width:0.75}
+.fan-label{pointer-events:none;font-family:var(--serif);fill:var(--ink);user-select:none}
+.fan-years{pointer-events:none;font-family:var(--sans);fill:var(--muted);user-select:none}
+.sector-arc-label{pointer-events:none;font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;user-select:none}
+
+/* Floating lineage legend */
+.tree-legend{
+  position:fixed;top:66px;left:16px;z-index:450;
+  display:flex;flex-direction:column;gap:4px;
+  background:rgba(255,255,255,0.88);backdrop-filter:blur(14px);
+  border:1px solid var(--border);border-radius:15px;padding:10px 12px;
+  font-size:11px;color:var(--muted);pointer-events:auto;box-shadow:var(--shadow);min-width:214px;
+}
+.tree-legend .sec-hdr{font-weight:600;color:var(--ink);margin-bottom:2px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
+.tree-legend .row{display:flex;align-items:center;gap:8px;cursor:pointer;padding:3px 5px;border-radius:7px;transition:background .15s}
+.tree-legend .row:hover{background:rgba(27,25,22,0.05);color:var(--ink)}
+.tree-legend .row.active{color:var(--ink);font-weight:600;background:rgba(27,25,22,0.06)}
+.tree-legend .sw{width:11px;height:11px;border-radius:3px;border:1px solid rgba(0,0,0,0.09);flex-shrink:0}
+.tree-legend .divider{height:1px;background:var(--border);margin:5px 0}
+.legend-toggle{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:4px 5px;border-radius:7px;cursor:pointer;color:var(--ink);font-weight:500;
+}
+.legend-toggle:hover{background:rgba(82,66,104,0.07)}
+.switch-pill{
+  width:32px;height:18px;border-radius:99px;background:#d8d2c7;position:relative;transition:background .18s;flex-shrink:0;
+}
+.switch-pill::after{
+  content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,0.2);transition:transform .18s;
+}
+.switch-pill.on{background:#524268}
+.switch-pill.on::after{transform:translateX(14px)}
+
+/* Pedigree SVG nodes */
+.ped-node{cursor:pointer}
+.ped-node rect{transition:all .16s ease}
+.ped-node:hover rect{stroke:#1b1916;stroke-width:1.6}
+.ped-node.selected rect{stroke:#1b1916;stroke-width:2.2}
+
+/* Hover dark tooltip pill */
+#hover-tip{
+  position:fixed;z-index:900;pointer-events:none;opacity:0;transform:translate(-50%,-120%);
+  background:#1f1d1a;color:#fff;padding:6px 12px;border-radius:10px;
+  font-size:12.5px;font-weight:500;white-space:nowrap;
+  box-shadow:0 8px 24px rgba(0,0,0,0.22);transition:opacity .12s ease;
+}
+#hover-tip.show{opacity:1}
+#hover-tip small{color:rgba(255,255,255,0.68);font-weight:400;margin-left:6px}
+
+/* ===== RIGHT FLOATING DRAWER (PERSON & PLACE) ===== */
+.drawer{
+  position:fixed;top:16px;right:16px;bottom:74px;width:410px;max-width:calc(100vw - 32px);
+  z-index:550;background:rgba(255,255,255,0.96);backdrop-filter:blur(22px);
+  border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow-lg);
+  display:flex;flex-direction:column;overflow:hidden;
+  transform:translateX(calc(100% + 28px));transition:transform .28s cubic-bezier(.22,1,.36,1);
+}
+.drawer.open{transform:translateX(0)}
+.drawer-head{padding:22px 22px 14px;border-bottom:1px solid var(--border);position:relative;flex-shrink:0}
+.drawer-close{
+  position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;
+  border:1px solid var(--border);background:#fff;color:var(--muted);cursor:pointer;
+  display:grid;place-items:center;font-size:16px;transition:all .15s;
+}
+.drawer-close:hover{color:var(--ink);border-color:var(--border-strong);background:#f7f5f0}
+.drawer-avatar{
+  width:72px;height:72px;border-radius:50%;margin:0 auto 12px;overflow:hidden;
+  border:2px solid #fff;box-shadow:0 4px 16px rgba(0,0,0,0.12);
+  display:grid;place-items:center;font-family:var(--serif);font-size:26px;font-weight:500;
+}
+.drawer-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.drawer-title{font-family:var(--serif);font-size:27px;font-weight:400;line-height:1.12;letter-spacing:-0.015em;text-align:center}
+.drawer-title.left{text-align:left;padding-right:34px}
+.drawer-sub{font-size:13px;color:var(--muted);margin-top:5px;text-align:center}
+.drawer-sub.left{text-align:left}
+.drawer-actions{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;
+  font-family:var(--sans);font-size:12.5px;font-weight:500;cursor:pointer;border:1px solid var(--border-strong);
+  background:#fff;color:var(--ink);transition:all .15s;
+}
+.btn-pill:hover{background:#f5f2eb}
+.btn-pill.primary{background:var(--accent-dark);color:#fff;border-color:var(--accent-dark)}
+.btn-pill.primary:hover{background:#35322c}
+
+.drawer-tabs{display:flex;gap:18px;padding:0 22px;border-bottom:1px solid var(--border);flex-shrink:0}
+.d-tab{
+  padding:11px 2px;font-size:13px;font-weight:500;color:var(--muted);background:none;border:none;
+  border-bottom:2px solid transparent;cursor:pointer;transition:all .15s;
+}
+.d-tab:hover{color:var(--ink)}
+.d-tab.active{color:var(--ink);border-bottom-color:var(--ink)}
+.drawer-body{flex:1;overflow-y:auto;padding:18px 22px 26px}
+.drawer-body::-webkit-scrollbar{width:6px}
+.drawer-body::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.12);border-radius:99px}
+
+.sec-label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:18px 0 9px}
+.sec-label:first-child{margin-top:0}
+.story-p{font-family:var(--serif);font-size:16px;line-height:1.62;color:#2b2722;margin-bottom:12px}
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.02em}
+.badge.Confirmed{background:#e3f1e5;color:#255a30}
+.badge.Probable{background:#e3edf5;color:#24506d}
+.badge.Possible{background:#f5ebd9;color:#7e5620}
+.badge.Guess{background:#f3e1de;color:#8a3829}
+.badge.NameHistory{background:#ece8df;color:#5a5247}
+
+.thumb-strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.thumb-card{flex:0 0 88px;cursor:pointer;text-align:left}
+.thumb-box{
+  width:88px;height:66px;border-radius:10px;overflow:hidden;border:1px solid var(--border);
+  background:#f4f0e7;display:grid;place-items:center;margin-bottom:5px;transition:transform .15s;
+}
+.thumb-card:hover .thumb-box{transform:translateY(-2px);border-color:var(--border-strong)}
+.thumb-box img{width:100%;height:100%;object-fit:cover}
+.thumb-box .mini-doc{font-size:9px;color:var(--muted);padding:6px;line-height:1.25;font-family:var(--serif);text-align:center}
+.thumb-cap{font-size:11px;color:var(--muted);line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+.ev-row{padding:11px 0;border-bottom:1px solid rgba(27,25,22,0.06)}
+.ev-row:last-child{border-bottom:none}
+.ev-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.ev-date{font-size:11.5px;font-weight:600;color:var(--bronze);letter-spacing:.02em}
+.ev-title{font-family:var(--serif);font-size:16px;font-weight:500;color:var(--ink);margin:2px 0 4px}
+.ev-desc{font-size:12.5px;line-height:1.5;color:var(--muted)}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.mini-chip{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;
+  font-size:11.5px;background:#f3efe7;color:var(--ink);border:1px solid transparent;cursor:pointer;transition:all .14s;
+}
+.mini-chip:hover{background:#eae4d8;border-color:var(--border-strong)}
+
+.fam-card{
+  display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:12px;
+  border:1px solid var(--border);background:#fcfbf8;margin-bottom:8px;cursor:pointer;transition:all .14s;
+}
+.fam-card:hover{background:#fff;border-color:var(--border-strong);transform:translateY(-1px)}
+.fam-av{
+  width:36px;height:36px;border-radius:50%;overflow:hidden;flex-shrink:0;
+  display:grid;place-items:center;font-family:var(--serif);font-size:14px;font-weight:500;
+}
+.fam-av img{width:100%;height:100%;object-fit:cover}
+.fam-meta{min-width:0;flex:1}
+.fam-name{font-size:13.5px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fam-sub{font-size:11.5px;color:var(--muted)}
+
+.drawer-search{
+  width:100%;padding:9px 13px 9px 34px;border-radius:12px;border:1px solid var(--border);
+  background:#f7f5f0;font-family:var(--sans);font-size:13px;color:var(--ink);outline:none;margin-bottom:14px;
+}
+.drawer-search:focus{background:#fff;border-color:var(--border-strong)}
+.search-wrap{position:relative}
+.search-wrap svg{position:absolute;left:11px;top:10px;width:15px;height:15px;color:var(--soft)}
+
+/* ===== VIEW 2: PLACES (INTERACTIVE LEAFLET MAP) ===== */
+#view-places{background:#dce8ea}
+#map{width:100%;height:100%;z-index:1}
+.leaflet-tile-pane{filter:sepia(0.14) saturate(0.82) brightness(1.02) contrast(0.96)}
+.leaflet-control-attribution{font-size:10px !important;background:rgba(255,255,255,0.65) !important;bottom:2px !important;left:50% !important;transform:translateX(-50%);border-radius:99px;padding:1px 8px !important}
+.place-pin{
+  display:grid;place-items:center;border-radius:50%;
+  background:#2c2925;color:#fff;font-family:var(--sans);font-weight:600;
+  border:2.5px solid rgba(255,255,255,0.92);
+  box-shadow:0 4px 14px rgba(0,0,0,0.24);
+  transition:transform .16s ease, background .16s ease;
+}
+.place-pin:hover{transform:scale(1.14);background:var(--bronze)}
+.place-pin.selected{background:var(--bronze);transform:scale(1.18);box-shadow:0 0 0 6px rgba(124,90,56,0.22), 0 6px 18px rgba(0,0,0,0.28)}
+.place-pin.name-history{background:#7d7468;border-style:dashed}
+.place-pin.name-history:hover,.place-pin.name-history.selected{background:#5d5347}
+.map-region-pills{position:fixed;top:68px;left:18px;z-index:450;display:flex;flex-wrap:wrap;gap:6px}
+.voyage-legend{
+  position:fixed;bottom:76px;left:18px;z-index:450;
+  background:rgba(255,255,255,0.90);backdrop-filter:blur(12px);
+  border:1px solid var(--border);border-radius:14px;padding:10px 13px;
+  font-size:11.5px;color:var(--muted);box-shadow:var(--shadow);
+}
+.voyage-legend .vrow{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.voyage-legend .vrow:last-child{margin-bottom:0}
+.voyage-legend .line-sw{width:18px;height:3px;border-radius:99px}
+.leaflet-popup-content-wrapper{border-radius:14px !important;box-shadow:var(--shadow-lg) !important;font-family:var(--sans) !important}
+.leaflet-popup-content{margin:12px 14px !important;font-size:12.5px !important;line-height:1.45 !important}
+
+/* ===== VIEW 3: ARTIFACTS GALLERY ===== */
+#view-artifacts{overflow-y:auto;padding:86px 40px 110px;background:var(--bg)}
+.page-wrap{max-width:1160px;margin:0 auto}
+.page-header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.page-header h1{font-family:var(--serif);font-size:clamp(32px,4vw,44px);font-weight:400;letter-spacing:-0.02em;line-height:1.08}
+.page-header p{font-size:14px;color:var(--muted);margin-top:6px;max-width:560px}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap}
+.f-pill{
+  padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,0.75);
+  font-size:12.5px;font-weight:500;color:var(--muted);cursor:pointer;transition:all .15s;
+}
+.f-pill:hover{color:var(--ink);background:#fff}
+.f-pill.active{background:var(--accent-dark);color:#fff;border-color:var(--accent-dark)}
+
+.art-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.art-card{
+  background:#fff;border:1px solid var(--border);border-radius:18px;overflow:hidden;cursor:pointer;
+  transition:transform .18s ease, box-shadow .18s ease;display:flex;flex-direction:column;
+}
+.art-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.art-media{height:210px;background:#efeae0;position:relative;overflow:hidden;display:grid;place-items:center}
+.art-media img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.art-card:hover .art-media img{transform:scale(1.03)}
+.art-doc-preview{
+  width:88%;height:84%;background:#fcf8ef;border:1px solid #ddd2be;border-radius:6px;
+  padding:12px 13px;box-shadow:0 4px 14px rgba(45,35,20,0.08);overflow:hidden;
+  display:flex;flex-direction:column;gap:4px;
+}
+.art-doc-preview .dh{font-size:8.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--bronze);font-weight:600;border-bottom:1px solid #e7decb;padding-bottom:4px;margin-bottom:3px}
+.art-doc-preview .dl{font-family:var(--serif);font-size:10.5px;color:#332b22;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.art-kind-tag{
+  position:absolute;top:11px;left:11px;padding:3px 9px;border-radius:999px;
+  font-size:10.5px;font-weight:600;background:rgba(255,255,255,0.92);color:var(--ink);backdrop-filter:blur(8px);
+}
+.art-body{padding:15px 16px 17px;flex:1;display:flex;flex-direction:column}
+.art-date{font-size:11.5px;color:var(--bronze);font-weight:600;margin-bottom:3px}
+.art-title{font-family:var(--serif);font-size:19px;font-weight:500;line-height:1.22;margin-bottom:6px}
+.art-sub{font-size:12.5px;color:var(--muted);line-height:1.45;flex:1}
+.art-dl{display:inline-block;margin-top:9px;font-size:12px;font-weight:600;color:#8a5a1f;text-decoration:none;border-bottom:1px solid rgba(138,90,31,.45)}
+.art-dl:hover{color:#6e4514}
+.lb-dl{display:inline-block;margin:4px 0 12px;padding:7px 12px;border-radius:8px;background:rgba(231,201,138,.18);color:#f3e2be;font-size:13px;font-weight:600;text-decoration:none}
+.lb-dl:hover{background:rgba(231,201,138,.3)}
+
+/* ===== VIEW 4: TIMELINE ===== */
+#view-timeline{overflow-y:auto;padding:86px 40px 110px;background:var(--bg)}
+.tl-wrap{max-width:860px;margin:0 auto}
+.tl-item{display:grid;grid-template-columns:108px 1fr;gap:28px;padding:24px 0;border-top:1px solid var(--border);align-items:start}
+.tl-item:first-child{border-top:none}
+.tl-year{font-family:var(--serif);font-size:38px;font-weight:300;color:var(--soft);line-height:1;font-variant-numeric:tabular-nums}
+.tl-card{display:flex;gap:18px;align-items:flex-start}
+.tl-thumb{width:74px;height:74px;border-radius:12px;overflow:hidden;flex-shrink:0;border:1px solid var(--border);background:#ece6da;cursor:pointer}
+.tl-thumb img{width:100%;height:100%;object-fit:cover}
+.tl-content{flex:1;min-width:0}
+.tl-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:4px}
+.tl-title{font-family:var(--serif);font-size:22px;font-weight:400;line-height:1.2;margin-bottom:6px}
+.tl-desc{font-size:14px;line-height:1.58;color:#3d3831}
+
+/* ===== VIEW 5: SUMMARY CHRONICLE ===== */
+#view-summary{overflow-y:auto;padding:96px 28px 130px;background:#faf8f3}
+.essay{max-width:680px;margin:0 auto}
+.essay-kicker{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);margin-bottom:10px}
+.essay h1{font-family:var(--serif);font-size:clamp(36px,5vw,52px);font-weight:400;line-height:1.08;letter-spacing:-0.02em;margin-bottom:18px}
+.essay .lead{font-family:var(--serif);font-size:20px;line-height:1.55;color:#4a4339;margin-bottom:32px;font-style:italic}
+.essay h2{font-family:var(--serif);font-size:26px;font-weight:400;margin:38px 0 12px;padding-top:24px;border-top:1px solid var(--border)}
+.essay p{font-family:var(--serif);font-size:18px;line-height:1.72;color:#2a251f;margin-bottom:16px}
+.essay .person-link{color:var(--ink);text-decoration:none;border-bottom:1.5px solid rgba(124,90,56,0.45);cursor:pointer;padding:0 1px;transition:background .14s}
+.essay .person-link:hover{background:rgba(124,90,56,0.12)}
+.surname-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 24px}
+.surname-box{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px 18px}
+.surname-box h3{font-family:var(--serif);font-size:21px;font-weight:500;margin-bottom:4px}
+.surname-box .origin{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--bronze);margin-bottom:7px}
+.surname-box p{font-family:var(--sans);font-size:13px;line-height:1.52;color:var(--muted);margin:0}
+.honesty-callout{background:#f3eee3;border-left:3px solid var(--bronze);border-radius:0 14px 14px 0;padding:16px 20px;margin:24px 0;font-size:13.5px;line-height:1.6;color:#3d352c}
+.honesty-callout strong{color:var(--ink)}
+
+/* ===== DARK CINEMA ARTIFACT LIGHTBOX ===== */
+#lightbox{position:fixed;inset:0;z-index:950;background:rgba(15,14,12,0.96);display:none;grid-template-columns:1fr 390px;color:#f2ede4}
+#lightbox.open{display:grid}
+.lb-stage{position:relative;display:flex;align-items:center;justify-content:center;padding:74px 44px 44px;overflow:auto}
+.lb-topbar{position:absolute;top:16px;left:20px;right:20px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+.lb-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.12);color:#f2ede4;font-size:12.5px;cursor:pointer}
+.lb-chip:hover{background:rgba(255,255,255,0.16)}
+.lb-img{max-width:100%;max-height:82vh;border-radius:10px;box-shadow:0 24px 70px rgba(0,0,0,0.65);transition:transform .2s ease}
+.lb-doc-sheet{width:min(640px,92%);background:#f6efe0;color:#221c14;border-radius:10px;padding:34px 38px;box-shadow:0 28px 80px rgba(0,0,0,0.7);transition:transform .2s ease}
+.lb-doc-sheet .stamp{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a5a26;border:1.5px solid rgba(138,90,38,0.45);padding:3px 9px;border-radius:4px;margin-bottom:14px}
+.lb-doc-sheet h2{font-family:var(--serif);font-size:26px;font-weight:500;margin-bottom:16px;line-height:1.18}
+.lb-doc-line{padding:9px 12px;border-bottom:1px solid rgba(34,28,20,0.11);font-family:var(--serif);font-size:16px;line-height:1.45;border-radius:6px;transition:background .15s}
+.lb-doc-line.lit{background:rgba(218,176,92,0.34)}
+.lb-panel{background:#191816;border-left:1px solid rgba(255,255,255,0.09);padding:22px 24px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.lb-panel h3{font-family:var(--serif);font-size:24px;font-weight:400;line-height:1.2}
+.lb-panel .meta{font-size:12px;color:#a89f92}
+.lb-panel p{font-size:13.5px;line-height:1.58;color:#d6cfc4}
+.lb-hl{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);cursor:pointer;transition:all .15s;margin-bottom:8px}
+.lb-hl:hover,.lb-hl.active{background:rgba(231,201,138,0.14);border-color:rgba(231,201,138,0.45)}
+.lb-hl strong{display:block;font-size:12.5px;color:#f3e2be;margin-bottom:3px}
+.lb-hl span{font-size:12px;color:#bfb7aa;line-height:1.45;display:block}
+.lb-parsed{font-size:12px;line-height:1.6;color:#b8b0a3;background:rgba(0,0,0,0.35);padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.06)}
+
+/* ===== COMMAND SEARCH MODAL (⌘K) ===== */
+#search-modal{position:fixed;inset:0;z-index:960;background:rgba(18,16,13,0.38);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding-top:11vh}
+#search-modal.open{display:flex}
+.search-box{width:min(580px,92vw);background:#fff;border-radius:20px;box-shadow:var(--shadow-lg);border:1px solid var(--border);overflow:hidden}
+.search-input-row{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--border)}
+.search-input-row input{flex:1;border:none;outline:none;font-family:var(--sans);font-size:15px;color:var(--ink);background:transparent}
+.search-results{max-height:56vh;overflow-y:auto;padding:8px}
+.sr-group{font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--soft);padding:10px 12px 4px}
+.sr-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:11px;cursor:pointer;transition:background .12s}
+.sr-item:hover{background:#f5f2eb}
+.sr-item strong{font-size:13.5px;font-weight:500;display:block}
+.sr-item span{font-size:12px;color:var(--muted)}
+
+.is-embedded .hud-top-left,.is-embedded .hud-bottom-left{display:none !important}
+.is-embedded .tree-legend,.is-embedded .map-region-pills{top:16px}
+.is-embedded .voyage-legend{bottom:18px}
+.is-embedded .drawer{bottom:18px}
+@media(max-width:860px){
+  .drawer{top:auto;left:10px;right:10px;bottom:72px;width:auto;height:66vh;transform:translateY(calc(100% + 90px))}
+  .drawer.open{transform:translateY(0)}
+  #lightbox{grid-template-columns:1fr;grid-template-rows:1fr 44vh}
+  .tree-legend,.voyage-legend{display:none}
+  .hud-bottom-left{left:50%;transform:translateX(-50%);bottom:12px}
+  .hud-bottom-right{display:none}
+  .tl-item{grid-template-columns:1fr;gap:8px}
+  .surname-grid{grid-template-columns:1fr}
+  #view-artifacts,#view-timeline{padding:78px 18px 96px}
+}
+  /* Birth-country micro-flags (map generated by tools/build_birth_origins.py -> birth-origins.js) */
+  .bf{display:inline-flex;align-items:center;margin-right:5px;vertical-align:-1px;line-height:0}
+  .bf svg{width:13px;height:8.5px;display:block;border-radius:1.5px;box-shadow:0 0 0 .75px rgba(27,25,22,.18)}
+  .drawer-sub .bf svg{width:15px;height:9.5px}
+
+  :root{--rd-0:#e8c9d6;--rd-1:#f2dde6;--rd-ink:#8a3d5c}
+  #voyage-legend{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- TOP-LEFT FLOATING PILL -->
+<div class="hud-top-left">
+  <a class="pill brand" href="#tree" onclick="switchView('tree');return false;">
+    <span class="dot-row">
+      <span style="background:var(--dc-ink)"></span>
+      <span style="background:var(--st-ink)"></span>
+      <span style="background:var(--al-ink)"></span>
+      <span style="background:var(--sc-ink)"></span>
+    </span>
+    <strong>Heaton</strong>
+  </a>
+  <a class="pill subtle" href="index.html" title="Classic Box Tree, Documents &amp; Family Trivia">← Classic Home</a>
+</div>
+
+<!-- TOP-RIGHT FLOATING SEARCH -->
+<div class="hud-top-right">
+  <button class="pill" id="btn-search" type="button">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    Search <span class="kbd">⌘K</span>
+  </button>
+</div>
+
+<!-- ===== VIEW 1: TREE ===== -->
+<section class="view active" id="view-tree">
+  <svg id="tree-canvas"></svg>
+  <div class="tree-legend" id="tree-legend">
+    <div class="sec-hdr">Top Half · 2 Ancestor Lines</div>
+    <div class="row" data-line="heaton"><span class="sw" style="background:var(--sc-0)"></span>Heaton <span style="margin-left:auto;opacity:.7">Clyde Heaton</span></div>
+    <div class="row" data-line="reed"><span class="sw" style="background:var(--rd-0)"></span>Reed <span style="margin-left:auto;opacity:.7">Mildred Reed</span></div>
+    <div class="divider"></div>
+    <div class="legend-toggle" id="legend-desc-toggle" onclick="toggleDescendants()">
+      <span style="display:flex;align-items:center;gap:8px"><span class="sw" style="background:var(--ds-0)"></span>Bottom Half · Descendants</span>
+      <span class="switch-pill on" id="legend-desc-switch"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VIEW 2: PLACES (INTERACTIVE MAP) ===== -->
+<section class="view" id="view-places">
+  <div id="map"></div>
+  <div class="map-region-pills">
+    <button class="pill subtle" data-region="world" type="button">World</button>
+    <button class="pill subtle" data-region="kansas" type="button">Kansas</button>
+    <button class="pill subtle" data-region="arizona" type="button">Arizona</button>
+    <button class="pill subtle" data-region="indiana" type="button">Indiana</button>
+    <button class="pill subtle" data-region="newengland" type="button">New England</button>
+    <button class="pill subtle" data-region="england" type="button">England</button>
+    <button class="pill subtle" data-region="queensland" type="button">Queensland</button>
+    <button class="pill subtle" data-region="canada" type="button">Canada</button>
+  </div>
+  
+</section>
+
+<!-- ===== VIEW 3: ARTIFACTS ===== -->
+<section class="view" id="view-artifacts">
+  <div class="page-wrap">
+    <div class="page-header">
+      <div>
+        <h1>Artifacts &amp; Primary Records</h1>
+        <p>Portraits, photographs, documents and records behind the Heaton and de Courcey lines. Click any piece to inspect it.</p>
+      </div>
+      <div class="filter-row" id="art-filters">
+        <button class="f-pill active" data-kind="all" type="button">All</button>
+        <button class="f-pill" data-kind="Portrait" type="button">Portraits</button>
+        <button class="f-pill" data-kind="Archival Record" type="button">Archival Records</button>
+        <button class="f-pill" data-kind="Name History" type="button">Name History</button>
+        <button class="f-pill" data-kind="Research Pack" type="button">Research Packs</button>
+      </div>
+    </div>
+    <div class="art-grid" id="art-grid"></div>
+  </div>
+</section>
+
+<!-- ===== VIEW 4: TIMELINE ===== -->
+<section class="view" id="view-timeline">
+  <div class="tl-wrap">
+    <div class="page-header">
+      <div>
+        <h1>Direct-Line Chronology</h1>
+        <p>From the Kansas farm country of Pawnee County to the central union of Dean Reed Heaton and Anne Louise DeCourcey in 1957 (1490–2026).</p>
+      </div>
+      <div class="filter-row">
+        <button class="f-pill active" id="tl-mode-stories" type="button">Key Stories</button>
+        <button class="f-pill" id="tl-mode-all" type="button">All Events</button>
+      </div>
+    </div>
+    <div id="tl-list"></div>
+  </div>
+</section>
+
+<!-- ===== VIEW 5: SUMMARY CHRONICLE ===== -->
+<section class="view" id="view-summary">
+  <article class="essay" id="summary-essay"></article>
+</section>
+
+<!-- RIGHT FLOATING DRAWER (shared by Person & Place) -->
+<aside class="drawer" id="drawer">
+  <div class="drawer-head" id="drawer-head"></div>
+  <div class="drawer-tabs" id="drawer-tabs" style="display:none"></div>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+
+<!-- BOTTOM-LEFT NAVIGATION PILL -->
+<nav class="hud-bottom-left" aria-label="Explorer views">
+  <button class="nav-tab active" data-view="tree" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="18" r="3"/><path d="M5 18a7 7 0 0 1 14 0"/><path d="M2 18a10 10 0 0 1 20 0"/></svg>
+    Tree
+  </button>
+  <button class="nav-tab" data-view="places" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+    Map
+  </button>
+  <button class="nav-tab" data-view="artifacts" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 15-5-5L5 20"/></svg>
+    Artifacts
+  </button>
+  <button class="nav-tab" data-view="timeline" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    Timeline
+  </button>
+  <button class="nav-tab" data-view="summary" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    Summary
+  </button>
+  <a class="nav-tab" href="story.html" style="text-decoration:none">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h6"/></svg>
+    Story
+  </a>
+</nav>
+
+<!-- BOTTOM-RIGHT CONTEXT CONTROLS -->
+<div class="hud-bottom-right" id="hud-right"></div>
+
+<!-- HOVER TOOLTIP -->
+<div id="hover-tip"></div>
+
+<!-- DARK CINEMA LIGHTBOX -->
+<div id="lightbox">
+  <div class="lb-stage">
+    <div class="lb-topbar">
+      <button class="lb-chip" id="lb-close" type="button">← Back to Gallery</button>
+      <div style="display:flex;gap:6px">
+        <button class="lb-chip" id="lb-zoom-out" type="button">−</button>
+        <span class="lb-chip" id="lb-zoom-val" style="cursor:default">100%</span>
+        <button class="lb-chip" id="lb-zoom-in" type="button">+</button>
+      </div>
+    </div>
+    <div id="lb-media-wrap" style="display:flex;align-items:center;justify-content:center;width:100%"></div>
+  </div>
+  <div class="lb-panel" id="lb-panel"></div>
+</div>
+
+<!-- COMMAND SEARCH MODAL -->
+<div id="search-modal">
+  <div class="search-box">
+    <div class="search-input-row">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#9c9488" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search-input" type="text" placeholder="Search direct ancestors, places, ships, years (e.g. Hughenden, Sepia, 1835)…">
+      <span style="font-size:11px;color:var(--soft)">ESC</span>
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+
+<script>
+let DATA = null;
+let currentView = 'tree';
+let treeMode = 'fan'; // 'fan' | 'pedigree'
+let showDescendants = true;
+let selectedPersonId = null;
+let selectedPlaceId = null;
+let activeLineFilter = null;
+let personTab = 'story';
+let tlStoriesOnly = true;
+let artFilter = 'all';
+let lbZoom = 1;
+
+// Tree pan/zoom state
+let tx = 0, ty = 0, tz = 1, isDrag = false, dragStart = null;
+
+// Leaflet map state
+let map = null, markerLayer = null, voyageLayer = null;
+let showVoyages = true;
+let mapEra = 'all';
+let markersByPlace = {};
+
+const LINE_COLORS = {
+  heaton:     ['#ecd9b3', '#f4e8cd', '#faf3e4', '#895c20', '#fdfaf3'],
+  reed:       ['#e8c9d6', '#f2dde6', '#f8eef3', '#8a3d5c', '#fcf5f8'],
+  decourcey:  ['#c3dec0', '#d8ebd5', '#eaf4e8', '#2b5736', '#f3f9f2'],
+  alloway:    ['#bfd8e9', '#d6e7f3', '#eaf3f9', '#245778', '#f4f9fc'],
+  descendant: ['#dfd8e8', '#ece7f2', '#f5f2f8', '#524268', '#faf8fc'],
+  union:      ['#f6f1e7', '#faf7f1', '#fcfaf5', '#4a3f32', '#ffffff']
+};
+
+const FLAG_SVG = {
+    au: '<svg viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="3" fill="#00247d"/><rect width="2.5" height="1.5" fill="#00247d"/><path d="M0 0l2.5 1.5M2.5 0L0 1.5" stroke="#fff" stroke-width=".3"/><path d="M1.25 0v1.5M0 .75h2.5" stroke="#fff" stroke-width=".5"/><path d="M1.25 0v1.5M0 .75h2.5" stroke="#cf142b" stroke-width=".22"/><g fill="#fff"><circle cx="1.25" cy="2.3" r=".22"/><circle cx="3.6" cy=".7" r=".15"/><circle cx="4.2" cy="1.4" r=".15"/><circle cx="3.6" cy="2.1" r=".15"/><circle cx="4.3" cy="2.5" r=".12"/></g></svg>',
+    de: '<svg viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#D00"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg>',
+    eng: '<svg viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="3" fill="#FFF"/><rect x="2.1" width="0.8" height="3" fill="#C8102E"/><rect y="1.15" width="5" height="0.7" fill="#C8102E"/></svg>',
+    ie: '<svg viewBox="0 0 6 3" aria-hidden="true"><rect width="2" height="3" fill="#169B62"/><rect x="2" width="2" height="3" fill="#FFF"/><rect x="4" width="2" height="3" fill="#FF883E"/></svg>',
+    sct: '<svg viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="3" fill="#005EB8"/><path d="M0,0 L5,3 M5,0 L0,3" stroke="#FFF" stroke-width="0.65"/></svg>',
+    wal: '<svg viewBox="0 0 6 4" aria-hidden="true"><rect width="6" height="2" fill="#FFFFFF"/><rect y="2" width="6" height="2" fill="#00A651"/><path d="M1.7,2.95 L2.2,2.3 L2.7,2.65 L3.3,2.05 L4.0,2.35 L4.35,2.95 L3.5,3.25 L2.6,3.05 Z" fill="#C8102E"/></svg>',
+    us: '<svg viewBox="0 0 19 10" aria-hidden="true"><rect width="19" height="10" fill="#B22234"/><path d="M0,1.54h19M0,3.08h19M0,4.62h19M0,6.15h19M0,7.69h19M0,9.23h19" stroke="#FFF" stroke-width="0.77"/><rect width="7.6" height="5.38" fill="#3C3B6E"/><g fill="#FFF"><circle cx="1.5" cy="1.2" r="0.42"/><circle cx="3.8" cy="1.2" r="0.42"/><circle cx="6.1" cy="1.2" r="0.42"/><circle cx="2.65" cy="2.6" r="0.42"/><circle cx="4.95" cy="2.6" r="0.42"/><circle cx="1.5" cy="4.0" r="0.42"/><circle cx="3.8" cy="4.0" r="0.42"/><circle cx="6.1" cy="4.0" r="0.42"/></g></svg>'
+};
+
+
+const BIRTH_ORIGIN = window.BIRTH_ORIGINS || {};
+function birthFlagHtml(pid){
+  const info = BIRTH_ORIGIN[pid];
+  if(!info || !FLAG_SVG[info[0]]) return '';
+  return `<span class="bf" title="${esc(info[1])}" aria-label="${esc(info[1])}">${FLAG_SVG[info[0]]}</span>`;
+}
+/* SVG flag as a data-URI image for <svg> contexts (pedigree cards) */
+const FLAG_IMG = {};
+Object.keys(FLAG_SVG).forEach(k => { FLAG_IMG[k] = 'data:image/svg+xml;utf8,' + encodeURIComponent(FLAG_SVG[k].replace(' aria-hidden="true"','').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')); });
+function flagImageTag(pid, x, y, w, h){
+  const info = BIRTH_ORIGIN[pid];
+  if(!info || !FLAG_IMG[info[0]]) return '';
+  return `<image href="${FLAG_IMG[info[0]]}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"><title>${esc(info[1])}</title></image>`;
+}
+/* flag sitting just left of a centred SVG text label (fan wedges) */
+function flagBeforeText(pid, text, yCenter, fontSize, zmin){
+  const info = BIRTH_ORIGIN[pid];
+  if(!info || !FLAG_IMG[info[0]] || !text) return '';
+  const w = 12, h = 8;
+  const tw = String(text).length * fontSize * 0.56;
+  const x = -(tw/2) - w - 2.5;
+  const zm = (zmin && parseFloat(zmin) > 1.001) ? ` data-zmin="${zmin}"` : '';
+  return `<image href="${FLAG_IMG[info[0]]}" x="${x.toFixed(1)}" y="${(yCenter - h/2).toFixed(1)}" width="${w}" height="${h}" preserveAspectRatio="none" opacity="0.95"${zm}><title>${esc(info[1])}</title></image>`;
+}
+
+
+const SECTOR_META = [
+  { key:'heaton', label:'HEATON', a0:-90, a1:0,  ink:'#895c20' },
+  { key:'reed',   label:'REED',   a0:0,   a1:90, ink:'#8a3d5c' }
+];
+
+function esc(s){
+  return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+function initials(name){
+  const parts = String(name||'').replace(/\([^)]*\)/g,'').trim().split(/\s+/).filter(Boolean);
+  return ((parts[0]?.[0]||'') + (parts[parts.length-1]?.[0]||'')).toUpperCase();
+}
+function badgeClass(conf){ return (conf||'Possible').replace(/\s+/g,''); }
+
+/* ===== BOOT ===== */
+let pendingEmbedView = null;
+window.addEventListener('message', e => {
+  if(e.data && e.data.type === 'switch-explorer-view' && e.data.view){
+    if(DATA){
+      switchView(e.data.view, false);
+    } else {
+      pendingEmbedView = e.data.view;
+    }
+  }
+});
+
+async function init(){
+  if(new URLSearchParams(location.search).get('embed') === '1'){
+    document.body.classList.add('is-embedded');
+  }
+  if(window.EXPLORER_DATA){
+    DATA = window.EXPLORER_DATA;
+  } else {
+    const res = await fetch('explorer-data.json?v=11');
+    DATA = await res.json();
+  }
+  document.getElementById('tl-mode-all').textContent = `All ${DATA.timeline.length} Events`;
+  bindGlobalEvents();
+  renderArtifacts();
+  renderTimeline();
+  renderSummary();
+  if(pendingEmbedView){
+    switchView(pendingEmbedView, false);
+    pendingEmbedView = null;
+  } else {
+    applyHash();
+  }
+  window.addEventListener('hashchange', applyHash);
+}
+
+function applyHash(){
+  const h = (location.hash || '#tree').replace(/^#/, '');
+  if(h.startsWith('person=')){
+    switchView('tree', false);
+    openPerson(h.split('=')[1]);
+  } else if(h.startsWith('place=')){
+    switchView('places', false);
+    setTimeout(() => focusPlace(h.split('=')[1]), 160);
+  } else if(h === 'tree-ancestors'){
+    showDescendants = false;
+    syncDescendantUI();
+    switchView('tree', false);
+  } else if(['tree','artifacts','timeline','places','summary'].includes(h)){
+    switchView(h, false);
+  } else {
+    switchView('tree', false);
+  }
+}
+
+/* ===== NAVIGATION ===== */
+function switchView(name, updateHash=true){
+  currentView = name;
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+  if(updateHash) history.replaceState(null, '', '#' + name);
+
+  if(name === 'artifacts' || name === 'timeline') closeDrawer();
+  renderRightControls();
+
+  if(name === 'tree'){
+    renderTree();
+  } else if(name === 'places'){
+    initMap();
+    setTimeout(() => { if(map) map.invalidateSize(); }, 60);
+  }
+  if(document.body.classList.contains('is-embedded') && window.parent !== window){
+    try { window.parent.postMessage({type:'explorer-view-changed', view:name}, '*'); } catch(_){}
+  }
+}
+
+function syncDescendantUI(){
+  const sw = document.getElementById('legend-desc-switch');
+  if(sw) sw.classList.toggle('on', showDescendants);
+  renderRightControls();
+}
+
+function toggleDescendants(){
+  showDescendants = !showDescendants;
+  tx = 0; ty = 0; tz = 1;
+  syncDescendantUI();
+  renderTree();
+}
+
+function renderRightControls(){
+  const el = document.getElementById('hud-right');
+  if(currentView === 'tree'){
+    el.innerHTML = `
+      <div class="ctrl-group">
+        <button class="ctrl-btn ${showDescendants?'desc-on':''}" onclick="toggleDescendants()" title="Toggle bottom half descendants">
+          Descendants: ${showDescendants ? 'On' : 'Off'}
+        </button>
+      </div>
+      <div class="ctrl-group">
+        <button class="ctrl-btn ${treeMode==='fan'?'active':''}" onclick="setTreeMode('fan')">Fan chart</button>
+        <button class="ctrl-btn ${treeMode==='pedigree'?'active':''}" onclick="setTreeMode('pedigree')">Pedigree</button>
+      </div>
+      <div class="ctrl-group">
+        <button class="ctrl-btn" onclick="zoomTree(0.84)">−</button>
+        <span class="zoom-readout" id="tree-zoom-lbl">${Math.round(tz*100)}%</span>
+        <button class="ctrl-btn" onclick="zoomTree(1.19)">+</button>
+        <button class="ctrl-btn" onclick="resetTreeView()" title="Center">Reset</button>
+      </div>`;
+  } else if(currentView === 'places'){
+    el.innerHTML = `
+      <div class="ctrl-group">
+        <select class="ctrl-select" id="map-era-sel" onchange="setMapEra(this.value)">
+          <option value="all" ${mapEra==='all'?'selected':''}>All years (1490–2026)</option>
+          <option value="early" ${mapEra==='early'?'selected':''}>Kansas Years (1904–1957)</option>
+          <option value="mid" ${mapEra==='mid'?'selected':''}>The Marriage Years (1958–1999)</option>
+          <option value="modern" ${mapEra==='modern'?'selected':''}>2000–2026</option>
+        </select>
+      </div>
+      <div class="ctrl-group">
+        <button class="ctrl-btn ${showVoyages?'active':''}" onclick="toggleVoyages()">Voyages</button>
+      </div>
+      <div class="ctrl-group">
+        <button class="ctrl-btn" onclick="map && map.zoomOut()">−</button>
+        <button class="ctrl-btn" onclick="map && map.zoomIn()">+</button>
+      </div>`;
+  } else {
+    el.innerHTML = '';
+  }
+}
+
+/* ===== VIEW 1: SPLIT RADIAL FAN CHART (TOP 50% = 4 COLORED ANCESTOR LINES · BOTTOM 50% = TOGGLEABLE DESCENDANTS) ===== */
+function setTreeMode(m){
+  treeMode = m;
+  resetTreeView();
+  renderRightControls();
+  renderTree();
+}
+function zoomTree(f){
+  tz = Math.max(0.45, Math.min(6, tz * f));   // up to 600% so deep rings can open up labels
+  applyTreeTransform();
+}
+function resetTreeView(){
+  tx = 0; ty = 0; tz = 1;
+  applyTreeTransform();
+}
+function applyTreeTransform(){
+  const g = document.getElementById('tree-viewport');
+  const baseY = (!showDescendants && treeMode === 'fan') ? Math.round(Math.min(window.innerWidth, window.innerHeight) * 0.24) : 0;
+  const baseX = (treeMode === 'fan' && window.innerWidth >= 1180) ? 36 : 0;
+  if(g) g.setAttribute('transform', `translate(${tx + baseX},${ty + baseY}) scale(${tz})`);
+  const lbl = document.getElementById('tree-zoom-lbl');
+  if(lbl) lbl.textContent = Math.round(tz*100) + '%';
+  updateFanZoomLabels();
+}
+
+function polar(cx, cy, r, deg){
+  // 0° = straight UP (12 o'clock), -90° = left (9 o'clock), +90° = right (3 o'clock), 180° = straight DOWN (6 o'clock)
+  const rad = (deg - 90) * Math.PI / 180;
+  return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+}
+function wedgePath(cx, cy, rIn, rOut, a0, a1){
+  const [x0,y0] = polar(cx,cy,rOut,a0);
+  const [x1,y1] = polar(cx,cy,rOut,a1);
+  const [x2,y2] = polar(cx,cy,rIn,a1);
+  const [x3,y3] = polar(cx,cy,rIn,a0);
+  const lg = (a1 - a0) > 180 ? 1 : 0;
+  return `M${x0.toFixed(2)},${y0.toFixed(2)} A${rOut},${rOut} 0 ${lg} 1 ${x1.toFixed(2)},${y1.toFixed(2)} L${x2.toFixed(2)},${y2.toFixed(2)} A${rIn},${rIn} 0 ${lg} 0 ${x3.toFixed(2)},${y3.toFixed(2)} Z`;
+}
+function arcPath(cx, cy, r, a0, a1, reverse=false){
+  const [x0,y0] = polar(cx,cy,r, reverse ? a1 : a0);
+  const [x1,y1] = polar(cx,cy,r, reverse ? a0 : a1);
+  const sweep = reverse ? 0 : 1;
+  return `M${x0.toFixed(2)},${y0.toFixed(2)} A${r},${r} 0 0 ${sweep} ${x1.toFixed(2)},${y1.toFixed(2)}`;
+}
+
+function splitTwoLines(str){
+  const words = String(str||'').trim().split(/\s+/);
+  if(words.length <= 1) return [str, ''];
+  if(words.length === 2) return [words[0], words[1]];
+  const mid = Math.ceil(words.length / 2);
+  return [words.slice(0, mid).join(' '), words.slice(mid).join(' ')];
+}
+
+function branchWeight(node){
+  const kids = node.children || [];
+  if(!kids.length) return 1.25;
+  return Math.max(2.1, kids.reduce((sum, c) => sum + branchWeight(c), 0));
+}
+
+function renderTree(){
+  const svg = document.getElementById('tree-canvas');
+  const W = window.innerWidth, H = window.innerHeight;
+  svg.setAttribute('viewBox', `${-W/2} ${-H/2} ${W} ${H}`);
+
+  if(treeMode === 'pedigree'){
+    renderPedigree(svg);
+    return;
+  }
+
+  const minDim = Math.min(W, H);
+  const FAN_MAX_GEN = 13;   // deepest ancestor generation drawn (Heaton line runs 13 deep)
+  const FAN_MAX_ZOOM = 6;
+  const FAN_BASE_RADII = [0, 76, 150, 226, 300, 372, 430, 478, 522, 562, 598, 630, 660, 686, 708];
+  const baseY = showDescendants ? 0 : Math.round(minDim * 0.24);
+  // Larger half-fan when descendants are toggled OFF; otherwise scale so the full-depth fan fits
+  const wantScale = showDescendants ? Math.max(0.62, Math.min(0.95, minDim / 1162)) : Math.max(0.72, Math.min(1.18, minDim / 911));
+  const fitScale = (H / 2 + baseY - 18) / (FAN_BASE_RADII[FAN_MAX_GEN + 1] + 24);
+  const scale = Math.max(0.38, Math.min(wantScale, fitScale));
+  const radii = FAN_BASE_RADII.map(r => r * scale);
+  const FAN_OUTER = radii[FAN_MAX_GEN + 1];
+  const descRadii = [radii[1], radii[2] + 8*scale, radii[3] + 24*scale, radii[4] + 18*scale];
+  const baseX = W >= 1180 ? 36 : 0;
+  const ancSlots = DATA.ancestor_slots;
+
+  // Build selected lineage highlight set
+  const selPathSet = new Set();
+  if(selectedPersonId){
+    selPathSet.add(selectedPersonId);
+    const p = DATA.persons[selectedPersonId];
+    if(p){
+      const up = [selectedPersonId];
+      while(up.length){
+        const cur = up.pop();
+        const per = DATA.persons[cur];
+        if(!per) continue;
+        if(per.father_id){ selPathSet.add(per.father_id); up.push(per.father_id); }
+        if(per.mother_id){ selPathSet.add(per.mother_id); up.push(per.mother_id); }
+      }
+      if(!p.is_descendant){ selPathSet.add('PER-0027'); selPathSet.add('PER-0026'); }
+    }
+  }
+
+  let defs = `<defs>`;
+  const r0 = radii[1] - 3;
+  defs += `<clipPath id="george-clip"><circle cx="0" cy="0" r="${(r0 - 4).toFixed(1)}"/></clipPath>`;
+
+  const labelR = FAN_OUTER + 17 * scale;
+  SECTOR_META.forEach((sec, i) => {
+    defs += `<path id="sec-arc-${i}" d="${arcPath(0, 0, labelR, sec.a0 + 2, sec.a1 - 2, false)}"/>`;
+  });
+  const descLabelR = descRadii[3] + 18 * scale;
+  defs += `<path id="desc-arc" d="${arcPath(0, 0, descLabelR, 128, 232, true)}"/>`;
+  defs += `</defs>`;
+
+  let out = defs;
+  out += `<g id="tree-viewport" transform="translate(${tx + baseX},${ty + baseY}) scale(${tz})">`;
+
+  // Subtle compass arc behind top half
+  out += `<path d="${arcPath(0, 0, FAN_OUTER + 8*scale, -90, 90, false)}" fill="none" stroke="rgba(27,25,22,0.06)" stroke-dasharray="3 5"/>`;
+
+  // ===== TOP 50% (TOP 180°): 4 COLORED ANCESTOR LINES, FULL DEPTH =====
+  // Each family line owns a 45° sector. Inside a sector the arc is shared between the
+  // ancestors that actually exist — weighted by how many leaf ancestors hang off them —
+  // so a deep single line keeps a readable sliver all the way down instead of collapsing
+  // into a 2^k grid of hairlines.
+  function fanLeafWeight(n){
+    if(n.w != null) return n.w;
+    if(!n.kids.length) return (n.w = 1);
+    return (n.w = n.kids.reduce((s, k) => s + fanLeafWeight(k), 0));
+  }
+  const fanTree = SECTOR_META.map((sec, sIdx) => {
+    const rootPid = ancSlots[`1:${sIdx}`];
+    if(!rootPid || !DATA.persons[rootPid]) return null;
+    const root = { pid: rootPid, gen: 1, sIdx, kids: [], a0: sec.a0, a1: sec.a1 };
+    // pass 1: build the ancestor tree from father_id / mother_id
+    (function build(n){
+      if(n.gen >= FAN_MAX_GEN) return;
+      const per = DATA.persons[n.pid];
+      if(!per) return;
+      [per.father_id, per.mother_id].forEach(cid => {
+        if(cid && DATA.persons[cid]) n.kids.push({ pid: cid, gen: n.gen + 1, sIdx, kids: [] });
+      });
+      n.kids.forEach(build);
+    })(root);
+    // pass 2: weights (leaves below each node) are known only after the build,
+    //         so the arcs are laid out in a separate top-down pass
+    fanLeafWeight(root);
+    (function lay(n){
+      const tot = n.kids.reduce((s, k) => s + fanLeafWeight(k), 0);
+      if(!tot) return;
+      let cur = n.a0;
+      n.kids.forEach(k => {
+        const w = fanLeafWeight(k) / tot;
+        k.a0 = cur; k.a1 = cur + (n.a1 - n.a0) * w; cur = k.a1;
+        lay(k);
+      });
+    })(root);
+    return root;
+  });
+  const fanByGen = {};
+  function walkFan(n){
+    (fanByGen[n.gen] = fanByGen[n.gen] || []).push(n);
+    n.kids.forEach(walkFan);
+  }
+  fanTree.forEach(n => { if(n) walkFan(n); });
+
+  const fsBase = g => g === 1 ? 11.8 : g === 2 ? 10.0 : g === 3 ? 9.6 : g === 4 ? 8.8 : 8.0;
+  const fsMul = Math.max(0.82, Math.min(1.08, scale));
+
+  for(let gen = 1; gen <= FAN_MAX_GEN; gen++){
+    const nodes = fanByGen[gen] || [];
+    const rIn = radii[gen], rOut = radii[gen + 1];
+
+    for(const n of nodes){
+      const pid = n.pid;
+      const person = DATA.persons[pid];
+      if(!person) continue;
+      const qLine = SECTOR_META[n.sIdx].key;
+      const pal = LINE_COLORS[qLine];
+      const span = n.a1 - n.a0;
+      const pad = Math.min(0.30, span * 0.05);
+      const a0 = n.a0 + pad, a1 = n.a1 - pad;
+      const aMid = (a0 + a1) / 2;
+      const pathD = wedgePath(0, 0, rIn, rOut, a0, a1);
+      const shadeIdx = gen === 1 ? 0 : gen === 2 ? 1 : (gen % 2 === 0 ? 1 : 2);
+      const fill = pal[shadeIdx];
+      const isSel = pid === selectedPersonId;
+      const isDim = (activeLineFilter && qLine !== activeLineFilter) || (selectedPersonId && !selPathSet.has(pid));
+
+      out += `<g class="fan-wedge ${isSel?'selected':''} ${isDim?'dimmed':''}" data-pid="${pid}">`;
+      out += `<path d="${pathD}" fill="${fill}" stroke="${gen<=2 ? '#faf8f3' : 'rgba(27,25,22,0.17)'}" stroke-width="${gen<=2?1.4:gen<=4?1.0:0.6}"/>`;
+
+      const [lx, ly] = polar(0, 0, (rIn + rOut) / 2, aMid);
+      const yrText = person.birth_year ? `${person.birth_year}${person.death_year ? '–' + person.death_year : ''}` : '';
+      const fs = fsBase(gen) * fsMul;
+      const arcLen = span * Math.PI / 180 * ((rIn + rOut) / 2);
+      const thick = rOut - rIn;
+      const nm = person.short_name || '';
+
+      if(gen <= 2){
+        // Stacked tangential label. A name that does not fit the wedge at 100% would never fit
+        // by zooming alone (ring and text scale together), so these first rings use the same
+        // screen-fixed groups as the deep rings: birth year first, then the full name + dates
+        // once the wedge has opened up (data-zmin / data-zmax are read by updateFanZoomLabels).
+        const [line1, line2] = splitTwoLines(nm);
+        const need = Math.max(line1.length, line2.length) * fs * 0.50 + 10;
+        const lh = fs * 1.15;
+        const needT = lh * (line2 ? 2.30 : 1.55) + (yrText ? lh * 0.55 : 0);
+        const growAt = z => Math.min(1.8, Math.pow(z, 0.3));
+        let zName = nm ? Infinity : 1;
+        if(nm){
+          for(let z = 1; z <= FAN_MAX_ZOOM + 0.001; z += 0.05){
+            const g = growAt(z);
+            if(need * g <= arcLen * z && needT * g <= (thick - 2) * z){ zName = z; break; }
+          }
+        }
+        const fw = gen === 1 ? 500 : 400;
+        const T = (cls, txt, size, dy, zmin, zmax) => {
+          const zm = zmin > 1.001 ? Math.min(9, zmin).toFixed(2) : '1';
+          const zx = (zmax && isFinite(zmax) && zmax > 1.001) ? ` data-zmax="${Math.min(9, zmax).toFixed(2)}"` : '';
+          return `<text class="${cls}" x="0" y="${dy.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${size.toFixed(1)}"` +
+                 (cls === 'fan-label' ? ` font-weight="${fw}"` : '') + ` data-zmin="${zm}"${zx}>${esc(txt)}</text>`;
+        };
+        let inner = '';
+        if(zName <= 1.02){
+          if(line2){
+            inner += T('fan-label', line1, fs, -lh*0.85, 1, null);
+            inner += T('fan-label', line2, fs, lh*0.22, 1, null);
+            if(yrText){
+              inner += flagBeforeText(pid, yrText, lh*1.28, fs - 2.3, '1');
+              inner += T('fan-years', yrText, fs - 2.3, lh*1.28, 1, null);
+            }
+          } else {
+            inner += T('fan-label', line1, fs, -lh*0.35, 1, null);
+            if(yrText){
+              inner += flagBeforeText(pid, yrText, lh*0.72, fs - 2.3, '1');
+              inner += T('fan-years', yrText, fs - 2.3, lh*0.72, 1, null);
+            }
+          }
+        } else if(isFinite(zName)){
+          const yrShort = person.birth_year ? String(person.birth_year) : '';
+          const yrFits = yrShort && (yrShort.length * (fs - 2.3) * 0.50 + 8) <= arcLen;
+          if(yrFits) inner += T('fan-years', yrShort, fs - 2.3, 0, 1, zName);
+          if(line2){
+            inner += T('fan-label', line1, fs, -lh*0.85, zName, null);
+            inner += T('fan-label', line2, fs, lh*0.22, zName, null);
+            if(yrText){
+              inner += flagBeforeText(pid, yrText, lh*1.28, fs - 2.3, zName.toFixed(2));
+              inner += T('fan-years', yrText, fs - 2.3, lh*1.28, zName, null);
+            }
+          } else {
+            inner += T('fan-label', line1, fs, -lh*0.35, zName, null);
+            if(yrText){
+              inner += flagBeforeText(pid, yrText, lh*0.72, fs - 2.3, zName.toFixed(2));
+              inner += T('fan-years', yrText, fs - 2.3, lh*0.72, zName, null);
+            }
+          }
+        }
+        if(inner){
+          out += `<g class="fan-zlab" data-x="${lx.toFixed(1)}" data-y="${ly.toFixed(1)}" data-rot="${aMid.toFixed(1)}"` +
+                 ` transform="translate(${lx.toFixed(1)},${ly.toFixed(1)}) rotate(${aMid.toFixed(1)}) scale(${(growAt(tz)/tz).toFixed(4)})">${inner}</g>`;
+        }
+      } else {
+        // Radial spoke text. Zoom scales the ring AND the text together, so a name that does
+        // not fit at 100% would never fit at 400% — the deep labels are therefore rendered in
+        // "screen-fixed" groups (scaled 1/tz about their anchor) and each line carries the zoom
+        // at which it starts to fit: birth year first, then the full name, then the dates.
+        const rot = aMid < 0 ? (aMid + 90) : (aMid - 90);
+        const yr = person.birth_year ? String(person.birth_year) : '';
+        const life = yr ? (person.death_year ? `${yr}–${person.death_year}` : yr) : '';
+        const twoLine = !!life;
+        const arcMid = span * Math.PI / 180 * ((rIn + rOut) / 2);
+        // labels grow a little on screen as you zoom (tz^0.3, capped) while the ring grows
+        // linearly — so the smallest zoom where a line fits is found by stepping zoom levels
+        const growAt = z => Math.min(1.8, Math.pow(z, 0.3));
+        const zOf = (txt, size, lines) => {
+          const needR = txt.length * size * 0.50 + 4;
+          const needA = size * (lines > 1 ? 2.45 : 1.30);
+          for(let z = 1; z <= FAN_MAX_ZOOM + 0.001; z += 0.05){
+            const g = growAt(z);
+            // the label is drawn at scale g/z in SVG units, so the ring's room grows by z
+            if(needR * g <= (thick - 2) * z && needA * g <= arcMid * z) return z;
+          }
+          return Infinity;
+        };
+        const zName = nm ? zOf(nm, fs, twoLine ? 2 : 1) : Infinity;
+        const zLife = life ? zOf(life, fs * 0.85, 1) : Infinity;
+        const zYear = yr ? zOf(yr, fs, 1) : Infinity;
+        const nameDy = twoLine ? -fs * 0.58 : 0;
+        const lifeDy = fs * 0.60;
+        let inner = '';
+        const mkTxt = (cls, txt, size, zmin, zmax, dy) => {
+          const zm = zmin > 1.001 ? Math.min(9, zmin).toFixed(2) : '1';
+          const zx = (zmax && isFinite(zmax) && zmax > 1.001) ? ` data-zmax="${Math.min(9, zmax).toFixed(2)}"` : '';
+          return `<text class="${cls}" x="0" y="${dy.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${size.toFixed(1)}" data-zmin="${zm}"${zx}>${esc(txt)}</text>`;
+        };
+        if(zName <= 1.02){
+          inner += mkTxt('fan-label', nm, fs, 1, null, nameDy);
+          if(twoLine) inner += mkTxt('fan-years', life, fs * 0.85, Math.max(1.15, zLife), null, lifeDy);
+        } else if(isFinite(zName)){
+          if(yr && zYear <= 1.02) inner += mkTxt('fan-years', yr, fs, 1, zName, 0);
+          inner += mkTxt('fan-label', nm, fs, zName, null, nameDy);
+          if(twoLine) inner += mkTxt('fan-years', life, fs * 0.85, Math.max(zName, zLife, 1.15), null, lifeDy);
+        } else if(twoLine){
+          // this ring is too thin for a name even at max zoom — year at 100%, full dates when zoomed
+          if(zLife <= 1.02) inner += mkTxt('fan-years', life, fs * 0.85, 1, null, 0);
+          else {
+            if(yr && zYear <= 1.02) inner += mkTxt('fan-years', yr, fs, 1, Math.min(9, zLife), 0);
+            inner += mkTxt('fan-years', life, fs * 0.85, Math.max(1.15, zLife), null, 0);
+          }
+        }
+        if(inner){
+          out += `<g class="fan-zlab" data-x="${lx.toFixed(1)}" data-y="${ly.toFixed(1)}" data-rot="${rot.toFixed(1)}"` +
+                 ` transform="translate(${lx.toFixed(1)},${ly.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${(Math.min(1.8, Math.pow(Math.max(1, tz), 0.3)) / tz).toFixed(4)})">${inner}</g>`;
+        }
+      }
+
+      out += `</g>`;
+
+      // dashed "no record yet" placeholder for shallow dead ends (de Courcey / Alloway lines)
+      if(!n.kids.length && gen <= 2){
+        const rp0 = radii[gen + 1], rp1 = radii[gen + 2];
+        const half = (n.a1 - n.a0) / (gen === 1 ? 2 : 4);
+        const parts = gen === 1 ? 2 : 4;
+        for(let k = 0; k < parts; k++){
+          const pa = n.a0 + k * half, pb = pa + half;
+          const pp = Math.min(0.2, (pb - pa) * 0.06);
+          out += `<g class="fan-wedge empty ${isDim?'dimmed':''}"><path d="${wedgePath(0, 0, rp0, rp1, pa + pp, pb - pp)}" fill="#f5f2eb" stroke="rgba(27,25,22,0.09)" stroke-width="0.7"/></g>`;
+        }
+      }
+    }
+  }
+
+  // Outer curved 4-family-line labels along top perimeter
+  SECTOR_META.forEach((sec, i) => {
+    const dim = activeLineFilter && activeLineFilter !== sec.key;
+    out += `<text class="sector-arc-label" fill="${sec.ink}" opacity="${dim?0.25:0.92}"><textPath href="#sec-arc-${i}" startOffset="50%" text-anchor="middle">${sec.label}</textPath></text>`;
+  });
+
+  // ===== BOTTOM 50% (BOTTOM 180°): TOGGLEABLE DESCENDANTS =====
+  if(showDescendants){
+    const lineR = Math.max(FAN_OUTER, descRadii[3]) + 6*scale;
+    out += `<line x1="${-lineR.toFixed(1)}" y1="0" x2="${lineR.toFixed(1)}" y2="0" stroke="rgba(124,90,56,0.38)" stroke-width="1.4" stroke-dasharray="4 4"/>`;
+
+    // Left-to-right order across bottom semicircle: map reversed children onto [90°, 270°]
+    // Give each child a fair minimum angular floor so all 6 names fit cleanly without crowding
+    const childrenRev = [...DATA.descendants].reverse();
+    const rawW = childrenRev.map(c => Math.max(2.6, branchWeight(c)));
+    const totalW = rawW.reduce((s, x) => s + x, 0);
+    let curA = 90;
+    const dPal = LINE_COLORS.descendant;
+
+    childrenRev.forEach((child, cIdx) => {
+      const span = (rawW[cIdx] / totalW) * 180;
+      const cA0 = curA, cA1 = curA + span, cMid = (cA0 + cA1) / 2;
+      curA = cA1;
+
+      const cSel = selectedPersonId === child.id;
+      const cDim = (activeLineFilter !== null) || (selectedPersonId && !selPathSet.has(child.id));
+
+      // Ring D1: Child of George & Annie (2-line stacked label, upright)
+      out += `<g class="fan-wedge ${cSel?'selected':''} ${cDim?'dimmed':''}" data-pid="${child.id}">`;
+      out += `<path d="${wedgePath(0, 0, descRadii[0], descRadii[1], cA0 + 0.35, cA1 - 0.35)}" fill="${dPal[0]}" stroke="#faf8f3" stroke-width="1.4"/>`;
+      const [cx1, cy1] = polar(0, 0, (descRadii[0] + descRadii[1]) / 2, cMid);
+      const cRot = cMid - 180;
+      const cFs = 10.6 * Math.min(1.06, scale);
+      const cLh = cFs * 1.15;
+      const [cl1, cl2] = splitTwoLines(child.short);
+      out += `<g transform="translate(${cx1.toFixed(1)},${cy1.toFixed(1)}) rotate(${cRot.toFixed(1)})">`;
+      out += `<text class="fan-label" x="0" y="${(-cLh*0.85).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${cFs.toFixed(1)}" font-weight="500">${esc(cl1)}</text>`;
+      if(cl2) out += `<text class="fan-label" x="0" y="${(cLh*0.22).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${cFs.toFixed(1)}" font-weight="500">${esc(cl2)}</text>`;
+      out += flagBeforeText(child.id, child.lifespan, cLh*1.25, cFs - 2.3);
+      out += `<text class="fan-years" x="0" y="${(cLh*1.25).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${(cFs - 2.3).toFixed(1)}">${esc(child.lifespan)}</text>`;
+      out += `</g></g>`;
+
+      // Ring D2: Grandchildren
+      const gkids = [...(child.children || [])].reverse();
+      if(gkids.length){
+        const gTotal = gkids.reduce((s, g) => s + branchWeight(g), 0);
+        let gA = cA0;
+        gkids.forEach(gk => {
+          const gSpan = (branchWeight(gk) / gTotal) * span;
+          const gA0 = gA, gA1 = gA + gSpan, gMid = (gA0 + gA1) / 2;
+          gA = gA1;
+
+          const gSel = selectedPersonId === gk.id;
+          const gDim = (activeLineFilter !== null) || (selectedPersonId && !selPathSet.has(gk.id));
+          out += `<g class="fan-wedge ${gSel?'selected':''} ${gDim?'dimmed':''}" data-pid="${gk.id}">`;
+          out += `<path d="${wedgePath(0, 0, descRadii[1], descRadii[2], gA0 + 0.25, gA1 - 0.25)}" fill="${dPal[1]}" stroke="#faf8f3" stroke-width="1.15"/>`;
+          const [gx, gy] = polar(0, 0, (descRadii[1] + descRadii[2]) / 2, gMid);
+          const gRot = gMid <= 180 ? (gMid - 90) : (gMid - 270);
+          const gFs = 10.0 * Math.min(1.06, scale);
+          const gLbl = gk.short.length > 16 ? gk.short.slice(0, 15) + '…' : gk.short;
+          out += `<text class="fan-label" x="${gx.toFixed(1)}" y="${gy.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${gFs.toFixed(1)}" transform="rotate(${gRot.toFixed(1)},${gx.toFixed(1)},${gy.toFixed(1)})">${esc(gLbl)}</text>`;
+          out += `</g>`;
+
+          // Ring D3: Great-grandchildren
+          const ggkids = [...(gk.children || [])].reverse();
+          if(ggkids.length){
+            const ggStep = gSpan / ggkids.length;
+            ggkids.forEach((ggk, kIdx) => {
+              const kA0 = gA0 + kIdx * ggStep, kA1 = kA0 + ggStep, kMid = (kA0 + kA1) / 2;
+              const kSel = selectedPersonId === ggk.id;
+              const kDim = (activeLineFilter !== null) || (selectedPersonId && !selPathSet.has(ggk.id));
+              out += `<g class="fan-wedge ${kSel?'selected':''} ${kDim?'dimmed':''}" data-pid="${ggk.id}">`;
+              out += `<path d="${wedgePath(0, 0, descRadii[2], descRadii[3], kA0 + 0.2, kA1 - 0.2)}" fill="${dPal[2]}" stroke="#faf8f3" stroke-width="1"/>`;
+              const [kx, ky] = polar(0, 0, (descRadii[2] + descRadii[3]) / 2, kMid);
+              const kRot = kMid <= 180 ? (kMid - 90) : (kMid - 270);
+              const kFs = 9.2 * Math.min(1.05, scale);
+              const kLbl = ggk.short.length > 16 ? ggk.short.slice(0, 15) + '…' : ggk.short;
+              out += `<text class="fan-label" x="${kx.toFixed(1)}" y="${ky.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${kFs.toFixed(1)}" transform="rotate(${kRot.toFixed(1)},${kx.toFixed(1)},${ky.toFixed(1)})">${esc(kLbl)}</text>`;
+              out += `</g>`;
+            });
+          }
+        });
+      }
+    });
+
+    out += `<text class="sector-arc-label" fill="#524268" opacity="${activeLineFilter?0.25:0.85}"><textPath href="#desc-arc" startOffset="50%" text-anchor="middle">DESCENDANTS OF DEAN &amp; LOUISE</textPath></text>`;
+  } else {
+    out += `<line x1="${-(FAN_OUTER+6*scale).toFixed(1)}" y1="0" x2="${(FAN_OUTER+6*scale).toFixed(1)}" y2="0" stroke="rgba(124,90,56,0.30)" stroke-width="1.4"/>`;
+  }
+
+  // ===== CENTER MEDALLION: GEORGE PHILLIP DE COURCEY (1912–1998) + ANNIE ALLOWAY COMPANION PILL =====
+  const george = DATA.persons['PER-0027'];
+  const annie = DATA.persons['PER-0026'];
+  const gSel = selectedPersonId === 'PER-0027';
+  const aSel = selectedPersonId === 'PER-0026';
+
+  out += `<g class="fan-wedge ${gSel?'selected':''}" data-pid="PER-0027">`;
+  out += `<circle cx="0" cy="0" r="${r0.toFixed(1)}" fill="#fff" stroke="${gSel?'#1b1916':'#b8aa95'}" stroke-width="${gSel?2.8:2.0}"/>`;
+  if(george.photo || george.avatar){
+    out += `<image href="${george.photo || george.avatar}" x="${-(r0-4)}" y="${-(r0-4)}" width="${(r0-4)*2}" height="${(r0-4)*2}" clip-path="url(#george-clip)" preserveAspectRatio="xMidYMid slice" opacity="0.24"/>`;
+  }
+  out += `<text class="fan-label" x="0" y="${(-16*scale).toFixed(1)}" text-anchor="middle" font-size="${(13.8*scale).toFixed(1)}" font-weight="600">Dean Reed</text>`;
+  out += `<text class="fan-label" x="0" y="${(1*scale).toFixed(1)}" text-anchor="middle" font-size="${(13.8*scale).toFixed(1)}" font-weight="600">Heaton</text>`;
+  out += `<text class="fan-years" x="0" y="${(18*scale).toFixed(1)}" text-anchor="middle" font-size="${(9.8*scale).toFixed(1)}" font-weight="500">1936 – 2019</text>`;
+  out += `</g>`;
+
+  // Companion spouse pill for Annie Alloway at the union horizon
+  const pillW = 132 * scale, pillH = 24 * scale, pillY = r0 - 10 * scale;
+  out += `<g class="fan-wedge ${aSel?'selected':''}" data-pid="PER-0026">`;
+  out += `<rect x="${(-pillW/2).toFixed(1)}" y="${pillY.toFixed(1)}" width="${pillW.toFixed(1)}" height="${pillH.toFixed(1)}" rx="${(pillH/2).toFixed(1)}" fill="#ffffff" stroke="${aSel?'#1b1916':'#c5b8a4'}" stroke-width="${aSel?2:1.2}"/>`;
+  out += `<text class="fan-years" x="0" y="${(pillY + pillH/2 + 0.5).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${(9.3*scale).toFixed(1)}" font-weight="600" fill="#2b2722">m. 1957 · Anne Louise</text>`;
+  out += `</g>`;
+
+  out += `</g>`;
+  svg.innerHTML = out;
+  updateFanZoomLabels();
+  bindWedgeEvents();
+}
+
+// Fan labels carry the zoom they need (data-zmin) and the zoom at which they should go away
+// (data-zmax); zooming in swaps a birth-year tag for the full name + dates.
+function updateFanZoomLabels(){
+  const grow = Math.min(1.8, Math.pow(Math.max(1, tz), 0.3));
+  const inv = (grow / tz).toFixed(4);
+  for(const g of document.querySelectorAll('#tree-canvas .fan-zlab')){
+    g.setAttribute('transform',
+      `translate(${g.dataset.x},${g.dataset.y}) rotate(${g.dataset.rot}) scale(${inv})`);
+  }
+  for(const t of document.querySelectorAll('#tree-canvas [data-zmin]')){
+    const lo = parseFloat(t.getAttribute('data-zmin')) || 1;
+    const hi = parseFloat(t.getAttribute('data-zmax'));
+    t.style.display = (tz >= lo - 0.001 && !(isFinite(hi) && tz >= hi)) ? '' : 'none';
+  }
+}
+
+function renderPedigree(svg){
+  // Left-to-right 5-generation direct-bloodline pedigree rooted at George & Annie
+  const colW = 218, cardW = 188, cardH = 44;
+  let out = `<g id="tree-viewport" transform="translate(${tx - 440},${ty}) scale(${tz})">`;
+
+  const pos = [];
+  function walk(pid, gen, yCenter, span, parentNode){
+    if(!pid || gen > 4) return;
+    const x = gen * colW;
+    const node = {x, y: yCenter, pid};
+    pos.push(node);
+    if(parentNode){
+      const x1 = parentNode.x + cardW, y1 = parentNode.y;
+      const mx = (x1 + x) / 2;
+      out += `<path d="M${x1},${y1} C${mx},${y1} ${mx},${yCenter} ${x},${yCenter}" fill="none" stroke="rgba(27,25,22,0.18)" stroke-width="1.3"/>`;
+    }
+    const per = DATA.persons[pid];
+    if(!per) return;
+    if(per.father_id) walk(per.father_id, gen + 1, yCenter - span/2, span/2, node);
+    if(per.mother_id) walk(per.mother_id, gen + 1, yCenter + span/2, span/2, node);
+  }
+  walk('PER-0027', 0, -185, 195, null);
+  walk('PER-0026', 0,  185, 195, null);
+
+  pos.forEach(n => {
+    const person = DATA.persons[n.pid];
+    if(!person) return;
+    const pal = LINE_COLORS[person.line] || LINE_COLORS.union;
+    const isSel = selectedPersonId === n.pid;
+    out += `<g class="ped-node ${isSel?'selected':''}" data-pid="${n.pid}" transform="translate(${n.x},${n.y - cardH/2})">`;
+    out += `<rect width="${cardW}" height="${cardH}" rx="11" fill="${pal[1]}" stroke="${isSel?'#1b1916':'rgba(27,25,22,0.14)'}" stroke-width="${isSel?2:1}"/>`;
+    out += `<text x="12" y="18" font-family="Newsreader,Georgia,serif" font-size="13.5" font-weight="500" fill="#1b1916">${esc(person.short_name.slice(0,24))}</text>`;
+    out += flagImageTag(n.pid, 12, 25.5, 13, 8.5);
+    out += `<text x="${BIRTH_ORIGIN[n.pid] ? 29 : 12}" y="34" font-family="Inter,sans-serif" font-size="10.5" fill="#6d665c">${esc(person.lifespan)}</text>`;
+    out += `</g>`;
+  });
+
+  out += `</g>`;
+  svg.innerHTML = out;
+  bindWedgeEvents();
+}
+
+function bindWedgeEvents(){
+  const tip = document.getElementById('hover-tip');
+  document.querySelectorAll('[data-pid]').forEach(el => {
+    const pid = el.dataset.pid;
+    const person = DATA.persons[pid];
+    if(!person) return;
+    el.addEventListener('click', e => { e.stopPropagation(); openPerson(pid); });
+    el.addEventListener('mousemove', e => {
+      tip.innerHTML = `${esc(person.short_name)}<small>${birthFlagHtml(pid)}${esc(person.lifespan)}</small>`;
+      tip.style.left = e.clientX + 'px';
+      tip.style.top = (e.clientY - 10) + 'px';
+      tip.classList.add('show');
+    });
+    el.addEventListener('mouseleave', () => tip.classList.remove('show'));
+  });
+}
+
+/* ===== PERSON DRAWER ===== */
+function openPerson(pid){
+  const p = DATA.persons[pid];
+  if(!p) return;
+  selectedPersonId = pid;
+  selectedPlaceId = null;
+  personTab = 'story';
+  if(currentView === 'tree') renderTree();
+
+  const pal = LINE_COLORS[p.line] || LINE_COLORS.union;
+  const head = document.getElementById('drawer-head');
+  const firstPlace = (!p.is_descendant && p.events[0]) ? p.events[0].place_id : null;
+
+  head.innerHTML = `
+    <button class="drawer-close" onclick="closeDrawer()" aria-label="Close">×</button>
+    <div class="drawer-avatar" style="background:${pal[0]};color:${pal[3]}">
+      ${p.avatar ? `<img src="${p.avatar}" alt="${esc(p.short_name)}">` : esc(initials(p.short_name))}
+    </div>
+    <h2 class="drawer-title">${esc(p.name)}</h2>
+    <div class="drawer-sub">${esc(p.relation)} · ${birthFlagHtml(pid)}${esc(p.lifespan)}</div>
+    <div class="drawer-actions">
+      <button class="btn-pill primary" onclick="jumpToTree('${pid}')">Show in tree</button>
+      ${firstPlace ? `<button class="btn-pill" onclick="jumpToPlace('${firstPlace}')">Show on map</button>` : ''}
+    </div>`;
+
+  const tabs = document.getElementById('drawer-tabs');
+  tabs.style.display = 'flex';
+  renderPersonTabs();
+  renderPersonBody();
+  document.getElementById('drawer').classList.add('open');
+}
+
+function renderPersonTabs(){
+  const p = DATA.persons[selectedPersonId];
+  const tabs = document.getElementById('drawer-tabs');
+  const items = [
+    ['story', 'Story'],
+    ['family', 'Family'],
+    ['sources', `Sources (${p.claims.length})`],
+    ['notes', 'Notes']
+  ];
+  tabs.innerHTML = items.map(([k,lbl]) =>
+    `<button class="d-tab ${personTab===k?'active':''}" onclick="setPersonTab('${k}')">${lbl}</button>`
+  ).join('');
+}
+
+function setPersonTab(k){
+  personTab = k;
+  renderPersonTabs();
+  renderPersonBody();
+}
+
+function renderPersonBody(){
+  const p = DATA.persons[selectedPersonId];
+  const body = document.getElementById('drawer-body');
+  if(!p) return;
+
+  if(personTab === 'story'){
+    let h = `<div class="sec-label">Overview</div>`;
+    h += `<p class="story-p">${esc(p.summary || 'Recorded member of the Heaton family archive.')}</p>`;
+    if(p.variants && p.variants.length){
+      h += `<div style="font-size:12px;color:var(--muted);margin-bottom:14px">Also recorded as: ${esc(p.variants.join(' · '))}</div>`;
+    }
+    if(p.artifact_ids.length){
+      h += `<div class="sec-label">Artifacts &amp; Portraits (${p.artifact_ids.length})</div><div class="thumb-strip">`;
+      p.artifact_ids.forEach(aid => {
+        const a = DATA.artifacts.find(x => x.id === aid);
+        if(!a) return;
+        h += `<div class="thumb-card" onclick="openLightbox('${a.id}')">
+          <div class="thumb-box">${a.thumb ? `<img src="${a.thumb}" alt="${esc(a.title)}">` : `<div class="mini-doc">${esc(a.title)}</div>`}</div>
+          <div class="thumb-cap">${esc(a.title)}</div>
+        </div>`;
+      });
+      h += `</div>`;
+    }
+    if(p.events.length){
+      h += `<div class="sec-label">Life Events (${p.events.length})</div>`;
+      p.events.forEach(ev => {
+        h += `<div class="ev-row">
+          <div class="ev-top">
+            <span class="ev-date">${esc(ev.date)} · ${esc(ev.type)}</span>
+            <span class="badge ${badgeClass(ev.confidence)}">${esc(ev.confidence)}</span>
+          </div>
+          <div class="ev-title">${esc(ev.title)}</div>
+          <div class="ev-desc">${esc(ev.desc)}</div>
+          <div class="chip-row"><span class="mini-chip" onclick="jumpToPlace('${ev.place_id}')">📍 ${esc(ev.place_name)}</span></div>
+        </div>`;
+      });
+    }
+    body.innerHTML = h;
+  } else if(personTab === 'family'){
+    const card = (id, role) => {
+      const m = DATA.persons[id];
+      if(!m) return '';
+      const pal = LINE_COLORS[m.line] || LINE_COLORS.union;
+      return `<div class="fam-card" onclick="openPerson('${id}')">
+        <div class="fam-av" style="background:${pal[0]};color:${pal[3]}">
+          ${m.avatar ? `<img src="${m.avatar}">` : esc(initials(m.short_name))}
+        </div>
+        <div class="fam-meta">
+          <div class="fam-name">${esc(m.short_name)}</div>
+          <div class="fam-sub">${esc(birthFlagHtml(id))}${esc(role)} · ${esc(m.lifespan)}</div>
+        </div>
+      </div>`;
+    };
+    let h = '';
+    if(p.father_id || p.mother_id){
+      h += `<div class="sec-label">Parents</div>`;
+      if(p.father_id) h += card(p.father_id, 'Father');
+      if(p.mother_id) h += card(p.mother_id, 'Mother');
+    }
+    if(p.spouses.length){
+      h += `<div class="sec-label">Spouses</div>`;
+      p.spouses.forEach(sp => h += card(sp.id, sp.date ? `Married ${sp.date}${sp.place?' · '+sp.place:''}` : 'Spouse'));
+    }
+    if(p.children.length){
+      h += `<div class="sec-label">Children (${p.children.length})</div>`;
+      p.children.forEach(cid => h += card(cid, 'Child'));
+    }
+    body.innerHTML = h || `<p style="font-size:13px;color:var(--muted)">No linked immediate relatives recorded yet.</p>`;
+  } else if(personTab === 'sources'){
+    let h = `<div class="sec-label">Archived Claims (${p.claims.length})</div>`;
+    p.claims.forEach(c => {
+      h += `<div class="ev-row">
+        <div class="ev-top">
+          <span class="ev-date" style="text-transform:capitalize">${esc(c.predicate)}</span>
+          <span class="badge ${badgeClass(c.confidence)}">${esc(c.confidence)}</span>
+        </div>
+        <div class="ev-title" style="font-size:15px">${esc(c.value)}</div>
+        ${c.note ? `<div class="ev-desc">${esc(c.note)}</div>` : ''}
+        ${c.sources.length ? `<div class="chip-row">${c.sources.map(sid => {
+          const s = DATA.sources[sid];
+          return `<span class="mini-chip" title="${esc(s?.title||sid)}">${esc(sid)}</span>`;
+        }).join('')}</div>` : ''}
+      </div>`;
+    });
+    if(p.source_ids.length){
+      h += `<div class="sec-label">Primary Sources (${p.source_ids.length})</div>`;
+      p.source_ids.forEach(sid => {
+        const s = DATA.sources[sid];
+        if(!s) return;
+        h += `<div class="ev-row">
+          <div class="ev-date">${esc(s.id)} ${s.reg ? '· '+esc(s.reg) : ''}</div>
+          <div class="ev-title" style="font-size:14.5px">${esc(s.title)}</div>
+          ${s.repo ? `<div class="ev-desc">${esc(s.repo)}${s.date?' · '+esc(s.date):''}</div>` : ''}
+          ${s.url ? `<div class="ev-desc" style="margin-top:4px"><a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline">Open external record &#8599;</a></div>` : ''}
+          ${s.excerpt ? `<div class="ev-desc" style="margin-top:4px;font-style:italic">“${esc(s.excerpt)}”</div>` : ''}
+        </div>`;
+      });
+    }
+    body.innerHTML = h || `<p style="font-size:13px;color:var(--muted)">Recorded on the handwritten de Courcey family chart (SRC-0025).</p>`;
+  } else {
+    body.innerHTML = `
+      <div class="sec-label">Archival Research Notes</div>
+      <p class="story-p" style="font-size:15px">${esc(p.notes || 'No extra research notes on file.')}</p>
+      <div class="sec-label">Archive Identifier</div>
+      <div style="font-size:12.5px;color:var(--muted)">ID: <strong>${esc(p.id)}</strong> · Birth: ${birthFlagHtml(p.id)}${esc(p.birth||'Unknown')} · Death: ${esc(p.death||'Unknown')}</div>`;
+  }
+}
+
+function jumpToTree(pid){
+  selectedPersonId = pid;
+  if(DATA.persons[pid]?.is_descendant && !showDescendants){
+    showDescendants = true;
+    syncDescendantUI();
+  }
+  switchView('tree');
+  openPerson(pid);
+}
+function jumpToPlace(plid){
+  switchView('places');
+  setTimeout(() => focusPlace(plid), 140);
+}
+function closeDrawer(){
+  document.getElementById('drawer').classList.remove('open');
+  selectedPersonId = null;
+  selectedPlaceId = null;
+  if(currentView === 'tree') renderTree();
+  if(currentView === 'places') updateMarkerStates();
+}
+
+/* ===== VIEW 2: INTERACTIVE MAP (LEAFLET — STRICT DIRECT BLOODLINE ONLY) ===== */
+function initMap(){
+  if(map){ renderMapFeatures(); return; }
+  map = L.map('map', {
+    zoomControl: false,
+    minZoom: 2,
+    maxZoom: 14,
+    worldCopyJump: true
+  }).setView([10, 68], 3);
+
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    attribution: '&copy; Esri &middot; HERE, Garmin, OpenStreetMap',
+    maxZoom: 16
+  }).addTo(map);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 16,
+    opacity: 0.78
+  }).addTo(map);
+
+  voyageLayer = L.layerGroup().addTo(map);
+  markerLayer = L.layerGroup().addTo(map);
+  map.on('click', () => { if(selectedPlaceId) closeDrawer(); });
+  renderMapFeatures();
+}
+
+function eraMatches(yr){
+  if(mapEra === 'all') return true;
+  if(mapEra === 'early') return yr <= 1957;
+  if(mapEra === 'mid') return yr >= 1958 && yr <= 1999;
+  if(mapEra === 'modern') return yr >= 2000;
+  return true;
+}
+function setMapEra(v){ mapEra = v; renderMapFeatures(); }
+function toggleVoyages(){ showVoyages = !showVoyages; renderRightControls(); renderMapFeatures(); }
+
+function smoothSpline(pts, steps=14){
+  if(pts.length < 3) return pts;
+  const out = [];
+  for(let i = 0; i < pts.length - 1; i++){
+    const p0 = pts[Math.max(0, i - 1)];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[Math.min(pts.length - 1, i + 2)];
+    for(let s = 0; s < steps; s++){
+      const t = s / steps, t2 = t * t, t3 = t2 * t;
+      const lat = 0.5 * ((2*p1[0]) + (-p0[0]+p2[0])*t + (2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2 + (-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3);
+      const lng = 0.5 * ((2*p1[1]) + (-p0[1]+p2[1])*t + (2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2 + (-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3);
+      out.push([lat, lng]);
+    }
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+
+function renderMapFeatures(){
+  if(!map) return;
+  markerLayer.clearLayers();
+  voyageLayer.clearLayers();
+  markersByPlace = {};
+
+  if(showVoyages){
+    DATA.voyages.forEach(v => {
+      if(!eraMatches(v.year)) return;
+      const line = L.polyline(smoothSpline(v.coords, 14), {
+        color: v.color,
+        weight: v.wave === 'unrecorded' ? 2.2 : 2.8,
+        opacity: 0.78,
+        dashArray: v.wave === 'unrecorded' ? '6 7' : (v.id === 'margaret' || v.id === 'sepia' ? '8 5' : null),
+        smoothFactor: 2.0
+      }).addTo(voyageLayer);
+
+      line.bindPopup(`
+        <div style="min-width:210px">
+          <div style="font-size:11px;font-weight:600;color:${v.color};text-transform:uppercase;letter-spacing:.05em">${v.year} · ${v.wave==='convict'?'Convict Ship':v.wave==='assisted'?'Assisted Immigrants':'Unrecorded Ship'}</div>
+          <div style="font-family:Newsreader,Georgia,serif;font-size:18px;font-weight:500;margin:2px 0 5px">${esc(v.name)}</div>
+          <div style="font-weight:500;margin-bottom:5px">${esc(v.passengers)}</div>
+          <div style="color:#6d665c">${esc(v.summary)}</div>
+        </div>`);
+    });
+  }
+
+  Object.values(DATA.places).forEach(pl => {
+    const filteredEvents = pl.events.filter(ev => eraMatches(ev.year));
+    const isNameHist = pl.tag === 'name-history';
+    if(mapEra !== 'all' && filteredEvents.length === 0 && !isNameHist) return;
+
+    const count = isNameHist ? '★' : Math.max(1, filteredEvents.length);
+    const sz = isNameHist ? 28 : Math.min(44, 28 + filteredEvents.length * 2.5);
+    const isSel = selectedPlaceId === pl.id;
+
+    const icon = L.divIcon({
+      className: '',
+      html: `<div class="place-pin ${isSel?'selected':''} ${isNameHist?'name-history':''}" style="width:${sz}px;height:${sz}px;font-size:${sz>34?13:11.5}px">${count}</div>`,
+      iconSize: [sz, sz],
+      iconAnchor: [sz/2, sz/2]
+    });
+
+    const m = L.marker([pl.lat, pl.lng], {icon}).addTo(markerLayer);
+    m.bindTooltip(`<strong>${esc(pl.name)}</strong> · ${esc(pl.region)}`, {direction:'top', offset:[0, -sz/2 - 2]});
+    m.on('click', e => { L.DomEvent.stopPropagation(e); openPlace(pl.id); });
+    markersByPlace[pl.id] = m;
+  });
+}
+
+function updateMarkerStates(){ if(map) renderMapFeatures(); }
+function focusPlace(plid){
+  const pl = DATA.places[plid];
+  if(!pl || !map) return;
+  map.flyTo([pl.lat, pl.lng], 7, {duration: 0.9});
+  openPlace(plid);
+}
+
+function openPlace(plid){
+  const pl = DATA.places[plid];
+  if(!pl) return;
+  selectedPlaceId = plid;
+  selectedPersonId = null;
+  updateMarkerStates();
+
+  const head = document.getElementById('drawer-head');
+  head.innerHTML = `
+    <button class="drawer-close" onclick="closeDrawer()" aria-label="Close">×</button>
+    <h2 class="drawer-title left">${esc(pl.name)}</h2>
+    <div class="drawer-sub left">${esc(pl.region)}${pl.span ? ' · ' + esc(pl.span) : ''}</div>
+    <div class="drawer-sub left" style="margin-top:3px;font-size:12px">
+      ${pl.person_ids.length} direct ${pl.person_ids.length===1?'ancestor':'ancestors'} · ${pl.events.length} ${pl.events.length===1?'event':'events'}
+      ${pl.tag==='name-history' ? ' · <span class="badge NameHistory">Name History Only</span>' : ''}
+    </div>`;
+
+  document.getElementById('drawer-tabs').style.display = 'none';
+  renderPlaceBody(pl, '');
+  document.getElementById('drawer').classList.add('open');
+}
+
+function renderPlaceBody(pl, q){
+  const body = document.getElementById('drawer-body');
+  const ql = (q || '').trim().toLowerCase();
+  const evs = pl.events.filter(ev => {
+    if(!ql) return true;
+    const names = ev.person_ids.map(id => DATA.persons[id]?.name || '').join(' ').toLowerCase();
+    return (ev.title + ' ' + ev.desc + ' ' + ev.date + ' ' + names).toLowerCase().includes(ql);
+  });
+
+  let h = `<p class="story-p" style="font-size:15px">${esc(pl.blurb)}</p>`;
+
+  if(pl.artifact_ids.length){
+    h += `<div class="sec-label">Artifacts &amp; Records</div><div class="thumb-strip">`;
+    pl.artifact_ids.forEach(aid => {
+      const a = DATA.artifacts.find(x => x.id === aid);
+      if(!a) return;
+      h += `<div class="thumb-card" onclick="openLightbox('${a.id}')">
+        <div class="thumb-box">${a.thumb ? `<img src="${a.thumb}" alt="${esc(a.title)}">` : `<div class="mini-doc">${esc(a.title)}</div>`}</div>
+        <div class="thumb-cap">${esc(a.title)}</div>
+      </div>`;
+    });
+    h += `</div>`;
+  }
+
+  h += `<div class="search-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input class="drawer-search" id="place-filter-input" type="text" value="${esc(q)}" placeholder="Filter by name, year or event…">
+  </div>`;
+
+  if(evs.length){
+    h += `<div class="sec-label">Recorded Events (${evs.length})</div>`;
+    evs.forEach(ev => {
+      h += `<div class="ev-row">
+        <div class="ev-top">
+          <span class="ev-date">${esc(ev.date)} · ${esc(ev.type)}</span>
+          <span class="badge ${badgeClass(ev.confidence)}">${esc(ev.confidence)}</span>
+        </div>
+        <div class="ev-title">${esc(ev.title)}</div>
+        <div class="ev-desc">${esc(ev.desc)}</div>
+        <div class="chip-row">
+          ${ev.person_ids.map(pid => {
+            const per = DATA.persons[pid];
+            return per ? `<span class="mini-chip" onclick="openPerson('${pid}')">${esc(per.short_name)}</span>` : '';
+          }).join('')}
+        </div>
+      </div>`;
+    });
+  } else {
+    h += `<p style="font-size:13px;color:var(--muted);margin-top:8px">No events match that filter.</p>`;
+  }
+
+  body.innerHTML = h;
+  const inp = document.getElementById('place-filter-input');
+  if(inp){
+    inp.addEventListener('input', e => {
+      const pos = e.target.selectionStart;
+      renderPlaceBody(pl, e.target.value);
+      const nextInp = document.getElementById('place-filter-input');
+      if(nextInp){ nextInp.focus(); nextInp.setSelectionRange(pos, pos); }
+    });
+  }
+}
+
+/* ===== VIEW 3: ARTIFACTS GALLERY & DARK LIGHTBOX ===== */
+function renderArtifacts(){
+  const grid = document.getElementById('art-grid');
+  const list = DATA.artifacts.filter(a => artFilter === 'all' || a.kind === artFilter);
+  grid.innerHTML = list.map(a => `
+    <article class="art-card" onclick="openLightbox('${a.id}')">
+      <div class="art-media">
+        <span class="art-kind-tag">${esc(a.kind)}</span>
+        ${a.thumb ? `<img src="${a.thumb}" alt="${esc(a.title)}" loading="lazy">` : `
+          <div class="art-doc-preview">
+            <div class="dh">${esc(a.doc_lines?.[0]||'ARCHIVAL RECORD')}</div>
+            ${(a.doc_lines||[]).slice(1).map(l => `<div class="dl">${esc(l)}</div>`).join('')}
+          </div>`}
+      </div>
+      <div class="art-body">
+        <div class="art-date">${esc(a.date)} · <span class="badge ${badgeClass(a.confidence)}" style="font-size:10px">${esc(a.confidence)}</span></div>
+        <h3 class="art-title">${esc(a.title)}</h3>
+        <p class="art-sub">${esc(a.subtitle)}</p>
+        ${a.download ? `<a class="art-dl" href="${a.download}" download onclick="event.stopPropagation()">⤓ ${esc(a.download_label||'Download pack')}</a>` : ''}
+      </div>
+    </article>`).join('');
+}
+
+function openLightbox(aid){
+  const a = DATA.artifacts.find(x => x.id === aid);
+  if(!a) return;
+  lbZoom = 1;
+  document.getElementById('lb-zoom-val').textContent = '100%';
+
+  const wrap = document.getElementById('lb-media-wrap');
+  if(a.image){
+    wrap.innerHTML = `<img id="lb-target" class="lb-img" src="${a.image}" alt="${esc(a.title)}">`;
+  } else {
+    wrap.innerHTML = `<div id="lb-target" class="lb-doc-sheet">
+      <div class="stamp">${esc(a.kind)} · ${esc(a.confidence)}</div>
+      <h2>${esc(a.title)}</h2>
+      ${(a.doc_lines||[]).map((l, idx) => `<div class="lb-doc-line" data-line="${idx}">${esc(l)}</div>`).join('')}
+    </div>`;
+  }
+
+  const panel = document.getElementById('lb-panel');
+  panel.innerHTML = `
+    <div>
+      <div class="meta">${esc(a.kind)} · ${esc(a.date)}</div>
+      <h3>${esc(a.title)}</h3>
+    </div>
+    <p>${esc(a.summary)}</p>
+    ${a.download ? `<a class="lb-dl" href="${a.download}" download onclick="event.stopPropagation()">⤓ ${esc(a.download_label||'Download pack')}</a>` : ''}
+    <div>
+      <div class="sec-label" style="color:#9e9587">Key Highlights</div>
+      ${(a.highlights||[]).map((hl, idx) => `
+        <div class="lb-hl" onclick="litDocLine(${idx}, this)">
+          <strong>${esc(hl.label)}</strong>
+          <span>${esc(hl.detail)}</span>
+        </div>`).join('')}
+    </div>
+    <div>
+      <div class="sec-label" style="color:#9e9587">Parsed Archival Notes</div>
+      <div class="lb-parsed">${esc(a.parsed_text)}</div>
+    </div>
+    <div>
+      <div class="sec-label" style="color:#9e9587">Connected Ancestors &amp; Place</div>
+      <div class="chip-row">
+        ${a.person_ids.map(pid => {
+          const per = DATA.persons[pid];
+          return per ? `<span class="mini-chip" style="background:rgba(255,255,255,0.1);color:#f2ede4" onclick="closeLightbox();openPerson('${pid}')">${esc(per.short_name)}</span>` : '';
+        }).join('')}
+        ${a.place_id && DATA.places[a.place_id] ? `<span class="mini-chip" style="background:rgba(231,201,138,0.18);color:#f3e2be" onclick="closeLightbox();jumpToPlace('${a.place_id}')">📍 ${esc(DATA.places[a.place_id].name)}</span>` : ''}
+      </div>
+    </div>`;
+
+  document.getElementById('lightbox').classList.add('open');
+}
+
+function litDocLine(idx, el){
+  document.querySelectorAll('.lb-hl').forEach(x => x.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.lb-doc-line').forEach((ln, i) => ln.classList.toggle('lit', i === (idx + 1) % Math.max(1, document.querySelectorAll('.lb-doc-line').length)));
+}
+function closeLightbox(){ document.getElementById('lightbox').classList.remove('open'); }
+function zoomLightbox(delta){
+  lbZoom = Math.max(0.6, Math.min(2.2, lbZoom + delta));
+  const t = document.getElementById('lb-target');
+  if(t) t.style.transform = `scale(${lbZoom})`;
+  document.getElementById('lb-zoom-val').textContent = Math.round(lbZoom*100) + '%';
+}
+
+/* ===== VIEW 4: TIMELINE ===== */
+function renderTimeline(){
+  const list = DATA.timeline.filter(ev => !tlStoriesOnly || ev.story);
+  document.getElementById('tl-list').innerHTML = list.map(ev => `
+    <div class="tl-item">
+      <div class="tl-year">${ev.year}</div>
+      <div class="tl-card">
+        ${ev.thumb ? `<div class="tl-thumb" onclick="jumpToPlace('${ev.place_id}')"><img src="${ev.thumb}" alt="" loading="lazy"></div>` : ''}
+        <div class="tl-content">
+          <div class="tl-meta">
+            <span>${esc(ev.date)}</span>
+            <span>·</span>
+            <span>${esc(ev.type)}</span>
+            <span class="badge ${badgeClass(ev.confidence)}">${esc(ev.confidence)}</span>
+          </div>
+          <h3 class="tl-title">${esc(ev.title)}</h3>
+          <p class="tl-desc">${esc(ev.desc)}</p>
+          <div class="chip-row">
+            <span class="mini-chip" onclick="jumpToPlace('${ev.place_id}')">📍 ${esc(ev.place_name)}</span>
+            ${ev.person_ids.map(pid => {
+              const p = DATA.persons[pid];
+              return p ? `<span class="mini-chip" onclick="openPerson('${pid}')">${esc(p.short_name)}</span>` : '';
+            }).join('')}
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+/* ===== VIEW 5: SUMMARY ESSAY ===== */
+function renderSummary(){
+  const plink = (pid, label) => `<a class="person-link" onclick="openPerson('${pid}')">${esc(label)}</a>`;
+  document.getElementById('summary-essay').innerHTML = `
+    <div class="essay-kicker">Heaton Family · Four Lines to the Central Union · Updated 24 Dec 2026</div>
+    <h1>The Heaton Family</h1>
+    <p class="essay-lead">Dean Reed Heaton of Pawnee County, Kansas, married Anne Louise DeCourcey of Brisbane in 1957. This site carries the Heaton family: twelve generations of the Heaton line above Dean&#8217;s father Clyde — from John Heaton of Fotherby, whose will is dated 1552, down to Lewis and Fannie Heaton — together with the Reed, Hamilton, Blount, Colliver, Kennedy and Goodlander families who married into it. Louise&#8217;s ancestors are on the <a href="https://cycle-vlog.github.io/deCourcey-family/" target="_blank" rel="noopener">de Courcey family tree</a>.</p>
+
+    <h2>The central union</h2>
+    <p>${plink('PER-0027','Dean Reed Heaton')} was born at Larned, Kansas, on 21 June 1936, second son of Clyde and Mildred Heaton, and grew up with his brother ${plink('PER-0088','Bob')} and sister ${plink('PER-0089','Nancy')}. He wrote his family&#8217;s history — <em>The Heaton Families, 350 Years in America</em> (1982) and <em>Heaton Families II</em> (1999) — and died at his home in Mesa, Arizona, on 26 March 2019.</p>
+    <p>${plink('PER-0026','Anne Louise DeCourcey')} was born in Brisbane, Queensland, on 19 February 1938 to George Phillip de Courcey and Annie Alloway, and died on 30 May 2026. They married on 19 August 1957 and had four children: James, John, ${plink('PER-0030','Michael')} (1961&#8211;2020; US Army, SPC; buried at Sacramento Valley National Cemetery) and Leslie.</p>
+
+    <h2>The Heaton line — twelve generations above Clyde</h2>
+    <p>${plink('PER-0086','Clyde Jacob Heaton')} (29 January 1904 &#8211; 9 December 1999) married ${plink('PER-0087','Mildred Ruth Reed')} (8 July 1908 &#8211; 20 September 1997) at Fountain County, Indiana, on 25 July 1928. They farmed at Ash Creek, Pawnee County, Kansas. Their three children were Bob (24 May 1933 &#8211; 10 February 2026), Nancy (born 1930; died about a week before Dean, in March 2019) and Dean. Bob married Mary Louise Newcomb in 1952 and worked 42 years for Petroleum Inc. in Wichita after service in the US Army in Austria.</p>
+    <p>Clyde&#8217;s parents were ${plink('PER-0092','Lewis Kennedy Heaton')} (1866&#8211;1935) and ${plink('PER-0093','Mary Frances &#8220;Fannie&#8221; Blount')} (1871&#8211;1942). Above them the line runs through Jacob Goodlander Heaton (1838&#8211;1900) and Lutitia Kennedy (1846&#8211;1937); Eli H. Heaton (1814&#8211;1899) and Margaret Oller Goodlander (1817&#8211;1908); Ebenezer Heaton Jr. (1787&#8211;1868) and Nancy Ross; Ebenezer Heaton (1750&#8211;1837) and Joannah Sutton; Daniel Heaton (1717&#8211;1796) and Ruth; Samuel Heaton (1681/82 &#8211; after 1747) and Sarah Hawes; Nathaniel Heaton II (1639&#8211;1714) and Mary; Nathaniel Heaton (1602&#8211;1648/50) and Elizabeth Wight; William Heaton (1567&#8211;1616) and Elizabeth Sedgwick; Thomas Heaton (born about 1531) and Elizabeth; and John Heaton of Fotherby (born about 1490; will 1552) and Alice. The archive holds 47 ancestors in twelve generations.</p>
+
+    <h2>The Reed line — Dean&#8217;s mother</h2>
+    <p>${plink('PER-0087','Mildred Ruth Reed')} was born at Veedersburg, Fountain County, Indiana, on 8 July 1908, the daughter of Charles A. Reed (1877&#8211;1963), a brick mason and builder, and Katherine Florence &#8220;Katie&#8221; Hamilton (1882&#8211;1966). They married on 21 September 1902. Her grandparents were William A. Reed (1846&#8211;1917) and Nancy O. Simmerman (1853&#8211;1911), who married in Fountain County on 16 April 1873, and George W. Hamilton (1839&#8211;1908) and Amanda G. Hamilton (born 7 March 1846).</p>
+    <p>George W. Hamilton enlisted at Logansport on 10 October 1861 in Company C of the 46th Indiana Infantry and rose from private to corporal. The regiment lost a quarter of its men at Champion&#8217;s Hill, was at St. Charles, Arkansas when the ironclad <em>Mound City</em> blew, spent 44 days in the trenches at Vicksburg, and it was at Jackson, Mississippi on 13 July 1863 that he was wounded and discharged for disability.</p>
+    <p>His mother, Sarah (Redington) Hamilton, carries the line back to Daniel Redington (1763&#8211;1834), a Massachusetts private of the Revolution who served three times from Wenham, sailed on the privateer <em>Essex</em>, was taken off south-west Ireland and held at Old Mill Prison in Plymouth, married Anna Prince at Amherst, New Hampshire on 5 May 1786, and spent years trying to keep the pension the government took from him in 1820. Anna, aged 77, swore her widow&#8217;s statement in Decatur County, Indiana on 17 June 1845 and was awarded $80 a year that July.</p>
+    <p>Two of these links rest on Find a Grave alone and are graded <em>Possible</em>: Sarah to Daniel and Anna, and George W. to James Hamilton and Sarah. The rest &mdash; the pension file, the Amherst, New Hampshire town record, the regimental roster, the 1950 census, the obituaries and the gravestones &mdash; are records, and the new pictures are in the <strong>Artifacts</strong> gallery.</p>
+
+    <h2>The de Courcey line</h2>
+    <p>Anne Louise&#8217;s ancestors — the de Courcey, Strasburg, Alloway and Scott lines — are documented in full on the <a href="https://cycle-vlog.github.io/deCourcey-family/" target="_blank" rel="noopener">de Courcey family tree &#8594;</a></p>
+
+    <h2>What is still open</h2>
+    <ul>
+      <li><strong>Where Dean and Louise married.</strong> The archive record says Vancouver, British Columbia (from Dean&#8217;s <em>Heaton Families II</em>, 1999, and two family charts); a family account says Toronto. Unresolved.</li>
+      <li><strong>Not-proven links.</strong> Eli Heaton to Ebenezer Heaton Jr., Ebenezer Heaton to Daniel, and the Kennedy and Newsome links above John Kennedy Jr. are the best current reading, not fact. On Mildred&#8217;s side, Sarah (Redington) Hamilton to Daniel and Anna, and George W. Hamilton to James and Sarah, rest on Find a Grave alone.</li>
+      <li><strong>Mildred&#8217;s side, still open.</strong> How Clifford Reed died in New Castle in January 1916 (the coroner&#8217;s verdict has not been found); whether Amanda&#8217;s maiden name was Sallee and when she died (no death date is on the stone); whether Daniel Redington Jr. was the Cincinnati counterfeiter of 1818; and the reading of the remaining 27 pages of pension file W. 9,623.</li>
+      <li><strong>Open conflicts.</strong> Katie Hamilton&#8217;s death day (20 or 21 May 1966); Samuel Heaton&#8217;s birth day and death year; Daniel Heaton&#8217;s father in print (Samuell or Daniell); Ebenezer Heaton Jr.&#8217;s birth date; Jacob and Lutitia&#8217;s wedding day; Ebenezer Heaton&#8217;s grave; John Kennedy Sr.&#8217;s generation; and whether rodeo clown Buddy Heaton is a cousin.</li>
+      <li><strong>Records still to find.</strong> The Blount&#8211;Colliver marriage of 1851 and Jonathan Blount on a 10th Kentucky Cavalry roster; the Fayette County, Indiana probate and will books (FamilySearch centre only); Larned newspaper obituaries; and the rest of Ebenezer Heaton&#8217;s pension file.</li>
+    </ul>
+  `;
+}
+
+/* ===== GLOBAL SEARCH (⌘K) ===== */
+function openSearch(){
+  const m = document.getElementById('search-modal');
+  m.classList.add('open');
+  const inp = document.getElementById('search-input');
+  inp.value = '';
+  renderSearchResults('');
+  setTimeout(() => inp.focus(), 30);
+}
+function closeSearch(){ document.getElementById('search-modal').classList.remove('open'); }
+function renderSearchResults(q){
+  const ql = q.trim().toLowerCase();
+  const res = document.getElementById('search-results');
+
+  const people = Object.values(DATA.persons).filter(p =>
+    !ql || (p.name + ' ' + p.lifespan + ' ' + p.relation + ' ' + p.summary).toLowerCase().includes(ql)
+  ).slice(0, 7);
+  const places = Object.values(DATA.places).filter(pl =>
+    !ql || (pl.name + ' ' + pl.region + ' ' + pl.blurb).toLowerCase().includes(ql)
+  ).slice(0, 5);
+  const arts = DATA.artifacts.filter(a =>
+    !ql || (a.title + ' ' + a.subtitle + ' ' + a.date).toLowerCase().includes(ql)
+  ).slice(0, 4);
+
+  let h = '';
+  if(people.length){
+    h += `<div class="sr-group">Family Members</div>` + people.map(p => `
+      <div class="sr-item" onclick="closeSearch();jumpToTree('${p.id}')">
+        <div><strong>${esc(p.short_name)}</strong><span>${esc(p.relation)} · ${birthFlagHtml(p.id)}${esc(p.lifespan)}</span></div>
+        <span style="font-size:11px;color:var(--soft)">${esc(p.id)}</span>
+      </div>`).join('');
+  }
+  if(places.length){
+    h += `<div class="sr-group">Direct-Line Map Places</div>` + places.map(pl => `
+      <div class="sr-item" onclick="closeSearch();jumpToPlace('${pl.id}')">
+        <div><strong>📍 ${esc(pl.name)}</strong><span>${esc(pl.region)}</span></div>
+        <span style="font-size:11px;color:var(--soft)">${pl.events.length} events</span>
+      </div>`).join('');
+  }
+  if(arts.length){
+    h += `<div class="sr-group">Artifacts &amp; Ships</div>` + arts.map(a => `
+      <div class="sr-item" onclick="closeSearch();openLightbox('${a.id}')">
+        <div><strong>${esc(a.title)}</strong><span>${esc(a.kind)} · ${esc(a.date)}</span></div>
+      </div>`).join('');
+  }
+  res.innerHTML = h || `<div style="padding:26px;text-align:center;color:var(--muted);font-size:13px">No matching ancestors, places, or records.</div>`;
+}
+
+/* ===== EVENT WIRING ===== */
+function bindGlobalEvents(){
+  document.querySelectorAll('.nav-tab').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
+
+  const treeEl = document.getElementById('view-tree');
+  treeEl.addEventListener('mousedown', e => {
+    if(e.target.closest('.tree-legend') || e.target.closest('[data-pid]')) return;
+    isDrag = true;
+    treeEl.classList.add('dragging');
+    dragStart = {x: e.clientX - tx, y: e.clientY - ty};
+  });
+  window.addEventListener('mousemove', e => {
+    if(!isDrag) return;
+    tx = e.clientX - dragStart.x;
+    ty = e.clientY - dragStart.y;
+    applyTreeTransform();
+  });
+  window.addEventListener('mouseup', () => { isDrag = false; treeEl.classList.remove('dragging'); });
+  treeEl.addEventListener('wheel', e => {
+    e.preventDefault();
+    zoomTree(e.deltaY < 0 ? 1.09 : 0.92);
+  }, {passive:false});
+  treeEl.addEventListener('click', e => {
+    if(!e.target.closest('[data-pid]') && !e.target.closest('.tree-legend') && selectedPersonId){
+      closeDrawer();
+    }
+  });
+
+  document.querySelectorAll('#tree-legend .row').forEach(r => {
+    r.addEventListener('click', e => {
+      e.stopPropagation();
+      const l = r.dataset.line;
+      activeLineFilter = activeLineFilter === l ? null : l;
+      document.querySelectorAll('#tree-legend .row').forEach(x => x.classList.toggle('active', x.dataset.line === activeLineFilter));
+      renderTree();
+    });
+  });
+
+  document.querySelectorAll('[data-region]').forEach(b => {
+    b.addEventListener('click', () => {
+      if(!map) return;
+      const r = b.dataset.region;
+      if(r === 'world') map.flyTo([25, -50], 2, {duration:0.9});
+      if(r === 'kansas') map.flyTo([38.2, -98.6], 6, {duration:0.9});
+      if(r === 'arizona') map.flyTo([33.6, -111.9], 7, {duration:0.9});
+      if(r === 'queensland') map.flyTo([-22.8, 147.8], 6, {duration:0.9});
+      if(r === 'canada') map.flyTo([49.3, -123.1], 6, {duration:0.9});
+      if(r === 'indiana') map.flyTo([39.9, -86.3], 6, {duration:0.9});
+      if(r === 'newengland') map.flyTo([42.5, -71.4], 7, {duration:0.9});
+      if(r === 'england') map.flyTo([50.8, -3.6], 6, {duration:0.9});
+    });
+  });
+
+  document.querySelectorAll('#art-filters .f-pill').forEach(b => {
+    b.addEventListener('click', () => {
+      artFilter = b.dataset.kind;
+      document.querySelectorAll('#art-filters .f-pill').forEach(x => x.classList.toggle('active', x === b));
+      renderArtifacts();
+    });
+  });
+
+  document.getElementById('tl-mode-stories').addEventListener('click', e => {
+    tlStoriesOnly = true;
+    e.target.classList.add('active');
+    document.getElementById('tl-mode-all').classList.remove('active');
+    renderTimeline();
+  });
+  document.getElementById('tl-mode-all').addEventListener('click', e => {
+    tlStoriesOnly = false;
+    e.target.classList.add('active');
+    document.getElementById('tl-mode-stories').classList.remove('active');
+    renderTimeline();
+  });
+
+  document.getElementById('lb-close').addEventListener('click', closeLightbox);
+  document.getElementById('lb-zoom-in').addEventListener('click', () => zoomLightbox(0.2));
+  document.getElementById('lb-zoom-out').addEventListener('click', () => zoomLightbox(-0.2));
+
+  document.getElementById('btn-search').addEventListener('click', openSearch);
+  document.getElementById('search-modal').addEventListener('click', e => { if(e.target.id === 'search-modal') closeSearch(); });
+  document.getElementById('search-input').addEventListener('input', e => renderSearchResults(e.target.value));
+
+  window.addEventListener('keydown', e => {
+    if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); openSearch(); }
+    if(e.key === 'Escape'){
+      if(document.getElementById('search-modal').classList.contains('open')) closeSearch();
+      else if(document.getElementById('lightbox').classList.contains('open')) closeLightbox();
+      else closeDrawer();
+    }
+  });
+  window.addEventListener('resize', () => { if(currentView === 'tree') renderTree(); });
+}
+
+init();
+(function(){
+  const qp = new URLSearchParams(location.search).get('person');
+  if(qp && DATA.persons[qp]) setTimeout(function(){ openPerson(qp); }, 80);
+})();
+</script>
+
+<div class="site-visits" id="siteVisits" hidden></div>
+<script>
+(function(){
+  var el = document.getElementById('siteVisits');
+  if(!el || !window.fetch) return;
+  fetch('https://abacus.jasoncameron.dev/hit/heaton-family-archive/visits', {cache: 'no-store', referrerPolicy: 'no-referrer'})
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      var n = d && d.value;
+      if(typeof n === 'number'){
+        el.textContent = n.toLocaleString('en-US') + (n === 1 ? ' visit' : ' visits');
+        el.hidden = false;
+      }
+    })
+    .catch(function(){});
+})();
+</script>
+<style>.site-visits{max-width:1360px;margin:-12px auto 0;padding:0 24px 18px;text-align:center;font-size:0.62rem;letter-spacing:0.11em;text-transform:uppercase;color:var(--ink-muted,#6b6357);opacity:0.5}@media print{.site-visits{display:none!important}}</style>
+<!-- wst17 back-link -->
+<style>#wst17-back{position:fixed;left:14px;bottom:14px;z-index:2147483647;display:flex;align-items:center;gap:7px;padding:7px 12px 7px 10px;border-radius:999px;background:rgba(12,10,8,.72);border:1px solid rgba(255,190,110,.28);color:#f3d9a8;font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;text-decoration:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:.65;transition:opacity .2s,border-color .2s,box-shadow .2s}#wst17-back:hover,#wst17-back:focus-visible{opacity:1;border-color:rgba(255,200,120,.8);box-shadow:0 0 22px rgba(255,170,70,.25);outline:none}</style>
+<a id="wst17-back" href="/" aria-label="Back to wst17"><span aria-hidden="true">&#8592;</span> wst17</a>
+</body>
+</html>

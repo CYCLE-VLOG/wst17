@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Santa Cruz then and now</title>
+<meta name="claude:search" content="Before-and-after slider of aerial photos of the Santa Cruz coast, from Natural Bridges to the Boardwalk, 1940 to 2025. Pick two years, pull the wiper across to compare them, zoom in, and jump to spots that changed. Also known as an image comparison or swipe map.">
+<meta name="description" content="Pull the wiper across aerial photos of the Santa Cruz coast, from Natural Bridges to the Boardwalk, 1940 to 2025. Also has the 1906 kite photo of the town."><meta property="og:title" content="Santa Cruz then and now"><meta property="og:description" content="Pull the wiper across aerial photos of the Santa Cruz coast, from Natural Bridges to the Boardwalk, 1940 to 2025. Also has the 1906 kite photo of the town.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c2530);--ink:light-dark(#0c2a36,#eef6f7);--soft:light-dark(#4b6570,#a9c3cb);--line:light-dark(#b9c9ce,#315362);--sea:#0e5a70;--red:#d8321f;--sand:#f3d58b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Rubik,"Avenir Next",Verdana,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 20px;padding:14px max(16px,2vw) 12px}
+h1{font-size:clamp(24px,3vw,34px);line-height:1.05;margin:0;font-weight:700}
+header p{margin:0;color:var(--soft)}
+</style>
+<header><h1>Santa Cruz then and now</h1><p>Pull the red line across the photo to change years.</p></header>
+<style>
+#stage{position:relative;flex:1 1 auto;min-height:max(300px,46vh);overflow:hidden;background:#071a22;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage.pan{cursor:grabbing}
+.yr{position:absolute;inset:0;visibility:hidden;pointer-events:none}
+.yr.on{visibility:visible}
+.world{position:absolute;left:0;top:0;width:3022px;height:1251px;transform-origin:0 0;transform:translate(var(--x),var(--y)) scale(var(--s))}
+.world img[hidden]{display:none}.world img{position:absolute;max-width:none;display:block}
+.tag{position:absolute;top:12px;background:#071a22;color:#fff;border-radius:8px;padding:6px 14px 8px;pointer-events:none;z-index:3}
+.tag b{display:block;font-size:clamp(26px,4vw,42px);line-height:1;font-weight:700}
+.tag span{font-size:14px;color:#cfe0e4}
+#ta{left:12px}#tb{right:12px;text-align:right}
+#wipe{position:absolute;top:0;bottom:0;width:56px;margin-left:-28px;cursor:ew-resize;touch-action:none;z-index:4;border:0;background:none;padding:0}
+#wipe::before{content:"";position:absolute;left:26px;top:0;bottom:0;width:4px;background:var(--red);box-shadow:0 0 0 1px #fff}
+#wipe svg{position:absolute;left:0;top:50%;margin-top:-28px;width:56px;height:56px}
+#wipe:focus-visible{outline:none}#wipe:focus-visible svg{outline:3px solid #fff;border-radius:50%}
+#zoom{position:absolute;right:12px;bottom:12px;display:flex;gap:6px;z-index:5}
+#zoom button{height:44px;min-width:44px;padding:0 12px;border:0;border-radius:8px;background:#071a22;color:#fff;font-size:15px}
+#zoom .z{font-size:24px;line-height:1}
+.pl{position:absolute;color:#fff;font-weight:500;font-size:14px;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;text-shadow:0 0 3px #000,0 0 6px #000,0 1px 2px #000;z-index:2}
+.nolab .pl{display:none}
+</style>
+<div id="stage" role="group" aria-label="Aerial photos, two years compared">
+<div class="tag" id="ta"><b></b><span></span></div><div class="tag" id="tb"><b></b><span></span></div>
+<button id="wipe" role="slider" aria-label="Wiper" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25" fill="#d8321f" stroke="#fff" stroke-width="3"/><path d="M21 19l-9 9 9 9M35 19l9 9-9 9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div id="zoom"><button id="lab" aria-pressed="true">Hide names</button><button id="out" class="z" aria-label="Zoom out">−</button><button id="in" class="z" aria-label="Zoom in">+</button></div>
+</div>
+<style>
+#panel{flex:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 28px;padding:14px max(16px,2vw) 56px}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pick span{width:100%;font-weight:500}
+.pick button,.spots button{height:44px;border:1.5px solid var(--line);background:none;border-radius:8px;padding:0 11px}
+.pick button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff;font-weight:700}
+.spots{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.spots button{border-color:transparent;background:var(--sand);color:#33260a;font-weight:500}
+.spots button[aria-pressed=true]{background:var(--red);color:#fff}
+#say{grid-column:1/-1;margin:0;max-width:90ch;min-height:3em}
+#say small{display:block;font-size:14px;color:var(--soft);margin-top:4px}
+@media(max-width:640px){#panel{grid-template-columns:minmax(0,1fr)}.pick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.pick span{grid-column:1/-1}.pick button{padding:0;font-size:15px}header p{font-size:15px}.pl{font-size:13px}}
+</style>
+<div id="panel">
+<div class="spots" id="spots"></div>
+<div class="pick" id="pa"><span>Left of the line</span></div>
+<div class="pick" id="pb"><span>Right of the line</span></div>
+<p id="say" aria-live="polite"></p>
+<div class="old"><b>Older photos.</b> <span>These were taken at a slant, so they can't line up under the wiper.</span>
+<a href="#1906" id="o1906">1906, from a camera lifted by kites</a>
+<a href="https://digitalcollections.library.ucsc.edu/Documents/Detail/santa-cruz-municipal-wharf-also-railroad-wharf-view-s.e./21236" target="_blank" rel="noopener">1919, from an airplane (opens the UC Santa Cruz Library)</a></div>
+</div>
+<style>
+.old{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;border-top:1px solid var(--line);padding-top:10px}
+.old b{font-weight:700}.old span{color:var(--soft)}
+.old a{color:inherit;font-weight:500;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px;padding:10px 0}
+#dlg{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#071a22;color:#fff}
+#dlg[open]{display:flex;flex-direction:column}
+#dlg .bar{flex:none;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 14px}
+#dlg h2{font-size:20px;line-height:1.2;margin:0;font-weight:700}
+#dlg .bs{display:flex;gap:6px;margin-left:auto}
+#dlg button{height:44px;min-width:44px;padding:0 12px;border:1.5px solid #4c6d7b;border-radius:8px;background:none;color:#fff;font-size:15px}
+#dlg .z{font-size:24px;line-height:1}#dlg #dx{background:var(--red);border-color:var(--red);font-weight:500}
+#dv{flex:1 1 0;overflow:auto;cursor:grab;display:flex}
+#dv.pan{cursor:grabbing}#dv img{display:block;flex:none;margin:auto;max-width:none}
+#dlg p{flex:none;margin:0;padding:10px 14px 14px;font-size:15px;color:#cfe0e4}
+@media(max-width:640px){#dlg .bs{margin-left:0;width:100%}#dl{flex:1}}
+</style>
+<dialog id="dlg" aria-labelledby="dh">
+<div class="bar"><h2 id="dh">Santa Cruz, summer 1906</h2><div class="bs"><button id="dl">Hide labels</button><button id="do" class="z" aria-label="Zoom out">−</button><button id="di" class="z" aria-label="Zoom in">+</button><button id="dx">Close</button></div></div>
+<div id="dv" tabindex="0" aria-label="1906 photo, drag to move"><img id="dm" draggable="false" alt="Santa Cruz seen from the air in 1906, with two wharves, the beach, the town and Neary Lagoon"></div>
+<p>George R. Lawrence took this from a camera lifted by kites, soon after the Boardwalk casino burned in June 1906. Photo: Library of Congress, LC-USZ62-53410.</p>
+</dialog>
+<script type="application/json" id="pics">{"m00": "img/m00-121d4662.webp", "m01": "img/m01-cc84eda6.webp", "m02": "img/m02-f056044d.webp", "m03": "img/m03-ea577cce.webp", "m04": "img/m04-7519f44e.webp", "m05": "img/m05-37337f02.webp", "m06": "img/m06-fa0c06c2.webp", "m10": "img/m10-ead0dbe3.webp", "m11": "img/m11-6b094ffb.webp", "m12": "img/m12-c073c083.webp", "m13": "img/m13-9c9167b9.webp", "m14": "img/m14-66db6c86.webp", "m15": "img/m15-7b584150.webp", "m20": "img/m20-66111783.webp", "m21": "img/m21-b538d128.webp", "m22": "img/m22-1acc33c8.webp", "m23": "img/m23-f3c5844a.webp", "m24": "img/m24-48be523a.webp", "m25": "img/m25-94bd6693.webp", "m30": "img/m30-ea9c03c7.webp", "m31": "img/m31-5cf19ef6.webp", "m32": "img/m32-083aa1df.webp", "m33": "img/m33-437bb4ea.webp", "m34": "img/m34-2ebbb3da.webp", "m40": "img/m40-e9dbbe2d.webp", "m41": "img/m41-f463358d.webp", "m42": "img/m42-7598a75e.webp", "m43": "img/m43-1f2c7d73.webp", "m44": "img/m44-04d80a37.webp", "z200": "img/z200-b6919f2f.webp", "z210": "img/z210-698cdc2d.webp", "z300": "img/z300-33da84c8.webp", "z301": "img/z301-596de25c.webp", "z302": "img/z302-703364a4.webp", "z303": "img/z303-d51cd6c2.webp", "z310": "img/z310-65ed4237.webp", "z311": "img/z311-874bebad.webp", "z312": "img/z312-d6791458.webp", "z313": "img/z313-a5d26828.webp", "1940": "img/1940-208cd496.webp", "1952": "img/1952-3d1b6538.webp", "1952b": "img/1952b-0b5a675c.webp", "1952n": "img/1952n-65a39e76.webp", "1968": "img/1968-c7793ba0.webp", "1968b": "img/1968b-47cfa80b.webp", "1968n": "img/1968n-217a294a.webp", "1974": "img/1974-e75ee023.webp", "1974b": "img/1974b-feef1e0b.webp", "1974n": "img/1974n-aa63c611.webp", "1987": "img/1987-3c83487c.webp", "1987b": "img/1987b-f7cc759b.webp", "1987n": "img/1987n-d5b7df94.webp", "1993": "img/1993-ccb04b6f.webp", "2005": "img/2005-ca814c89.webp", "2005b": "img/2005b-78fb66cc.webp", "2005n": "img/2005n-06cc51be.webp", "2024": "img/2024-5db35014.webp", "2024b": "img/2024b-0e6a4d8f.webp", "2024n": "img/2024n-1e0ddf8d.webp", "2025": "img/2025-f640b2cb.webp"}</script>
+<script type="application/json" id="old">{"l": "img/1906-labels-32bab4ad.webp", "c": "img/1906-clean-2e96f621.webp"}</script>
+<script>{
+const $=i=>document.getElementById(i),P=JSON.parse($('pics').textContent),W=3022,H=1251;
+const Y=[['1940','17 June'],['1952','21 July'],['1968','May'],['1974','14 October'],['1987','11 August'],['1993','14 June'],['2005','13 June'],['2024','29 May'],['2025','Fall']];
+const G={"b": [1826.0, -35.98318367352897, 1056.0, 453.9183673469388], "n": [-90.80000000000001, 908.1596734693283, 832.0, 357.6326530612245]};
+// each spot: button, left year, right year, centre x, centre y, width shown, words
+const S=[
+['Whole coast','1940','2025',W/2,H/2,W,'In 1940, farm fields and scattered houses covered most of the west side. It filled in mostly between 1952 and 1974.'],
+['Boardwalk beach','1940','2025',2420,190,1060,'The beach is far wider now. The harbor jetty, built in the early 1960s, traps sand that used to drift down the coast. The small pier in the 1940 photo was gone by 1968.'],
+['The lost arch','1974','1987',290,1185,330,'In 1974 the rock is still joined to shore. A storm on 10 January 1980 brought down the inner arch, and by 1987 the rock stands alone.'],
+['New streets by Natural Bridges','1952','1974',560,985,950,'Open fields in 1952. By 1974 there are streets of homes, and a mobile home park beside the state beach.'],
+['Lighthouse Field','1952','1968',1880,960,800,'Wooded, with several buildings, in 1940 and 1952. Mostly cleared by 1968. It is still open land today.'],
+['The wharf loses its end','2024','2025',2592,558,420,'High surf on 23 December 2024 broke about 150 feet off the end of the wharf. Pull the line left to see it go.'],
+['Casa del Rey','1987','2005',2415,100,560,'The big building with a courtyard, behind the Boardwalk, was the old Casa del Rey hotel. It is gone by 1993, and the space is now parking.']];
+const N=[['Natural Bridges',292,1010],['Lighthouse Field',1890,930],['Main Beach',2470,186],['Wharf',2390,470],['Boardwalk',2600,104],['San Lorenzo River',2860,-10],['Neary Lagoon',1760,150]];
+const DT=[["m00", 0.0, 0.0, 432.864, 251.136, 0.75], ["m01", 431.712, 0.0, 432.864, 251.136, 0.75], ["m02", 863.424, 0.0, 432.864, 251.136, 0.75], ["m03", 1295.136, 0.0, 432.864, 251.136, 0.75], ["m04", 1726.848, 0.0, 432.864, 251.136, 0.75], ["m05", 2158.56, 0.0, 432.864, 251.136, 0.75], ["m06", 2590.272, 0.0, 431.712, 251.136, 0.75], ["m10", 0.0, 249.984, 432.864, 251.424, 0.75], ["m11", 431.712, 249.984, 432.864, 251.424, 0.75], ["m12", 863.424, 249.984, 432.864, 251.424, 0.75], ["m13", 1295.136, 249.984, 432.864, 251.424, 0.75], ["m14", 1726.848, 249.984, 432.864, 251.424, 0.75], ["m15", 2158.56, 249.984, 432.864, 251.424, 0.75], ["m20", 0.0, 500.256, 432.864, 251.424, 0.75], ["m21", 431.712, 500.256, 432.864, 251.424, 0.75], ["m22", 863.424, 500.256, 432.864, 251.424, 0.75], ["m23", 1295.136, 500.256, 432.864, 251.424, 0.75], ["m24", 1726.848, 500.256, 432.864, 251.424, 0.75], ["m25", 2158.56, 500.256, 432.864, 251.424, 0.75], ["m30", 0.0, 750.528, 432.864, 251.424, 0.75], ["m31", 431.712, 750.528, 432.864, 251.424, 0.75], ["m32", 863.424, 750.528, 432.864, 251.424, 0.75], ["m33", 1295.136, 750.528, 432.864, 251.424, 0.75], ["m34", 1726.848, 750.528, 432.864, 251.424, 0.75], ["m40", 0.0, 1000.8, 432.864, 250.272, 0.75], ["m41", 431.712, 1000.8, 432.864, 250.272, 0.75], ["m42", 863.424, 1000.8, 432.864, 250.272, 0.75], ["m43", 1295.136, 1000.8, 432.864, 250.272, 0.75], ["m44", 1726.848, 1000.8, 432.864, 250.272, 0.75], ["z300", 2157.504, 0.0, 195.456, 101.248, 2.2], ["z301", 2352.576, 0.0, 195.456, 101.248, 2.2], ["z302", 2547.648, 0.0, 195.456, 101.248, 2.2], ["z303", 2742.72, 0.0, 195.072, 101.248, 2.2], ["z310", 2157.504, 100.864, 195.456, 100.864, 2.2], ["z311", 2352.576, 100.864, 195.456, 100.864, 2.2], ["z312", 2547.648, 100.864, 195.456, 100.864, 2.2], ["z313", 2742.72, 100.864, 195.072, 100.864, 2.2], ["z200", 153.664, 1048.576, 195.072, 101.248, 2.2], ["z210", 153.664, 1149.44, 195.072, 100.864, 2.2]]; // sharp 2025 pieces: name, x, y, width, height, zoom they start at
+const st=$('stage'),im=(k,x,y,w,h)=>`<img data-src="${P[k]}" alt="" draggable="false" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">`;
+st.insertAdjacentHTML('afterbegin',Y.map(([y])=>`<div class="yr" id="y${y}"><div class="world">${im(y,0,0,W,H)}${['b','n'].filter(q=>P[y+q]).map(q=>im(y+q,...G[q])).join('')}${y==='2025'?DT.map((t,i)=>`<img class="dt" id="dt${i}" alt="" draggable="false" hidden style="left:${t[1]}px;top:${t[2]}px;width:${t[3]}px;height:${t[4]}px">`).join(''):''}</div></div>`).join('')+N.map(n=>`<div class="pl">${n[0]}</div>`).join(''));
+const pl=[...st.querySelectorAll('.pl')];
+let a='1952',b='2024',w=.5,x=0,y=0,s=1,spot=0,vw=0,vh=0;
+const dts=[...st.querySelectorAll('.dt')];
+function sharp(){const on=a==='2025'||b==='2025',q=s*Math.min(2,window.devicePixelRatio||1);dts.forEach((e,i)=>{const [n,tx,ty,tw,th,z]=DT[i],v=on&&q>z&&x+(tx+tw)*s>-100&&x+tx*s<vw+100&&y+(ty+th)*s>-100&&y+ty*s<vh+100;if(v&&!e.getAttribute('src')){e.onerror=()=>e.removeAttribute('src');e.src=P[n]}e.hidden=!v})}
+const fit=()=>Math.min(vw/W,vh/H),wipe=$('wipe');
+// Fetch a year's photos the first time it is shown, or when its button is pointed at. A failed one is tried again next time.
+function need(q){for(const e of $('y'+q).querySelectorAll('img[data-src]'))if(!e.getAttribute('src')){e.onload=busy;e.onerror=()=>{e.removeAttribute('src');e.dataset.bad=1;busy()};delete e.dataset.bad;e.src=e.dataset.src}}
+function busy(){for(const [t,v] of [['ta',a],['tb',b]]){const e=$('y'+v).querySelector('img');$(t).lastChild.textContent=e.dataset.bad?'Photo didn’t load. Tap the year to retry.':e.complete&&e.naturalWidth?Y.find(q=>q[0]===v)[1]:'Loading photo…'}}
+function draw(){
+ const f=fit();s=Math.min(8,Math.max(f,s));const iw=W*s,ih=H*s;
+ x=iw<=vw?(vw-iw)/2:Math.min(0,Math.max(vw-iw,x));y=ih<=vh?(vh-ih)/2:Math.min(0,Math.max(vh-ih,y));
+ st.style.setProperty('--x',x+'px');st.style.setProperty('--y',y+'px');st.style.setProperty('--s',s);
+ pl.forEach((e,i)=>{const n=N[i],px=x+n[1]*s,py=y+Math.max(14/s,n[2])*s;e.style.left=px+'px';e.style.top=py+'px';e.style.visibility=px<30||px>vw-30||py<8||py>vh-8?'hidden':'visible'});
+ wiper();sharp()}
+function wiper(){
+ const p=w*vw;for(const [q] of Y){const e=$('y'+q);e.classList.toggle('on',q===a||q===b);e.style.clipPath=q===a?`inset(0 ${vw-p}px 0 0)`:q===b?`inset(0 0 0 ${p}px)`:''}
+ wipe.style.left=p+'px';wipe.setAttribute('aria-valuenow',Math.round(w*100));wipe.setAttribute('aria-valuetext',`${Math.round(w*100)} percent ${a}, the rest ${b}`);
+ $('ta').style.opacity=w<.06?0:1;$('tb').style.opacity=w>.94?0:1}
+function years(){
+ for(const [t,v] of [['ta',a],['tb',b]]){$(t).firstChild.textContent=v;need(v)}busy();
+ for(const [t,v] of [['pa',a],['pb',b]])for(const e of $(t).querySelectorAll('button'))e.setAttribute('aria-pressed',e.dataset.y===v);
+ [...$('spots').children].forEach((e,i)=>e.setAttribute('aria-pressed',i===spot));
+ const c=S[spot];$('say').innerHTML=(c?c[6]:`Comparing ${a} with ${b}.`)+'<small>Drag the photo to move it. Scroll, pinch or use + and − to zoom. Waves, tide and season also change how the shore looks from year to year. Photos: 1940 from the UC Santa Cruz Library, 2025 from the County of Santa Cruz, the rest from the U.S. Geological Survey and USDA. In 2025 the open water away from shore is filled in from the 2024 photo.</small>';wiper();sharp()}
+function go(i){spot=i;const c=S[i];a=c[1];b=c[2];w=.5;s=Math.max(fit(),vw/c[5]);x=vw/2-c[3]*s;y=vh/2-c[4]*s;draw();years()}
+function zoom(k,cx=vw/2,cy=vh/2){const o=s;s=Math.min(8,Math.max(fit(),s*k));x=cx-(cx-x)*s/o;y=cy-(cy-y)*s/o;draw()}
+$('spots').innerHTML=S.map((c,i)=>`<button id="s${i}">${c[0]}</button>`).join('');
+$('spots').onclick=e=>{const i=[...$('spots').children].indexOf(e.target);if(i>=0)go(i)};
+$('spots').onpointerover=e=>{const c=S[[...$('spots').children].indexOf(e.target)];if(c&&e.pointerType==='mouse'){need(c[1]);need(c[2])}};
+for(const t of ['pa','pb']){$(t).onpointerover=e=>{if(e.target.dataset.y&&e.pointerType==='mouse')need(e.target.dataset.y)};$(t).insertAdjacentHTML('beforeend',Y.map(([q])=>`<button id="${t+q}" data-y="${q}">${q}</button>`).join(''));
+ $(t).onclick=e=>{const v=e.target.dataset.y;if(!v)return;if(t==='pa'){if(v===b)b=a;a=v}else{if(v===a)a=b;b=v}if(spot>=0&&(S[spot][1]!==a||S[spot][2]!==b))spot=-1;years()}}
+$('in').onclick=()=>zoom(1.5);$('out').onclick=()=>zoom(1/1.5);
+$('lab').onclick=()=>{const h=st.classList.toggle('nolab');$('lab').textContent=h?'Show names':'Hide names';$('lab').setAttribute('aria-pressed',!h)};
+const loc=e=>{const r=st.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+let off=0;
+wipe.onpointerdown=e=>{e.stopPropagation();wipe.setPointerCapture(e.pointerId);off=loc(e)[0]-w*vw};
+wipe.onpointermove=e=>{if(wipe.hasPointerCapture(e.pointerId)){w=Math.min(1,Math.max(0,(loc(e)[0]-off)/vw));wiper()}};
+wipe.onkeydown=e=>{const d={ArrowLeft:-.02,ArrowDown:-.02,ArrowRight:.02,ArrowUp:.02,PageDown:-.1,PageUp:.1,Home:-1,End:1}[e.key];if(d){e.preventDefault();w=Math.min(1,Math.max(0,w+d));wiper()}};
+const T=new Map();
+st.onpointerdown=e=>{if(e.target.closest('button'))return;T.set(e.pointerId,loc(e));st.setPointerCapture(e.pointerId);st.classList.add('pan')};
+st.onpointermove=e=>{if(!T.has(e.pointerId))return;const o=[...T.values()].map(q=>[...q]);T.set(e.pointerId,loc(e));const n=[...T.values()];
+ if(n.length===1){x+=n[0][0]-o[0][0];y+=n[0][1]-o[0][1];draw()}
+ else{const m=q=>[(q[0][0]+q[1][0])/2,(q[0][1]+q[1][1])/2],d=q=>Math.hypot(q[0][0]-q[1][0],q[0][1]-q[1][1])||1,A=m(o),B=m(n);x+=B[0]-A[0];y+=B[1]-A[1];zoom(d(n)/d(o),...B)}};
+st.onpointerup=st.onpointercancel=e=>{T.delete(e.pointerId);if(!T.size)st.classList.remove('pan')};
+st.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)),...loc(e))},{passive:false});
+let first=true;
+const ro=new ResizeObserver(()=>{const ow=vw,oh=vh,cx=(ow/2-x)/s,cy=(oh/2-y)/s,atFit=ow&&s<=fit()*1.001;vw=st.clientWidth;vh=st.clientHeight;if(first){first=false;go(vw<640?1:0)}else{if(atFit)s=0;s=Math.max(s,fit());x=vw/2-cx*s;y=vh/2-cy*s;draw()}});ro.observe(st);
+// 1906 photo: opens on its own, #1906 links straight to it
+const dg=$('dlg'),dv=$('dv'),dm=$('dm'),AR=2.68265;let O=null,dz=1,lb=true;
+const base=()=>Math.max(dv.clientWidth,Math.min(dv.clientHeight,560)*AR);
+const size=()=>{dm.style.width=base()*dz+'px';dm.style.height=base()*dz/AR+'px'};
+const src=()=>{dm.src=O[lb?'l':'c'];$('dl').textContent=lb?'Hide labels':'Show labels'};
+function dzoom(k,cx=dv.clientWidth/2,cy=dv.clientHeight/2){const r=dm.getBoundingClientRect(),v=dv.getBoundingClientRect(),fx=(cx+v.left-r.left)/r.width,fy=(cy+v.top-r.top)/r.height;
+ dz=Math.min(Math.max(1,9000/base()),Math.max(1,dz*k));size();const n=dm.getBoundingClientRect();dv.scrollLeft+=n.left+fx*n.width-cx-v.left;dv.scrollTop+=n.top+fy*n.height-cy-v.top}
+function show(){if(location.hash!=='#1906'){if(dg.open)dg.close();return}if(dg.open)return;O=O||JSON.parse($('old').textContent);dz=1;src();dg.showModal();size();dv.scrollLeft=0}
+$('o1906').onclick=()=>{if(location.hash==='#1906')show()};
+addEventListener('hashchange',show);addEventListener('resize',()=>{if(dg.open)size()});
+dg.addEventListener('close',()=>{if(location.hash==='#1906')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}});
+$('dx').onclick=()=>dg.close();$('di').onclick=()=>dzoom(1.6);$('do').onclick=()=>dzoom(1/1.6);$('dl').onclick=()=>{lb=!lb;src()};
+dv.addEventListener('wheel',e=>{e.preventDefault();const v=dv.getBoundingClientRect();dzoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)),e.clientX-v.left,e.clientY-v.top)},{passive:false});
+let dp=null;dv.onpointerdown=e=>{if(e.pointerType==='mouse'){dp=[e.clientX,e.clientY];dv.setPointerCapture(e.pointerId);dv.classList.add('pan')}};
+dv.onpointermove=e=>{if(dp){dv.scrollLeft-=e.clientX-dp[0];dv.scrollTop-=e.clientY-dp[1];dp=[e.clientX,e.clientY]}};
+dv.onpointerup=dv.onpointercancel=()=>{dp=null;dv.classList.remove('pan')};
+show();
+}</script><!-- wst17 back-link -->
+<style>#wst17-back{position:fixed;left:14px;bottom:14px;z-index:2147483647;display:flex;align-items:center;gap:7px;padding:7px 12px 7px 10px;border-radius:999px;background:rgba(12,10,8,.72);border:1px solid rgba(255,190,110,.28);color:#f3d9a8;font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;text-decoration:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:.65;transition:opacity .2s,border-color .2s,box-shadow .2s}#wst17-back:hover,#wst17-back:focus-visible{opacity:1;border-color:rgba(255,200,120,.8);box-shadow:0 0 22px rgba(255,170,70,.25);outline:none}</style>
+<a id="wst17-back" href="/" aria-label="Back to wst17"><span aria-hidden="true">&#8592;</span> wst17</a>
+</body></html>
