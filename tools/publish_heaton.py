@@ -50,6 +50,9 @@ def main():
         if size > GITHUB_FILE_LIMIT:
             big.append((str(rel), size))
     print(f'synced {src} -> {dst} ({total / 1e6:.1f} MB)')
+    # keep every published page out of search indexes
+    import subprocess
+    subprocess.run([sys.executable, str(ROOT / 'tools' / 'add_noindex.py')], check=True)
     if big:
         raise SystemExit('FILES OVER GITHUB 100 MB LIMIT: ' + ', '.join(f'{n} ({s/1e6:.1f} MB)' for n, s in big))
 

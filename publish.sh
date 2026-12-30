@@ -18,6 +18,7 @@ if 'wst17-back' not in t:
 dst.write_text(t, encoding='utf-8', errors='surrogateescape')
 print('wrote', dst)
 PY
+python3 "$dir/tools/add_noindex.py"
 cd "$dir"
 git add -A
 git commit -m "publish: $slug" || true
