@@ -187,10 +187,10 @@
     background: transparent;
     border: 0;
     border-bottom: 2.5px solid transparent;
-    padding: 11px 12px 9px;
+    padding: 11px 9px 9px 12px;
     font-family: var(--sans);
     font-size: 0.8rem;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--ink-soft);
     cursor: pointer;
     display: inline-flex;
@@ -607,8 +607,8 @@
   .card-plus {
     position: absolute;
     top: -10px;
-    left: 12px;
-    transform: none;
+    left: 50%;
+    transform: translateX(-50%);
     width: 19px;
     height: 19px;
     border-radius: 50%;
@@ -710,7 +710,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) 520px minmax(0, 1fr);
     gap: 18px;
-    align-items: start;
+    align-items: center;
   }
   .sib-pair, .sib-row {
     display: grid;
@@ -1033,11 +1033,11 @@
   .sib-connectors { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
   .sub-branch-grid.sib-grid { position: relative; z-index: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 18px; row-gap: 36px; }
   /* Sibling panels sit beside the profile; connector exits the medallion's side, never below */
-  .sib-block { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding-top: 68px; }
+  .sib-block { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding-top: 0; }
   .sib-block .sib-row { display: flex; align-items: center; gap: 12px; }
   .sib-block-left .sib-row { justify-content: flex-end; }
   .sib-block-right .sib-row { justify-content: flex-start; }
-  .sib-expand-box { width: 158px; flex: 0 0 158px; }
+  .sib-expand-box { width: 150px; max-width: 150px; min-width: 0; flex: 0 0 150px; white-space: normal; }
   .sib-block .sib-panel { margin-top: 0; padding: 0; background: transparent; border: 0; box-shadow: none; }
   .sib-block .sib-diagram { padding-top: 0; }
   .sib-block .sub-branch-grid.sib-grid { grid-template-columns: 1fr; row-gap: 10px; column-gap: 0; }
@@ -2390,17 +2390,17 @@
     max-width: 1360px; margin: 0 auto; padding: 0 24px 10px;
     text-align: center; font-size: 0.74rem; color: var(--ink-muted);
   }
-  #descRow { grid-template-columns: repeat(4, minmax(185px, 1fr)); }
+  #descRow { grid-template-columns: repeat(4, minmax(0, 207px)); justify-content: space-between; }
   /* ══ SECOND PASS: wider stage, 4 grandparent couples, equal parent cards ══ */
-  :root { --tier-gap: 18px; --stage-max: min(1760px, 94vw); }
+  :root { --tier-gap: 18px; --stage-max: 1360px; }
   .page-container { max-width: var(--stage-max); }
-  .nav-inner { max-width: min(1760px, 95vw); }
+  .nav-inner { max-width: 1380px; }
   .privacy-note-bar, .site-visits { max-width: var(--stage-max); }
 
   /* Grandparent tier: four couples, left → right, same grid as the reference sites */
   .anc-top {
     display: flex; justify-content: center; align-items: flex-end;
-    width: 100%; max-width: none; margin: 6px auto 8px;
+    width: 100%; max-width: none; margin: 0 auto 8px;
   }
   .anc-tier { width: 100%; max-width: none; margin: 0; text-align: center; }
   .tier-gg.anc-couples-4 {
@@ -2479,20 +2479,20 @@
   .tier-par.anc-couples-2 {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--tier-gap); align-items: start; width: 100%; max-width: none;
-    margin: 40px auto 0; justify-content: stretch;
+    margin: 26px auto 0; justify-content: stretch;
   }
   .tier-par.anc-couples-2 > .couple-card {
     width: calc((100% - var(--tier-gap)) / 2); justify-self: center; align-self: start;
   }
   /* de Courcey tree link sits on its own row so the cards are untouched */
+  .tier-par.anc-couples-2 { position: relative; }
+  /* the cross-tree link floats in the empty gutter beside the second parent card so it
+     adds no vertical height (the de Courcey reference has no extra row here) */
   .tier-par-links {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--tier-gap); width: 100%; margin: 28px auto 0;
+    position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+    display: flex; justify-content: flex-end; align-items: center; width: auto; margin: 0;
   }
-  .tier-par-links .dc-link-slot {
-    grid-column: 2; justify-self: center; width: calc((100% - var(--tier-gap)) / 2);
-    display: flex; flex-direction: row; justify-content: flex-end; align-items: center; gap: 0; padding-right: 2px;
-  }
+  .tier-par-links .dc-link-slot { display: flex; align-items: center; }
   .tier-par-links .dc-tree-link {
     padding: 4px 11px; font-size: .7rem; background: var(--card); white-space: nowrap; text-align: center;
   }
@@ -2540,6 +2540,17 @@
   }
 
 
+  /* Descendant child panel (John & June -> Melissa): same column grid as #descRow so the
+     child sits directly under the parent card its connector comes from. */
+  .desc-kids-panel { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin-top: 22px; }
+  .desc-kids-panel .sub-branch-head { justify-content: center; gap: 8px; font-size: .72rem; color: var(--ink-muted); }
+  .desc-kids-panel .sub-branch-head strong { color: var(--ink); font-family: var(--serif); font-size: .86rem; font-weight: 600; }
+  .desc-kids-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 207px)); justify-content: space-between; column-gap: 0; row-gap: 12px; }
+  .desc-kid-col { grid-column: 2; }
+  .desc-card--kids { padding-bottom: 20px; }
+  .desc-kids-panel .sub-branch-head { display: flex; justify-content: center; align-items: baseline; gap: 8px; text-align: center; margin-bottom: 6px; }
+  .desc-kids-panel .sub-card { width: auto; }
+
   /* Lineage filter: everything that doesn't belong to the chosen line steps back */
   .tree-content .lin-dim { opacity: .22; filter: saturate(.5); }
   .tree-content .lin-dim:hover { opacity: .55; }
@@ -2548,9 +2559,11 @@
   @media (max-width: 960px) {
     .tier-gg.anc-couples-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
     .tier-par.anc-couples-2 { grid-template-columns: 1fr; gap: 32px; margin-top: 32px; }
+    #descRow { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; }
+    .desc-kids-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .desc-kid-col { grid-column: 1; }
     .tier-par.anc-couples-2 > .couple-card { width: 100%; max-width: 470px; }
-    .tier-par-links { grid-template-columns: 1fr; }
-    .tier-par-links .dc-link-slot { grid-column: 1; justify-self: center; width: 100%; justify-content: center; }
+    .tier-par-links { position: static; transform: none; justify-content: center; margin: 10px auto 0; }
     .anc-drawer .anc-genrow { grid-template-columns: 1fr; row-gap: 10px; }
     .anc-genrow .anc-cell[data-fam="heaton"],
     .anc-genrow .anc-cell[data-fam="reed"] { grid-column: 1; }
@@ -2650,9 +2663,9 @@
 <nav class="nav-shell" aria-label="Archive navigation">
   <div class="nav-inner">
     <div class="nav-tabs" role="tablist">
-      <a class="nav-tab active" href="index.html" role="tab" aria-selected="true">Home</a>
+      <a class="nav-tab" href="index.html" role="tab">Home</a>
       <div class="nav-dd" data-dd="explore">
-      <button class="nav-tab" type="button" aria-haspopup="true" aria-expanded="false">Explore Lineage <span class="nav-dd-caret" aria-hidden="true">&#9662;</span></button>
+      <button class="nav-tab active" type="button" aria-haspopup="true" aria-expanded="false">Explore Lineage <span class="nav-dd-caret" aria-hidden="true">&#9662;</span></button>
       <div class="nav-dd-menu" role="menu">
         <a class="nav-dd-item is-selected" href="index.html" role="menuitem"><span>Traditional Tree</span><span class="nav-dd-tag">Default</span></a>
         <a class="nav-dd-item" href="explorer.html#tree" role="menuitem"><span>Fan Chart</span><span class="nav-dd-tag">Interactive</span></a>
@@ -2708,6 +2721,10 @@
       <option value="8">Depth: 8 Generations</option>
       <option value="12">Depth: 12 Generations</option>
       <option value="all">Depth: All (15 Generations)</option>
+      <option value="focus-gp">Focus: Grandparents</option>
+      <option value="focus-par">Focus: Parents</option>
+      <option value="focus-central">Focus: Central Union</option>
+      <option value="focus-desc">Focus: Descendants</option>
       <option value="expand-all">Expand All Branches</option>
       <option value="collapse-all">Collapse All Branches</option>
       <option value="reset">Reset View</option>
@@ -2830,32 +2847,32 @@
             <span class="marriage-pill" id="gp-m-2" title="Married 21 Sep 1902 &middot; Fountain County, Indiana (marriage book p. 523)">m. 21 Sep 1902</span>
           </div>
           <div class="couple-card gp-card" id="gp-3" data-card-lineage="decourcey" title="Andrew Edward de Courcey &amp; Mabel Maud Strasburg (de Courcey Archive)">
-            <a class="card-plus card-plus--link" href="https://cycle-vlog.github.io/deCourcey-family/explorer.html#person=PER-0005" target="_blank" rel="noopener" aria-label="Open older de Courcey ancestors in the de Courcey family tree" title="Older ancestors live in the de Courcey Family Archive &mdash; open the de Courcey tree">+</a>
+            <a class="card-plus card-plus--link" href="https://cycle-vlog.github.io/deCourcey-family/explorer.html#person=PER-0005" target="_blank" rel="noopener" aria-label="Open older de Courcey ancestors in the de Courcey family tree" title="Older ancestors live in the de Courcey Family Archive &mdash; open the de Courcey tree">&#8599;</a>
             <button type="button" class="person-half" id="anc-DC-PER-0005" data-person="DC-PER-0005" data-lineage="decourcey">
               <span class="avatar avatar-m" aria-hidden="true"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="agm" cx="50%" cy="38%" r="65%"><stop offset="0%" stop-color="#ebe4d5"/><stop offset="100%" stop-color="#cfc4ae"/></radialGradient></defs><rect width="40" height="40" fill="url(#agm)"/><circle cx="20" cy="14.5" r="6.2" fill="#6b5e4f"/><path d="M13.5 13.5 C13.8 9.2 16.5 7.5 20 7.5 C23.5 7.5 26.2 9.2 26.5 13.5 C25.2 11.4 23 10.6 20 10.6 C17 10.6 14.8 11.4 13.5 13.5 Z" fill="#4f4438"/><path d="M7 39 C7.8 29.5 12.8 24.5 20 24.5 C27.2 24.5 32.2 29.5 33 39 Z" fill="#52483e"/><path d="M16.5 24.8 L20 31.5 L23.5 24.8 Z" fill="#e5dcc9"/><path d="M19.2 26.8 L20 31.2 L20.8 26.8 Z" fill="#6b5e4f"/></svg></span>
               <span class="p-name">Andrew Edward de Courcey</span>
-              <span class="p-years">1880&ndash;1931</span>
+              <span class="p-years"><img class="birth-flag tree-birth-flag" src="assets/identity/flag-australia.png" alt="Born in Australia" title="Born in Australia" /> 1880&ndash;1931</span>
             </button>
             <span class="amp">&amp;</span>
             <button type="button" class="person-half" id="anc-DC-PER-0008" data-person="DC-PER-0008" data-lineage="decourcey">
               <span class="avatar avatar-f" aria-hidden="true"><img src="assets/photos/avatars/PER-0008.jpg" alt="" loading="lazy"/></span>
               <span class="p-name">Mabel Maud Strasburg</span>
-              <span class="p-years">1878&ndash;1950</span>
+              <span class="p-years"><img class="birth-flag tree-birth-flag" src="assets/identity/flag-australia.png" alt="Born in Australia" title="Born in Australia" /> 1878&ndash;1950</span>
             </button>
             <span class="marriage-pill" id="gp-m-3" title="Married 8 Mar 1901 &middot; Queensland">m. 8 Mar 1901</span>
           </div>
           <div class="couple-card gp-card" id="gp-4" data-card-lineage="alloway" title="Silas Charles Alloway &amp; Emma Jane Scott (de Courcey Archive)">
-            <a class="card-plus card-plus--link" href="https://cycle-vlog.github.io/deCourcey-family/explorer.html#person=PER-0015" target="_blank" rel="noopener" aria-label="Open older Alloway ancestors in the de Courcey family tree" title="Older ancestors live in the de Courcey Family Archive &mdash; open the de Courcey tree">+</a>
+            <a class="card-plus card-plus--link" href="https://cycle-vlog.github.io/deCourcey-family/explorer.html#person=PER-0015" target="_blank" rel="noopener" aria-label="Open older Alloway ancestors in the de Courcey family tree" title="Older ancestors live in the de Courcey Family Archive &mdash; open the de Courcey tree">&#8599;</a>
             <button type="button" class="person-half" id="anc-DC-PER-0015" data-person="DC-PER-0015" data-lineage="alloway">
               <span class="avatar avatar-m" aria-hidden="true"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="agm" cx="50%" cy="38%" r="65%"><stop offset="0%" stop-color="#ebe4d5"/><stop offset="100%" stop-color="#cfc4ae"/></radialGradient></defs><rect width="40" height="40" fill="url(#agm)"/><circle cx="20" cy="14.5" r="6.2" fill="#6b5e4f"/><path d="M13.5 13.5 C13.8 9.2 16.5 7.5 20 7.5 C23.5 7.5 26.2 9.2 26.5 13.5 C25.2 11.4 23 10.6 20 10.6 C17 10.6 14.8 11.4 13.5 13.5 Z" fill="#4f4438"/><path d="M7 39 C7.8 29.5 12.8 24.5 20 24.5 C27.2 24.5 32.2 29.5 33 39 Z" fill="#52483e"/><path d="M16.5 24.8 L20 31.5 L23.5 24.8 Z" fill="#e5dcc9"/><path d="M19.2 26.8 L20 31.2 L20.8 26.8 Z" fill="#6b5e4f"/></svg></span>
               <span class="p-name">Silas Charles Alloway</span>
-              <span class="p-years">1868&ndash;1940</span>
+              <span class="p-years"><img class="birth-flag tree-birth-flag" src="assets/identity/flag-australia.png" alt="Born in Australia" title="Born in Australia" /> 1868&ndash;1940</span>
             </button>
             <span class="amp">&amp;</span>
             <button type="button" class="person-half" id="anc-DC-PER-0016" data-person="DC-PER-0016" data-lineage="alloway">
               <span class="avatar avatar-f" aria-hidden="true"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="agf" cx="50%" cy="38%" r="65%"><stop offset="0%" stop-color="#eee7d9"/><stop offset="100%" stop-color="#d2c7b1"/></radialGradient></defs><rect width="40" height="40" fill="url(#agf)"/><path d="M12.5 16.5 C12.5 10 15.6 7.4 20 7.4 C24.4 7.4 27.5 10 27.5 16.5 C27.5 20.5 26 23 24.2 24 L15.8 24 C14 23 12.5 20.5 12.5 16.5 Z" fill="#564a3e"/><circle cx="20" cy="15.2" r="5.6" fill="#766858"/><path d="M14.6 13.8 C15.8 10.6 18 9.8 20 9.8 C22 9.8 24.2 10.6 25.4 13.8 C23.6 12.2 21.8 11.8 20 11.8 C18.2 11.8 16.4 12.2 14.6 13.8 Z" fill="#4f4438"/><path d="M7.5 39 C8.5 29.8 13.2 25.2 20 25.2 C26.8 25.2 31.5 29.8 32.5 39 Z" fill="#645448"/><path d="M16.2 25.5 Q20 29.2 23.8 25.5 L20 24.8 Z" fill="#e8dfd0"/></svg></span>
               <span class="p-name">Emma Jane Scott</span>
-              <span class="p-years">1879&ndash;1935</span>
+              <span class="p-years"><img class="birth-flag tree-birth-flag" src="assets/identity/flag-australia.png" alt="Born in Australia" title="Born in Australia" /> 1879&ndash;1935</span>
             </button>
             <span class="marriage-pill" id="gp-m-4" title="Married 4 Sep 1896 &middot; Comet, Queensland">m. 4 Sep 1896</span>
           </div>
@@ -2865,7 +2882,8 @@
 
         <!-- PARENTS: Clyde & Mildred | George & Annie (equal cards, centred under couples 01-02 / 03-04) -->
         <div class="tier-par anc-couples-2" data-tier="par">
-          <div class="couple-card parent-card" id="par-1" title="Married 25 Jul 1928 &middot; Fountain County, Indiana">
+          <div class="couple-card parent-card" id="par-1" data-card-lineage="heaton reed" title="Married 25 Jul 1928 &middot; Fountain County, Indiana">
+            <button type="button" class="card-plus" id="parExpandBoth" data-grand-expand="both" aria-expanded="false" aria-label="Expand older Heaton, Blount, Reed and Hamilton ancestors" title="Expand older ancestors &mdash; Heaton &amp; Blount, Reed &amp; Hamilton">+</button>
             <button type="button" class="person-half" data-person="PER-0086" data-lineage="heaton">
               <span class="avatar avatar-m" aria-hidden="true"><img src="assets/photos/avatars/PER-0086.jpg" alt="" loading="lazy"/></span>
               <span class="p-name">Clyde Jacob Heaton</span>
@@ -2879,7 +2897,8 @@
             </button>
             <span class="marriage-pill" id="pill-par-1" title="Married 25 Jul 1928 &middot; Fountain County, Indiana">m. 25 Jul 1928</span>
           </div>
-          <div class="couple-card parent-card" id="root-dc" title="Married 30 May 1936 &middot; Queensland">
+          <div class="couple-card parent-card" id="root-dc" data-card-lineage="decourcey alloway" title="Married 30 May 1936 &middot; Queensland">
+            <a class="card-plus card-plus--link" href="https://cycle-vlog.github.io/deCourcey-family/explorer.html#person=PER-0005" target="_blank" rel="noopener" aria-label="Open older de Courcey and Alloway ancestors in the de Courcey family tree" title="Older de Courcey and Alloway ancestors live in the de Courcey Family Archive &mdash; open the de Courcey tree">&#8599;</a>
             <button type="button" class="person-half" data-person="PER-0006" data-lineage="decourcey">
               <span class="avatar avatar-m" aria-hidden="true"><img src="assets/photos/avatars/PER-0006.jpg" alt="" loading="lazy"/></span>
               <span class="p-name">George Phillip de Courcey</span>
@@ -2893,10 +2912,10 @@
             </button>
             <span class="marriage-pill" id="pill-par-2" title="Married 30 May 1936 &middot; Queensland">m. 30 May 1936</span>
           </div>
-        </div>
-        <div class="tier-par-links" data-tier="par-links">
+          <div class="tier-par-links" data-tier="par-links">
           <div class="dc-link-slot" id="par-dc-slot">
             <a class="tree-link-pill dc-tree-link" href="https://cycle-vlog.github.io/deCourcey-family/" target="_blank" rel="noopener" title="Open the complete de Courcey family archive">de Courcey tree &rarr;</a>
+          </div>
           </div>
         </div>
 
@@ -3272,7 +3291,7 @@
                 </span>
               </button>
             </div>
-            <div class="desc-card desc-card--living" id="desc-2" data-card-lineage="descendant">
+            <div class="desc-card desc-card--living desc-card--kids" id="desc-2" data-card-lineage="descendant">
               <button type="button" class="desc-head" data-person="CHART-JOHN" data-lineage="descendant">
                 <span class="avatar avatar-m" aria-hidden="true"><img src="assets/photos/living/john.jpg" alt="" loading="lazy"/></span>
                 <span class="dh-info">
@@ -3290,14 +3309,7 @@
               <div class="tree-link-row">
                 <a class="tree-link-pill" href="https://cycle-vlog.github.io/marenco-family/" target="_blank" rel="noopener">Marenco family tree &rarr;</a>
               </div>
-              <div class="spouse-row">
-                <span class="spouse-elbow" aria-hidden="true"></span>
-                <button type="button" class="spouse-pill spouse-pill--living" data-person="CHART-MELISSA" data-lineage="descendant">
-                  <span class="sp-badge">ch.</span>
-                  <span class="avatar avatar-f" aria-hidden="true"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="agf" cx="50%" cy="38%" r="65%"><stop offset="0%" stop-color="#eee7d9"/><stop offset="100%" stop-color="#d2c7b1"/></radialGradient></defs><rect width="40" height="40" fill="url(#agf)"/><path d="M12.5 16.5 C12.5 10 15.6 7.4 20 7.4 C24.4 7.4 27.5 10 27.5 16.5 C27.5 20.5 26 23 24.2 24 L15.8 24 C14 23 12.5 20.5 12.5 16.5 Z" fill="#564a3e"/><circle cx="20" cy="15.2" r="5.6" fill="#766858"/><path d="M14.6 13.8 C15.8 10.6 18 9.8 20 9.8 C22 9.8 24.2 10.6 25.4 13.8 C23.6 12.2 21.8 11.8 20 11.8 C18.2 11.8 16.4 12.2 14.6 13.8 Z" fill="#4f4438"/><path d="M7.5 39 C8.5 29.8 13.2 25.2 20 25.2 C26.8 25.2 31.5 29.8 32.5 39 Z" fill="#645448"/><path d="M16.2 25.5 Q20 29.2 23.8 25.5 L20 24.8 Z" fill="#e8dfd0"/></svg></span>
-                  <span class="sp-text"><strong>Melissa</strong></span>
-                </button>
-              </div>
+              <button type="button" class="card-plus card-plus-btm" data-toggle-branch="branch-desc-2" aria-expanded="false" aria-label="Show children of John" title="Show children &mdash; Melissa">+</button>
             </div>
             <div class="desc-card" id="desc-3" data-card-lineage="descendant">
               <button type="button" class="desc-head" data-person="PER-0030" data-lineage="descendant">
@@ -3317,6 +3329,17 @@
               </button>
             </div>
           </div>
+          <div class="sub-branch-panel desc-kids-panel" id="branch-desc-2" hidden>
+            <div class="sub-branch-head"><strong>Children of John &amp; June</strong><span class="sub-branch-count">1 child recorded</span></div>
+            <div class="sub-branch-grid desc-kids-grid">
+              <div class="sub-card desc-kid-col">
+                <button type="button" class="desc-head" data-person="CHART-MELISSA" data-lineage="descendant">
+                  <span class="avatar avatar-f" aria-hidden="true"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="agf" cx="50%" cy="38%" r="65%"><stop offset="0%" stop-color="#eee7d9"/><stop offset="100%" stop-color="#d2c7b1"/></radialGradient></defs><rect width="40" height="40" fill="url(#agf)"/><path d="M12.5 16.5 C12.5 10 15.6 7.4 20 7.4 C24.4 7.4 27.5 10 27.5 16.5 C27.5 20.5 26 23 24.2 24 L15.8 24 C14 23 12.5 20.5 12.5 16.5 Z" fill="#564a3e"/><circle cx="20" cy="15.2" r="5.6" fill="#766858"/><path d="M14.6 13.8 C15.8 10.6 18 9.8 20 9.8 C22 9.8 24.2 10.6 25.4 13.8 C23.6 12.2 21.8 11.8 20 11.8 C18.2 11.8 16.4 12.2 14.6 13.8 Z" fill="#4f4438"/><path d="M7.5 39 C8.5 29.8 13.2 25.2 20 25.2 C26.8 25.2 31.5 29.8 32.5 39 Z" fill="#645448"/><path d="M16.2 25.5 Q20 29.2 23.8 25.5 L20 24.8 Z" fill="#e8dfd0"/></svg></span>
+                  <span class="dh-info"><span class="dh-name">Melissa</span></span>
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
 
       </div>
@@ -3326,8 +3349,11 @@
 
 <footer class="site-footer">
   <span class="action-meta">THE HEATON FAMILY &middot; 119 Persons &middot; 123 Events &middot; 101 Sources &middot; 4 Stories</span>
-  <span class="sf-mid"><a class="ctrl-btn" href="explorer.html">Fan chart &amp; explorer</a></span>
-  <span><a href="https://cycle-vlog.github.io/deCourcey-family/" target="_blank" rel="noopener">de Courcey family tree</a> &middot; Heaton Families II (1999)</span>
+  <span class="sf-mid">
+    <button type="button" class="ctrl-btn sf-ctrl" id="btn-expand-all" style="height:24px;font-size:0.7rem;">+ Expand All</button>
+    <button type="button" class="ctrl-btn sf-ctrl" id="btn-collapse-all" style="height:24px;font-size:0.7rem;">&minus; Collapse All</button>
+  </span>
+  <span>Click any portrait or card to open its archival dossier &middot; <a href="https://cycle-vlog.github.io/deCourcey-family/" target="_blank" rel="noopener">de Courcey family tree</a> &middot; Heaton Families II (1999)</span>
 </footer>
 <div class="privacy-note-bar">Privacy: living relatives are shown by first name, photo (or silhouette), and position in the tree only.</div>
 
@@ -3371,7 +3397,7 @@
   </div>
 </div>
 <script src="explorer-data.js?v=924cfb9c0e9f"></script>
-<script>window.__DC_REFS = {"DC-PER-0005": {"id": "DC-PER-0005", "source_archive_id": "PER-0005", "name": "Andrew Edward de Courcey", "short_name": "Andrew de Courcey", "lifespan": "1880–1931", "birth": "1880-02-04", "birth_place": "", "death": "1931-05-03", "death_place": "", "summary": "Son of Edward de Courcey and Ellen Cassidy, born 4 Feb 1880 (Queensland birth registration 1880/C/6097), where his mother is recorded as Ellen Cassidy. Legacy ID D02.", "notes": "Legacy ID D02. Death date 3 May 1931 as recorded in the family record (no source record attached). 22 Dec 2026 (de Courcey record DEC-0011): birth 4 Feb 1880 stands (1880/C/6097). A vault side-note's 'John de Courcey b. 1886 Limehouse' reading is dropped as unsourced; the side-note has been corrected.", "events": [{"year": 1880, "date": "4 Feb 1880", "type": "Birth", "title": "Andrew Edward de Courcey born in Queensland", "desc": "First confirmed Queensland record for the de Courcey line (1880/C/6097; mother logged as Ellen Cassidy).", "place_id": "muttaburra", "place_name": "Muttaburra", "confidence": "Confirmed"}, {"year": 1901, "date": "8 Mar 1901", "type": "Marriage", "title": "Andrew de Courcey marries Mabel Strasburg", "desc": "Unites the Limehouse de Courcey line with the Uckermark Strasburg & convict Jackson–Lahy lines (1901/C/6).", "place_id": "muttaburra", "place_name": "Muttaburra", "confidence": "Confirmed"}, {"year": 1912, "date": "4 May 1912", "type": "Birth", "title": "George Phillip de Courcey born at Muttaburra", "desc": "Born at a cottage on Muttaburra Reserve (1912/C/92) — future WWII veteran and Ford Queensland tractor manager.", "place_id": "muttaburra", "place_name": "Muttaburra", "confidence": "Confirmed"}, {"year": 1931, "date": "3 May 1931", "type": "Death", "title": "Andrew Edward de Courcey dies in Townsville", "desc": "Funeral from St Joseph’s Church, The Strand; buried Belgian Gardens Cemetery.", "place_id": "townsville", "place_name": "Townsville", "confidence": "Confirmed"}], "source_ids": ["SRC-0002", "SRC-0011", "SRC-0008", "SRC-0027"], "avatar": null, "flag_code": null, "lineage": "decourcey", "living": false, "relation": "maternal grandfather of Anne Louise (de Courcey) Heaton", "archive_label": "de Courcey Family Archive · PER-0005 · maternal grandfather of Anne Louise (de Courcey) Heaton", "archive_url": "https://cycle-vlog.github.io/deCourcey-family/", "external_url": "https://cycle-vlog.github.io/deCourcey-family/explorer.html#person=PER-0005", "external_url_label": "Open in the de Courcey Family Archive", "provenance": "Referenced from the de Courcey Family Archive (authoritative record, not duplicated here)"}, "DC-PER-0008": {"id": "DC-PER-0008", "source_archive_id": "PER-0008", "name": "Mabel (Maud) Strasburg", "short_name": "Mabel Strasburg", "lifespan": "1878–1950", "birth": "1878-02-05", "birth_place": "", "death": "1950-07-06", "death_place": "", "summary": "Daughter of Christian Frederick William Strasburg (D04) and Mary Anne Jackson (D04W). Born Springsure, Queensland. Married Andrew Edward de Courcey 8 Mar 1901. Died Townsville.", "notes": "Legacy ID D02W. Birth confirmed by QLD index 1878/C/4905 (S155). Death confirmed by index + newspaper (S131, S125). 'Mabel Hayes' on later records explained by mother's remarriage to Thomas Hayes 1887.", "events": [{"year": 1878, "date": "5 Feb 1878", "type": "Birth", "title": "Mabel Maud Strasburg born at Springsure", "desc": "Registered 1878/C/4905; her father Christian dies just six months later.", "place_id": "springsure", "place_name": "Springsure", "confidence": "Confirmed"}, {"year": 1901, "date": "8 Mar 1901", "type": "Marriage", "title": "Andrew de Courcey marries Mabel Strasburg", "desc": "Unites the Limehouse de Courcey line with the Uckermark Strasburg & convict Jackson–Lahy lines (1901/C/6).", "place_id": "muttaburra", "place_name": "Muttaburra", "confidence": "Confirmed"}, {"year": 1912, "date": "4 May 1912", "type": "Birth", "title": "George Phillip de Courcey born at Muttaburra", "desc": "Born at a cottage on Muttaburra Reserve (1912/C/92) — future WWII veteran and Ford Queensland tractor manager.", "place_id": "muttaburra", "place_name": "Muttaburra", "confidence": "Confirmed"}, {"year": 1950, "date": "6 Jul 1950", "type": "Death", "title": "Mabel Maud de Courcey dies in Townsville", "desc": "Passed away suddenly at Townsville General Hospital.", "place_id": "townsville", "place_name": "Townsville", "confidence": "Confirmed"}], "source_ids": ["SRC-0050", "SRC-0012", "SRC-0027", "SRC-0040", "SRC-0001", "SRC-0033", "SRC-0049"], "avatar": "assets/photos/avatars/PER-0008.jpg", "flag_code": null, "lineage": "decourcey", "living": false, "relation": "maternal grandmother of Anne Louise (de Courcey) Heaton", "archive_label": "de Courcey Family Archive · PER-0008 · maternal grandmother of Anne Louise (de Courcey) Heaton", "archive_url": "https://cycle-vlog.github.io/deCourcey-family/", "external_url": "https://cycle-vlog.github.io/deCourcey-family/explorer.html#person=PER-0008", "external_url_label": "Open in the de Courcey Family Archive", "provenance": "Referenced from the de Courcey Family Archive (authoritative record, not duplicated here)"}, "DC-PER-0015": {"id": "DC-PER-0015", "source_archive_id": "PER-0015", "name": "Silas (Charles) Alloway", "short_name": "Silas Alloway", "lifespan": "1868–1940", "birth": "1868-11-12", "birth_place": "", "death": "1940-04-04", "death_place": "", "summary": "Born Banana, Queensland. Son of Reuben Henry Alloway (A02) and Alice Mary Ann Newnham (A02W). Married Emma Jane Scott 4 Sep 1896. Died Charters Towers.", "notes": "Legacy ID A01. Birth confirmed by QLD index 1869/C/1 (S161, registered early 1869 — explains 1869 on death/cemetery records). Death confirmed by QLD index 1940/C/1919 (S163). Marriage confirmed by QLD index 1896/C/881 (S160).\n23 Dec 2026: applied in the Oct 1914 Winton land ballot for a 13,500-acre block (one of 50 applicants; unsuccessful).", "events": [{"year": 1868, "date": "12 Nov 1868", "type": "Birth", "title": "Silas Charles Alloway born at Banana", "desc": "Born in Banana, Central Queensland (reg. 1869/C/1) to Reuben and Alice Alloway.", "place_id": "banana", "place_name": "Banana", "confidence": "Confirmed"}, {"year": 1896, "date": "4 Sep 1896", "type": "Marriage", "title": "Silas Alloway marries Emma Jane Scott at Comet", "desc": "Joins the Alloway and Scott assisted-immigrant lines (1896/C/881), eleven months after Emma’s mother Fanny married Silas’s elder brother Henry.", "place_id": "comet", "place_name": "Comet", "confidence": "Confirmed"}, {"year": 1914, "date": "14 Oct 1914", "type": "Land", "title": "Silas Charles Alloway enters the 50-applicant Winton land ballot", "desc": "One of 50 applicants for a 13,500-acre pastoral block near Winton; did not win it (Northern Miner, 14 Oct 1914). Frederick R. and Charles H. Alloway also applied.", "place_id": "winton", "place_name": "Winton", "confidence": "Confirmed"}, {"year": 1916, "date": "9 Jan 1916", "type": "Birth", "title": "Annie Alloway born at Hughenden", "desc": "Born at Hughenden (1916/C/147), where she later lived at “Flinders View”.", "place_id": "hughenden", "place_name": "Hughenden", "confidence": "Confirmed"}, {"year": 1940, "date": "4 Apr 1940", "type": "Death", "title": "Silas Charles Alloway dies at Charters Towers", "desc": "Registered 1940/C/1919; buried Charters Towers Cemetery, Lynd Sec 3.", "place_id": "charters-towers", "place_name": "Charters Towers", "confidence": "Confirmed"}], "source_ids": ["SRC-0055", "SRC-0013", "SRC-0035", "SRC-0012", "SRC-0039", "SRC-0056", "SRC-0054", "SRC-0027", "SRC-0211", "SRC-0220", "SRC-0238"], "avatar": null, "flag_code": null, "lineage": "alloway", "living": false, "relation": "maternal great-grandfather of Anne Louise (de Courcey) Heaton", "archive_label": "de Courcey Family Archive · PER-0015 · maternal great-grandfather of Anne Louise (de Courcey) Heaton", "archive_url": "https://cycle-vlog.github.io/deCourcey-family/", "external_url": "https://cycle-vlog.github.io/deCourcey-family/explorer.html#person=PER-0015", "external_url_label": "Open in the de Courcey Family Archive", "provenance": "Referenced from the de Courcey Family Archive (authoritative record, not duplicated here)"}, "DC-PER-0016": {"id": "DC-PER-0016", "source_archive_id": "PER-0016", "name": "Emma Jane (Scott) Alloway", "short_name": "Emma Jane Scott", "lifespan": "1879–1935", "birth": "1879-01-22", "birth_place": "", "death": "1935-11-20", "death_place": "", "summary": "Born Comet, Queensland. Daughter of Henry Scott (A03) and Fanny Beadle (A03W). Married Silas Charles Alloway 4 Sep 1896. Died Townsville.", "notes": "Legacy ID A01W. Birth confirmed by QLD index 1879/C/5234 (S164) — resolves 1878 vs 1879 conflict. Death confirmed by QLD index 1935/C/5006 (S149). 1957 Emma Alloway (S151) ruled out as different person.\n23 Dec 2026: her mother Fanny (Beadle) Scott married Henry Newnham Alloway in 1895, eleven months before Emma married his brother Silas; mother and daughter therefore became sisters-in-law.", "events": [{"year": 1879, "date": "22 Jan 1879", "type": "Birth", "title": "Emma Jane Scott born in Queensland", "desc": "Daughter of Henry Scott and Fanny Beadle (1879/C/5234).", "place_id": "rockhampton", "place_name": "Rockhampton & Keppel Bay", "confidence": "Confirmed"}, {"year": 1896, "date": "4 Sep 1896", "type": "Marriage", "title": "Silas Alloway marries Emma Jane Scott at Comet", "desc": "Joins the Alloway and Scott assisted-immigrant lines (1896/C/881), eleven months after Emma’s mother Fanny married Silas’s elder brother Henry.", "place_id": "comet", "place_name": "Comet", "confidence": "Confirmed"}, {"year": 1916, "date": "9 Jan 1916", "type": "Birth", "title": "Annie Alloway born at Hughenden", "desc": "Born at Hughenden (1916/C/147), where she later lived at “Flinders View”.", "place_id": "hughenden", "place_name": "Hughenden", "confidence": "Confirmed"}, {"year": 1935, "date": "20 Nov 1935", "type": "Death", "title": "Emma Jane Alloway dies at Hughenden", "desc": "Registered 1935/C/5006; lived on New Cardross St, Hughenden.", "place_id": "hughenden", "place_name": "Hughenden", "confidence": "Confirmed"}], "source_ids": ["SRC-0057", "SRC-0012", "SRC-0013", "SRC-0040", "SRC-0046", "SRC-0027", "SRC-0031", "SRC-0039", "SRC-0092", "SRC-0093", "SRC-0045", "SRC-0094"], "avatar": null, "flag_code": null, "lineage": "alloway", "living": false, "relation": "maternal great-grandmother of Anne Louise (de Courcey) Heaton", "archive_label": "de Courcey Family Archive · PER-0016 · maternal great-grandmother of Anne Louise (de Courcey) Heaton", "archive_url": "https://cycle-vlog.github.io/deCourcey-family/", "external_url": "https://cycle-vlog.github.io/deCourcey-family/explorer.html#person=PER-0016", "external_url_label": "Open in the de Courcey Family Archive", "provenance": "Referenced from the de Courcey Family Archive (authoritative record, not duplicated here)"}}; window.__DC_SOURCES = {"SRC-0002": {"id": "SRC-0002", "title": "Birth index: Andrew (De) Courcy, 1880/C/6097", "type": "civil birth index (historical index entry)", "repo": "Queensland Registry of Births, Deaths and Marriages — Family History Research Service", "url": "https://www.familyhistory.bdm.qld.gov.au/"}, "SRC-0011": {"id": "SRC-0011", "title": "WikiTree DeCourcey-70: Edward de Courcey (1845 Limehouse – 1 Oct 1900 Muttaburra)", "type": "collaborative family tree (unsourced)", "repo": "WikiTree", "url": "https://www.wikitree.com/wiki/DeCourcey-70"}, "SRC-0008": {"id": "SRC-0008", "title": "1861 census: Edward D Decoursey household, Gloucester Place, Limehouse St Anne, Stepney", "type": "census (indexed transcript)", "repo": "FamilySearch — England and Wales Census, 1861", "url": "https://www.familysearch.org/ark:/61903/1:1:Q2ML-K18S"}, "SRC-0027": {"id": "SRC-0027", "title": "Genealogy Online, 'Stamboom Hooijmaaijers/van de Ven' (tree by Robyn Gough; sources hidden as 'Niet openbaar'), read in the box browser 18 Dec 2026: I223 George Phillip de Courcey (b. 4 May 1912 'Cott ...); also read 21 Dec 2026: I740 Reuben Henry Alloway (b. 13 Jul 1845 Brompton; parents Silas Alloway 1804-1874 and Jane Rammage 1807-1878; m. 6 Aug 1865 Chatham; d. 11 Mar 1927 Hughenden)", "type": "collaborative_tree", "repo": "Compiled genealogy", "url": "https://www.genealogieonline.nl/stamboom-hooijmaaijers-van-de-ven/I223.php"}, "SRC-0050": {"id": "SRC-0050", "title": "Queensland BDM Historical Index — Birth registration 1878/C/4905: Mable Strasburg, event date 05/02/1878; Father: Christian Fredrick William Strasburg; Mother: Maryann Jackson. Retrieved by the submitter", "type": "government_index", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.familyhistory.bdm.qld.gov.au/details/28084d59c9878f4ee50c25081be32d09025bdc4466ccd0339c1658fe7e50db2f"}, "SRC-0012": {"id": "SRC-0012", "title": "Second handwritten family chart (S139)", "type": "family statement (handwritten chart)", "repo": "Private family attachment supplied by John (second chart, 18 Dec 2026)", "url": ""}, "SRC-0040": {"id": "SRC-0040", "title": "FamilySearch, round 8b (signed in, read-only, 18 Dec 2026) — Family Tree profiles captured: L2KC-FRV 'John Frederick William Strasburg' (b. 18 Aug 1847 'Greswade, Timplin, Germany'); K8BZ-V94 'Mary-Ann Jackson'; G25K-R1H 'Edward'; KGDW-4JX 'Ellen Margaret Cassidy'; MCZ1-N5B 'Henry Scott' (b. 29 Jul 1843 Hertford; d. 4 Feb 1889 Queensland; 1871 Trevethin, Monmouthshire); MCZ1-NRM 'Fanny Beadle' (b. 10 Aug 1846 Cudham, Kent; d. 9 Jan 1932 Hughenden; parents Thomas Beadle & Hannah Hall).", "type": "government_index", "repo": "FamilySearch", "url": "https://www.familysearch.org/"}, "SRC-0001": {"id": "SRC-0001", "title": "Death index: Edward de Courcey, 1900/C/94", "type": "civil death index (historical index entry)", "repo": "Queensland Registry of Births, Deaths and Marriages — Family History Research Service", "url": "https://www.familyhistory.bdm.qld.gov.au/"}, "SRC-0033": {"id": "SRC-0033", "title": "Trove, Cloncurry Advocate, Fri 7 Jul 1950, p.1: Mr. and Mrs. Alf. deCourcey left for Townsville after word of the death of Mr. deCourcey's mother, who 'passed away suddenly at the Townsville General H", "type": "newspaper", "repo": "Trove, National Library of Australia", "url": "https://trove.nla.gov.au/newspaper/article/170393554"}, "SRC-0049": {"id": "SRC-0049", "title": "Queensland BDM Historical Index — Marriage registration 1901/C/6: Mabel Strasburg & Andrew De Courcey, event date 08/03/1901. Retrieved by the submitter, 18 Dec 2026.", "type": "government_index", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.familyhistory.bdm.qld.gov.au/details/e493218640cd478ce6bfbe0042a18a21e41af754f6994e4f7efd113c66a273f7"}, "SRC-0055": {"id": "SRC-0055", "title": "Queensland BDM Historical Index — Birth registration 1869/C/1: Silas Charles Alloway, event date 12/11/1868 (registered early 1869); Father: Reuben Henry Alloway; Mother: Alice Mary Ann Newnham. Retri", "type": "government_index", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.familyhistory.bdm.qld.gov.au/details/aa8c50efb4c8b7b2eb358e1451a90940a393889499336c70d777f8c8081af975"}, "SRC-0013": {"id": "SRC-0013", "title": "ACI transcription: de Courcey, Edward — Muttaburra Cemetery", "type": "cemetery inscription transcription", "repo": "Australian Cemeteries Index (austcemindex.com)", "url": "https://austcemindex.com/"}, "SRC-0035": {"id": "SRC-0035", "title": "Find a Grave memorial 184486349, Silas Charles Alloway (12 Nov 1868 Banana QLD - 4 Apr 1940 Charters Towers), Charters Towers & District Cemetery, Lynd Sec 3; 'married Emma Jane Scott on 4 September 1", "type": "memorial_site", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.findagrave.com/memorial/184486349/silas_charles-alloway"}, "SRC-0039": {"id": "SRC-0039", "title": "FamilySearch, round 8 (signed in, read-only, 18 Dec 2026), notes in fs_round8_results.md: Emma Jane Alloway - Cemetery Inscriptions https://www.familysearch.org/ark:/61903/1:1:Q2WL-2PFN (age 56; 'Deat", "type": "government_index", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.familysearch.org/"}, "SRC-0056": {"id": "SRC-0056", "title": "Queensland BDM Historical Index — Death registration 1940/C/1919: Silas Charles Alloway, event date 04/04/1940, date of birth 1869; Father: Henry Alloway; Mother: Alice Alloway. Retrieved by the submitter", "type": "government_index", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.familyhistory.bdm.qld.gov.au/details/4f3f2ae8b056a5ebd9426fb70450f0aa4053a6683e8a7b656aadfaa07e3f413c"}, "SRC-0054": {"id": "SRC-0054", "title": "Queensland BDM Historical Index — Marriage registration 1896/C/881: Silas Charles Alloway & Emma Jane Scott, event date 04/09/1896. Retrieved by the submitter, 18 Dec 2026.", "type": "government_index", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.familyhistory.bdm.qld.gov.au/details/294aad524d3810ed6f464d538eb26d1450778995cab16fa370fa3e4eced9fc38"}, "SRC-0211": {"id": "SRC-0211", "title": "Northern Miner, 14 Oct 1914 — Winton land ballot: Silas Charles Alloway an unsuccessful applicant", "type": "newspaper", "repo": "Trove, National Library of Australia — Northern Miner (Charters Towers), 14 October 1914", "url": "https://trove.nla.gov.au/"}, "SRC-0220": {"id": "SRC-0220", "title": "Claude.ai artifact: 'Scott and Alloway family: database update' (23 Dec 2026) — compilation of S1–S25 with confidence grades", "type": "research_dossier", "repo": "John's research file (local) — copy of a Claude.ai artifact", "url": "https://claude.ai/artifact/7n4kJqufBYcz5Aey4YWyfC#4bfc0311-2639"}, "SRC-0238": {"id": "SRC-0238", "title": "Australian Cemeteries Index, QLD surname \"Alloway\": 44 inscriptions with dates, parentage, spouse and cemetery/plot. Raw results saved in documentation/AUSTCEMINDEX_ALLOWAY_QLD_2026-12-28.json.", "type": "community_transcribed_headstone_index", "repo": "Australian Cemeteries Index", "url": "https://austcemindex.com/?family_name=Alloway&state=QLD"}, "SRC-0057": {"id": "SRC-0057", "title": "Queensland BDM Historical Index — Birth registration 1879/C/5234: Emma Jane Scott, event date 22/01/1879; Father: Henry Scott; Mother: Fanny Beadle. Retrieved by the submitter, 18 Dec 2026.", "type": "government_index", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.familyhistory.bdm.qld.gov.au/details/bbd8c69fafcb2b6f4c2260389f8bf1c7a49819eb16e9c10209c8fd41a54e6f19"}, "SRC-0046": {"id": "SRC-0046", "title": "Queensland BDM Historical Index — Death registration 1935/C/5006: Emma Jane Alloway, event date 20/11/1935, date of birth 1879; Mother: Fanny Scott; Father: Ruben Henry Scott [informant conflated Henr", "type": "government_index", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.familyhistory.bdm.qld.gov.au/details/ce9a274c736506efb9b859078d9cb1071fb7c4607c37d585fe3b8265a3a44060"}, "SRC-0031": {"id": "SRC-0031", "title": "Trove, Townsville Daily Bulletin, Thu 21 Nov 1935, p.6, funeral notice: friends of 'Mr. S. A. Alloway (Hughenden), Mr. and Mrs. C. H. Alloway and Family (Hughenden), Mr. and Mrs. S W. Hall and Family ", "type": "newspaper", "repo": "Trove, National Library of Australia", "url": "https://trove.nla.gov.au/newspaper/article/62668048"}, "SRC-0092": {"id": "SRC-0092", "title": "Australian Cemeteries Index — inscription 16378140: Fanny Alloway (Beadle), Hughenden Cemetery plot 1341, 'w/Henry Newnham'; gives the marriage to Henry Newnham Alloway as 15 Oct 1895, Qld 1895/C/1192 (no photograph attached).", "type": "cemetery inscription transcription", "repo": "Australian Cemeteries Index (austcemindex.com)", "url": "https://austcemindex.com/inscription?id=16378140"}, "SRC-0093": {"id": "SRC-0093", "title": "Australian Cemeteries Index — inscription 16337208: Henry Newnham Alloway, d. 12 May 1949, buried Belgian Gardens Cemetery, Townsville, C 3, 122 (no photograph attached).", "type": "cemetery inscription transcription", "repo": "Australian Cemeteries Index (austcemindex.com)", "url": "https://austcemindex.com/inscription?id=16337208"}, "SRC-0045": {"id": "SRC-0045", "title": "Queensland BDM Historical Index — Birth registration 1916/C/1472: Annie Alloway, event date 09/01/1916; Father: Lilas Charles Alloway [transcription variant of Silas Charles Alloway]; Mother: Emma Jane", "type": "government_index", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.familyhistory.bdm.qld.gov.au/details/89153893c81c79f6d26b940c49a33cfcdf458e7f3575ec359ce1a0675aca639f"}, "SRC-0094": {"id": "SRC-0094", "title": "Australian Cemeteries Index — inscription 16337196: Emma Jane Alloway (Scott), Belgian Gardens Cemetery, Townsville, C 4, 228; index gives interment 4 Nov 1935 and father 'Reuben Henry' (no photograph attached).", "type": "cemetery inscription transcription", "repo": "Australian Cemeteries Index (austcemindex.com)", "url": "https://austcemindex.com/inscription?id=16337196"}};</script>
+<script>window.__DC_REFS = {"DC-PER-0005": {"id": "DC-PER-0005", "source_archive_id": "PER-0005", "name": "Andrew Edward de Courcey", "short_name": "Andrew de Courcey", "lifespan": "1880–1931", "birth": "1880-02-04", "birth_place": "", "death": "1931-05-03", "death_place": "", "summary": "Son of Edward de Courcey and Ellen Cassidy, born 4 Feb 1880 (Queensland birth registration 1880/C/6097), where his mother is recorded as Ellen Cassidy. Legacy ID D02.", "notes": "Legacy ID D02. Death date 3 May 1931 as recorded in the family record (no source record attached). 22 Dec 2026 (de Courcey record DEC-0011): birth 4 Feb 1880 stands (1880/C/6097). A vault side-note's 'John de Courcey b. 1886 Limehouse' reading is dropped as unsourced; the side-note has been corrected.", "events": [{"year": 1880, "date": "4 Feb 1880", "type": "Birth", "title": "Andrew Edward de Courcey born in Queensland", "desc": "First confirmed Queensland record for the de Courcey line (1880/C/6097; mother logged as Ellen Cassidy).", "place_id": "muttaburra", "place_name": "Muttaburra", "confidence": "Confirmed"}, {"year": 1901, "date": "8 Mar 1901", "type": "Marriage", "title": "Andrew de Courcey marries Mabel Strasburg", "desc": "Unites the Limehouse de Courcey line with the Uckermark Strasburg & convict Jackson–Lahy lines (1901/C/6).", "place_id": "muttaburra", "place_name": "Muttaburra", "confidence": "Confirmed"}, {"year": 1912, "date": "4 May 1912", "type": "Birth", "title": "George Phillip de Courcey born at Muttaburra", "desc": "Born at a cottage on Muttaburra Reserve (1912/C/92) — future WWII veteran and Ford Queensland tractor manager.", "place_id": "muttaburra", "place_name": "Muttaburra", "confidence": "Confirmed"}, {"year": 1931, "date": "3 May 1931", "type": "Death", "title": "Andrew Edward de Courcey dies in Townsville", "desc": "Funeral from St Joseph’s Church, The Strand; buried Belgian Gardens Cemetery.", "place_id": "townsville", "place_name": "Townsville", "confidence": "Confirmed"}], "source_ids": ["SRC-0002", "SRC-0011", "SRC-0008", "SRC-0027"], "avatar": null, "flag_code": "au", "lineage": "decourcey", "living": false, "relation": "maternal grandfather of Anne Louise (de Courcey) Heaton", "archive_label": "de Courcey Family Archive · PER-0005 · maternal grandfather of Anne Louise (de Courcey) Heaton", "archive_url": "https://cycle-vlog.github.io/deCourcey-family/", "external_url": "https://cycle-vlog.github.io/deCourcey-family/explorer.html#person=PER-0005", "external_url_label": "Open in the de Courcey Family Archive", "provenance": "Referenced from the de Courcey Family Archive (authoritative record, not duplicated here)"}, "DC-PER-0008": {"id": "DC-PER-0008", "source_archive_id": "PER-0008", "name": "Mabel (Maud) Strasburg", "short_name": "Mabel Strasburg", "lifespan": "1878–1950", "birth": "1878-02-05", "birth_place": "", "death": "1950-07-06", "death_place": "", "summary": "Daughter of Christian Frederick William Strasburg (D04) and Mary Anne Jackson (D04W). Born Springsure, Queensland. Married Andrew Edward de Courcey 8 Mar 1901. Died Townsville.", "notes": "Legacy ID D02W. Birth confirmed by QLD index 1878/C/4905 (S155). Death confirmed by index + newspaper (S131, S125). 'Mabel Hayes' on later records explained by mother's remarriage to Thomas Hayes 1887.", "events": [{"year": 1878, "date": "5 Feb 1878", "type": "Birth", "title": "Mabel Maud Strasburg born at Springsure", "desc": "Registered 1878/C/4905; her father Christian dies just six months later.", "place_id": "springsure", "place_name": "Springsure", "confidence": "Confirmed"}, {"year": 1901, "date": "8 Mar 1901", "type": "Marriage", "title": "Andrew de Courcey marries Mabel Strasburg", "desc": "Unites the Limehouse de Courcey line with the Uckermark Strasburg & convict Jackson–Lahy lines (1901/C/6).", "place_id": "muttaburra", "place_name": "Muttaburra", "confidence": "Confirmed"}, {"year": 1912, "date": "4 May 1912", "type": "Birth", "title": "George Phillip de Courcey born at Muttaburra", "desc": "Born at a cottage on Muttaburra Reserve (1912/C/92) — future WWII veteran and Ford Queensland tractor manager.", "place_id": "muttaburra", "place_name": "Muttaburra", "confidence": "Confirmed"}, {"year": 1950, "date": "6 Jul 1950", "type": "Death", "title": "Mabel Maud de Courcey dies in Townsville", "desc": "Passed away suddenly at Townsville General Hospital.", "place_id": "townsville", "place_name": "Townsville", "confidence": "Confirmed"}], "source_ids": ["SRC-0050", "SRC-0012", "SRC-0027", "SRC-0040", "SRC-0001", "SRC-0033", "SRC-0049"], "avatar": "assets/photos/avatars/PER-0008.jpg", "flag_code": "au", "lineage": "decourcey", "living": false, "relation": "maternal grandmother of Anne Louise (de Courcey) Heaton", "archive_label": "de Courcey Family Archive · PER-0008 · maternal grandmother of Anne Louise (de Courcey) Heaton", "archive_url": "https://cycle-vlog.github.io/deCourcey-family/", "external_url": "https://cycle-vlog.github.io/deCourcey-family/explorer.html#person=PER-0008", "external_url_label": "Open in the de Courcey Family Archive", "provenance": "Referenced from the de Courcey Family Archive (authoritative record, not duplicated here)"}, "DC-PER-0015": {"id": "DC-PER-0015", "source_archive_id": "PER-0015", "name": "Silas (Charles) Alloway", "short_name": "Silas Alloway", "lifespan": "1868–1940", "birth": "1868-11-12", "birth_place": "", "death": "1940-04-04", "death_place": "", "summary": "Born Banana, Queensland. Son of Reuben Henry Alloway (A02) and Alice Mary Ann Newnham (A02W). Married Emma Jane Scott 4 Sep 1896. Died Charters Towers.", "notes": "Legacy ID A01. Birth confirmed by QLD index 1869/C/1 (S161, registered early 1869 — explains 1869 on death/cemetery records). Death confirmed by QLD index 1940/C/1919 (S163). Marriage confirmed by QLD index 1896/C/881 (S160).\n23 Dec 2026: applied in the Oct 1914 Winton land ballot for a 13,500-acre block (one of 50 applicants; unsuccessful).", "events": [{"year": 1868, "date": "12 Nov 1868", "type": "Birth", "title": "Silas Charles Alloway born at Banana", "desc": "Born in Banana, Central Queensland (reg. 1869/C/1) to Reuben and Alice Alloway.", "place_id": "banana", "place_name": "Banana", "confidence": "Confirmed"}, {"year": 1896, "date": "4 Sep 1896", "type": "Marriage", "title": "Silas Alloway marries Emma Jane Scott at Comet", "desc": "Joins the Alloway and Scott assisted-immigrant lines (1896/C/881), eleven months after Emma’s mother Fanny married Silas’s elder brother Henry.", "place_id": "comet", "place_name": "Comet", "confidence": "Confirmed"}, {"year": 1914, "date": "14 Oct 1914", "type": "Land", "title": "Silas Charles Alloway enters the 50-applicant Winton land ballot", "desc": "One of 50 applicants for a 13,500-acre pastoral block near Winton; did not win it (Northern Miner, 14 Oct 1914). Frederick R. and Charles H. Alloway also applied.", "place_id": "winton", "place_name": "Winton", "confidence": "Confirmed"}, {"year": 1916, "date": "9 Jan 1916", "type": "Birth", "title": "Annie Alloway born at Hughenden", "desc": "Born at Hughenden (1916/C/147), where she later lived at “Flinders View”.", "place_id": "hughenden", "place_name": "Hughenden", "confidence": "Confirmed"}, {"year": 1940, "date": "4 Apr 1940", "type": "Death", "title": "Silas Charles Alloway dies at Charters Towers", "desc": "Registered 1940/C/1919; buried Charters Towers Cemetery, Lynd Sec 3.", "place_id": "charters-towers", "place_name": "Charters Towers", "confidence": "Confirmed"}], "source_ids": ["SRC-0055", "SRC-0013", "SRC-0035", "SRC-0012", "SRC-0039", "SRC-0056", "SRC-0054", "SRC-0027", "SRC-0211", "SRC-0220", "SRC-0238"], "avatar": null, "flag_code": "au", "lineage": "alloway", "living": false, "relation": "maternal great-grandfather of Anne Louise (de Courcey) Heaton", "archive_label": "de Courcey Family Archive · PER-0015 · maternal great-grandfather of Anne Louise (de Courcey) Heaton", "archive_url": "https://cycle-vlog.github.io/deCourcey-family/", "external_url": "https://cycle-vlog.github.io/deCourcey-family/explorer.html#person=PER-0015", "external_url_label": "Open in the de Courcey Family Archive", "provenance": "Referenced from the de Courcey Family Archive (authoritative record, not duplicated here)"}, "DC-PER-0016": {"id": "DC-PER-0016", "source_archive_id": "PER-0016", "name": "Emma Jane (Scott) Alloway", "short_name": "Emma Jane Scott", "lifespan": "1879–1935", "birth": "1879-01-22", "birth_place": "", "death": "1935-11-20", "death_place": "", "summary": "Born Comet, Queensland. Daughter of Henry Scott (A03) and Fanny Beadle (A03W). Married Silas Charles Alloway 4 Sep 1896. Died Townsville.", "notes": "Legacy ID A01W. Birth confirmed by QLD index 1879/C/5234 (S164) — resolves 1878 vs 1879 conflict. Death confirmed by QLD index 1935/C/5006 (S149). 1957 Emma Alloway (S151) ruled out as different person.\n23 Dec 2026: her mother Fanny (Beadle) Scott married Henry Newnham Alloway in 1895, eleven months before Emma married his brother Silas; mother and daughter therefore became sisters-in-law.", "events": [{"year": 1879, "date": "22 Jan 1879", "type": "Birth", "title": "Emma Jane Scott born in Queensland", "desc": "Daughter of Henry Scott and Fanny Beadle (1879/C/5234).", "place_id": "rockhampton", "place_name": "Rockhampton & Keppel Bay", "confidence": "Confirmed"}, {"year": 1896, "date": "4 Sep 1896", "type": "Marriage", "title": "Silas Alloway marries Emma Jane Scott at Comet", "desc": "Joins the Alloway and Scott assisted-immigrant lines (1896/C/881), eleven months after Emma’s mother Fanny married Silas’s elder brother Henry.", "place_id": "comet", "place_name": "Comet", "confidence": "Confirmed"}, {"year": 1916, "date": "9 Jan 1916", "type": "Birth", "title": "Annie Alloway born at Hughenden", "desc": "Born at Hughenden (1916/C/147), where she later lived at “Flinders View”.", "place_id": "hughenden", "place_name": "Hughenden", "confidence": "Confirmed"}, {"year": 1935, "date": "20 Nov 1935", "type": "Death", "title": "Emma Jane Alloway dies at Hughenden", "desc": "Registered 1935/C/5006; lived on New Cardross St, Hughenden.", "place_id": "hughenden", "place_name": "Hughenden", "confidence": "Confirmed"}], "source_ids": ["SRC-0057", "SRC-0012", "SRC-0013", "SRC-0040", "SRC-0046", "SRC-0027", "SRC-0031", "SRC-0039", "SRC-0092", "SRC-0093", "SRC-0045", "SRC-0094"], "avatar": null, "flag_code": "au", "lineage": "alloway", "living": false, "relation": "maternal great-grandmother of Anne Louise (de Courcey) Heaton", "archive_label": "de Courcey Family Archive · PER-0016 · maternal great-grandmother of Anne Louise (de Courcey) Heaton", "archive_url": "https://cycle-vlog.github.io/deCourcey-family/", "external_url": "https://cycle-vlog.github.io/deCourcey-family/explorer.html#person=PER-0016", "external_url_label": "Open in the de Courcey Family Archive", "provenance": "Referenced from the de Courcey Family Archive (authoritative record, not duplicated here)"}}; window.__DC_SOURCES = {"SRC-0002": {"id": "SRC-0002", "title": "Birth index: Andrew (De) Courcy, 1880/C/6097", "type": "civil birth index (historical index entry)", "repo": "Queensland Registry of Births, Deaths and Marriages — Family History Research Service", "url": "https://www.familyhistory.bdm.qld.gov.au/"}, "SRC-0011": {"id": "SRC-0011", "title": "WikiTree DeCourcey-70: Edward de Courcey (1845 Limehouse – 1 Oct 1900 Muttaburra)", "type": "collaborative family tree (unsourced)", "repo": "WikiTree", "url": "https://www.wikitree.com/wiki/DeCourcey-70"}, "SRC-0008": {"id": "SRC-0008", "title": "1861 census: Edward D Decoursey household, Gloucester Place, Limehouse St Anne, Stepney", "type": "census (indexed transcript)", "repo": "FamilySearch — England and Wales Census, 1861", "url": "https://www.familysearch.org/ark:/61903/1:1:Q2ML-K18S"}, "SRC-0027": {"id": "SRC-0027", "title": "Genealogy Online, 'Stamboom Hooijmaaijers/van de Ven' (tree by Robyn Gough; sources hidden as 'Niet openbaar'), read in the box browser 18 Dec 2026: I223 George Phillip de Courcey (b. 4 May 1912 'Cott ...); also read 21 Dec 2026: I740 Reuben Henry Alloway (b. 13 Jul 1845 Brompton; parents Silas Alloway 1804-1874 and Jane Rammage 1807-1878; m. 6 Aug 1865 Chatham; d. 11 Mar 1927 Hughenden)", "type": "collaborative_tree", "repo": "Compiled genealogy", "url": "https://www.genealogieonline.nl/stamboom-hooijmaaijers-van-de-ven/I223.php"}, "SRC-0050": {"id": "SRC-0050", "title": "Queensland BDM Historical Index — Birth registration 1878/C/4905: Mable Strasburg, event date 05/02/1878; Father: Christian Fredrick William Strasburg; Mother: Maryann Jackson. Retrieved by the submitter", "type": "government_index", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.familyhistory.bdm.qld.gov.au/details/28084d59c9878f4ee50c25081be32d09025bdc4466ccd0339c1658fe7e50db2f"}, "SRC-0012": {"id": "SRC-0012", "title": "Second handwritten family chart (S139)", "type": "family statement (handwritten chart)", "repo": "Private family attachment supplied by John (second chart, 18 Dec 2026)", "url": ""}, "SRC-0040": {"id": "SRC-0040", "title": "FamilySearch, round 8b (signed in, read-only, 18 Dec 2026) — Family Tree profiles captured: L2KC-FRV 'John Frederick William Strasburg' (b. 18 Aug 1847 'Greswade, Timplin, Germany'); K8BZ-V94 'Mary-Ann Jackson'; G25K-R1H 'Edward'; KGDW-4JX 'Ellen Margaret Cassidy'; MCZ1-N5B 'Henry Scott' (b. 29 Jul 1843 Hertford; d. 4 Feb 1889 Queensland; 1871 Trevethin, Monmouthshire); MCZ1-NRM 'Fanny Beadle' (b. 10 Aug 1846 Cudham, Kent; d. 9 Jan 1932 Hughenden; parents Thomas Beadle & Hannah Hall).", "type": "government_index", "repo": "FamilySearch", "url": "https://www.familysearch.org/"}, "SRC-0001": {"id": "SRC-0001", "title": "Death index: Edward de Courcey, 1900/C/94", "type": "civil death index (historical index entry)", "repo": "Queensland Registry of Births, Deaths and Marriages — Family History Research Service", "url": "https://www.familyhistory.bdm.qld.gov.au/"}, "SRC-0033": {"id": "SRC-0033", "title": "Trove, Cloncurry Advocate, Fri 7 Jul 1950, p.1: Mr. and Mrs. Alf. deCourcey left for Townsville after word of the death of Mr. deCourcey's mother, who 'passed away suddenly at the Townsville General H", "type": "newspaper", "repo": "Trove, National Library of Australia", "url": "https://trove.nla.gov.au/newspaper/article/170393554"}, "SRC-0049": {"id": "SRC-0049", "title": "Queensland BDM Historical Index — Marriage registration 1901/C/6: Mabel Strasburg & Andrew De Courcey, event date 08/03/1901. Retrieved by the submitter, 18 Dec 2026.", "type": "government_index", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.familyhistory.bdm.qld.gov.au/details/e493218640cd478ce6bfbe0042a18a21e41af754f6994e4f7efd113c66a273f7"}, "SRC-0055": {"id": "SRC-0055", "title": "Queensland BDM Historical Index — Birth registration 1869/C/1: Silas Charles Alloway, event date 12/11/1868 (registered early 1869); Father: Reuben Henry Alloway; Mother: Alice Mary Ann Newnham. Retri", "type": "government_index", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.familyhistory.bdm.qld.gov.au/details/aa8c50efb4c8b7b2eb358e1451a90940a393889499336c70d777f8c8081af975"}, "SRC-0013": {"id": "SRC-0013", "title": "ACI transcription: de Courcey, Edward — Muttaburra Cemetery", "type": "cemetery inscription transcription", "repo": "Australian Cemeteries Index (austcemindex.com)", "url": "https://austcemindex.com/"}, "SRC-0035": {"id": "SRC-0035", "title": "Find a Grave memorial 184486349, Silas Charles Alloway (12 Nov 1868 Banana QLD - 4 Apr 1940 Charters Towers), Charters Towers & District Cemetery, Lynd Sec 3; 'married Emma Jane Scott on 4 September 1", "type": "memorial_site", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.findagrave.com/memorial/184486349/silas_charles-alloway"}, "SRC-0039": {"id": "SRC-0039", "title": "FamilySearch, round 8 (signed in, read-only, 18 Dec 2026), notes in fs_round8_results.md: Emma Jane Alloway - Cemetery Inscriptions https://www.familysearch.org/ark:/61903/1:1:Q2WL-2PFN (age 56; 'Deat", "type": "government_index", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.familysearch.org/"}, "SRC-0056": {"id": "SRC-0056", "title": "Queensland BDM Historical Index — Death registration 1940/C/1919: Silas Charles Alloway, event date 04/04/1940, date of birth 1869; Father: Henry Alloway; Mother: Alice Alloway. Retrieved by the submitter", "type": "government_index", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.familyhistory.bdm.qld.gov.au/details/4f3f2ae8b056a5ebd9426fb70450f0aa4053a6683e8a7b656aadfaa07e3f413c"}, "SRC-0054": {"id": "SRC-0054", "title": "Queensland BDM Historical Index — Marriage registration 1896/C/881: Silas Charles Alloway & Emma Jane Scott, event date 04/09/1896. Retrieved by the submitter, 18 Dec 2026.", "type": "government_index", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.familyhistory.bdm.qld.gov.au/details/294aad524d3810ed6f464d538eb26d1450778995cab16fa370fa3e4eced9fc38"}, "SRC-0211": {"id": "SRC-0211", "title": "Northern Miner, 14 Oct 1914 — Winton land ballot: Silas Charles Alloway an unsuccessful applicant", "type": "newspaper", "repo": "Trove, National Library of Australia — Northern Miner (Charters Towers), 14 October 1914", "url": "https://trove.nla.gov.au/"}, "SRC-0220": {"id": "SRC-0220", "title": "Claude.ai artifact: 'Scott and Alloway family: database update' (23 Dec 2026) — compilation of S1–S25 with confidence grades", "type": "research_dossier", "repo": "John's research file (local) — copy of a Claude.ai artifact", "url": "https://claude.ai/artifact/7n4kJqufBYcz5Aey4YWyfC#4bfc0311-2639"}, "SRC-0238": {"id": "SRC-0238", "title": "Australian Cemeteries Index, QLD surname \"Alloway\": 44 inscriptions with dates, parentage, spouse and cemetery/plot. Raw results saved in documentation/AUSTCEMINDEX_ALLOWAY_QLD_2026-12-28.json.", "type": "community_transcribed_headstone_index", "repo": "Australian Cemeteries Index", "url": "https://austcemindex.com/?family_name=Alloway&state=QLD"}, "SRC-0057": {"id": "SRC-0057", "title": "Queensland BDM Historical Index — Birth registration 1879/C/5234: Emma Jane Scott, event date 22/01/1879; Father: Henry Scott; Mother: Fanny Beadle. Retrieved by the submitter, 18 Dec 2026.", "type": "government_index", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.familyhistory.bdm.qld.gov.au/details/bbd8c69fafcb2b6f4c2260389f8bf1c7a49819eb16e9c10209c8fd41a54e6f19"}, "SRC-0046": {"id": "SRC-0046", "title": "Queensland BDM Historical Index — Death registration 1935/C/5006: Emma Jane Alloway, event date 20/11/1935, date of birth 1879; Mother: Fanny Scott; Father: Ruben Henry Scott [informant conflated Henr", "type": "government_index", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.familyhistory.bdm.qld.gov.au/details/ce9a274c736506efb9b859078d9cb1071fb7c4607c37d585fe3b8265a3a44060"}, "SRC-0031": {"id": "SRC-0031", "title": "Trove, Townsville Daily Bulletin, Thu 21 Nov 1935, p.6, funeral notice: friends of 'Mr. S. A. Alloway (Hughenden), Mr. and Mrs. C. H. Alloway and Family (Hughenden), Mr. and Mrs. S W. Hall and Family ", "type": "newspaper", "repo": "Trove, National Library of Australia", "url": "https://trove.nla.gov.au/newspaper/article/62668048"}, "SRC-0092": {"id": "SRC-0092", "title": "Australian Cemeteries Index — inscription 16378140: Fanny Alloway (Beadle), Hughenden Cemetery plot 1341, 'w/Henry Newnham'; gives the marriage to Henry Newnham Alloway as 15 Oct 1895, Qld 1895/C/1192 (no photograph attached).", "type": "cemetery inscription transcription", "repo": "Australian Cemeteries Index (austcemindex.com)", "url": "https://austcemindex.com/inscription?id=16378140"}, "SRC-0093": {"id": "SRC-0093", "title": "Australian Cemeteries Index — inscription 16337208: Henry Newnham Alloway, d. 12 May 1949, buried Belgian Gardens Cemetery, Townsville, C 3, 122 (no photograph attached).", "type": "cemetery inscription transcription", "repo": "Australian Cemeteries Index (austcemindex.com)", "url": "https://austcemindex.com/inscription?id=16337208"}, "SRC-0045": {"id": "SRC-0045", "title": "Queensland BDM Historical Index — Birth registration 1916/C/1472: Annie Alloway, event date 09/01/1916; Father: Lilas Charles Alloway [transcription variant of Silas Charles Alloway]; Mother: Emma Jane", "type": "government_index", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.familyhistory.bdm.qld.gov.au/details/89153893c81c79f6d26b940c49a33cfcdf458e7f3575ec359ce1a0675aca639f"}, "SRC-0094": {"id": "SRC-0094", "title": "Australian Cemeteries Index — inscription 16337196: Emma Jane Alloway (Scott), Belgian Gardens Cemetery, Townsville, C 4, 228; index gives interment 4 Nov 1935 and father 'Reuben Henry' (no photograph attached).", "type": "cemetery inscription transcription", "repo": "Australian Cemeteries Index (austcemindex.com)", "url": "https://austcemindex.com/inscription?id=16337196"}};</script>
 
 <script>
 (function(){
@@ -3643,7 +3669,7 @@
       });
     });
     jobs.forEach(function(j){
-      var path = add(j.d, {color: j.col, dash: dashFor(j.childEls), width: 1.9, opacity: 0.55});
+      var path = add(j.d, {color: j.col, dash: dashFor(j.childEls), width: 2.2, opacity: 0.55});
       if(path) bindTrace(path, j.chEl || j.ch, j.parent.el || j.pEls[0], j.col, j.e[0]);
     });
   }
@@ -3676,24 +3702,56 @@
       var path = add(cubicPath(A.cx, A.b, B.cx, B.t), {color: pairColor(b), width: 2.0, opacity: 0.55});
       bindTrace(path, b, a, pairColor(b), b.id);
     }
-    drawPair(document.getElementById('par-1'), document.getElementById('med-dean'));
-    drawPair(document.getElementById('root-dc'), document.getElementById('med-louise'));
+    /* Parents -> sibling expand box + central-union medallion, exactly the de Courcey
+       rail: drop from the marriage pill to a bus 16px above the sibling box, branch down
+       into the sibling box and across into the medallion rim. */
+    function drawParentRail(pillId, sibId, medId, isLeft){
+      var pillEl = document.getElementById(pillId);
+      var sibEl = document.getElementById(sibId);
+      var medEl = document.getElementById(medId);
+      if(!pillEl || !sibEl || !medEl) return;
+      var P = R(pillEl, o), S = R(sibEl, o), M = R(medEl, o);
+      var busY = S.t - 16;
+      var col = isLeft ? LINE_COLOR.heaton : LINE_COLOR.decourcey;
+      var f = function(n){ return n.toFixed(1); };
+      var p1 = add('M' + f(P.cx) + ' ' + f(P.b) + ' V' + f(busY), {color: col, width: 1.8, opacity: 1});
+      bindTrace(p1, sibEl, pillEl, col, 'rail-' + sibId);
+      var p2 = add(polyRounded([[P.cx, busY], [S.cx, busY], [S.cx, S.t]], 7), {color: col, width: 1.8, opacity: 1});
+      bindTrace(p2, sibEl, pillEl, col, 'rail-' + sibId);
+      var tx = isLeft ? M.l : M.r;
+      var p3 = add('M' + f(P.cx) + ' ' + f(busY) + ' H' + f(tx), {color: col, width: 1.8, opacity: 1});
+      bindTrace(p3, medEl, pillEl, col, medEl.id);
+    }
+    drawParentRail('pill-par-1', 'sib-exp-dean', 'oval-dean', true);
+    drawParentRail('pill-par-2', 'sib-exp-louise', 'oval-louise', false);
     if(ANC_BLOCKS) ANC_BLOCKS.forEach(function(blk){ drawAncBlock(blk, o, add); });
     var stem = document.getElementById('unionStemAnchor');
     var cards = Array.prototype.slice.call(document.querySelectorAll('#descRow .desc-card'));
     if(stem && cards.length){
       var S = R(stem, o), tops = cards.map(function(c){ return R(c, o); });
       var busY = Math.min.apply(null, tops.map(function(t){ return t.t; })) - 18;
-      var col = LINE_COLOR.descendant, leftX = tops[0].cx, rightX = tops[tops.length-1].cx;
+      var col = LINE_COLOR.decourcey;   /* de Courcey descendant links: #3d546b, 1.8px, rounded elbows, full strength */
       var lead = 'M' + S.cx.toFixed(1) + ' ' + S.b.toFixed(1) + ' V' + busY.toFixed(1);
-      add(lead, {color: col, width: 2.0, opacity: 0.5});
-      add('M' + leftX.toFixed(1) + ' ' + busY.toFixed(1) + ' H' + rightX.toFixed(1),
-          {color: col, width: 2.0, opacity: 0.5});
+      add(lead, {color: col, width: 1.8, opacity: 1});
       tops.forEach(function(t, i){
-        var p = add(cubicPath(t.cx, busY, t.cx, t.t), {color: col, width: 2.0, opacity: 0.5});
+        var p = add(polyRounded([[S.cx, busY], [t.cx, busY], [t.cx, t.t]], 8), {color: col, width: 1.8, opacity: 1});
         bindTrace(p, cards[i], stem, col, cards[i].id);
       });
     }
+    /* DESCENDANT CHILD PANELS: centre + under the card, child panel below the row */
+    document.querySelectorAll('.desc-kids-panel:not([hidden])').forEach(function(panel){
+      var btn = document.querySelector('[data-toggle-branch="' + panel.id + '"]');
+      var card = panel.querySelector('.sub-card');
+      if(!btn || !card) return;
+      var B = R(btn, o), C = R(card, o);
+      var col = LINE_COLOR.decourcey;
+      var f2 = function(n){ return n.toFixed(1); };
+      var d = Math.abs(B.cx - C.cx) < 2
+        ? 'M' + f2(B.cx) + ' ' + f2(B.b) + ' V' + f2(C.t)
+        : polyRounded([[B.cx, B.b], [B.cx, C.t - 8], [C.cx, C.t - 8], [C.cx, C.t]], 8);
+      var p = add(d, {color: col, width: 1.8, opacity: 1});
+      bindTrace(p, card, btn, col, panel.id);
+    });
     /* SIBLINGS: horizontal bracket out of the side of the medallion — never downward,
        because a downward connector denotes offspring. */
     document.querySelectorAll('.sib-panel:not([hidden])').forEach(function(panel){
@@ -3744,12 +3802,14 @@
       btn.setAttribute('aria-expanded', 'true');
       var plus = btn.querySelector('.ph-plus');
       if(plus) plus.textContent = '\u2212';
+      if(btn.classList.contains('card-plus')) btn.textContent = '\u2212';
       if(OPEN_PANELS.indexOf(panel.id) === -1) OPEN_PANELS.push(panel.id);
     } else {
       panel.setAttribute('hidden', '');
       btn.setAttribute('aria-expanded', 'false');
       var plus2 = btn.querySelector('.ph-plus');
       if(plus2) plus2.textContent = '+';
+      if(btn.classList.contains('card-plus')) btn.textContent = '+';
       OPEN_PANELS = OPEN_PANELS.filter(function(id){ return id !== panel.id; });
     }
   }
@@ -4008,6 +4068,14 @@
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       btn.setAttribute('aria-label', (open ? 'Collapse' : 'Expand') + ' older ' + fam + ' ancestors');
     });
+    var bBtn = document.querySelector('[data-grand-expand="both"]');
+    if(bBtn){
+      var bothOpen = duo.getAttribute('data-open-heaton') === '1' && duo.getAttribute('data-open-reed') === '1';
+      var someOpen = duo.getAttribute('data-open-heaton') === '1' || duo.getAttribute('data-open-reed') === '1';
+      bBtn.textContent = someOpen ? '\u2212' : '+';
+      bBtn.setAttribute('aria-expanded', someOpen ? 'true' : 'false');
+      bBtn.setAttribute('aria-label', (bothOpen ? 'Collapse' : 'Expand') + ' older ancestors');
+    }
     var anyOpen = duo.getAttribute('data-open-heaton') === '1' || duo.getAttribute('data-open-reed') === '1';
     duo.classList.toggle('is-collapsed', !anyOpen);
   }
@@ -4031,7 +4099,14 @@
     });
     return max;
   }
+  function clearTierFocus(){
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tier]'), function(el){
+      el.style.opacity = '';
+      el.style.transition = '';
+    });
+  }
   function applyDepth(){
+    clearTierFocus();
     var max = applyDepthRows();
     if(max === null) return;
     depthBusy = true;
@@ -4047,7 +4122,9 @@
       var fam = btn.getAttribute('data-grand-expand');
       var duo = document.querySelector('.anc-drawer');
       if(!duo) return;
-      var willOpen = duo.getAttribute('data-open-' + fam) !== '1';
+      var willOpen = fam === 'both'
+        ? !(duo.getAttribute('data-open-heaton') === '1' && duo.getAttribute('data-open-reed') === '1')
+        : duo.getAttribute('data-open-' + fam) !== '1';
       var sel = document.getElementById('depthSelect');
       if(sel){
         if(willOpen){
@@ -4058,7 +4135,13 @@
         drawConnectors();
         setTimeout(drawConnectors, 60);
       }
-      setAncState(fam, willOpen);
+      if(fam === 'both'){
+        setAncState('heaton', willOpen);
+        setAncState('reed', willOpen);
+        paintGrandButtons();
+      } else {
+        setAncState(fam, willOpen);
+      }
     });
   });
   function applyLineageFilter(){
@@ -4100,10 +4183,37 @@
       setZoom(b.getAttribute('data-zoom'));
     });
   });
+  function expandAllBranches(open){
+    var ds = document.getElementById('depthSelect');
+    if(ds){
+      if(open) ds.value = 'all';
+      else ds.value = '4';
+    }
+    applyDepth();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-toggle-branch]'), function(b){ setBranchState(b, open); });
+    if(open){ setAncState('heaton', true); setAncState('reed', true); }
+    paintGrandButtons();
+    drawConnectors();
+    setTimeout(drawConnectors, 60);
+  }
+  var btnExpandAll = document.getElementById('btn-expand-all');
+  if(btnExpandAll) btnExpandAll.addEventListener('click', function(){ expandAllBranches(true); });
+  var btnCollapseAll = document.getElementById('btn-collapse-all');
+  if(btnCollapseAll) btnCollapseAll.addEventListener('click', function(){ expandAllBranches(false); });
   var depthSelect = document.getElementById('depthSelect');
   if(depthSelect){
     depthSelect.addEventListener('change', function(){
       var v = depthSelect.value;
+      if(v.indexOf('focus-') === 0){
+        var focusTier = {'focus-gp': 'gp', 'focus-par': 'par', 'focus-central': 'central', 'focus-desc': 'desc'}[v];
+        Array.prototype.forEach.call(document.querySelectorAll('[data-tier]'), function(el){
+          var on = el.getAttribute('data-tier') === focusTier;
+          el.style.opacity = on ? '1' : '0.26';
+          el.style.transition = 'opacity 0.25s ease';
+        });
+        return;
+      }
+      clearTierFocus();
       if(v === 'expand-all'){ depthSelect.value = 'all'; applyDepth(); return; }
       if(v === 'collapse-all'){ depthSelect.value = '4'; applyDepth(); return; }
       if(v === 'reset'){

@@ -188,10 +188,10 @@
     background: transparent;
     border: 0;
     border-bottom: 2.5px solid transparent;
-    padding: 11px 12px 9px;
+    padding: 11px 9px 9px 12px;
     font-family: var(--sans);
     font-size: 0.8rem;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--ink-soft);
     cursor: pointer;
     display: inline-flex;
@@ -608,8 +608,8 @@
   .card-plus {
     position: absolute;
     top: -10px;
-    left: 12px;
-    transform: none;
+    left: 50%;
+    transform: translateX(-50%);
     width: 19px;
     height: 19px;
     border-radius: 50%;
@@ -711,7 +711,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) 520px minmax(0, 1fr);
     gap: 18px;
-    align-items: start;
+    align-items: center;
   }
   .sib-pair, .sib-row {
     display: grid;
@@ -1034,11 +1034,11 @@
   .sib-connectors { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
   .sub-branch-grid.sib-grid { position: relative; z-index: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 18px; row-gap: 36px; }
   /* Sibling panels sit beside the profile; connector exits the medallion's side, never below */
-  .sib-block { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding-top: 68px; }
+  .sib-block { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding-top: 0; }
   .sib-block .sib-row { display: flex; align-items: center; gap: 12px; }
   .sib-block-left .sib-row { justify-content: flex-end; }
   .sib-block-right .sib-row { justify-content: flex-start; }
-  .sib-expand-box { width: 158px; flex: 0 0 158px; }
+  .sib-expand-box { width: 150px; max-width: 150px; min-width: 0; flex: 0 0 150px; white-space: normal; }
   .sib-block .sib-panel { margin-top: 0; padding: 0; background: transparent; border: 0; box-shadow: none; }
   .sib-block .sib-diagram { padding-top: 0; }
   .sib-block .sub-branch-grid.sib-grid { grid-template-columns: 1fr; row-gap: 10px; column-gap: 0; }
@@ -2391,17 +2391,17 @@
     max-width: 1360px; margin: 0 auto; padding: 0 24px 10px;
     text-align: center; font-size: 0.74rem; color: var(--ink-muted);
   }
-  #descRow { grid-template-columns: repeat(4, minmax(185px, 1fr)); }
+  #descRow { grid-template-columns: repeat(4, minmax(0, 207px)); justify-content: space-between; }
   /* ══ SECOND PASS: wider stage, 4 grandparent couples, equal parent cards ══ */
-  :root { --tier-gap: 18px; --stage-max: min(1760px, 94vw); }
+  :root { --tier-gap: 18px; --stage-max: 1360px; }
   .page-container { max-width: var(--stage-max); }
-  .nav-inner { max-width: min(1760px, 95vw); }
+  .nav-inner { max-width: 1380px; }
   .privacy-note-bar, .site-visits { max-width: var(--stage-max); }
 
   /* Grandparent tier: four couples, left → right, same grid as the reference sites */
   .anc-top {
     display: flex; justify-content: center; align-items: flex-end;
-    width: 100%; max-width: none; margin: 6px auto 8px;
+    width: 100%; max-width: none; margin: 0 auto 8px;
   }
   .anc-tier { width: 100%; max-width: none; margin: 0; text-align: center; }
   .tier-gg.anc-couples-4 {
@@ -2459,9 +2459,9 @@
      across their own columns and line up vertically with the people below them. */
   .anc-genrow .anc-cell { grid-row: 2; min-width: 0; display: block; padding-top: 2px; }
   .anc-genrow .anc-cell[data-fam="heaton"] { grid-column: 1 / 3; }
-  .anc-genrow .anc-cell[data-fam="reed"] { grid-column: 3 / 5; }
+  .anc-genrow .anc-cell[data-fam="reed"] { grid-column: 2 / 5; }
   .anc-genrow .anc-cell--empty { display: none; }
-  .anc-drawer .hea-anc-pairs { display: grid; align-items: start; column-gap: 0; row-gap: 10px; width: 100%; grid-template-columns: repeat(1000, minmax(0, 1fr)); }
+  .anc-drawer .hea-anc-pairs { position: relative; display: block; width: 100%; min-height: 1px; }
   .anc-drawer .hea-anc-pair { display: flex; align-items: stretch; justify-content: center; gap: 3px; min-width: 0; }
   .anc-drawer .hea-anc-solo { display: flex; justify-content: center; }
   .anc-drawer .hea-anc-card { flex: 1 1 0; width: auto; min-width: 0; max-width: 118px; padding: 4px 5px; border-radius: 7px; height: auto; }
@@ -2480,20 +2480,20 @@
   .tier-par.anc-couples-2 {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--tier-gap); align-items: start; width: 100%; max-width: none;
-    margin: 40px auto 0; justify-content: stretch;
+    margin: 26px auto 0; justify-content: stretch;
   }
   .tier-par.anc-couples-2 > .couple-card {
     width: calc((100% - var(--tier-gap)) / 2); justify-self: center; align-self: start;
   }
   /* de Courcey tree link sits on its own row so the cards are untouched */
+  .tier-par.anc-couples-2 { position: relative; }
+  /* the cross-tree link floats in the empty gutter beside the second parent card so it
+     adds no vertical height (the de Courcey reference has no extra row here) */
   .tier-par-links {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--tier-gap); width: 100%; margin: 28px auto 0;
+    position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+    display: flex; justify-content: flex-end; align-items: center; width: auto; margin: 0;
   }
-  .tier-par-links .dc-link-slot {
-    grid-column: 2; justify-self: center; width: calc((100% - var(--tier-gap)) / 2);
-    display: flex; flex-direction: row; justify-content: flex-end; align-items: center; gap: 0; padding-right: 2px;
-  }
+  .tier-par-links .dc-link-slot { display: flex; align-items: center; }
   .tier-par-links .dc-tree-link {
     padding: 4px 11px; font-size: .7rem; background: var(--card); white-space: nowrap; text-align: center;
   }
@@ -2541,6 +2541,17 @@
   }
 
 
+  /* Descendant child panel (John & June -> Melissa): same column grid as #descRow so the
+     child sits directly under the parent card its connector comes from. */
+  .desc-kids-panel { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin-top: 22px; }
+  .desc-kids-panel .sub-branch-head { justify-content: center; gap: 8px; font-size: .72rem; color: var(--ink-muted); }
+  .desc-kids-panel .sub-branch-head strong { color: var(--ink); font-family: var(--serif); font-size: .86rem; font-weight: 600; }
+  .desc-kids-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 207px)); justify-content: space-between; column-gap: 0; row-gap: 12px; }
+  .desc-kid-col { grid-column: 2; }
+  .desc-card--kids { padding-bottom: 20px; }
+  .desc-kids-panel .sub-branch-head { display: flex; justify-content: center; align-items: baseline; gap: 8px; text-align: center; margin-bottom: 6px; }
+  .desc-kids-panel .sub-card { width: auto; }
+
   /* Lineage filter: everything that doesn't belong to the chosen line steps back */
   .tree-content .lin-dim { opacity: .22; filter: saturate(.5); }
   .tree-content .lin-dim:hover { opacity: .55; }
@@ -2549,9 +2560,11 @@
   @media (max-width: 960px) {
     .tier-gg.anc-couples-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
     .tier-par.anc-couples-2 { grid-template-columns: 1fr; gap: 32px; margin-top: 32px; }
+    #descRow { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; }
+    .desc-kids-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .desc-kid-col { grid-column: 1; }
     .tier-par.anc-couples-2 > .couple-card { width: 100%; max-width: 470px; }
-    .tier-par-links { grid-template-columns: 1fr; }
-    .tier-par-links .dc-link-slot { grid-column: 1; justify-self: center; width: 100%; justify-content: center; }
+    .tier-par-links { position: static; transform: none; justify-content: center; margin: 10px auto 0; }
     .anc-drawer .anc-genrow { grid-template-columns: 1fr; row-gap: 10px; }
     .anc-genrow .anc-cell[data-fam="heaton"],
     .anc-genrow .anc-cell[data-fam="reed"] { grid-column: 1; }
@@ -2717,6 +2730,11 @@
   @media (max-width: 640px) { .st-wrap { padding: 26px 16px 56px; } .st-wrap p { font-size: 0.97rem; }
     .vs-pic { width: 100%; } .vs-pic img { height: 200px; } }
 
+.st-crossfilms { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin: 0 0 26px; padding: 10px 14px; border: 1px dashed var(--border-strong, #c7bba5); border-radius: 9px; background: var(--card-soft, #f5efe2); font-size: 0.76rem; color: var(--ink-muted); }
+.st-crossfilms-h { font: 600 0.62rem/1.5 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--stamp); }
+.st-crossfilms a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--border); }
+.st-crossfilms a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
 </style>
 </head>
 <body>
@@ -2785,6 +2803,13 @@
     <a class="st-switch-item" data-story="mildred-hertfordshire" href="story.html?story=mildred-hertfordshire"><span class="tag">Film</span><span>Mildred — Hertfordshire to Kansas</span></a>
     <a class="st-switch-item" data-story="heaton-side" href="story.html?story=heaton-side"><span class="tag">Heaton</span><span>Dean's side — the Heaton family</span></a>
     <a class="st-switch-item" data-story="mildred-side" href="story.html?story=mildred-side"><span class="tag">Reed</span><span>Mildred's side — Reed, Hamilton, Simmerman, Redington</span></a>
+  </div>
+  <div class="st-crossfilms">
+    <span class="st-crossfilms-h">Films kept on the other family archives</span>
+    <a href="https://cycle-vlog.github.io/deCourcey-family/#the-de-courceys" target="_blank" rel="noopener">The de Courceys &mdash; family film</a>
+    <a href="https://cycle-vlog.github.io/deCourcey-family/#the-alloways" target="_blank" rel="noopener">The Alloways &mdash; family film</a>
+    <a href="https://cycle-vlog.github.io/marenco-family/videos/The-Story-of-the-Mathiases.mp4" target="_blank" rel="noopener">The Mathiases &mdash; family film</a>
+    <a href="https://cycle-vlog.github.io/marenco-family/videos/The-Story-of-the-Marencos.mp4" target="_blank" rel="noopener">The Marencos &mdash; family film</a>
   </div>
   <article class="st-panel" data-story="heaton-lincolnshire" id="story-heaton-lincolnshire">
 <div class="st-kicker">Narrated family film &middot; 21 min 50 sec</div>
