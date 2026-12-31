@@ -4,9 +4,9 @@
     "subtitle": "Heaton Family Archive",
     "center_person_id": "PER-0027",
     "center_spouse_id": "PER-0026",
-    "direct_bloodline_count": 96,
-    "place_count": 45,
-    "source_count": 90,
+    "direct_bloodline_count": 113,
+    "place_count": 47,
+    "source_count": 101,
     "event_count": 123
   },
   "ancestor_slots": {
@@ -61,6 +61,12 @@
     "1:1": "PER-0087",
     "2:2": "PER-0094",
     "3:4": "PER-0100",
+    "4:8": "PER-0182",
+    "5:16": "PER-0184",
+    "5:17": "PER-0185",
+    "6:34": "PER-0186",
+    "6:35": "PER-0187",
+    "4:9": "PER-0183",
     "3:5": "PER-0101",
     "2:3": "PER-0095",
     "3:6": "PER-0102",
@@ -72,6 +78,12 @@
     "8:208": "PER-0171",
     "9:416": "PER-0169",
     "9:417": "PER-0170",
+    "10:834": "PER-0188",
+    "11:1668": "PER-0190",
+    "12:3336": "PER-0191",
+    "13:6672": "PER-0192",
+    "13:6673": "PER-0193",
+    "10:835": "PER-0189",
     "8:209": "PER-0172",
     "7:105": "PER-0174",
     "6:53": "PER-0176",
@@ -134,6 +146,171 @@
     }
   ],
   "persons": {
+    "PER-0006": {
+      "id": "PER-0006",
+      "name": "George Phillip de Courcey",
+      "short_name": "George Phillip de Courcey",
+      "variants": [
+        "George Philip Courcey",
+        "George Philip de Courcey",
+        "GEORGE PHILLIP DE COURCEY"
+      ],
+      "birth": "1912-05-04",
+      "death": "1998-10-17",
+      "birth_year": 1912,
+      "death_year": 1998,
+      "lifespan": "1912 – 1998",
+      "line": "union",
+      "relation": "Direct Ancestor",
+      "is_descendant": false,
+      "photo": "assets/photos/PER-0006-medallion.jpg",
+      "avatar": "assets/photos/avatars/PER-0006.jpg",
+      "summary": "Son of Andrew Edward de Courcey (D02) and Mabel Maud Strasburg (D02W). Born Muttaburra, Queensland. WWII service: QX11458 (Army, 1940), QX49381 (Army, 1941–1943), 151388 (RAAF, 1944–1946). Married Annie Alloway 30 May 1936.",
+      "notes": "Legacy ID D01. Birth confirmed by QLD index 1912/C/92 (S124 detail page via search snippet). Death Probable — chart + compiled tree agree 17 Oct 1998; QSA probate 1837/99 fits; death registration not seen (after free index 1996 limit). Service numbers confirmed via NAA digitised records (S180–S182).",
+      "father_id": null,
+      "mother_id": null,
+      "spouses": [],
+      "children": [],
+      "events": [],
+      "claims": [
+        {
+          "id": "CLM-0026",
+          "predicate": "birth",
+          "value": "Born 1912-05-04 at VWMA gives birth Muttaburra 4 May 1912. (George Phillip de Courcey)",
+          "confidence": "Confirmed",
+          "status": "Supported",
+          "note": "1912-05-04; Muttaburra, Queensland (VWMA; compiled tree: 'Cottage on Muttaburra Reserve') (**Confirmed**; S32, S124, S123, S126, S125). Note: Queensland birth index 1912/C/92 'George Philip Courcey', b. 04/05/1912, matches the chart exactly; VWMA gives birth M",
+          "sources": [
+            "SRC-0020",
+            "SRC-0026",
+            "SRC-0025",
+            "SRC-0028",
+            "SRC-0027"
+          ]
+        },
+        {
+          "id": "CLM-0027",
+          "predicate": "death",
+          "value": "Died 1998-10-17 (George Phillip de Courcey)",
+          "confidence": "Probable",
+          "status": "Supported",
+          "note": "1998-10-17; Brisbane, Queensland (compiled tree) (**Probable**; S123, S125, S127, S128). Note: Chart and compiled tree agree on 17 Oct 1998; probate notice 1999 and QSA probate file 1837/99 fit. Death registration itself not seen (after the free index's 1996 l",
+          "sources": [
+            "SRC-0025",
+            "SRC-0027",
+            "SRC-0029",
+            "SRC-0030"
+          ]
+        },
+        {
+          "id": "CLM-0028",
+          "predicate": "married",
+          "value": "Married 1936-05-30 at Queensland (George Phillip de Courcey)",
+          "confidence": "Confirmed",
+          "status": "Supported",
+          "note": "1936-05-30; Queensland (**Confirmed**; S150, S32, S125, S123). Note: to Annie (Anne) Alloway; Queensland marriage index 1936/C/2455 dated 30/05/1936; compiled tree same date. Chart says 31.5.1936 (one-day difference; see conflicts).",
+          "sources": [
+            "SRC-0047",
+            "SRC-0020",
+            "SRC-0027",
+            "SRC-0025"
+          ]
+        }
+      ],
+      "source_ids": [
+        "SRC-0020",
+        "SRC-0026",
+        "SRC-0025",
+        "SRC-0028",
+        "SRC-0027",
+        "SRC-0029",
+        "SRC-0030",
+        "SRC-0047"
+      ],
+      "artifact_ids": []
+    },
+    "PER-0007": {
+      "id": "PER-0007",
+      "name": "Annie (Anne) Alloway",
+      "short_name": "Annie Alloway",
+      "variants": [
+        "Anne Alloway",
+        "Annie Alloway",
+        "Anne (Anne) Alloway"
+      ],
+      "birth": "1916-01-09",
+      "death": "2000-05-07",
+      "birth_year": 1916,
+      "death_year": 2000,
+      "lifespan": "1916 – 2000",
+      "line": "union",
+      "relation": "Direct Ancestor",
+      "is_descendant": false,
+      "photo": "assets/photos/PER-0007-medallion.jpg",
+      "avatar": "assets/photos/avatars/PER-0007.jpg",
+      "summary": "Daughter of Silas Charles Alloway (A01) and Emma Jane Scott (A01W). Born Hughenden, Queensland. Married George Phillip de Courcey 30 May 1936. Died Brisbane.",
+      "notes": "Legacy ID D01W. Birth confirmed by QLD index 1916/C/147 (S147). Death confirmed by chart + funeral notice (Courier Mail 11 May 2000, S127 Ryerson). Marriage confirmed by QLD index 1936/C/2455 (S150).",
+      "father_id": null,
+      "mother_id": null,
+      "spouses": [],
+      "children": [],
+      "events": [],
+      "claims": [
+        {
+          "id": "CLM-0029",
+          "predicate": "birth",
+          "value": "Born 1916-01-09 (Annie (Anne) Alloway)",
+          "confidence": "Confirmed",
+          "status": "Supported",
+          "note": "1916-01-09; Hughenden, Queensland (compiled tree) (**Confirmed**; S147, S123, S125, S137). Note: Confirmed by Queensland birth registration 1916/C/147 (09/01/1916); place Hughenden per compiled tree.\nRegister-number discrepancy noted 23 Dec 2026: SRC-0045 (18 ",
+          "sources": [
+            "SRC-0045",
+            "SRC-0025",
+            "SRC-0027",
+            "SRC-0038",
+            "SRC-0220"
+          ]
+        },
+        {
+          "id": "CLM-0030",
+          "predicate": "death",
+          "value": "Died 2000-05-07 (Annie (Anne) Alloway)",
+          "confidence": "Confirmed",
+          "status": "Supported",
+          "note": "2000-05-07; Brisbane, Queensland (**Confirmed**; S123, S127, S125). Note: Chart: 7.5.2000; Ryerson: funeral notice, died 07 May 2000, aged 84, late of Carindale, Courier Mail 11 May 2000; compiled tree same.",
+          "sources": [
+            "SRC-0025",
+            "SRC-0029",
+            "SRC-0027"
+          ]
+        },
+        {
+          "id": "CLM-0031",
+          "predicate": "married",
+          "value": "Married 1936-05-30 at Queensland (Annie (Anne) Alloway)",
+          "confidence": "Confirmed",
+          "status": "Supported",
+          "note": "1936-05-30; Queensland (**Confirmed**; S150, S32, S125, S123). Note: Indexed as 'Anne Alloway'.",
+          "sources": [
+            "SRC-0047",
+            "SRC-0020",
+            "SRC-0027",
+            "SRC-0025"
+          ]
+        }
+      ],
+      "source_ids": [
+        "SRC-0045",
+        "SRC-0025",
+        "SRC-0027",
+        "SRC-0038",
+        "SRC-0220",
+        "SRC-0029",
+        "SRC-0047",
+        "SRC-0020"
+      ],
+      "artifact_ids": []
+    },
     "PER-0026": {
       "id": "PER-0026",
       "name": "Anne Louise DeCourcey",
@@ -475,7 +652,8 @@
       "artifact_ids": [
         "ART-04",
         "ART-08",
-        "ART-16"
+        "ART-16",
+        "ART-27"
       ]
     },
     "PER-0086": {
@@ -722,7 +900,9 @@
         "SRC-0294"
       ],
       "artifact_ids": [
-        "ART-16"
+        "ART-16",
+        "ART-27",
+        "ART-28"
       ]
     },
     "PER-0087": {
@@ -938,7 +1118,11 @@
       "artifact_ids": [
         "ART-16",
         "ART-21",
-        "ART-25"
+        "ART-25",
+        "ART-27",
+        "ART-28",
+        "ART-29",
+        "ART-30"
       ]
     },
     "PER-0088": {
@@ -1772,7 +1956,8 @@
       "artifact_ids": [
         "ART-06",
         "ART-17",
-        "ART-25"
+        "ART-25",
+        "ART-31"
       ]
     },
     "PER-0095": {
@@ -2708,8 +2893,8 @@
       "avatar": null,
       "summary": "Named in his son's obituary; dates from the shared tree.",
       "notes": "Handoff ID W03FF. Evidence: Compiled; link to parents: —. Named in his son's obituary; dates from the shared tree.",
-      "father_id": null,
-      "mother_id": null,
+      "father_id": "PER-0182",
+      "mother_id": "PER-0183",
       "spouses": [
         {
           "id": "PER-0101",
@@ -2795,18 +2980,42 @@
             "SRC-0317",
             "SRC-0292"
           ]
+        },
+        {
+          "id": "CLM-0856",
+          "predicate": "father",
+          "value": "Absalom Reed",
+          "confidence": "Probable",
+          "status": "Supported",
+          "note": "Film handoff indicates supported; underlying records should be checked.",
+          "sources": [
+            "SRC-0348"
+          ]
+        },
+        {
+          "id": "CLM-0857",
+          "predicate": "mother",
+          "value": "Rachel Steward",
+          "confidence": "Probable",
+          "status": "Supported",
+          "note": "Film handoff indicates supported; underlying records should be checked.",
+          "sources": [
+            "SRC-0348"
+          ]
         }
       ],
       "source_ids": [
         "SRC-0264",
         "SRC-0224",
         "SRC-0317",
-        "SRC-0292"
+        "SRC-0292",
+        "SRC-0348"
       ],
       "artifact_ids": [
         "ART-18",
         "ART-22",
-        "ART-25"
+        "ART-25",
+        "ART-31"
       ]
     },
     "PER-0101": {
@@ -8165,8 +8374,8 @@
           "year": 1916,
           "date": "12 Jan 1916",
           "type": "Death",
-          "title": "Clifford Reed found shot in New Castle",
-          "desc": "Reported at first as suicide; the next day's newspaper asked “Was Reed murdered?” The coroner's verdict has not been found.",
+          "title": "Clifford Reed dies in New Castle",
+          "desc": "Mildred’s uncle Clifford Reed died aged 41 and was buried in Rockfield Cemetery.",
           "place_id": "new-castle-in",
           "place_name": "New Castle, Indiana",
           "confidence": "Confirmed"
@@ -8262,8 +8471,7 @@
         "SRC-0297"
       ],
       "artifact_ids": [
-        "ART-20",
-        "ART-24"
+        "ART-20"
       ]
     },
     "PER-0152": {
@@ -9347,8 +9555,8 @@
       "avatar": null,
       "summary": "Daughter of Zaccheus Gould, who asked that the new settlement be called Hempstead, after his English home; married John Redington of Topsfield.",
       "notes": "Dates not recorded in the sources seen.",
-      "father_id": null,
-      "mother_id": null,
+      "father_id": "PER-0188",
+      "mother_id": "PER-0189",
       "spouses": [
         {
           "id": "PER-0169",
@@ -9394,11 +9602,34 @@
             "SRC-0347",
             "SRC-0330"
           ]
+        },
+        {
+          "id": "CLM-0862",
+          "predicate": "father",
+          "value": "Zaccheus Gould",
+          "confidence": "Probable",
+          "status": "Supported",
+          "note": "Film handoff indicates supported; underlying records should be checked.",
+          "sources": [
+            "SRC-0348"
+          ]
+        },
+        {
+          "id": "CLM-0863",
+          "predicate": "mother",
+          "value": "Phebe Deacon",
+          "confidence": "Probable",
+          "status": "Supported",
+          "note": "Film handoff indicates supported; underlying records should be checked.",
+          "sources": [
+            "SRC-0348"
+          ]
         }
       ],
       "source_ids": [
         "SRC-0330",
-        "SRC-0347"
+        "SRC-0347",
+        "SRC-0348"
       ],
       "artifact_ids": []
     },
@@ -10475,6 +10706,640 @@
       "source_ids": [
         "SRC-0341"
       ],
+      "artifact_ids": []
+    },
+    "PER-0182": {
+      "id": "PER-0182",
+      "name": "Absalom Reed",
+      "short_name": "Absalom Reed",
+      "variants": [],
+      "birth": "1822",
+      "death": "1904",
+      "birth_year": 1822,
+      "death_year": 1904,
+      "lifespan": "1822 – 1904",
+      "line": "reed",
+      "relation": "Paternal 2nd great-grandfather",
+      "is_descendant": false,
+      "photo": null,
+      "avatar": null,
+      "summary": "Absalom Reed — 1822 – 1904; Virginia to Indiana. Based on the film handoff.",
+      "notes": "Compiled family film tree; links marked likely require further evidence.",
+      "father_id": "PER-0184",
+      "mother_id": "PER-0185",
+      "spouses": [
+        {
+          "id": "PER-0183",
+          "date": "",
+          "place": ""
+        }
+      ],
+      "children": [
+        "PER-0100"
+      ],
+      "events": [],
+      "claims": [
+        {
+          "id": "CLM-0858",
+          "predicate": "father",
+          "value": "James Reed",
+          "confidence": "Possible",
+          "status": "Proposed",
+          "note": "Uncertain links are proposed rather than established.",
+          "sources": [
+            "SRC-0348"
+          ]
+        },
+        {
+          "id": "CLM-0859",
+          "predicate": "mother",
+          "value": "Mary Ann Jenkins",
+          "confidence": "Possible",
+          "status": "Proposed",
+          "note": "Uncertain links are proposed rather than established.",
+          "sources": [
+            "SRC-0348"
+          ]
+        }
+      ],
+      "source_ids": [
+        "SRC-0348"
+      ],
+      "artifact_ids": []
+    },
+    "PER-0183": {
+      "id": "PER-0183",
+      "name": "Rachel Steward",
+      "short_name": "Rachel Steward",
+      "variants": [],
+      "birth": "1825",
+      "death": "1896",
+      "birth_year": 1825,
+      "death_year": 1896,
+      "lifespan": "1825 – 1896",
+      "line": "reed",
+      "relation": "Paternal 2nd great-grandmother",
+      "is_descendant": false,
+      "photo": null,
+      "avatar": null,
+      "summary": "Rachel Steward — 1825 – 1896; Ohio to Indiana. Based on the film handoff.",
+      "notes": "Compiled family film tree; links marked likely require further evidence.",
+      "father_id": null,
+      "mother_id": null,
+      "spouses": [
+        {
+          "id": "PER-0182",
+          "date": "",
+          "place": ""
+        }
+      ],
+      "children": [
+        "PER-0100"
+      ],
+      "events": [],
+      "claims": [],
+      "source_ids": [],
+      "artifact_ids": []
+    },
+    "PER-0184": {
+      "id": "PER-0184",
+      "name": "James Reed",
+      "short_name": "James Reed",
+      "variants": [],
+      "birth": "1791",
+      "death": "1836",
+      "birth_year": 1791,
+      "death_year": 1836,
+      "lifespan": "1791 – 1836",
+      "line": "reed",
+      "relation": "Paternal 3rd great-grandfather",
+      "is_descendant": false,
+      "photo": null,
+      "avatar": null,
+      "summary": "James Reed — 1791 – 1836; Virginia to Ohio. Based on the film handoff.",
+      "notes": "Compiled family film tree; links marked likely require further evidence.",
+      "father_id": null,
+      "mother_id": null,
+      "spouses": [
+        {
+          "id": "PER-0185",
+          "date": "",
+          "place": ""
+        }
+      ],
+      "children": [
+        "PER-0182"
+      ],
+      "events": [],
+      "claims": [],
+      "source_ids": [],
+      "artifact_ids": []
+    },
+    "PER-0185": {
+      "id": "PER-0185",
+      "name": "Mary Ann Jenkins",
+      "short_name": "Mary Ann Jenkins",
+      "variants": [],
+      "birth": "1796",
+      "death": "1875",
+      "birth_year": 1796,
+      "death_year": 1875,
+      "lifespan": "1796 – 1875",
+      "line": "reed",
+      "relation": "Paternal 3rd great-grandmother",
+      "is_descendant": false,
+      "photo": null,
+      "avatar": null,
+      "summary": "Mary Ann Jenkins — 1796 – 1875; Virginia to Ohio. Based on the film handoff.",
+      "notes": "Compiled family film tree; links marked likely require further evidence.",
+      "father_id": "PER-0186",
+      "mother_id": "PER-0187",
+      "spouses": [
+        {
+          "id": "PER-0184",
+          "date": "",
+          "place": ""
+        }
+      ],
+      "children": [
+        "PER-0182"
+      ],
+      "events": [],
+      "claims": [
+        {
+          "id": "CLM-0860",
+          "predicate": "father",
+          "value": "Thomas Jenkins",
+          "confidence": "Possible",
+          "status": "Proposed",
+          "note": "Uncertain links are proposed rather than established.",
+          "sources": [
+            "SRC-0348"
+          ]
+        },
+        {
+          "id": "CLM-0861",
+          "predicate": "mother",
+          "value": "Delilah Gadd",
+          "confidence": "Possible",
+          "status": "Proposed",
+          "note": "Uncertain links are proposed rather than established.",
+          "sources": [
+            "SRC-0348"
+          ]
+        }
+      ],
+      "source_ids": [
+        "SRC-0348"
+      ],
+      "artifact_ids": []
+    },
+    "PER-0186": {
+      "id": "PER-0186",
+      "name": "Thomas Jenkins",
+      "short_name": "Thomas Jenkins",
+      "variants": [],
+      "birth": "1760",
+      "death": "1817",
+      "birth_year": 1760,
+      "death_year": 1817,
+      "lifespan": "1760 – 1817",
+      "line": "reed",
+      "relation": "Paternal 4th great-grandfather",
+      "is_descendant": false,
+      "photo": null,
+      "avatar": null,
+      "summary": "Thomas Jenkins — about 1760 – 1817; . Based on the film handoff.",
+      "notes": "Compiled family film tree; links marked likely require further evidence.",
+      "father_id": null,
+      "mother_id": null,
+      "spouses": [
+        {
+          "id": "PER-0187",
+          "date": "",
+          "place": ""
+        }
+      ],
+      "children": [
+        "PER-0185"
+      ],
+      "events": [],
+      "claims": [],
+      "source_ids": [],
+      "artifact_ids": []
+    },
+    "PER-0187": {
+      "id": "PER-0187",
+      "name": "Delilah Gadd",
+      "short_name": "Delilah Gadd",
+      "variants": [],
+      "birth": "1765",
+      "death": "1830",
+      "birth_year": 1765,
+      "death_year": 1830,
+      "lifespan": "1765 – 1830",
+      "line": "reed",
+      "relation": "Paternal 4th great-grandmother",
+      "is_descendant": false,
+      "photo": null,
+      "avatar": null,
+      "summary": "Delilah Gadd — about 1765 – 1830; Virginia. Based on the film handoff.",
+      "notes": "Compiled family film tree; links marked likely require further evidence.",
+      "father_id": null,
+      "mother_id": null,
+      "spouses": [
+        {
+          "id": "PER-0186",
+          "date": "",
+          "place": ""
+        }
+      ],
+      "children": [
+        "PER-0185"
+      ],
+      "events": [],
+      "claims": [],
+      "source_ids": [],
+      "artifact_ids": []
+    },
+    "PER-0188": {
+      "id": "PER-0188",
+      "name": "Zaccheus Gould",
+      "short_name": "Zaccheus Gould",
+      "variants": [],
+      "birth": "1589",
+      "death": "1668",
+      "birth_year": 1589,
+      "death_year": 1668,
+      "lifespan": "1589 – 1668",
+      "line": "reed",
+      "relation": "Paternal 8th great-grandfather",
+      "is_descendant": false,
+      "photo": null,
+      "avatar": null,
+      "summary": "Zaccheus Gould — 1589 – about 1668; Hertfordshire to Topsfield. Based on the film handoff.",
+      "notes": "Compiled family film tree; links marked likely require further evidence.",
+      "father_id": "PER-0190",
+      "mother_id": null,
+      "spouses": [
+        {
+          "id": "PER-0189",
+          "date": "",
+          "place": ""
+        }
+      ],
+      "children": [
+        "PER-0170"
+      ],
+      "events": [],
+      "claims": [
+        {
+          "id": "CLM-0864",
+          "predicate": "father",
+          "value": "Richard Gould",
+          "confidence": "Possible",
+          "status": "Proposed",
+          "note": "Uncertain links are proposed rather than established.",
+          "sources": [
+            "SRC-0348"
+          ]
+        }
+      ],
+      "source_ids": [
+        "SRC-0348"
+      ],
+      "artifact_ids": []
+    },
+    "PER-0189": {
+      "id": "PER-0189",
+      "name": "Phebe Deacon",
+      "short_name": "Phebe Deacon",
+      "variants": [],
+      "birth": "1597",
+      "death": "1663",
+      "birth_year": 1597,
+      "death_year": 1663,
+      "lifespan": "1597 – 1663",
+      "line": "reed",
+      "relation": "Paternal 8th great-grandmother",
+      "is_descendant": false,
+      "photo": null,
+      "avatar": null,
+      "summary": "Phebe Deacon — 1597 – 1663; Hertfordshire. Based on the film handoff.",
+      "notes": "Compiled family film tree; links marked likely require further evidence.",
+      "father_id": null,
+      "mother_id": null,
+      "spouses": [
+        {
+          "id": "PER-0188",
+          "date": "",
+          "place": ""
+        }
+      ],
+      "children": [
+        "PER-0170"
+      ],
+      "events": [],
+      "claims": [],
+      "source_ids": [],
+      "artifact_ids": []
+    },
+    "PER-0190": {
+      "id": "PER-0190",
+      "name": "Richard Gould",
+      "short_name": "Richard Gould",
+      "variants": [],
+      "birth": "1553",
+      "death": "1597",
+      "birth_year": 1553,
+      "death_year": 1597,
+      "lifespan": "1553 – 1597",
+      "line": "reed",
+      "relation": "Paternal 9th great-grandfather",
+      "is_descendant": false,
+      "photo": null,
+      "avatar": null,
+      "summary": "Richard Gould — about 1553 – 1597; Hertfordshire. Based on the film handoff.",
+      "notes": "Compiled family film tree; links marked likely require further evidence.",
+      "father_id": "PER-0191",
+      "mother_id": null,
+      "spouses": [],
+      "children": [
+        "PER-0188"
+      ],
+      "events": [],
+      "claims": [
+        {
+          "id": "CLM-0865",
+          "predicate": "father",
+          "value": "Richard Gould",
+          "confidence": "Probable",
+          "status": "Supported",
+          "note": "Film handoff indicates supported; underlying records should be checked.",
+          "sources": [
+            "SRC-0348"
+          ]
+        }
+      ],
+      "source_ids": [
+        "SRC-0348"
+      ],
+      "artifact_ids": []
+    },
+    "PER-0191": {
+      "id": "PER-0191",
+      "name": "Richard Gould",
+      "short_name": "Richard Gould",
+      "variants": [],
+      "birth": "1530",
+      "death": "1558",
+      "birth_year": 1530,
+      "death_year": 1558,
+      "lifespan": "1530 – 1558",
+      "line": "reed",
+      "relation": "Paternal 10th great-grandfather",
+      "is_descendant": false,
+      "photo": null,
+      "avatar": null,
+      "summary": "Richard Gould — about 1530 – 1558; Bovingdon. Based on the film handoff.",
+      "notes": "Compiled family film tree; links marked likely require further evidence.",
+      "father_id": "PER-0192",
+      "mother_id": "PER-0193",
+      "spouses": [],
+      "children": [
+        "PER-0190"
+      ],
+      "events": [],
+      "claims": [
+        {
+          "id": "CLM-0866",
+          "predicate": "father",
+          "value": "Thomas Gould",
+          "confidence": "Probable",
+          "status": "Supported",
+          "note": "Film handoff indicates supported; underlying records should be checked.",
+          "sources": [
+            "SRC-0348"
+          ]
+        },
+        {
+          "id": "CLM-0867",
+          "predicate": "mother",
+          "value": "Alice",
+          "confidence": "Probable",
+          "status": "Supported",
+          "note": "Film handoff indicates supported; underlying records should be checked.",
+          "sources": [
+            "SRC-0348"
+          ]
+        }
+      ],
+      "source_ids": [
+        "SRC-0348"
+      ],
+      "artifact_ids": []
+    },
+    "PER-0192": {
+      "id": "PER-0192",
+      "name": "Thomas Gould",
+      "short_name": "Thomas Gould",
+      "variants": [],
+      "birth": "1500",
+      "death": "1547",
+      "birth_year": 1500,
+      "death_year": 1547,
+      "lifespan": "1500 – 1547",
+      "line": "reed",
+      "relation": "Paternal 11th great-grandfather",
+      "is_descendant": false,
+      "photo": null,
+      "avatar": null,
+      "summary": "Thomas Gould — about 1500 – 1547; Bovingdon. Based on the film handoff.",
+      "notes": "Compiled family film tree; links marked likely require further evidence.",
+      "father_id": "PER-0194",
+      "mother_id": "PER-0195",
+      "spouses": [
+        {
+          "id": "PER-0193",
+          "date": "",
+          "place": ""
+        }
+      ],
+      "children": [
+        "PER-0191"
+      ],
+      "events": [],
+      "claims": [
+        {
+          "id": "CLM-0868",
+          "predicate": "father",
+          "value": "Richard Gould",
+          "confidence": "Probable",
+          "status": "Supported",
+          "note": "Film handoff indicates supported; underlying records should be checked.",
+          "sources": [
+            "SRC-0348"
+          ]
+        },
+        {
+          "id": "CLM-0869",
+          "predicate": "mother",
+          "value": "Joan",
+          "confidence": "Probable",
+          "status": "Supported",
+          "note": "Film handoff indicates supported; underlying records should be checked.",
+          "sources": [
+            "SRC-0348"
+          ]
+        }
+      ],
+      "source_ids": [
+        "SRC-0348"
+      ],
+      "artifact_ids": []
+    },
+    "PER-0193": {
+      "id": "PER-0193",
+      "name": "Alice",
+      "short_name": "Alice",
+      "variants": [],
+      "birth": "",
+      "death": "",
+      "birth_year": null,
+      "death_year": null,
+      "lifespan": "Dates unrecorded",
+      "line": "reed",
+      "relation": "Paternal 11th great-grandmother",
+      "is_descendant": false,
+      "photo": null,
+      "avatar": null,
+      "summary": "Alice — his wife; . Based on the film handoff.",
+      "notes": "Compiled family film tree; links marked likely require further evidence.",
+      "father_id": null,
+      "mother_id": null,
+      "spouses": [
+        {
+          "id": "PER-0192",
+          "date": "",
+          "place": ""
+        }
+      ],
+      "children": [
+        "PER-0191"
+      ],
+      "events": [],
+      "claims": [],
+      "source_ids": [],
+      "artifact_ids": []
+    },
+    "PER-0194": {
+      "id": "PER-0194",
+      "name": "Richard Gould",
+      "short_name": "Richard Gould",
+      "variants": [],
+      "birth": "",
+      "death": "1531",
+      "birth_year": null,
+      "death_year": 1531,
+      "lifespan": "d. 1531",
+      "line": "union",
+      "relation": "Direct Ancestor",
+      "is_descendant": false,
+      "photo": null,
+      "avatar": null,
+      "summary": "Richard Gould — died 1531; Bovingdon. Based on the film handoff.",
+      "notes": "Compiled family film tree; links marked likely require further evidence.",
+      "father_id": "PER-0196",
+      "mother_id": null,
+      "spouses": [
+        {
+          "id": "PER-0195",
+          "date": "",
+          "place": ""
+        }
+      ],
+      "children": [
+        "PER-0192"
+      ],
+      "events": [],
+      "claims": [
+        {
+          "id": "CLM-0870",
+          "predicate": "father",
+          "value": "Thomas Gould",
+          "confidence": "Probable",
+          "status": "Supported",
+          "note": "Film handoff indicates supported; underlying records should be checked.",
+          "sources": [
+            "SRC-0348"
+          ]
+        }
+      ],
+      "source_ids": [
+        "SRC-0348"
+      ],
+      "artifact_ids": []
+    },
+    "PER-0195": {
+      "id": "PER-0195",
+      "name": "Joan",
+      "short_name": "Joan",
+      "variants": [],
+      "birth": "",
+      "death": "",
+      "birth_year": null,
+      "death_year": null,
+      "lifespan": "Dates unrecorded",
+      "line": "union",
+      "relation": "Direct Ancestor",
+      "is_descendant": false,
+      "photo": null,
+      "avatar": null,
+      "summary": "Joan — his wife; . Based on the film handoff.",
+      "notes": "Compiled family film tree; links marked likely require further evidence.",
+      "father_id": null,
+      "mother_id": null,
+      "spouses": [
+        {
+          "id": "PER-0194",
+          "date": "",
+          "place": ""
+        }
+      ],
+      "children": [
+        "PER-0192"
+      ],
+      "events": [],
+      "claims": [],
+      "source_ids": [],
+      "artifact_ids": []
+    },
+    "PER-0196": {
+      "id": "PER-0196",
+      "name": "Thomas Gould",
+      "short_name": "Thomas Gould",
+      "variants": [],
+      "birth": "",
+      "death": "",
+      "birth_year": null,
+      "death_year": null,
+      "lifespan": "Dates unrecorded",
+      "line": "union",
+      "relation": "Direct Ancestor",
+      "is_descendant": false,
+      "photo": null,
+      "avatar": null,
+      "summary": "Thomas Gould — will made 1520; Bovingdon, Hertfordshire. Based on the film handoff.",
+      "notes": "Compiled family film tree; links marked likely require further evidence.",
+      "father_id": null,
+      "mother_id": null,
+      "spouses": [],
+      "children": [
+        "PER-0194"
+      ],
+      "events": [],
+      "claims": [],
+      "source_ids": [],
       "artifact_ids": []
     },
     "CHART-JAMES-DEAN": {
@@ -12065,7 +12930,8 @@
         "ART-20",
         "ART-22",
         "ART-25",
-        "ART-26"
+        "ART-26",
+        "ART-31"
       ]
     },
     "bourbon-ky": {
@@ -12951,7 +13817,7 @@
       "lat": 39.9314,
       "lng": -85.3702,
       "tag": "event",
-      "blurb": "Where Clifford Reed opened his “Natural Leaf” cigar factory in late 1915 and was found shot in his rented room on 12 January 1916.",
+      "blurb": "Where Clifford Reed opened his “Natural Leaf” cigar factory in late 1915.",
       "span": "1916 – 1916",
       "event_count": 1,
       "person_ids": [
@@ -12963,17 +13829,15 @@
           "year": 1916,
           "date": "12 Jan 1916",
           "type": "Death",
-          "title": "Clifford Reed found shot in New Castle",
-          "desc": "Reported at first as suicide; the next day's newspaper asked “Was Reed murdered?” The coroner's verdict has not been found.",
+          "title": "Clifford Reed dies in New Castle",
+          "desc": "Mildred’s uncle Clifford Reed died aged 41 and was buried in Rockfield Cemetery.",
           "person_ids": [
             "PER-0151"
           ],
           "confidence": "Confirmed"
         }
       ],
-      "artifact_ids": [
-        "ART-24"
-      ]
+      "artifact_ids": []
     },
     "danville-il": {
       "id": "danville-il",
@@ -13076,6 +13940,34 @@
           "confidence": "Possible"
         }
       ],
+      "artifact_ids": []
+    },
+    "bovingdon-herts": {
+      "id": "bovingdon-herts",
+      "name": "Bovingdon, Hertfordshire",
+      "region": "England",
+      "lat": 51.679,
+      "lng": -0.418,
+      "tag": "origin",
+      "blurb": "The Hertfordshire village at the head of the Gould line — Richard, Thomas and Zaccheus Gould are all named here; the film opens on it.",
+      "span": "",
+      "event_count": 0,
+      "person_ids": [],
+      "events": [],
+      "artifact_ids": []
+    },
+    "va-1790": {
+      "id": "va-1790",
+      "name": "Virginia",
+      "region": "United States",
+      "lat": 37.5,
+      "lng": -78.5,
+      "tag": "origin",
+      "blurb": "The film handoff places several Reed and Jenkins ancestors in Virginia, with some relationships still unproven.",
+      "span": "",
+      "event_count": 0,
+      "person_ids": [],
+      "events": [],
       "artifact_ids": []
     }
   },
@@ -13548,7 +14440,7 @@
       ],
       "place_id": "fountain-in",
       "confidence": "Confirmed",
-      "summary": "Gray granite: “Clifford Reed, Mar. 14, 1874 – Jan. 12, 1916.” He was 41 when he was found shot in his rented room in New Castle, and the coroner's verdict has not been found.",
+      "summary": "Gray granite: “Clifford Reed, Mar. 14, 1874 – Jan. 12, 1916.”",
       "highlights": [
         {
           "label": "His brother brought him home",
@@ -13616,38 +14508,6 @@
       ]
     },
     {
-      "id": "ART-24",
-      "kind": "Archival Record",
-      "date": "12–14 Jan 1916",
-      "title": "“Was Reed murdered?” — the 1916 New Castle reports",
-      "subtitle": "New Castle Daily Courier — transcribed text of two articles",
-      "image": null,
-      "thumb": null,
-      "person_ids": [
-        "PER-0151"
-      ],
-      "place_id": "new-castle-in",
-      "confidence": "Confirmed",
-      "doc_lines": [
-        "13 Jan 1916 — “Business Man Kills Himself”",
-        "Clifford Reed, about 45, found dead in a rented room over the Watelsky furniture store",
-        "Shot with a thirty-two calibre revolver; a shot heard about 7 o'clock Wednesday morning",
-        "Made the “Natural Leaf” cigar; had been in New Castle about two months, earlier in Danville, Illinois",
-        "Factory in the Chambers-Ice building; member of the Eagles and Moose lodges",
-        "Wife in Danville with their daughter, aged about 17 — head buyer for the largest department store in Danville",
-        "14 Jan 1916 — “Was Reed murdered?” — the coroner had reasonable doubt",
-        "His widow believed the shooting was an accident; death certificate approved as “probable suicide” so the body could be shipped home",
-        "Brother Fred Reed of Veedersburg came to take charge of the body"
-      ],
-      "summary": "Two transcribed newspaper reports of the death of the cigar maker Clifford Reed, Mildred's uncle. The first says suicide; the second asks if he was murdered and records the coroner's doubt and his widow's belief that it was an accident.",
-      "highlights": [
-        {
-          "label": "No verdict yet",
-          "detail": "The coroner's verdict and the death certificate have not been found — the question is recorded as an open dispute (DSP-0015)."
-        }
-      ]
-    },
-    {
       "id": "ART-25",
       "kind": "Archival Record",
       "date": "24 Dec 2026",
@@ -13707,6 +14567,90 @@
           "detail": "Find a Grave links are compiled, not records — the archive grades every one of these links accordingly."
         }
       ]
+    },
+    {
+      "id": "ART-27",
+      "kind": "Photograph",
+      "date": "about 1950",
+      "title": "The Heatons in Larned",
+      "subtitle": "Larned, Kansas",
+      "image": "assets/artifacts/mildred-reed/handoff-2026-12-30/heaton-family-larned-about-1950.jpg",
+      "thumb": "assets/artifacts/mildred-reed/handoff-2026-12-30/heaton-family-larned-about-1950-thumb.jpg",
+      "person_ids": [
+        "PER-0086",
+        "PER-0087",
+        "PER-0027"
+      ],
+      "place_id": null,
+      "confidence": "Probable",
+      "summary": "The Heatons in Larned, about 1950. Mildred is beside Clyde; Dean is in front.",
+      "highlights": []
+    },
+    {
+      "id": "ART-28",
+      "kind": "Photograph",
+      "date": "",
+      "title": "Mildred and Clyde in Arizona",
+      "subtitle": "Heaton family photograph",
+      "image": "assets/artifacts/mildred-reed/handoff-2026-12-30/clyde-and-mildred-arizona.jpg",
+      "thumb": "assets/artifacts/mildred-reed/handoff-2026-12-30/clyde-and-mildred-arizona-thumb.jpg",
+      "person_ids": [
+        "PER-0086",
+        "PER-0087"
+      ],
+      "place_id": null,
+      "confidence": "Probable",
+      "summary": "Mildred and Clyde in Arizona.",
+      "highlights": []
+    },
+    {
+      "id": "ART-29",
+      "kind": "Photograph",
+      "date": "1970",
+      "title": "Mildred, shuffleboard champion",
+      "subtitle": "Western National Open",
+      "image": "assets/artifacts/mildred-reed/handoff-2026-12-30/mildred-champion-1970.jpg",
+      "thumb": "assets/artifacts/mildred-reed/handoff-2026-12-30/mildred-champion-1970-thumb.jpg",
+      "person_ids": [
+        "PER-0087"
+      ],
+      "place_id": null,
+      "confidence": "Probable",
+      "summary": "Mildred Heaton, ladies’ singles champion, Western National Open, 1970.",
+      "highlights": []
+    },
+    {
+      "id": "ART-30",
+      "kind": "Photograph",
+      "date": "",
+      "title": "Mildred’s shuffleboard trophies",
+      "subtitle": "At home",
+      "image": "assets/artifacts/mildred-reed/handoff-2026-12-30/mildred-trophies-at-home.jpg",
+      "thumb": "assets/artifacts/mildred-reed/handoff-2026-12-30/mildred-trophies-at-home-thumb.jpg",
+      "person_ids": [
+        "PER-0087"
+      ],
+      "place_id": null,
+      "confidence": "Probable",
+      "summary": "Mildred’s shuffleboard trophies at home.",
+      "highlights": []
+    },
+    {
+      "id": "ART-31",
+      "kind": "Document",
+      "date": "1880",
+      "title": "Absalom and William Reed in the 1880 census",
+      "subtitle": "Troy Township, Fountain County, Indiana",
+      "image": "assets/artifacts/mildred-reed/handoff-2026-12-30/census-1880-absalom-and-william-reed.png",
+      "thumb": "assets/artifacts/mildred-reed/handoff-2026-12-30/census-1880-absalom-and-william-reed-thumb.jpg",
+      "person_ids": [
+        "PER-0100",
+        "PER-0094"
+      ],
+      "place_id": "fountain-in",
+      "confidence": "Probable",
+      "summary": "Absalom Reed’s household is directly above William’s, with Charles, age three. U.S. census, 1880, seen at FamilySearch.",
+      "highlights": []
     }
   ],
   "timeline": [
@@ -15337,8 +16281,8 @@
       "year": 1916,
       "date": "12 Jan 1916",
       "type": "Death",
-      "title": "Clifford Reed found shot in New Castle",
-      "desc": "Reported at first as suicide; the next day's newspaper asked “Was Reed murdered?” The coroner's verdict has not been found.",
+      "title": "Clifford Reed dies in New Castle",
+      "desc": "Mildred’s uncle Clifford Reed died aged 41 and was buried in Rockfield Cemetery.",
       "place_id": "new-castle-in",
       "place_name": "New Castle, Indiana",
       "person_ids": [
@@ -15737,6 +16681,16 @@
       "excerpt": "",
       "url": "https://www.altogetherfuneral.com/obituaries/meldrum-mortuary-crematory/mesa-arizona/dean-heaton/march-2019"
     },
+    "SRC-0020": {
+      "id": "SRC-0020",
+      "title": "Queensland Registry of BDM, Family History Research Service historical index (births to 1926, marriages to 1951, deaths to 1996), searches for DeCourcey/de Courcey/Courcey/de Courcy/De Coursey, run 9 ",
+      "type": "government_index",
+      "repo": "Queensland Registry of Births, Deaths and Marriages",
+      "reg": "",
+      "date": "",
+      "excerpt": "",
+      "url": "https://www.familyhistory.bdm.qld.gov.au/"
+    },
     "SRC-0023": {
       "id": "SRC-0023",
       "title": "Personal communication from the submitter (son of Dean & Anne Louise), 9 Dec 2026: mother is Anne Louise DeCourcey and she passed away recently",
@@ -15757,6 +16711,66 @@
       "excerpt": "",
       "url": ""
     },
+    "SRC-0026": {
+      "id": "SRC-0026",
+      "title": "Queensland BDM historical index, birth detail page 'Record details of George Philip Courcey': birth date 04/05/1912, mother Mabel Strasburg, father/parent 'Andrew Courcey', registration 1912/C/92 (rea",
+      "type": "government_index",
+      "repo": "Queensland Registry of Births, Deaths and Marriages",
+      "reg": "",
+      "date": "",
+      "excerpt": "",
+      "url": "https://www.familyhistory.bdm.qld.gov.au/details/6202afce6339a55caa2d246467e98c6b93a6de808620b3db9c59c901ba2989da"
+    },
+    "SRC-0027": {
+      "id": "SRC-0027",
+      "title": "Genealogy Online, 'Stamboom Hooijmaaijers/van de Ven' (tree by Robyn Gough; sources hidden as 'Niet openbaar'), read in the box browser 18 Dec 2026: I223 George Phillip de Courcey (b. 4 May 1912 'Cott ...); also read 21 Dec 2026: I740 Reuben Henry Alloway (b. 13 Jul 1845 Brompton; parents Silas Alloway 1804-1874 and Jane Rammage 1807-1878; m. 6 Aug 1865 Chatham; d. 11 Mar 1927 Hughenden)",
+      "type": "collaborative_tree",
+      "repo": "Compiled genealogy",
+      "reg": "",
+      "date": "",
+      "excerpt": "I223: George Phillip de Courcey (b. 4 May 1912). I740: Reuben Henry Alloway (1845-1927), child of Silas Alloway (1804-1874) and Jane Rammage (1807-1878). Page states 'The data shown has no sources'.",
+      "url": "https://www.genealogieonline.nl/stamboom-hooijmaaijers-van-de-ven/I223.php"
+    },
+    "SRC-0028": {
+      "id": "SRC-0028",
+      "title": "Virtual War Memorial Australia: 'DECOURCEY, George Phillip', service no. QX11458, enlisted 5 Aug 1940, discharged 1 Nov 1940, Private, 2nd/2nd Machine Gun Battalion; born MUTTABURRA, QLD, 4 May 1912; ",
+      "type": "memorial_site",
+      "repo": "Memorial database",
+      "reg": "",
+      "date": "",
+      "excerpt": "",
+      "url": "https://vwma.org.au/explore/people/683433"
+    },
+    "SRC-0029": {
+      "id": "SRC-0029",
+      "title": "Ryerson Index (death/funeral/probate notices), searches 'de Courcey' / 'DeCOURCEY', 18 Dec 2026: 'de COURCEY, Anne - Funeral notice - died 07MAY2000 - age 84 - late of Carindale - Courier Mail (Brisba",
+      "type": "newspaper",
+      "repo": "Various",
+      "reg": "",
+      "date": "",
+      "excerpt": "",
+      "url": "https://ryersonindex.org/search.php"
+    },
+    "SRC-0030": {
+      "id": "SRC-0030",
+      "title": "Queensland State Archives, ArchivesSearch: 'DE COURCEY, GEORGE PHILIP - Probate', item ITM782636, 1999, agency control no. 1837/99, ecclesiastical (will) file, open. (File contents not viewed.)",
+      "type": "archive_catalogue",
+      "repo": "Queensland Registry of Births, Deaths and Marriages",
+      "reg": "",
+      "date": "",
+      "excerpt": "",
+      "url": "https://www.archivessearch.qld.gov.au/items/ITM782636"
+    },
+    "SRC-0038": {
+      "id": "SRC-0038",
+      "title": "Access log 18 Dec 2026: Queensland BDM historical index site returned HTTP 403 'The request is blocked' to curl and to the box browser (screenshots web/dec/qldbdm_403_blocked.png, fs_qldbdm_403_retry.",
+      "type": "negative_search",
+      "repo": "Queensland Registry of Births, Deaths and Marriages",
+      "reg": "",
+      "date": "",
+      "excerpt": "",
+      "url": "https://www.familyhistory.bdm.qld.gov.au/"
+    },
     "SRC-0043": {
       "id": "SRC-0043",
       "title": "Ryerson Index searches 18 Dec 2026 for death/funeral notices: Heaton 'Louise', Heaton 'Anne', Heaton 'Michael', Mason 'Delores', Basil 'Jure' - no notices matching the family members who died 2016-202",
@@ -15766,6 +16780,36 @@
       "date": "",
       "excerpt": "",
       "url": "https://ryersonindex.org/search.php"
+    },
+    "SRC-0045": {
+      "id": "SRC-0045",
+      "title": "Queensland BDM Historical Index — Birth registration 1916/C/147: Annie Alloway, event date 09/01/1916; Father: Lilas Charles Alloway [transcription variant of Silas Charles Alloway]; Mother: Emma Jane",
+      "type": "government_index",
+      "repo": "Queensland Registry of Births, Deaths and Marriages",
+      "reg": "",
+      "date": "",
+      "excerpt": "",
+      "url": "https://www.familyhistory.bdm.qld.gov.au/details/89153893c81c79f6d26b940c49a33cfcdf458e7f3575ec359ce1a0675aca639f"
+    },
+    "SRC-0047": {
+      "id": "SRC-0047",
+      "title": "Queensland BDM Historical Index — Marriage registration 1936/C/2455: Anne Alloway & George Phillip de Courcey, event date 30/05/1936. Retrieved by the submitter, 18 Dec 2026.",
+      "type": "government_index",
+      "repo": "Queensland Registry of Births, Deaths and Marriages",
+      "reg": "",
+      "date": "",
+      "excerpt": "",
+      "url": "https://www.familyhistory.bdm.qld.gov.au/details/445dee05b82c3c7273d32463564c2c93a4219567dd2de0fd49d9d6c8d2c2676b"
+    },
+    "SRC-0220": {
+      "id": "SRC-0220",
+      "title": "Claude.ai artifact: 'Scott and Alloway family: database update' (23 Dec 2026) — compilation of S1–S25 with confidence grades",
+      "type": "research_dossier",
+      "repo": "John's research file (local) — copy of a Claude.ai artifact",
+      "reg": "",
+      "date": "2026-12-23",
+      "excerpt": "",
+      "url": "https://claude.ai/artifact/7n4kJqufBYcz5Aey4YWyfC#4bfc0311-2639"
     },
     "SRC-0221": {
       "id": "SRC-0221",
@@ -16605,6 +17649,16 @@
       "reg": "",
       "date": "",
       "excerpt": "Detailed 383-line research handoff extending the Mildred handoff: chart verification of the six ancestral couples, person-by-person details for generations 1–8, a chronological timeline 1648–1966, story-ready paragraphs A–F, five open conflicts, four brick walls, five next free checks, and sources S263–S290.",
+      "url": ""
+    },
+    "SRC-0348": {
+      "id": "SRC-0348",
+      "title": "Mildred: Hertfordshire to Kansas — film tree handoff, 30 December 2026",
+      "type": "research handoff",
+      "repo": "John Heaton",
+      "reg": "",
+      "date": "",
+      "excerpt": "Family film handoff: proposed Reed and Gould relationships and their stated confidence.",
       "url": ""
     }
   }

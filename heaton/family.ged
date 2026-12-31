@@ -34,6 +34,42 @@
 1 SEX U
 1 FAMC @F1@
 
+0 @PER-0006@ INDI
+1 NAME George Phillip de Courcey
+1 SEX U
+1 BIRT
+2 DATE 4 MAY 1912
+1 DEAT
+2 DATE 17 OCT 1998
+1 NOTE Son of Andrew Edward de Courcey (D02) and Mabel Maud Strasburg (D02W). Born Muttaburra, Queensland. WWII service: QX11458 (Army, 1940), QX49381 (Army, 1941–1943), 151388 (RAAF, 1944–1946). Married Annie Alloway 30 May 1936.
+1 NOTE Legacy ID D01. Birth confirmed by QLD index 1912/C/92 (S124 detail page via search snippet). Death Probable — chart + compiled tree agree 17 Oct 1998; QSA probate 1837/99 fits; death registration not seen (after free index 1996 limit). Service numbers confirmed via NAA digitised records (S180–S182).
+1 SOUR @SRC-0020@
+1 SOUR @SRC-0026@
+1 SOUR @SRC-0025@
+1 SOUR @SRC-0028@
+1 SOUR @SRC-0027@
+1 SOUR @SRC-0029@
+1 SOUR @SRC-0030@
+1 SOUR @SRC-0047@
+
+0 @PER-0007@ INDI
+1 NAME Annie (Anne) Alloway
+1 SEX U
+1 BIRT
+2 DATE 9 JAN 1916
+1 DEAT
+2 DATE 7 MAY 2000
+1 NOTE Daughter of Silas Charles Alloway (A01) and Emma Jane Scott (A01W). Born Hughenden, Queensland. Married George Phillip de Courcey 30 May 1936. Died Brisbane.
+1 NOTE Legacy ID D01W. Birth confirmed by QLD index 1916/C/147 (S147). Death confirmed by chart + funeral notice (Courier Mail 11 May 2000, S127 Ryerson). Marriage confirmed by QLD index 1936/C/2455 (S150).
+1 SOUR @SRC-0045@
+1 SOUR @SRC-0025@
+1 SOUR @SRC-0027@
+1 SOUR @SRC-0038@
+1 SOUR @SRC-0220@
+1 SOUR @SRC-0029@
+1 SOUR @SRC-0047@
+1 SOUR @SRC-0020@
+
 0 @PER-0026@ INDI
 1 NAME Anne Louise DeCourcey
 1 SEX F
@@ -490,6 +526,7 @@
 4 LATI N40.1200
 4 LONG W87.2400
 2 NOTE Fountain County marriage book 7, page 41.
+1 FAMC @F48@
 1 FAMS @F9@
 1 NOTE Named in his son's obituary; dates from the shared tree.
 1 NOTE Handoff ID W03FF. Evidence: Compiled; link to parents: —. Named in his son's obituary; dates from the shared tree.
@@ -497,6 +534,7 @@
 1 SOUR @SRC-0224@
 1 SOUR @SRC-0317@
 1 SOUR @SRC-0292@
+1 SOUR @SRC-0348@
 
 0 @PER-0101@ INDI
 1 NAME Nancy O. Simmerman
@@ -1362,7 +1400,7 @@
 4 LATI N42.8614
 4 LONG W71.6073
 2 NOTE Town clerk's extract: “Seventeen Hundred Eighty Six, May the fifth, Daniel Readington to Anna Prince” — kept in his pension file.
-1 FAMC @F44@
+1 FAMC @F45@
 1 FAMS @F36@
 1 NOTE Revolutionary War private of the Massachusetts Continental Line, privateer of the Essex, prisoner at Old Mill Prison, and later a pensioner in Ohio and Indiana.
 1 NOTE Handoff ID W03MFMF. Born about August 1763 (aged 56 next August in 1819). Link to Sarah: Possible (Find a Grave only).
@@ -1394,7 +1432,7 @@
 4 LATI N42.8614
 4 LONG W71.6073
 2 NOTE Town clerk's extract: “Seventeen Hundred Eighty Six, May the fifth, Daniel Readington to Anna Prince” — kept in his pension file.
-1 FAMC @F45@
+1 FAMC @F46@
 1 FAMS @F36@
 1 NOTE Wife of Daniel Redington from 5 May 1786 at Amherst, New Hampshire; awarded a widow's pension in 1845.
 1 NOTE Handoff ID W03MFMM. Aged 77 on 17 June 1845.
@@ -1647,6 +1685,7 @@
 1 DEAT
 2 DATE 15 NOV 1690
 1 FAMS @F39@
+1 FAMS @F40@
 1 NOTE A founder of Topsfield, Massachusetts and its first town clerk, 1648–1671. His house burned in the autumn of 1658 and the town's first ten years of records with it.
 1 NOTE Born in Hertfordshire, England, before May 1619 (aged 71 at his death in 1690). Married Mary Gould, daughter of Zaccheus Gould. Father of Deacon Daniel Redington (1657–1732). Links from Carter (1909) and Rowell, NEHGR 109 (1955).
 1 SOUR @SRC-0330@
@@ -1654,11 +1693,14 @@
 0 @PER-0170@ INDI
 1 NAME Mary Gould
 1 SEX F
+1 FAMC @F51@
 1 FAMS @F39@
+1 FAMS @F40@
 1 NOTE Daughter of Zaccheus Gould, who asked that the new settlement be called Hempstead, after his English home; married John Redington of Topsfield.
 1 NOTE Dates not recorded in the sources seen.
 1 SOUR @SRC-0330@
 1 SOUR @SRC-0347@
+1 SOUR @SRC-0348@
 
 0 @PER-0171@ INDI
 1 NAME Deacon Daniel Redington
@@ -1668,8 +1710,8 @@
 1 DEAT
 2 DATE SEP 1732
 1 FAMC @F39@
-1 FAMS @F40@
 1 FAMS @F41@
+1 FAMS @F42@
 1 NOTE Constable in 1682, selectman 1688–1706, member of the Massachusetts General Court 1704–05, militia lieutenant and church deacon 1716–29; died at Topsfield in September 1732.
 1 NOTE Married Elizabeth Davison in 1681; she died days after him in October 1732. In 1731 he signed a boundary settlement 'to end strife' with the son of Sarah Wildes, executed at Salem in 1692.
 1 SOUR @SRC-0330@
@@ -1680,8 +1722,8 @@
 1 SEX F
 1 DEAT
 2 DATE OCT 1732
-1 FAMS @F40@
 1 FAMS @F41@
+1 FAMS @F42@
 1 NOTE Wife of Deacon Daniel Redington from 1681; died days after her husband in October 1732.
 1 NOTE Maiden name Davison from Carter (1909).
 1 SOUR @SRC-0330@
@@ -1698,9 +1740,9 @@
 3 MAP
 4 LATI N42.6382
 4 LONG W70.9538
-1 FAMC @F40@
-1 FAMS @F42@
+1 FAMC @F41@
 1 FAMS @F43@
+1 FAMS @F44@
 1 NOTE Topsfield farmer, born a twin on 27 September 1687 and died 29 June 1750. Married Philadelphia Peabody, granddaughter of Lieutenant Francis Peabody.
 1 NOTE Lost four children, aged 11, 8, 6 and 2, between 5 and 28 October 1736, during the New England throat distemper epidemic. His son Daniel was born in 1739.
 1 SOUR @SRC-0330@
@@ -1717,8 +1759,8 @@
 3 MAP
 4 LATI N42.6382
 4 LONG W70.9538
-1 FAMS @F42@
 1 FAMS @F43@
+1 FAMS @F44@
 1 NOTE Granddaughter of Lieutenant Francis Peabody of Topsfield; married Daniel Redington (1687–1750).
 1 NOTE Dates from Carter (1909).
 1 SOUR @SRC-0330@
@@ -1735,8 +1777,8 @@
 4 LONG W70.9538
 1 DEAT
 2 DATE 1779
-1 FAMC @F42@
-1 FAMS @F44@
+1 FAMC @F43@
+1 FAMS @F45@
 1 NOTE Called 'late of Topsfield, deceased' in May 1779, when a guardian was named for his eldest son. Family tradition says he died a soldier in the Revolution.
 1 NOTE Born 24 March 1739, Topsfield. Wife Esther, surname unknown; 'Brown' is Possible (Brown-118630). Father of Daniel Redington (1763–1834).
 1 SOUR @SRC-0330@
@@ -1744,7 +1786,7 @@
 0 @PER-0176@ INDI
 1 NAME Esther (Brown?) Redington
 1 SEX F
-1 FAMS @F44@
+1 FAMS @F45@
 1 NOTE Wife of Daniel Redington (1739–before 1779); her surname is unknown, 'Brown' by one shared tree only.
 1 NOTE Surname Possible only (WikiTree Brown-118630); Carter leaves her as 'Esther'.
 1 SOUR @SRC-0336@
@@ -1762,8 +1804,8 @@
 3 MAP
 4 LATI N42.8614
 4 LONG W71.6073
-1 FAMC @F46@
-1 FAMS @F45@
+1 FAMC @F47@
+1 FAMS @F46@
 1 NOTE Of Amherst, New Hampshire; died 28 November 1789. Probably Anna (Prince) Redington's father. Possibly the Joseph baptised at Salem Village in 1704.
 1 NOTE The 1899 Prince genealogy warns there is 'some room for doubt concerning the Prince pedigree as given in the History of Amherst'. The link to the Salem Village family is Possible only.
 1 SOUR @SRC-0338@
@@ -1781,7 +1823,7 @@
 3 MAP
 4 LATI N42.8614
 4 LONG W71.6073
-1 FAMS @F45@
+1 FAMS @F46@
 1 NOTE Born at Gloucester, Massachusetts, 15 March 1728; died at Amherst, New Hampshire, 29 June 1823, aged 95. Wife of Joseph Prince.
 1 NOTE Dates from the Prince genealogy and WikiTree Rollins-764.
 1 SOUR @SRC-0337@
@@ -1796,7 +1838,7 @@
 1 DEAT
 2 DATE 1723
 1 FAMC @F2@
-1 FAMS @F46@
+1 FAMS @F47@
 1 NOTE Said, on shared-tree evidence only, to be the father of Joseph Prince (1702–1789) of Amherst and a son of Sarah (Warren) Prince Osborne.
 1 NOTE Possible link only; the 1899 Prince genealogy doubts the Amherst pedigree.
 1 SOUR @SRC-0339@
@@ -1827,6 +1869,171 @@
 1 NOTE Son of Nimrod and Catherine Sallee; buried with them in Burlington Cemetery, Carroll County, Indiana.
 1 NOTE From Find a Grave memorial 44294082 (S283). Brother of Amanda C. Sallee.
 1 SOUR @SRC-0341@
+
+0 @PER-0182@ INDI
+1 NAME Absalom Reed
+1 SEX M
+1 BIRT
+2 DATE 1822
+1 DEAT
+2 DATE 1904
+1 FAMC @F49@
+1 FAMS @F48@
+1 NOTE Absalom Reed — 1822 – 1904; Virginia to Indiana. Based on the film handoff.
+1 NOTE Compiled family film tree; links marked likely require further evidence.
+1 SOUR @SRC-0348@
+
+0 @PER-0183@ INDI
+1 NAME Rachel Steward
+1 SEX F
+1 BIRT
+2 DATE 1825
+1 DEAT
+2 DATE 1896
+1 FAMS @F48@
+1 NOTE Rachel Steward — 1825 – 1896; Ohio to Indiana. Based on the film handoff.
+1 NOTE Compiled family film tree; links marked likely require further evidence.
+
+0 @PER-0184@ INDI
+1 NAME James Reed
+1 SEX M
+1 BIRT
+2 DATE 1791
+1 DEAT
+2 DATE 1836
+1 FAMS @F49@
+1 NOTE James Reed — 1791 – 1836; Virginia to Ohio. Based on the film handoff.
+1 NOTE Compiled family film tree; links marked likely require further evidence.
+
+0 @PER-0185@ INDI
+1 NAME Mary Ann Jenkins
+1 SEX F
+1 BIRT
+2 DATE 1796
+1 DEAT
+2 DATE 1875
+1 FAMC @F50@
+1 FAMS @F49@
+1 NOTE Mary Ann Jenkins — 1796 – 1875; Virginia to Ohio. Based on the film handoff.
+1 NOTE Compiled family film tree; links marked likely require further evidence.
+1 SOUR @SRC-0348@
+
+0 @PER-0186@ INDI
+1 NAME Thomas Jenkins
+1 SEX M
+1 BIRT
+2 DATE 1760
+1 DEAT
+2 DATE 1817
+1 FAMS @F50@
+1 NOTE Thomas Jenkins — about 1760 – 1817; . Based on the film handoff.
+1 NOTE Compiled family film tree; links marked likely require further evidence.
+
+0 @PER-0187@ INDI
+1 NAME Delilah Gadd
+1 SEX F
+1 BIRT
+2 DATE 1765
+1 DEAT
+2 DATE 1830
+1 FAMS @F50@
+1 NOTE Delilah Gadd — about 1765 – 1830; Virginia. Based on the film handoff.
+1 NOTE Compiled family film tree; links marked likely require further evidence.
+
+0 @PER-0188@ INDI
+1 NAME Zaccheus Gould
+1 SEX M
+1 BIRT
+2 DATE 1589
+1 DEAT
+2 DATE 1668
+1 FAMC @F52@
+1 FAMS @F51@
+1 NOTE Zaccheus Gould — 1589 – about 1668; Hertfordshire to Topsfield. Based on the film handoff.
+1 NOTE Compiled family film tree; links marked likely require further evidence.
+1 SOUR @SRC-0348@
+
+0 @PER-0189@ INDI
+1 NAME Phebe Deacon
+1 SEX F
+1 BIRT
+2 DATE 1597
+1 DEAT
+2 DATE 1663
+1 FAMS @F51@
+1 NOTE Phebe Deacon — 1597 – 1663; Hertfordshire. Based on the film handoff.
+1 NOTE Compiled family film tree; links marked likely require further evidence.
+
+0 @PER-0190@ INDI
+1 NAME Richard Gould
+1 SEX M
+1 BIRT
+2 DATE 1553
+1 DEAT
+2 DATE 1597
+1 FAMC @F53@
+1 FAMS @F52@
+1 NOTE Richard Gould — about 1553 – 1597; Hertfordshire. Based on the film handoff.
+1 NOTE Compiled family film tree; links marked likely require further evidence.
+1 SOUR @SRC-0348@
+
+0 @PER-0191@ INDI
+1 NAME Richard Gould
+1 SEX M
+1 BIRT
+2 DATE 1530
+1 DEAT
+2 DATE 1558
+1 FAMC @F54@
+1 FAMS @F53@
+1 NOTE Richard Gould — about 1530 – 1558; Bovingdon. Based on the film handoff.
+1 NOTE Compiled family film tree; links marked likely require further evidence.
+1 SOUR @SRC-0348@
+
+0 @PER-0192@ INDI
+1 NAME Thomas Gould
+1 SEX M
+1 BIRT
+2 DATE 1500
+1 DEAT
+2 DATE 1547
+1 FAMC @F55@
+1 FAMS @F54@
+1 NOTE Thomas Gould — about 1500 – 1547; Bovingdon. Based on the film handoff.
+1 NOTE Compiled family film tree; links marked likely require further evidence.
+1 SOUR @SRC-0348@
+
+0 @PER-0193@ INDI
+1 NAME Alice
+1 SEX F
+1 FAMS @F54@
+1 NOTE Alice — his wife; . Based on the film handoff.
+1 NOTE Compiled family film tree; links marked likely require further evidence.
+
+0 @PER-0194@ INDI
+1 NAME Richard Gould
+1 SEX M
+1 DEAT
+2 DATE 1531
+1 FAMC @F56@
+1 FAMS @F55@
+1 NOTE Richard Gould — died 1531; Bovingdon. Based on the film handoff.
+1 NOTE Compiled family film tree; links marked likely require further evidence.
+1 SOUR @SRC-0348@
+
+0 @PER-0195@ INDI
+1 NAME Joan
+1 SEX F
+1 FAMS @F55@
+1 NOTE Joan — his wife; . Based on the film handoff.
+1 NOTE Compiled family film tree; links marked likely require further evidence.
+
+0 @PER-0196@ INDI
+1 NAME Thomas Gould
+1 SEX M
+1 FAMS @F56@
+1 NOTE Thomas Gould — will made 1520; Bovingdon, Hertfordshire. Based on the film handoff.
+1 NOTE Compiled family film tree; links marked likely require further evidence.
 
 0 @F1@ FAM
 1 HUSB @CHART-JOHN@
@@ -2038,39 +2245,115 @@
 1 CHIL @PER-0171@
 
 0 @F40@ FAM
+1 HUSB @PER-0170@
+1 WIFE @PER-0169@
+
+0 @F41@ FAM
 1 HUSB @PER-0171@
 1 WIFE @PER-0172@
 1 CHIL @PER-0173@
 
-0 @F41@ FAM
+0 @F42@ FAM
 1 HUSB @PER-0172@
 1 WIFE @PER-0171@
 
-0 @F42@ FAM
+0 @F43@ FAM
 1 HUSB @PER-0173@
 1 WIFE @PER-0174@
 1 CHIL @PER-0175@
 
-0 @F43@ FAM
+0 @F44@ FAM
 1 HUSB @PER-0174@
 1 WIFE @PER-0173@
 
-0 @F44@ FAM
+0 @F45@ FAM
 1 HUSB @PER-0175@
 1 WIFE @PER-0176@
 1 CHIL @PER-0149@
 
-0 @F45@ FAM
+0 @F46@ FAM
 1 HUSB @PER-0177@
 1 WIFE @PER-0178@
 1 CHIL @PER-0150@
 
-0 @F46@ FAM
+0 @F47@ FAM
 1 HUSB @PER-0179@
 1 CHIL @PER-0177@
 
+0 @F48@ FAM
+1 HUSB @PER-0182@
+1 WIFE @PER-0183@
+1 CHIL @PER-0100@
+
+0 @F49@ FAM
+1 HUSB @PER-0184@
+1 WIFE @PER-0185@
+1 CHIL @PER-0182@
+
+0 @F50@ FAM
+1 HUSB @PER-0186@
+1 WIFE @PER-0187@
+1 CHIL @PER-0185@
+
+0 @F51@ FAM
+1 HUSB @PER-0188@
+1 WIFE @PER-0189@
+1 CHIL @PER-0170@
+
+0 @F52@ FAM
+1 HUSB @PER-0190@
+1 CHIL @PER-0188@
+
+0 @F53@ FAM
+1 HUSB @PER-0191@
+1 CHIL @PER-0190@
+
+0 @F54@ FAM
+1 HUSB @PER-0192@
+1 WIFE @PER-0193@
+1 CHIL @PER-0191@
+
+0 @F55@ FAM
+1 HUSB @PER-0194@
+1 WIFE @PER-0195@
+1 CHIL @PER-0192@
+
+0 @F56@ FAM
+1 HUSB @PER-0196@
+1 CHIL @PER-0194@
+
+0 @SRC-0020@ SOUR
+1 TITL Queensland Registry of BDM, Family History Research Service historical index (births to 1926, marriages to 1951, deaths to 1996), searches for DeCourcey/de Courcey/Courcey/de Courcy/De Coursey, run 9
+
+0 @SRC-0026@ SOUR
+1 TITL Queensland BDM historical index, birth detail page 'Record details of George Philip Courcey': birth date 04/05/1912, mother Mabel Strasburg, father/parent 'Andrew Courcey', registration 1912/C/92 (rea
+
 0 @SRC-0025@ SOUR
 1 TITL Handwritten family chart supplied by the submitter, 18 Dec 2026 (private attachment). Australian DD.MM.YYYY dates. Top couple: 'George Phillip de Courcey' b. 4.5.1912, d. 17.10.1998, m. 31.5.1936 'Annie Allowa
+
+0 @SRC-0028@ SOUR
+1 TITL Virtual War Memorial Australia: 'DECOURCEY, George Phillip', service no. QX11458, enlisted 5 Aug 1940, discharged 1 Nov 1940, Private, 2nd/2nd Machine Gun Battalion; born MUTTABURRA, QLD, 4 May 1912;
+
+0 @SRC-0027@ SOUR
+1 TITL Genealogy Online, 'Stamboom Hooijmaaijers/van de Ven' (tree by Robyn Gough; sources hidden as 'Niet openbaar'), read in the box browser 18 Dec 2026: I223 George Phillip de Courcey (b. 4 May 1912 'Cott ...); also read 21 Dec 2026: I740 Reuben Henry Alloway (b. 13 Jul 1845 Brompton; parents Silas Alloway 1804-1874 and Jane Rammage 1807-1878; m. 6 Aug 1865 Chatham; d. 11 Mar 1927 Hughenden)
+
+0 @SRC-0029@ SOUR
+1 TITL Ryerson Index (death/funeral/probate notices), searches 'de Courcey' / 'DeCOURCEY', 18 Dec 2026: 'de COURCEY, Anne - Funeral notice - died 07MAY2000 - age 84 - late of Carindale - Courier Mail (Brisba
+
+0 @SRC-0030@ SOUR
+1 TITL Queensland State Archives, ArchivesSearch: 'DE COURCEY, GEORGE PHILIP - Probate', item ITM782636, 1999, agency control no. 1837/99, ecclesiastical (will) file, open. (File contents not viewed.)
+
+0 @SRC-0047@ SOUR
+1 TITL Queensland BDM Historical Index — Marriage registration 1936/C/2455: Anne Alloway & George Phillip de Courcey, event date 30/05/1936. Retrieved by the submitter, 18 Dec 2026.
+
+0 @SRC-0045@ SOUR
+1 TITL Queensland BDM Historical Index — Birth registration 1916/C/147: Annie Alloway, event date 09/01/1916; Father: Lilas Charles Alloway [transcription variant of Silas Charles Alloway]; Mother: Emma Jane
+
+0 @SRC-0038@ SOUR
+1 TITL Access log 18 Dec 2026: Queensland BDM historical index site returned HTTP 403 'The request is blocked' to curl and to the box browser (screenshots web/dec/qldbdm_403_blocked.png, fs_qldbdm_403_retry.
+
+0 @SRC-0220@ SOUR
+1 TITL Claude.ai artifact: 'Scott and Alloway family: database update' (23 Dec 2026) — compilation of S1–S25 with confidence grades
 
 0 @SRC-0017@ SOUR
 1 TITL Dean R. Heaton, Heaton Families II, Vol. 1 (Tempe, AZ: Graphics of Tempe, 1999). Local PDF /workspace/heaton/Heaton_Families_II_v1.pdf (printed page = PDF page - 12). Author states he did NOT show ref
@@ -2155,6 +2438,9 @@
 
 0 @SRC-0317@ SOUR
 1 TITL Fountain County marriages, R (post-1850)
+
+0 @SRC-0348@ SOUR
+1 TITL Mildred: Hertfordshire to Kansas — film tree handoff, 30 December 2026
 
 0 @SRC-0302@ SOUR
 1 TITL Nancy O. (Simmerman) Reed — memorial 44344229

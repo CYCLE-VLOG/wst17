@@ -54,17 +54,20 @@
     letter-spacing: 0.005em;
   }
   .site-masthead {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(80px, 1fr) auto minmax(80px, 1fr);
     align-items: center;
-    justify-content: center;
-    gap: 26px;
+    gap: 18px;
+    max-width: 980px;
+    margin: 0 auto;
   }
+  .masthead-crest { justify-self: end; }
   .site-title-block {
     text-align: center;
   }
   .site-header .crest {
     display: block;
-    width: 50px;
+    width: 38px;
     height: auto;
     flex: none;
     filter: drop-shadow(0 1px 2px rgba(30, 25, 18, 0.14));
@@ -82,7 +85,16 @@
     border-radius: 2px;
     box-shadow: 0 0 0 1px rgba(30, 25, 18, 0.14), 0 1px 2px rgba(30, 25, 18, 0.10);
   }
-  /* Subtle birth-country micro-flags on non-Australian profiles (beside years) */
+  .tree-birth-flag {
+    display: inline-block;
+    width: 15px;
+    height: 10px;
+    object-fit: cover;
+    vertical-align: baseline;
+    border-radius: 1px;
+    box-shadow: 0 0 0 1px rgba(30, 25, 18, 0.16);
+  }
+  /* Birth-country micro-flags beside years. */
   .birth-flag {
     display: inline-flex;
     align-items: center;
@@ -126,8 +138,9 @@
     flex-wrap: wrap;
   }
   @media (max-width: 700px) {
-    .site-masthead { flex-direction: column; gap: 8px; }
-    .site-header .crest { width: 44px; }
+    .site-masthead { grid-template-columns: 1fr; justify-items: center; gap: 8px; }
+    .masthead-crest { justify-self: center; }
+    .site-header .crest { width: 34px; }
   }
 
   /* NAVIGATION & CONTROLS BAR */
@@ -581,8 +594,8 @@
   .card-plus {
     position: absolute;
     top: -10px;
-    left: 50%;
-    transform: translateX(-50%);
+    left: 12px;
+    transform: none;
     width: 19px;
     height: 19px;
     border-radius: 50%;
