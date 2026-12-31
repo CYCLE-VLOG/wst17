@@ -2458,9 +2458,9 @@
      across their own columns and line up vertically with the people below them. */
   .anc-genrow .anc-cell { grid-row: 2; min-width: 0; display: block; padding-top: 2px; }
   .anc-genrow .anc-cell[data-fam="heaton"] { grid-column: 1 / 3; }
-  .anc-genrow .anc-cell[data-fam="reed"] { grid-column: 3 / 5; }
+  .anc-genrow .anc-cell[data-fam="reed"] { grid-column: 2 / 5; }
   .anc-genrow .anc-cell--empty { display: none; }
-  .anc-drawer .hea-anc-pairs { display: grid; align-items: start; column-gap: 0; row-gap: 10px; width: 100%; grid-template-columns: repeat(1000, minmax(0, 1fr)); }
+  .anc-drawer .hea-anc-pairs { position: relative; display: block; width: 100%; min-height: 1px; }
   .anc-drawer .hea-anc-pair { display: flex; align-items: stretch; justify-content: center; gap: 3px; min-width: 0; }
   .anc-drawer .hea-anc-solo { display: flex; justify-content: center; }
   .anc-drawer .hea-anc-card { flex: 1 1 0; width: auto; min-width: 0; max-width: 118px; padding: 4px 5px; border-radius: 7px; height: auto; }
@@ -3474,67 +3474,100 @@
     });
   })();
   function layoutAncestry(){
-    ['heaton', 'reed'].forEach(function(fam){
-      var cells = Array.prototype.slice.call(
-        document.querySelectorAll('.anc-genrow .anc-cell[data-fam="' + fam + '"]:not(.anc-cell--empty)'));
-      cells = cells.filter(function(c){ return c.clientWidth > 120; });
-      if(!cells.length) return;
-      cells.reverse();                                 // DOM runs oldest→youngest; lay out youngest first
-      var W = cells[0].clientWidth;
-      var done = cells.map(function(){ return false; });
-      var prev = null;                                 // [{cid, x}] person slots of the row below
-      cells.forEach(function(cell, r){
-        var row = Array.prototype.slice.call(cell.querySelectorAll('.hea-anc-pair'));
-        var m = row.length;
-        if(!m) return;
-        var gridEl = row[0].parentNode;
-        gridEl.style.gridTemplateColumns = 'repeat(1000, minmax(0, 1fr))';
-        var boxW = Math.max(96, Math.min(206, (W / m) - 6));
-        var span = Math.max(2, Math.round(boxW / W * 1000));
-        var info = row.map(function(pair){
-          var ids = Array.prototype.slice.call(pair.querySelectorAll('[data-person]'))
-            .map(function(c){ return c.getAttribute('data-person'); });
-          return {el: pair, ids: ids, key: ids.slice().sort().join('|')};
-        });
-        var xs = [];
-        if(r === 0){
-          for(var i = 0; i < m; i++) xs.push(W * (m === 1 ? 0.5 : (i + 0.5) / m));
-        } else {
-          info.forEach(function(c){
-            var hit = (prev || []).filter(function(p){ return ANC_PARENTS[p.cid] === c.key; });
-            xs.push(hit.length ? hit[0].x : null);
+    var drawer = document.querySelector('.anc-drawer');
+    if(!drawer) return;
+    var dL = drawer.getBoundingClientRect().left;
+    var GAP = 10;
+    function slotX(cid){
+      var el = document.getElementById('anc-' + cid);
+      if(!el || el.offsetParent === null){
+        el = document.querySelector('#par-1 [data-person="' + cid + '"], #par-2 [data-person="' + cid + '"], #root-dc [data-person="' + cid + '"]');
+      }
+      if(!el || el.offsetParent === null) return null;
+      var b = el.getBoundingClientRect();
+      return b.left + b.width / 2 - dL;
+    }
+    var rows = Array.prototype.slice.call(drawer.querySelectorAll('.anc-genrow'));
+    rows.reverse();                                  // youngest generation first
+    var prev = [];                                   // [{cid, x}] stage-space centres of the row below
+    rows.forEach(function(row){
+      var items = [];
+      Array.prototype.forEach.call(row.querySelectorAll('.hea-anc-pair'), function(pair){
+        if(pair.offsetParent === null) return;
+        var ids = Array.prototype.slice.call(pair.querySelectorAll('[data-person]'))
+          .map(function(c){ return c.getAttribute('data-person'); });
+        items.push({el: pair, ids: ids, key: ids.slice().sort().join('|'), box: pair.parentNode});
+      });
+      if(!items.length) return;
+      items.forEach(function(it){
+        it.box = it.el.parentNode;
+        var b = it.box.getBoundingClientRect();
+        it.boxL = b.left - dL;
+        it.boxW = it.box.clientWidth || b.width;
+      });
+      var minL = Math.min.apply(null, items.map(function(it){ return it.boxL; }));
+      var maxR = Math.max.apply(null, items.map(function(it){ return it.boxL + it.boxW; }));
+      var W = maxR - minL;
+      var n = items.length;
+      var boxW = Math.max(96, Math.min(206, (W - GAP * (n + 1)) / n));
+      /* each couple wants to sit above the child it parents */
+      items.forEach(function(it){
+        var hits = [];
+        prev.forEach(function(s){ if(ANC_PARENTS[s.cid] === it.key) hits.push(s.x); });
+        if(!hits.length){
+          Object.keys(ANC_PARENTS).forEach(function(cid){
+            if(ANC_PARENTS[cid] === it.key){
+              var sx = slotX(cid);
+              if(sx !== null) hits.push(sx);
+            }
           });
-          var known = xs.filter(function(x){ return x !== null; });
-          var avg = known.length ? known.reduce(function(a, b){ return a + b; }, 0) / known.length : W / 2;
-          xs = xs.map(function(x, i){ return x === null ? avg + (i - (m - 1) / 2) * boxW : x; });
-          var need = boxW + 6;
-          for(var j = 1; j < xs.length; j++){
-            if(xs[j] - xs[j - 1] < need) xs[j] = xs[j - 1] + need;
-          }
-          var lo = Math.min.apply(null, xs) - boxW / 2, hi = Math.max.apply(null, xs) + boxW / 2;
-          if(lo < 0) xs = xs.map(function(x){ return x - lo; });
-          else if(hi > W) xs = xs.map(function(x){ return x - (hi - W); });
-          if(xs[0] - boxW / 2 < 0){
-            var shift = boxW / 2 - xs[0];
-            xs = xs.map(function(x){ return x + shift; });
-          }
         }
-        info.forEach(function(c, i2){
-          var st = Math.round((xs[i2] / W) * 1000 - span / 2) + 1;
-          st = Math.max(1, Math.min(1000 - span + 1, st));
-          c.el.style.gridColumn = st + ' / span ' + span;
-        });
-        done[r] = true;
-        prev = [];
-        var half = boxW / 4;
-        info.forEach(function(c, j2){
-          if(c.ids.length === 1){
-            prev.push({cid: c.ids[0], x: xs[j2]});
-          } else if(c.ids.length >= 2){
-            prev.push({cid: c.ids[0], x: xs[j2] - half});
-            prev.push({cid: c.ids[1], x: xs[j2] + half});
-          }
-        });
+        it.want = hits.length ? hits.reduce(function(a, b){ return a + b; }, 0) / hits.length : null;
+      });
+      var anchored = items.filter(function(it){ return it.want !== null; });
+      var avg = anchored.length
+        ? anchored.reduce(function(a, b){ return a + b.want; }, 0) / anchored.length
+        : minL + W / 2;
+      items.forEach(function(it, i){
+        if(it.want === null) it.want = avg + (i - (n - 1) / 2) * (boxW + GAP);
+      });
+      items.sort(function(a, b){ return a.want - b.want; });
+      var xs = items.map(function(it){ return it.want; });
+      for(var i = 1; i < n; i++) xs[i] = Math.max(xs[i], xs[i - 1] + boxW + GAP);
+      var lo = minL + boxW / 2, hi = maxR - boxW / 2;
+      if(xs[0] < lo){
+        var d = lo - xs[0];
+        xs = xs.map(function(x){ return x + d; });
+      }
+      if(xs[n - 1] > hi){
+        var d2 = xs[n - 1] - hi;
+        xs = xs.map(function(x){ return x - d2; });
+        if(xs[0] < lo && n > 1){                     // squeeze only when the row cannot fit otherwise
+          var step = Math.min(boxW + GAP, Math.max(0, (hi - lo - boxW) / (n - 1)));
+          for(var j = 0; j < n; j++) xs[j] = lo + j * step;
+        }
+      }
+      var maxH = 0;
+      items.forEach(function(it, i){
+        it.el.style.position = 'absolute';
+        it.el.style.top = '0';
+        it.el.style.left = Math.round(xs[i] - boxW / 2 - it.boxL) + 'px';
+        it.el.style.width = Math.round(boxW) + 'px';
+        var h = it.el.offsetHeight;
+        if(h > maxH) maxH = h;
+      });
+      items.forEach(function(it){
+        it.box.style.minHeight = maxH + 'px';
+      });
+      prev = [];
+      var half = boxW / 4;
+      items.forEach(function(it, i){
+        if(it.ids.length === 1){
+          prev.push({cid: it.ids[0], x: xs[i]});
+        } else if(it.ids.length >= 2){
+          prev.push({cid: it.ids[0], x: xs[i] - half});
+          prev.push({cid: it.ids[1], x: xs[i] + half});
+        }
       });
     });
   }
@@ -3560,6 +3593,7 @@
       }
       return {el: null, r: r};
     }
+    var jobs = [];
     blk.edges.forEach(function(e){
       var chEl = document.getElementById('anc-' + e[0]);
       var ch = chEl || document.querySelector('#par-1 [data-person="' + e[0] + '"]')
@@ -3573,24 +3607,47 @@
       if(!pEls.length) return;
       var childEls = [ch].concat(pEls);
       var parent = parentBox(e, pEls);
-      var P = parent.r, C = R(ch, o);
-      var y0 = P.b, y1 = C.t;
-      /* Generations are laid out in child order, so a couple always sits roughly above
-         its child.  One quiet lane inside the empty gap between the two rows: drop from
-         the couple, cross, drop into the child.  No detours, no side rails, no crossings. */
-      var d;
-      if(y1 - y0 > 14){
-        var mid = y0 + (y1 - y0) * 0.42;
-        d = polyRounded([[P.cx, y0], [P.cx, mid], [C.cx, mid], [C.cx, y1]], 8);
-      } else {
-        d = 'M' + P.cx.toFixed(1) + ' ' + y0.toFixed(1) + ' V' + y1.toFixed(1);
-      }
       var col = lineageColor(pEls[0]);
       if(col === '#554737') col = lineageColor(ch);
-      var path = add(d, {color: col, dash: dashFor(childEls), width: 1.9, opacity: 0.55});
-      if(path) bindTrace(path, chEl || ch, parent.el || pEls[0], col, e[0]);
+      jobs.push({e: e, chEl: chEl, ch: ch, pEls: pEls, childEls: childEls,
+                 parent: parent, P: parent.r, C: R(ch, o), col: col});
+    });
+    /* Connectors belong to a couple, not to a generation bus: each edge drops from its
+       parent couple's box and lands on its own child.  Inside one row gap every edge gets
+       its own lane, stacked so that two horizontal runs that overlap in x never share a y. */
+    var bands = {};
+    jobs.forEach(function(j){
+      var key = Math.round(j.P.b) + ':' + Math.round(j.C.t);
+      (bands[key] = bands[key] || []).push(j);
+    });
+    Object.keys(bands).forEach(function(key){
+      var list = bands[key].sort(function(a, b){ return a.P.cx - b.P.cx; });
+      var laneEnd = [];
+      list.forEach(function(j){
+        var l = Math.min(j.P.cx, j.C.cx) - 12, r = Math.max(j.P.cx, j.C.cx) + 12;
+        var k = 0;
+        while(k < laneEnd.length && laneEnd[k] >= l) k++;
+        laneEnd[k] = r;
+        j.lane = k;
+      });
+      var n = laneEnd.length;
+      list.forEach(function(j){
+        var y0 = j.P.b, y1 = j.C.t, gh = y1 - y0;
+        if(gh > 14){
+          var frac = n > 1 ? (0.26 + 0.48 * (j.lane / (n - 1))) : 0.42;
+          var my = y0 + Math.max(8, Math.min(gh - 8, gh * frac));
+          j.d = polyRounded([[j.P.cx, y0], [j.P.cx, my], [j.C.cx, my], [j.C.cx, y1]], 8);
+        } else {
+          j.d = 'M' + j.P.cx.toFixed(1) + ' ' + y0.toFixed(1) + ' V' + y1.toFixed(1);
+        }
+      });
+    });
+    jobs.forEach(function(j){
+      var path = add(j.d, {color: j.col, dash: dashFor(j.childEls), width: 1.9, opacity: 0.55});
+      if(path) bindTrace(path, j.chEl || j.ch, j.parent.el || j.pEls[0], j.col, j.e[0]);
     });
   }
+
   function drawConnectors(){
     layoutAncestry();
     var wrap = document.getElementById('treeWrap');
