@@ -68,20 +68,17 @@
     letter-spacing: 0.005em;
   }
   .site-masthead {
-    display: grid;
-    grid-template-columns: minmax(80px, 1fr) auto minmax(80px, 1fr);
+    display: flex;
     align-items: center;
-    gap: 18px;
-    max-width: 980px;
-    margin: 0 auto;
+    justify-content: center;
+    gap: 26px;
   }
-  .masthead-crest { justify-self: end; }
   .site-title-block {
     text-align: center;
   }
   .site-header .crest {
     display: block;
-    width: 38px;
+    width: 50px;
     height: auto;
     flex: none;
     filter: drop-shadow(0 1px 2px rgba(30, 25, 18, 0.14));
@@ -99,16 +96,7 @@
     border-radius: 2px;
     box-shadow: 0 0 0 1px rgba(30, 25, 18, 0.14), 0 1px 2px rgba(30, 25, 18, 0.10);
   }
-  .tree-birth-flag {
-    display: inline-block;
-    width: 15px;
-    height: 10px;
-    object-fit: cover;
-    vertical-align: baseline;
-    border-radius: 1px;
-    box-shadow: 0 0 0 1px rgba(30, 25, 18, 0.16);
-  }
-  /* Birth-country micro-flags beside years. */
+  /* Subtle birth-country micro-flags on non-Australian profiles (beside years) */
   .birth-flag {
     display: inline-flex;
     align-items: center;
@@ -152,9 +140,8 @@
     flex-wrap: wrap;
   }
   @media (max-width: 700px) {
-    .site-masthead { grid-template-columns: 1fr; justify-items: center; gap: 8px; }
-    .masthead-crest { justify-self: center; }
-    .site-header .crest { width: 34px; }
+    .site-masthead { flex-direction: column; gap: 8px; }
+    .site-header .crest { width: 44px; }
   }
 
   /* NAVIGATION & CONTROLS BAR */
@@ -188,10 +175,10 @@
     background: transparent;
     border: 0;
     border-bottom: 2.5px solid transparent;
-    padding: 11px 9px 9px 12px;
+    padding: 11px 12px 9px;
     font-family: var(--sans);
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--ink-soft);
     cursor: pointer;
     display: inline-flex;
@@ -711,7 +698,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) 520px minmax(0, 1fr);
     gap: 18px;
-    align-items: center;
+    align-items: start;
   }
   .sib-pair, .sib-row {
     display: grid;
@@ -1034,11 +1021,11 @@
   .sib-connectors { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
   .sub-branch-grid.sib-grid { position: relative; z-index: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 18px; row-gap: 36px; }
   /* Sibling panels sit beside the profile; connector exits the medallion's side, never below */
-  .sib-block { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding-top: 0; }
+  .sib-block { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding-top: 68px; }
   .sib-block .sib-row { display: flex; align-items: center; gap: 12px; }
   .sib-block-left .sib-row { justify-content: flex-end; }
   .sib-block-right .sib-row { justify-content: flex-start; }
-  .sib-expand-box { width: 150px; max-width: 150px; min-width: 0; flex: 0 0 150px; white-space: normal; }
+  .sib-expand-box { width: 158px; flex: 0 0 158px; }
   .sib-block .sib-panel { margin-top: 0; padding: 0; background: transparent; border: 0; box-shadow: none; }
   .sib-block .sib-diagram { padding-top: 0; }
   .sib-block .sub-branch-grid.sib-grid { grid-template-columns: 1fr; row-gap: 10px; column-gap: 0; }
@@ -2368,7 +2355,7 @@
     max-width: 920px; margin: 6px auto 8px; align-items: end;
   }
   .dc-link-slot {
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    display: flex; align-items: center; justify-content: center;
   }
   .dc-link-card {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -2383,216 +2370,115 @@
   .spouse-pill--living .avatar { width: 28px; height: 28px; flex: none; }
   .spouse-pill--living .avatar img, .spouse-pill--living .avatar svg { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; display: block; }
     .spouse-row--wrap { flex-wrap: wrap; gap: 6px; }
-  .card-plus--link { text-decoration: none; align-items: center; justify-content: center; line-height: 1; }
-  .card-plus--link:hover { border-color: var(--accent); color: var(--accent); }
   .tree-link-pill { display: inline-flex; align-items: center; padding: 3px 8px; font-family: var(--serif); font-size: 0.70rem; font-weight: 600; color: var(--ink); background: var(--card-soft, #f5efe2); border: 1px dashed var(--border-strong, #c7bba5); border-radius: 999px; text-decoration: none; white-space: nowrap; }
   .tree-link-pill:hover { border-color: var(--accent); color: var(--accent); }
   .privacy-note-bar {
     max-width: 1360px; margin: 0 auto; padding: 0 24px 10px;
     text-align: center; font-size: 0.74rem; color: var(--ink-muted);
   }
-  #descRow { grid-template-columns: repeat(4, minmax(0, 207px)); justify-content: space-between; }
-  /* ══ SECOND PASS: wider stage, 4 grandparent couples, equal parent cards ══ */
-  :root { --tier-gap: 18px; --stage-max: 1360px; }
-  .page-container { max-width: var(--stage-max); }
-  .nav-inner { max-width: 1380px; }
-  .privacy-note-bar, .site-visits { max-width: var(--stage-max); }
-
-  /* Grandparent tier: four couples, left → right, same grid as the reference sites */
-  .anc-top {
-    display: flex; justify-content: center; align-items: flex-end;
-    width: 100%; max-width: none; margin: 0 auto 8px;
-  }
-  .anc-tier { width: 100%; max-width: none; margin: 0; text-align: center; }
-  .tier-gg.anc-couples-4 {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--tier-gap); align-items: start; width: 100%; max-width: none;
-  }
-
-  /* One card anatomy for grandparent and parent couples so every measurement matches */
-  .couple-card.gp-card, .couple-card.parent-card { padding: 13px 10px 12px; align-items: start; }
-  .couple-card.gp-card .person-half,
-  .couple-card.parent-card .person-half {
-    display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-    min-width: 0; padding: 2px 2px 0; background: transparent; border: 0; box-shadow: none;
-  }
-  .couple-card.gp-card .person-half .avatar,
-  .couple-card.parent-card .person-half .avatar { width: 60px; height: 60px; margin: 0; flex: none; }
-  .couple-card.gp-card .person-half .p-name,
-  .couple-card.parent-card .person-half .p-name {
-    margin-top: 7px; font-size: .76rem; font-weight: 700; line-height: 1.22;
-    min-height: 2.45em; display: flex; align-items: center; justify-content: center; text-align: center;
-  }
-  .couple-card.gp-card .person-half .p-years,
-  .couple-card.parent-card .person-half .p-years { margin-top: 2px; font-size: .68rem; line-height: 1.3; }
-  .couple-card.gp-card > .amp, .couple-card.parent-card > .amp {
-    align-self: center; margin-top: 8px; padding: 0; font-size: .82rem;
-  }
-  .couple-card .birth-flag, .couple-card .tree-birth-flag,
-  .tier-par .birth-flag, .tier-par .tree-birth-flag {
-    width: 15px; height: 10px; margin-right: 3px; vertical-align: -1px;
-    display: inline-block; object-fit: cover; border-radius: 1.5px;
-  }
-  .tree-content .search-flash { outline: 3px solid var(--accent); outline-offset: 3px; transition: outline-color .2s; }
-  .nav-dd-item.is-selected, .ctrl-btn.is-selected { background: var(--accent-bg); color: #223548; }
-  .person-half .p-years { display: inline-flex; align-items: center; justify-content: center; gap: 2px; flex-wrap: nowrap; }
-
-  /* Ancestor drawer: older generations above the grandparent tier, aligned to couples 01 / 02 */
-  .anc-drawer { display: flex; flex-direction: column; gap: 40px; position: relative; width: 100%; padding-bottom: 34px; }
-  .anc-drawer.is-collapsed { padding-bottom: 0; }
-  .anc-drawer.is-collapsed .anc-genrow,
-  .anc-drawer.is-collapsed .anc-rail { display: none; }
-  .anc-drawer .anc-genrow {
-    display: none; position: relative; grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--tier-gap); align-items: start; width: 100%;
-  }
-  .anc-drawer[data-open-heaton="1"] .anc-genrow[data-has-heaton],
-  .anc-drawer[data-open-reed="1"] .anc-genrow[data-has-reed] { display: grid; }
-  .anc-drawer[data-open-heaton="0"] .anc-genrow .anc-cell[data-fam="heaton"],
-  .anc-drawer[data-open-reed="0"] .anc-genrow .anc-cell[data-fam="reed"] { display: none; }
-  .anc-drawer .anc-genrow.depth-hidden { display: none !important; }
-  .anc-genrow .anc-rail {
-    grid-column: 1 / -1; grid-row: 1; text-align: center; padding: 0 0 4px;
-    font-size: 8px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
-  }
-  /* Each lineage panel owns half the stage, so a generation's couples spread evenly
-     across their own columns and line up vertically with the people below them. */
-  .anc-genrow .anc-cell { grid-row: 2; min-width: 0; display: block; padding-top: 2px; }
-  .anc-genrow .anc-cell[data-fam="heaton"] { grid-column: 1 / 3; }
-  .anc-genrow .anc-cell[data-fam="reed"] { grid-column: 2 / 5; }
-  .anc-genrow .anc-cell--empty { display: none; }
-  .anc-drawer .hea-anc-pairs { position: relative; display: block; width: 100%; min-height: 1px; }
-  .anc-drawer .hea-anc-pair { display: flex; align-items: stretch; justify-content: center; gap: 3px; min-width: 0; }
-  .anc-drawer .hea-anc-solo { display: flex; justify-content: center; }
-  .anc-drawer .hea-anc-card { flex: 1 1 0; width: auto; min-width: 0; max-width: 118px; padding: 4px 5px; border-radius: 7px; height: auto; }
-  .anc-drawer .hea-anc-solo .hea-anc-card { flex: 0 1 118px; }
-  .anc-drawer .hea-anc-card .dh-info { min-width: 0; }
-  .anc-drawer .hea-anc-card .dh-name { font-size: .62rem; line-height: 1.14; overflow-wrap: anywhere; }
-  .anc-drawer .hea-anc-card .dh-years { font-size: .55rem; white-space: nowrap; }
-  .anc-drawer .hea-anc-card.traced, .anc-drawer .hea-anc-pair.traced {
-    outline: 2px solid var(--kin, #554737); box-shadow: 0 0 0 2px var(--kin, #554737);
-  }
-  .anc-drawer .hea-anc-card.traced { background: #f5f0e4; }
-  .hea-anc-card.hea-anc-soft { border-style: dashed; }
-  .hea-anc-amp { align-self: center; font-size: 9px; color: var(--muted); }
-
-  /* Parent tier: two identical cards, centred under couples 01-02 and 03-04 */
-  .tier-par.anc-couples-2 {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--tier-gap); align-items: start; width: 100%; max-width: none;
-    margin: 26px auto 0; justify-content: stretch;
-  }
-  .tier-par.anc-couples-2 > .couple-card {
-    width: calc((100% - var(--tier-gap)) / 2); justify-self: center; align-self: start;
-  }
-  /* de Courcey tree link sits on its own row so the cards are untouched */
-  .tier-par.anc-couples-2 { position: relative; }
-  /* the cross-tree link floats in the empty gutter beside the second parent card so it
-     adds no vertical height (the de Courcey reference has no extra row here) */
-  .tier-par-links {
-    position: absolute; right: 0; top: 50%; transform: translateY(-50%);
-    display: flex; justify-content: flex-end; align-items: center; width: auto; margin: 0;
-  }
-  .tier-par-links .dc-link-slot { display: flex; align-items: center; }
-  .tier-par-links .dc-tree-link {
-    padding: 4px 11px; font-size: .7rem; background: var(--card); white-space: nowrap; text-align: center;
-  }
-
-  /* Dropdown extras that the reference bars have and the Heaton bar needed */
-  .nav-dd-sep { height: 1px; background: var(--border); margin: 4px 2px; }
-  .search-pop-wrap { position: relative; display: inline-flex; align-items: center; }
-  .ctrl-icon-btn {
-    appearance: none; background: var(--card); border: 1px solid var(--border); border-radius: 6px;
-    width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
-    color: var(--ink-soft); cursor: pointer;
-  }
-  .ctrl-icon-btn:hover, .ctrl-icon-btn[aria-expanded="true"] { border-color: var(--border-strong); color: var(--ink); }
-  .ctrl-icon-btn svg { width: 15px; height: 15px; }
-  .search-popover {
-    position: absolute; top: calc(100% + 8px); right: 0; width: 290px;
-    background: var(--card); border: 1px solid var(--border-strong); border-radius: 10px;
-    box-shadow: 0 12px 32px rgba(24, 20, 14, 0.16); padding: 8px; z-index: 240;
-  }
-  .search-popover .search-input { width: 100%; box-sizing: border-box; }
-  .search-results { margin-top: 6px; max-height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
-  .search-result {
-    appearance: none; background: transparent; border: 0; border-radius: 6px; padding: 6px 8px;
-    text-align: left; font-family: var(--sans); font-size: .76rem; color: var(--ink-soft);
-    cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  }
-  .search-result:hover { background: var(--accent-bg); color: #223548; }
-  .search-result span.sr-yr { font-size: .66rem; color: var(--ink-muted); flex: none; }
-  .search-empty { padding: 8px; font-size: .72rem; color: var(--ink-muted); }
-  .dir-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 14px; }
-  .dir-row {
-    appearance: none; background: transparent; border: 0; border-radius: 6px; padding: 5px 8px;
-    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
-    font-family: var(--sans); font-size: .76rem; color: var(--ink-soft); text-align: left; cursor: pointer;
-  }
-  .dir-row:hover { background: var(--accent-bg); color: #223548; }
-  .dir-row .dir-yr { font-size: .66rem; color: var(--ink-muted); flex: none; }
-  .dir-row.is-living span:first-child { font-style: italic; }
-  @media (max-width: 720px) { .dir-list { grid-template-columns: 1fr; } }
-  /* 721-860px: tighter masthead (smaller crest, closer gap) so title + flags fit without horizontal overflow */
-  @media (min-width: 721px) and (max-width: 860px) {
-    .site-masthead { flex-wrap: wrap; gap: 6px 14px; }
-    .site-header .site-masthead .site-flags { flex: 0 0 100%; justify-content: center; }
-    .site-header .crest { width: 40px; }
-  }
-
-
-  /* Descendant child panel (John & June -> Melissa): same column grid as #descRow so the
-     child sits directly under the parent card its connector comes from. */
-  .desc-kids-panel { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin-top: 22px; }
-  .desc-kids-panel .sub-branch-head { justify-content: center; gap: 8px; font-size: .72rem; color: var(--ink-muted); }
-  .desc-kids-panel .sub-branch-head strong { color: var(--ink); font-family: var(--serif); font-size: .86rem; font-weight: 600; }
-  .desc-kids-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 207px)); justify-content: space-between; column-gap: 0; row-gap: 12px; }
-  .desc-kid-col { grid-column: 2; }
-  .desc-card--kids { padding-bottom: 20px; }
-  .desc-kids-panel .sub-branch-head { display: flex; justify-content: center; align-items: baseline; gap: 8px; text-align: center; margin-bottom: 6px; }
-  .desc-kids-panel .sub-card { width: auto; }
-
-  /* Lineage filter: everything that doesn't belong to the chosen line steps back */
-  .tree-content .lin-dim { opacity: .22; filter: saturate(.5); }
-  .tree-content .lin-dim:hover { opacity: .55; }
-  #conn-par.lin-dimming path { opacity: .18 !important; }
-
-  @media (max-width: 960px) {
-    .tier-gg.anc-couples-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
-    .tier-par.anc-couples-2 { grid-template-columns: 1fr; gap: 32px; margin-top: 32px; }
-    #descRow { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; }
-    .desc-kids-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .desc-kid-col { grid-column: 1; }
-    .tier-par.anc-couples-2 > .couple-card { width: 100%; max-width: 470px; }
-    .tier-par-links { position: static; transform: none; justify-content: center; margin: 10px auto 0; }
-    .anc-drawer .anc-genrow { grid-template-columns: 1fr; row-gap: 10px; }
-    .anc-genrow .anc-cell[data-fam="heaton"],
-    .anc-genrow .anc-cell[data-fam="reed"] { grid-column: 1; }
-    .anc-genrow .anc-cell[data-fam="reed"] { grid-row: 3; }
-  }
-  @media (max-width: 720px) {
-    .page-container { max-width: 100%; padding: 14px 12px 26px; }
-    .nav-inner { max-width: 100%; padding: 0 12px; }
+  #descRow { grid-template-columns: repeat(4, minmax(185px, 1fr)); }
+    @media (max-width: 720px) {
+    .anc-top { width: 100%; overflow-x: visible; grid-template-columns: 1fr; }
+    .anc-tier { width: 100%; min-width: 0; max-width: 100%; }
+    .anc-duo { left: 0; width: 100%; gap: 14px; }
+    .anc-headrow, .anc-genrow { grid-template-columns: 1fr !important; row-gap: 8px; justify-items: center; }
+    .anc-headrow .anc-rail, .anc-genrow .anc-rail { grid-column: 1 !important; text-align: center; padding: 0; }
+    .anc-headrow .anc-cell, .anc-genrow .anc-cell { grid-column: 1 !important; width: 100%; display: flex; justify-content: center; }
+    .anc-headrow .anc-toggle { width: auto; max-width: 92vw; }
+    .anc-duo .hea-anc-pair { flex-wrap: nowrap; justify-content: center; margin: 4px 0; }
+    .anc-duo .hea-anc-card { width: 140px; max-width: 41vw; box-sizing: border-box; }
+    .anc-headrow .anc-toggle { width: 100%; max-width: calc(100vw - 32px); font-size: 0.68rem; }
+    .couple-card.parent-card { width: 100% !important; max-width: calc(100vw - 24px) !important; min-width: 0 !important; box-sizing: border-box; padding: 14px 8px !important; }
+    .couple-card.parent-card .person-half { min-width: 0; flex: 1 1 0; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .site-header, .site-nav, .tree-stage, .tier-parents, .parents-row, .anc-top, .anc-tier, .anc-duo { max-width: 100%; overflow-x: hidden; box-sizing: border-box; }
     .site-header { padding: 14px 12px 10px !important; }
     .site-title { font-size: 1.6rem !important; }
     .site-subtitle { font-size: 0.72rem !important; white-space: normal !important; }
-    .tier-gg.anc-couples-4 { gap: 12px; row-gap: 24px; }
-    .couple-card.gp-card, .couple-card.parent-card { padding: 12px 6px 14px; }
-    .couple-card.gp-card .person-half .avatar,
-    .couple-card.parent-card .person-half .avatar { width: 46px; height: 46px; }
-    .couple-card.gp-card .person-half .p-name,
-    .couple-card.parent-card .person-half .p-name { font-size: .72rem; min-height: 2.5em; }
-    .tier-par.anc-couples-2 > .couple-card { width: 100% !important; max-width: 100% !important; padding: 12px 6px 14px !important; }
-    .anc-drawer { gap: 26px; }
-    .anc-drawer .anc-genrow { grid-template-columns: 1fr; row-gap: 20px; }
-    .anc-genrow .anc-cell[data-fam="reed"] { grid-column: 1; }
-    .anc-drawer .hea-anc-card { width: 96px; }
+    .anc-headrow .anc-toggle { width: 100% !important; max-width: 100% !important; box-sizing: border-box; }
+    .couple-card.parent-card { width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box; padding: 12px 6px !important; }
+    .anc-duo .hea-anc-pair { width: 100%; max-width: 100%; gap: 6px; box-sizing: border-box; }
+    .anc-duo .hea-anc-card { flex: 1 1 0; width: auto !important; min-width: 0; max-width: 46%; }
     .tier-central, .central-union { max-width: 100%; flex-wrap: wrap; justify-content: center; gap: 10px; }
     .medallion { width: 136px !important; height: 136px !important; }
     .person-half { min-width: 0 !important; padding: 8px 4px !important; }
-    .search-popover { width: min(290px, calc(100vw - 32px)); }
-    .site-header, .site-nav, .tree-stage { max-width: 100%; overflow-x: hidden; box-sizing: border-box; }
-    html, body { max-width: 100%; overflow-x: hidden; }
+    .anc-duo { left: 0 !important; width: 100% !important; transform: none !important; }
+  }
+  @media (max-width: 900px) { #descRow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .sib-block .sib-row a.sib-card { text-decoration: none; color: inherit; }
+  /* the full Heaton ancestor line above Clyde (every relative, oldest first) */
+  .anc-tier { grid-column: 1; justify-self: center; width: max-content; max-width: none; margin: 0; text-align: center; }
+  .anc-duo { display: flex; flex-direction: column; gap: 30px; position: relative; left: -66px; }
+  .anc-connectors { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 1; }
+  #conn-par path.traced { stroke-width: 4; }
+  .anc-connectors path.traced { stroke-width: 4; }
+  .sib-connectors path.traced { stroke-width: 4; }
+  .anc-duo .hea-anc-card.traced, .anc-duo .hea-anc-pair.traced, .anc-pedigree .anc-card.traced { outline: 2px solid var(--kin, #554737); box-shadow: 0 0 0 2px var(--kin, #554737); }
+  .anc-duo .hea-anc-card.traced { background: #f5f0e4; }
+  .anc-headrow, .anc-genrow { display: grid; grid-template-columns: 132px 26px 250px 56px 250px 26px; column-gap: 0; align-items: center; }
+  .anc-headrow .anc-toggle { justify-self: center; max-width: 100%; width: 100%; white-space: normal; text-align: left; line-height: 1.22; padding: 6px 10px; box-sizing: border-box; }
+  .anc-headrow .anc-toggle-txt { font-size: 9px; letter-spacing: .09em; }
+  .anc-gut { min-width: 0; }
+  .anc-rail { font-size: 8px; font-weight: 600; letter-spacing: .07em; white-space: nowrap; text-transform: uppercase;
+    color: var(--muted); line-height: 1.35; text-align: right; padding-right: 2px; }
+  .anc-cell { min-width: 0; }
+  .anc-duo .hea-anc-pairs { grid-column: auto; display: block; text-align: center; }
+  .anc-duo .hea-anc-pair { display: inline-flex; align-items: stretch; gap: 4px; margin: 10px 5px; vertical-align: top; }
+  .anc-duo .hea-anc-solo { display: flex; justify-content: center; }
+  .anc-duo .hea-anc-card { width: 98px; padding: 4px 6px; border-radius: 6px; height: auto; }
+  .anc-duo .hea-anc-card .dh-name { font-size: .62rem; line-height: 1.12; }
+  .anc-duo .hea-anc-card .dh-years { font-size: .54rem; }
+  .anc-duo[data-open-heaton="0"] .anc-genrow:not([data-always-open="1"]) .anc-cell[data-fam="heaton"],
+  .anc-duo[data-open-reed="0"] .anc-genrow:not([data-always-open="1"]) .anc-cell[data-fam="reed"] { display: none; }
+  .anc-duo[data-open-heaton="0"] .anc-genrow:not([data-always-open="1"]):not([data-has-reed]),
+  .anc-duo[data-open-reed="0"] .anc-genrow:not([data-always-open="1"]):not([data-has-heaton]),
+  .anc-duo[data-open-heaton="0"][data-open-reed="0"] .anc-genrow:not([data-always-open="1"]) { display: none; }
+  /* the rail sits left of the panels, so the grid is mirrored with an equal empty
+     right column — that keeps the two ancestor panels centered over the couple card */
+  @media (max-width: 1481px) {
+    .anc-duo { left: 0; }
+    .anc-headrow, .anc-genrow { grid-template-columns: 96px 14px 226px 48px 226px 14px 110px; }
+  }
+  @media (max-width: 1399px) {
+    .anc-headrow, .anc-genrow { grid-template-columns: 132px 214px 214px 132px; }
+    .anc-gut { display: none; }
+  }
+  @media (max-width: 1180px) {
+    .anc-top { grid-template-columns: 1fr; max-width: 760px; gap: 10px; }
+    .anc-tier { width: 100%; }
+    .anc-duo { left: 0; }
+    .anc-headrow, .anc-genrow { grid-template-columns: 132px minmax(0, 1fr) minmax(0, 1fr); }
+    .anc-gut { display: none; }
+  }
+  .anc-toggle { display: inline-flex; align-items: center; gap: 8px; margin: 0 auto 8px;
+    padding: 6px 13px 6px 10px; border: 1px dashed var(--border-strong); border-radius: 999px;
+    background: var(--card); color: inherit; font: inherit; cursor: pointer; text-align: left; }
+  .anc-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .anc-toggle-mark { font-size: 17px; line-height: 1; font-weight: 600; width: 12px; text-align: center; }
+  .anc-toggle-txt { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+  .anc-toggle-txt span { display: block; font-size: 9.5px; letter-spacing: .01em;
+    text-transform: none; color: var(--muted); }
+  .hea-anc.is-collapsed { display: none; }
+  .hea-anc { display: flex; flex-direction: column; gap: 30px; padding-top: 2px; }
+  .hea-anc-head { text-align: center; font-size: 9.5px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--muted); }
+  .hea-anc-head span { text-transform: none; letter-spacing: .01em; color: var(--ink-soft); }
+  .hea-anc-gen { display: grid; grid-template-columns: 78px minmax(0, 1fr);
+    column-gap: 10px; align-items: center; }
+  .hea-anc-cap { grid-column: 1; text-align: right; font-size: 8.5px; font-weight: 600;
+    letter-spacing: .10em; text-transform: uppercase; color: var(--muted); line-height: 1.3; }
+  .hea-anc-pairs { grid-column: 2; min-width: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; }
+  .hea-anc-pair { display: flex; align-items: stretch; gap: 4px; }
+  .hea-anc-amp { align-self: center; font-size: 9px; color: var(--muted); }
+  .hea-anc .hea-anc-card { width: 98px; padding: 4px 6px; border-radius: 6px; }
+  .hea-anc .hea-anc-card .dh-name { font-size: .62rem; line-height: 1.12; }
+  .hea-anc .hea-anc-card .dh-years { font-size: .54rem; }
+  .hea-anc-card.hea-anc-soft { border-style: dashed; }
+  @media (max-width: 760px) {
+    .anc-headrow, .anc-genrow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 4px; }
+    .anc-rail { grid-column: 1 / -1; text-align: center; }
+    .anc-rail-head { display: none; }
+    .anc-duo .hea-anc-card { width: 132px; }
   }
 
   /* Person dossier modal — de Courcey-style in-page profile, no navigation */
@@ -2730,11 +2616,6 @@
   @media (max-width: 640px) { .st-wrap { padding: 26px 16px 56px; } .st-wrap p { font-size: 0.97rem; }
     .vs-pic { width: 100%; } .vs-pic img { height: 200px; } }
 
-.st-crossfilms { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin: 0 0 26px; padding: 10px 14px; border: 1px dashed var(--border-strong, #c7bba5); border-radius: 9px; background: var(--card-soft, #f5efe2); font-size: 0.76rem; color: var(--ink-muted); }
-.st-crossfilms-h { font: 600 0.62rem/1.5 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--stamp); }
-.st-crossfilms a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--border); }
-.st-crossfilms a:hover { color: var(--accent); border-bottom-color: var(--accent); }
-
 </style>
 </head>
 <body>
@@ -2750,49 +2631,26 @@
 <nav class="nav-shell" aria-label="Archive navigation">
   <div class="nav-inner">
     <div class="nav-tabs" role="tablist">
-      <a class="nav-tab" href="index.html" role="tab">Home</a>
-      <div class="nav-dd" data-dd="explore">
-      <button class="nav-tab" type="button" aria-haspopup="true" aria-expanded="false">Explore Lineage <span class="nav-dd-caret" aria-hidden="true">&#9662;</span></button>
-      <div class="nav-dd-menu" role="menu">
-        <a class="nav-dd-item" href="index.html" role="menuitem"><span>Traditional Tree</span><span class="nav-dd-tag">Default</span></a>
-        <a class="nav-dd-item" href="explorer.html#tree" role="menuitem"><span>Fan Chart</span><span class="nav-dd-tag">Interactive</span></a>
-        <a class="nav-dd-item" href="index.html?open=directory" role="menuitem"><span>People Directory</span><span class="nav-dd-tag">Index</span></a>
-      </div>
-    </div>
+      <a class="nav-tab" href="index.html" role="tab">Explore Lineage</a>
       <div class="nav-dd" data-dd="story">
-      <button class="nav-tab active" type="button" aria-haspopup="true" aria-expanded="false">Story <span class="nav-dd-caret" aria-hidden="true">&#9662;</span></button>
+      <button class="nav-tab" type="button" aria-haspopup="true" aria-expanded="false">Story <span class="nav-dd-caret">&#9662;</span></button>
       <div class="nav-dd-menu" role="menu">
-        <a class="nav-dd-item" href="story.html?story=heaton-lincolnshire" role="menuitem"><span>The Heatons — Lincolnshire to Kansas</span><span class="nav-dd-tag">Film</span></a>
-        <a class="nav-dd-item" href="story.html?story=mildred-hertfordshire" role="menuitem"><span>Mildred — Hertfordshire to Kansas</span><span class="nav-dd-tag">Film</span></a>
-        <a class="nav-dd-item" href="story.html?story=heaton-side" role="menuitem"><span>Dean&#x27;s side — the Heaton family</span><span class="nav-dd-tag">Heaton</span></a>
-        <a class="nav-dd-item" href="story.html?story=mildred-side" role="menuitem"><span>Mildred&#x27;s side — Reed, Hamilton, Simmerman, Redington</span><span class="nav-dd-tag">Reed</span></a>
+        <a class="nav-dd-item" href="story.html?story=heaton-lincolnshire"><span>The Heatons — Lincolnshire to Kansas</span><span class="nav-dd-tag">Film</span></a>
+        <a class="nav-dd-item" href="story.html?story=mildred-hertfordshire"><span>Mildred — Hertfordshire to Kansas</span><span class="nav-dd-tag">Film</span></a>
+        <a class="nav-dd-item" href="story.html?story=heaton-side"><span>Dean&#x27;s side — the Heaton family</span><span class="nav-dd-tag">Heaton</span></a>
+        <a class="nav-dd-item" href="story.html?story=mildred-side"><span>Mildred&#x27;s side — Reed, Hamilton, Simmerman, Redington</span><span class="nav-dd-tag">Reed</span></a>
       </div>
     </div>
-      <div class="nav-dd" data-dd="map">
-      <button class="nav-tab" type="button" aria-haspopup="true" aria-expanded="false">Map <span class="nav-dd-caret" aria-hidden="true">&#9662;</span></button>
-      <div class="nav-dd-menu" role="menu">
-        <a class="nav-dd-item" href="explorer.html#places" role="menuitem"><span>Interactive Map &amp; Migrations</span><span class="nav-dd-tag">47 Places</span></a>
-      </div>
-    </div>
-      <div class="nav-dd" data-dd="timeline">
-      <button class="nav-tab" type="button" aria-haspopup="true" aria-expanded="false">Timeline <span class="nav-dd-caret" aria-hidden="true">&#9662;</span></button>
-      <div class="nav-dd-menu" role="menu">
-        <a class="nav-dd-item" href="explorer.html#timeline" role="menuitem"><span>Family Chronology</span><span class="nav-dd-tag">123 Events</span></a>
-      </div>
-    </div>
-      <div class="nav-dd" data-dd="archives">
-      <button class="nav-tab" type="button" aria-haspopup="true" aria-expanded="false">Archives <span class="nav-dd-caret" aria-hidden="true">&#9662;</span></button>
-      <div class="nav-dd-menu" role="menu">
-        <a class="nav-dd-item" href="explorer.html#summary" role="menuitem"><span>Family Summary</span><span class="nav-dd-tag">Overview</span></a>
-        <a class="nav-dd-item" href="index.html?open=sources" role="menuitem"><span>Sources</span><span class="nav-dd-tag">101</span></a>
-        <a class="nav-dd-item" href="explorer.html#artifacts" role="menuitem"><span>Documents and Records</span><span class="nav-dd-tag">Archive</span></a>
-        <a class="nav-dd-item" href="explorer.html#artifacts" role="menuitem"><span>Photos and Papers</span><span class="nav-dd-tag">30 Items</span></a>
-        <a class="nav-dd-item" href="family-book.pdf" target="_blank" rel="noopener" role="menuitem"><span>Family Book</span><span class="nav-dd-tag">PDF</span></a>
-      </div>
-    </div>
+      <a class="nav-tab" href="explorer.html" role="tab">Fan Chart</a>
+      <a class="nav-tab" href="explorer.html#places" role="tab">Map</a>
+      <a class="nav-tab" href="explorer.html#timeline" role="tab">Timeline</a>
+      <a class="nav-tab" href="explorer.html#summary" role="tab">Summary</a>
+      <a class="nav-tab" href="explorer.html#sources" role="tab">Sources</a>
     </div>
     <div class="nav-controls">
-      
+      <div class="search-wrap">
+<input class="search-input" id="globalSearch" type="search" placeholder="Search names..." aria-label="Search names" autocomplete="off" />
+</div>
     </div>
   </div>
 </nav>
@@ -2804,21 +2662,14 @@
     <a class="st-switch-item" data-story="heaton-side" href="story.html?story=heaton-side"><span class="tag">Heaton</span><span>Dean's side — the Heaton family</span></a>
     <a class="st-switch-item" data-story="mildred-side" href="story.html?story=mildred-side"><span class="tag">Reed</span><span>Mildred's side — Reed, Hamilton, Simmerman, Redington</span></a>
   </div>
-  <div class="st-crossfilms">
-    <span class="st-crossfilms-h">Films kept on the other family archives</span>
-    <a href="https://cycle-vlog.github.io/deCourcey-family/#the-de-courceys" target="_blank" rel="noopener">The de Courceys &mdash; family film</a>
-    <a href="https://cycle-vlog.github.io/deCourcey-family/#the-alloways" target="_blank" rel="noopener">The Alloways &mdash; family film</a>
-    <a href="https://cycle-vlog.github.io/marenco-family/videos/The-Story-of-the-Mathiases.mp4" target="_blank" rel="noopener">The Mathiases &mdash; family film</a>
-    <a href="https://cycle-vlog.github.io/marenco-family/videos/The-Story-of-the-Marencos.mp4" target="_blank" rel="noopener">The Marencos &mdash; family film</a>
-  </div>
   <article class="st-panel" data-story="heaton-lincolnshire" id="story-heaton-lincolnshire">
-<div class="st-kicker">Narrated family film &middot; 24 min 26 sec</div>
+<div class="st-kicker">Narrated family film &middot; 21 min 50 sec</div>
 <h1 class="st-title">The Heatons — Lincolnshire to Kansas</h1>
-<p class="st-standfirst">Dean Heaton spent his life asking who came before us. This is the answer: from a farm on a Lincolnshire hill where John Heaton lived about 1490, through a 1552 will in a nearby village, the <em>Griffin</em> of 1634, New Jersey iron, the Revolution, a letter to Jefferson on emancipation, Iowa, the Civil War, and 800 acres at Larned, Kansas.</p>
+<p class="st-standfirst">Dean Heaton spent his life asking who came before us. This is the answer: from a 1552 will in a Lincolnshire village near the North Sea, through the Griffin of 1634, New Jersey iron, the Revolution, a letter to Jefferson on emancipation, Iowa, the Civil War, and 800 acres at Larned, Kansas.</p>
 
 <div class="st-chips">
-  <span class="st-chip">24:26</span>
-  <span class="st-chip">1490 — 2019</span>
+  <span class="st-chip">21:50</span>
+  <span class="st-chip">1552 — 1997</span>
   <span class="st-chip">Heaton · Wight · Hawes · Kennedy · Reed</span>
   <span class="st-chip">English captions (CC)</span>
 </div>
@@ -2829,12 +2680,11 @@
     <track kind="captions" src="assets/video/heaton-lincolnshire.vtt" srclang="en" label="English">
     Your browser cannot play this video. <a href="assets/video/heaton-lincolnshire.mp4">Download the MP4</a>.
   </video>
-  <figcaption>Narrated documentary (24 min 26 sec) on Dean Heaton's father's line, drawn from Dean Reed Heaton's Heaton Families II and the records in this archive. Turn on English captions using the <strong>CC</strong> button in the player. <a href="assets/video/heaton-lincolnshire.mp4" download>Download MP4</a> (93&nbsp;MB).</figcaption>
+  <figcaption>Narrated documentary (21 min 50 sec) on Dean Heaton's father's line, drawn from Dean Reed Heaton's Heaton Families II and the records in this archive. Turn on English captions using the <strong>CC</strong> button in the player. <a href="assets/video/heaton-lincolnshire.mp4" download>Download MP4</a> (73&nbsp;MB).</figcaption>
 </figure>
 
 <h2>What the film covers</h2>
 <ul>
-  <li><strong>Above the will (1490&ndash;1567):</strong> the new ground in this cut &mdash; John, probably born about 1490, then Thomas, William, and Nathaniel, the man who left.</li>
   <li><strong>Fotherby, 1552:</strong> John makes his will; Nathaniel is baptised three days before Christmas 1602 and marries Elizabeth Wight in April 1630.</li>
   <li><strong>Alford and the <em>Griffin</em> (1634):</strong> the courts come after Nathaniel in 1633, and about thirty people from around Alford sail to Massachusetts in the summer of 1634.</li>
   <li><strong>Wrentham and King Philip's War:</strong> a farm bought from a Wampanoag leader, the town burned in 1675, and Nathaniel's signature at Dedham in 1660.</li>
@@ -2842,7 +2692,6 @@
   <li><strong>The letter to Jefferson (1826):</strong> James Heaton, Ohio state senator, asks Jefferson to write in favour of emancipation — forty-five days before Jefferson's death.</li>
   <li><strong>Big Mound and the Civil War:</strong> Eli's Iowa farm and post office, Elmore (19th Iowa) and Jacob (45th Iowa), and Jacob's marriage to Lutitia Kennedy in June 1865.</li>
   <li><strong>Larned, Kansas:</strong> Jacob and Lutitia step off the train in April 1877; 800 acres by 1900; Clyde meets Mildred Reed in Indiana, they marry in 1928, and Dean is born in 1936.</li>
-  <li><strong>What is still unknown:</strong> nobody has proved the first Ebenezer was Daniel's son; there is no grown-man photograph of Lewis or of Fannie; and no record says why Nathaniel and Elizabeth put a new baby on a ship.</li>
 </ul>
 
 <p class="st-foot">Watch the other family films in the <strong>Story</strong> menu, read the written accounts in <a href="story.html?story=heaton-side">Dean&rsquo;s side &mdash; the Heaton family</a> and <a href="story.html?story=mildred-side">Mildred&rsquo;s side &mdash; Reed, Hamilton, Simmerman, Redington</a>, or explore every person and source on the <a href="index.html">lineage page</a>.</p>
@@ -3097,7 +2946,7 @@
 
 <h2>Clifford Reed, the cigar maker</h2>
 <p>Mildred&#8217;s uncle <strong>Clifford Reed</strong> was born on 14 March 1874, a son of William and Nancy Reed and brother of Charles. He became a cigar manufacturer and made the <strong>&#8220;Natural Leaf&#8221;</strong> brand &mdash; in Danville, Illinois until about November 1915, then in the Chambers-Ice building in New Castle, Indiana. His wife stayed in Danville with their daughter Sina, and was the head buyer for the largest department store there, travelling to New York to buy for it.</p>
-<p>Clifford died from a gunshot wound in his rented room in New Castle on 12 January 1916, aged 41. The <em>New Castle Daily Courier</em> initially reported suicide; the following day it raised the possibility of murder and reported that the coroner had doubts. His wife believed the shooting was accidental. The research handoff says the death certificate was marked &ldquo;probable suicide&rdquo; before the coroner ruled; the final verdict has not been found. He is buried at Rockfield Cemetery.</p>
+<p>Clifford died on 12 January 1916, aged 41, and is buried at Rockfield Cemetery.</p>
 
 <figure class="st-fig st-fig-narrow">
   <img src="assets/artifacts/mildred-reed/photos/clifford-reed-gravestone.png" alt="Clifford Reed's gravestone" loading="lazy">
@@ -3174,32 +3023,19 @@
 <script>
 
 (function(){
-  var dds = Array.prototype.slice.call(document.querySelectorAll('.nav-dd'));
-  function closeAll(except){
-    dds.forEach(function(dd){
-      if(dd === except) return;
-      dd.classList.remove('open');
-      var b = dd.querySelector('.nav-tab');
-      if(b) b.setAttribute('aria-expanded', 'false');
-    });
-  }
-  dds.forEach(function(dd){
-    var btn = dd.querySelector('.nav-tab');
-    if(!btn) return;
-    btn.addEventListener('click', function(e){
-      e.preventDefault();
-      e.stopPropagation();
-      var opening = !dd.classList.contains('open');
-      closeAll(opening ? dd : null);
-      dd.classList.toggle('open', opening);
-      btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
-    });
+  var dd = document.querySelector('.nav-dd[data-dd="story"]');
+  if(!dd) return;
+  var btn = dd.querySelector('.nav-tab');
+  btn.addEventListener('click', function(e){
+    e.preventDefault();
+    var open = dd.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
   document.addEventListener('click', function(e){
-    if(!e.target.closest('.nav-dd')) closeAll(null);
+    if(!dd.contains(e.target)) dd.classList.remove('open');
   });
   document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape') closeAll(null);
+    if(e.key === 'Escape') dd.classList.remove('open');
   });
 })();
 

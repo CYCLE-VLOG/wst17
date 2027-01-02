@@ -54,20 +54,17 @@
     letter-spacing: 0.005em;
   }
   .site-masthead {
-    display: grid;
-    grid-template-columns: minmax(80px, 1fr) auto minmax(80px, 1fr);
+    display: flex;
     align-items: center;
-    gap: 18px;
-    max-width: 980px;
-    margin: 0 auto;
+    justify-content: center;
+    gap: 26px;
   }
-  .masthead-crest { justify-self: end; }
   .site-title-block {
     text-align: center;
   }
   .site-header .crest {
     display: block;
-    width: 38px;
+    width: 50px;
     height: auto;
     flex: none;
     filter: drop-shadow(0 1px 2px rgba(30, 25, 18, 0.14));
@@ -85,16 +82,7 @@
     border-radius: 2px;
     box-shadow: 0 0 0 1px rgba(30, 25, 18, 0.14), 0 1px 2px rgba(30, 25, 18, 0.10);
   }
-  .tree-birth-flag {
-    display: inline-block;
-    width: 15px;
-    height: 10px;
-    object-fit: cover;
-    vertical-align: baseline;
-    border-radius: 1px;
-    box-shadow: 0 0 0 1px rgba(30, 25, 18, 0.16);
-  }
-  /* Birth-country micro-flags beside years. */
+  /* Subtle birth-country micro-flags on non-Australian profiles (beside years) */
   .birth-flag {
     display: inline-flex;
     align-items: center;
@@ -138,9 +126,8 @@
     flex-wrap: wrap;
   }
   @media (max-width: 700px) {
-    .site-masthead { grid-template-columns: 1fr; justify-items: center; gap: 8px; }
-    .masthead-crest { justify-self: center; }
-    .site-header .crest { width: 34px; }
+    .site-masthead { flex-direction: column; gap: 8px; }
+    .site-header .crest { width: 44px; }
   }
 
   /* NAVIGATION & CONTROLS BAR */
@@ -174,10 +161,10 @@
     background: transparent;
     border: 0;
     border-bottom: 2.5px solid transparent;
-    padding: 11px 9px 9px 12px;
+    padding: 11px 12px 9px;
     font-family: var(--sans);
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--ink-soft);
     cursor: pointer;
     display: inline-flex;
@@ -697,7 +684,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) 520px minmax(0, 1fr);
     gap: 18px;
-    align-items: center;
+    align-items: start;
   }
   .sib-pair, .sib-row {
     display: grid;
@@ -1020,11 +1007,11 @@
   .sib-connectors { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
   .sub-branch-grid.sib-grid { position: relative; z-index: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 18px; row-gap: 36px; }
   /* Sibling panels sit beside the profile; connector exits the medallion's side, never below */
-  .sib-block { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding-top: 0; }
+  .sib-block { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding-top: 68px; }
   .sib-block .sib-row { display: flex; align-items: center; gap: 12px; }
   .sib-block-left .sib-row { justify-content: flex-end; }
   .sib-block-right .sib-row { justify-content: flex-start; }
-  .sib-expand-box { width: 150px; max-width: 150px; min-width: 0; flex: 0 0 150px; white-space: normal; }
+  .sib-expand-box { width: 158px; flex: 0 0 158px; }
   .sib-block .sib-panel { margin-top: 0; padding: 0; background: transparent; border: 0; box-shadow: none; }
   .sib-block .sib-diagram { padding-top: 0; }
   .sib-block .sub-branch-grid.sib-grid { grid-template-columns: 1fr; row-gap: 10px; column-gap: 0; }

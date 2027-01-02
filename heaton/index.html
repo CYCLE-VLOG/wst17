@@ -67,20 +67,17 @@
     letter-spacing: 0.005em;
   }
   .site-masthead {
-    display: grid;
-    grid-template-columns: minmax(80px, 1fr) auto minmax(80px, 1fr);
+    display: flex;
     align-items: center;
-    gap: 18px;
-    max-width: 980px;
-    margin: 0 auto;
+    justify-content: center;
+    gap: 26px;
   }
-  .masthead-crest { justify-self: end; }
   .site-title-block {
     text-align: center;
   }
   .site-header .crest {
     display: block;
-    width: 38px;
+    width: 50px;
     height: auto;
     flex: none;
     filter: drop-shadow(0 1px 2px rgba(30, 25, 18, 0.14));
@@ -98,16 +95,7 @@
     border-radius: 2px;
     box-shadow: 0 0 0 1px rgba(30, 25, 18, 0.14), 0 1px 2px rgba(30, 25, 18, 0.10);
   }
-  .tree-birth-flag {
-    display: inline-block;
-    width: 15px;
-    height: 10px;
-    object-fit: cover;
-    vertical-align: baseline;
-    border-radius: 1px;
-    box-shadow: 0 0 0 1px rgba(30, 25, 18, 0.16);
-  }
-  /* Birth-country micro-flags beside years. */
+  /* Subtle birth-country micro-flags on non-Australian profiles (beside years) */
   .birth-flag {
     display: inline-flex;
     align-items: center;
@@ -151,9 +139,8 @@
     flex-wrap: wrap;
   }
   @media (max-width: 700px) {
-    .site-masthead { grid-template-columns: 1fr; justify-items: center; gap: 8px; }
-    .masthead-crest { justify-self: center; }
-    .site-header .crest { width: 34px; }
+    .site-masthead { flex-direction: column; gap: 8px; }
+    .site-header .crest { width: 44px; }
   }
 
   /* NAVIGATION & CONTROLS BAR */
@@ -187,10 +174,10 @@
     background: transparent;
     border: 0;
     border-bottom: 2.5px solid transparent;
-    padding: 11px 9px 9px 12px;
+    padding: 11px 12px 9px;
     font-family: var(--sans);
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--ink-soft);
     cursor: pointer;
     display: inline-flex;
@@ -710,7 +697,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) 520px minmax(0, 1fr);
     gap: 18px;
-    align-items: center;
+    align-items: start;
   }
   .sib-pair, .sib-row {
     display: grid;
@@ -1033,11 +1020,11 @@
   .sib-connectors { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
   .sub-branch-grid.sib-grid { position: relative; z-index: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 18px; row-gap: 36px; }
   /* Sibling panels sit beside the profile; connector exits the medallion's side, never below */
-  .sib-block { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding-top: 0; }
+  .sib-block { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding-top: 68px; }
   .sib-block .sib-row { display: flex; align-items: center; gap: 12px; }
   .sib-block-left .sib-row { justify-content: flex-end; }
   .sib-block-right .sib-row { justify-content: flex-start; }
-  .sib-expand-box { width: 150px; max-width: 150px; min-width: 0; flex: 0 0 150px; white-space: normal; }
+  .sib-expand-box { width: 158px; flex: 0 0 158px; }
   .sib-block .sib-panel { margin-top: 0; padding: 0; background: transparent; border: 0; box-shadow: none; }
   .sib-block .sib-diagram { padding-top: 0; }
   .sib-block .sub-branch-grid.sib-grid { grid-template-columns: 1fr; row-gap: 10px; column-gap: 0; }
@@ -2367,7 +2354,7 @@
     max-width: 920px; margin: 6px auto 8px; align-items: end;
   }
   .dc-link-slot {
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    display: flex; align-items: center; justify-content: center;
   }
   .dc-link-card {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -2382,216 +2369,115 @@
   .spouse-pill--living .avatar { width: 28px; height: 28px; flex: none; }
   .spouse-pill--living .avatar img, .spouse-pill--living .avatar svg { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; display: block; }
     .spouse-row--wrap { flex-wrap: wrap; gap: 6px; }
-  .card-plus--link { text-decoration: none; align-items: center; justify-content: center; line-height: 1; }
-  .card-plus--link:hover { border-color: var(--accent); color: var(--accent); }
   .tree-link-pill { display: inline-flex; align-items: center; padding: 3px 8px; font-family: var(--serif); font-size: 0.70rem; font-weight: 600; color: var(--ink); background: var(--card-soft, #f5efe2); border: 1px dashed var(--border-strong, #c7bba5); border-radius: 999px; text-decoration: none; white-space: nowrap; }
   .tree-link-pill:hover { border-color: var(--accent); color: var(--accent); }
   .privacy-note-bar {
     max-width: 1360px; margin: 0 auto; padding: 0 24px 10px;
     text-align: center; font-size: 0.74rem; color: var(--ink-muted);
   }
-  #descRow { grid-template-columns: repeat(4, minmax(0, 207px)); justify-content: space-between; }
-  /* ══ SECOND PASS: wider stage, 4 grandparent couples, equal parent cards ══ */
-  :root { --tier-gap: 18px; --stage-max: 1360px; }
-  .page-container { max-width: var(--stage-max); }
-  .nav-inner { max-width: 1380px; }
-  .privacy-note-bar, .site-visits { max-width: var(--stage-max); }
-
-  /* Grandparent tier: four couples, left → right, same grid as the reference sites */
-  .anc-top {
-    display: flex; justify-content: center; align-items: flex-end;
-    width: 100%; max-width: none; margin: 0 auto 8px;
-  }
-  .anc-tier { width: 100%; max-width: none; margin: 0; text-align: center; }
-  .tier-gg.anc-couples-4 {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--tier-gap); align-items: start; width: 100%; max-width: none;
-  }
-
-  /* One card anatomy for grandparent and parent couples so every measurement matches */
-  .couple-card.gp-card, .couple-card.parent-card { padding: 13px 10px 12px; align-items: start; }
-  .couple-card.gp-card .person-half,
-  .couple-card.parent-card .person-half {
-    display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-    min-width: 0; padding: 2px 2px 0; background: transparent; border: 0; box-shadow: none;
-  }
-  .couple-card.gp-card .person-half .avatar,
-  .couple-card.parent-card .person-half .avatar { width: 60px; height: 60px; margin: 0; flex: none; }
-  .couple-card.gp-card .person-half .p-name,
-  .couple-card.parent-card .person-half .p-name {
-    margin-top: 7px; font-size: .76rem; font-weight: 700; line-height: 1.22;
-    min-height: 2.45em; display: flex; align-items: center; justify-content: center; text-align: center;
-  }
-  .couple-card.gp-card .person-half .p-years,
-  .couple-card.parent-card .person-half .p-years { margin-top: 2px; font-size: .68rem; line-height: 1.3; }
-  .couple-card.gp-card > .amp, .couple-card.parent-card > .amp {
-    align-self: center; margin-top: 8px; padding: 0; font-size: .82rem;
-  }
-  .couple-card .birth-flag, .couple-card .tree-birth-flag,
-  .tier-par .birth-flag, .tier-par .tree-birth-flag {
-    width: 15px; height: 10px; margin-right: 3px; vertical-align: -1px;
-    display: inline-block; object-fit: cover; border-radius: 1.5px;
-  }
-  .tree-content .search-flash { outline: 3px solid var(--accent); outline-offset: 3px; transition: outline-color .2s; }
-  .nav-dd-item.is-selected, .ctrl-btn.is-selected { background: var(--accent-bg); color: #223548; }
-  .person-half .p-years { display: inline-flex; align-items: center; justify-content: center; gap: 2px; flex-wrap: nowrap; }
-
-  /* Ancestor drawer: older generations above the grandparent tier, aligned to couples 01 / 02 */
-  .anc-drawer { display: flex; flex-direction: column; gap: 40px; position: relative; width: 100%; padding-bottom: 34px; }
-  .anc-drawer.is-collapsed { padding-bottom: 0; }
-  .anc-drawer.is-collapsed .anc-genrow,
-  .anc-drawer.is-collapsed .anc-rail { display: none; }
-  .anc-drawer .anc-genrow {
-    display: none; position: relative; grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--tier-gap); align-items: start; width: 100%;
-  }
-  .anc-drawer[data-open-heaton="1"] .anc-genrow[data-has-heaton],
-  .anc-drawer[data-open-reed="1"] .anc-genrow[data-has-reed] { display: grid; }
-  .anc-drawer[data-open-heaton="0"] .anc-genrow .anc-cell[data-fam="heaton"],
-  .anc-drawer[data-open-reed="0"] .anc-genrow .anc-cell[data-fam="reed"] { display: none; }
-  .anc-drawer .anc-genrow.depth-hidden { display: none !important; }
-  .anc-genrow .anc-rail {
-    grid-column: 1 / -1; grid-row: 1; text-align: center; padding: 0 0 4px;
-    font-size: 8px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
-  }
-  /* Each lineage panel owns half the stage, so a generation's couples spread evenly
-     across their own columns and line up vertically with the people below them. */
-  .anc-genrow .anc-cell { grid-row: 2; min-width: 0; display: block; padding-top: 2px; }
-  .anc-genrow .anc-cell[data-fam="heaton"] { grid-column: 1 / 3; }
-  .anc-genrow .anc-cell[data-fam="reed"] { grid-column: 2 / 5; }
-  .anc-genrow .anc-cell--empty { display: none; }
-  .anc-drawer .hea-anc-pairs { position: relative; display: block; width: 100%; min-height: 1px; }
-  .anc-drawer .hea-anc-pair { display: flex; align-items: stretch; justify-content: center; gap: 3px; min-width: 0; }
-  .anc-drawer .hea-anc-solo { display: flex; justify-content: center; }
-  .anc-drawer .hea-anc-card { flex: 1 1 0; width: auto; min-width: 0; max-width: 118px; padding: 4px 5px; border-radius: 7px; height: auto; }
-  .anc-drawer .hea-anc-solo .hea-anc-card { flex: 0 1 118px; }
-  .anc-drawer .hea-anc-card .dh-info { min-width: 0; }
-  .anc-drawer .hea-anc-card .dh-name { font-size: .62rem; line-height: 1.14; overflow-wrap: anywhere; }
-  .anc-drawer .hea-anc-card .dh-years { font-size: .55rem; white-space: nowrap; }
-  .anc-drawer .hea-anc-card.traced, .anc-drawer .hea-anc-pair.traced {
-    outline: 2px solid var(--kin, #554737); box-shadow: 0 0 0 2px var(--kin, #554737);
-  }
-  .anc-drawer .hea-anc-card.traced { background: #f5f0e4; }
-  .hea-anc-card.hea-anc-soft { border-style: dashed; }
-  .hea-anc-amp { align-self: center; font-size: 9px; color: var(--muted); }
-
-  /* Parent tier: two identical cards, centred under couples 01-02 and 03-04 */
-  .tier-par.anc-couples-2 {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--tier-gap); align-items: start; width: 100%; max-width: none;
-    margin: 26px auto 0; justify-content: stretch;
-  }
-  .tier-par.anc-couples-2 > .couple-card {
-    width: calc((100% - var(--tier-gap)) / 2); justify-self: center; align-self: start;
-  }
-  /* de Courcey tree link sits on its own row so the cards are untouched */
-  .tier-par.anc-couples-2 { position: relative; }
-  /* the cross-tree link floats in the empty gutter beside the second parent card so it
-     adds no vertical height (the de Courcey reference has no extra row here) */
-  .tier-par-links {
-    position: absolute; right: 0; top: 50%; transform: translateY(-50%);
-    display: flex; justify-content: flex-end; align-items: center; width: auto; margin: 0;
-  }
-  .tier-par-links .dc-link-slot { display: flex; align-items: center; }
-  .tier-par-links .dc-tree-link {
-    padding: 4px 11px; font-size: .7rem; background: var(--card); white-space: nowrap; text-align: center;
-  }
-
-  /* Dropdown extras that the reference bars have and the Heaton bar needed */
-  .nav-dd-sep { height: 1px; background: var(--border); margin: 4px 2px; }
-  .search-pop-wrap { position: relative; display: inline-flex; align-items: center; }
-  .ctrl-icon-btn {
-    appearance: none; background: var(--card); border: 1px solid var(--border); border-radius: 6px;
-    width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
-    color: var(--ink-soft); cursor: pointer;
-  }
-  .ctrl-icon-btn:hover, .ctrl-icon-btn[aria-expanded="true"] { border-color: var(--border-strong); color: var(--ink); }
-  .ctrl-icon-btn svg { width: 15px; height: 15px; }
-  .search-popover {
-    position: absolute; top: calc(100% + 8px); right: 0; width: 290px;
-    background: var(--card); border: 1px solid var(--border-strong); border-radius: 10px;
-    box-shadow: 0 12px 32px rgba(24, 20, 14, 0.16); padding: 8px; z-index: 240;
-  }
-  .search-popover .search-input { width: 100%; box-sizing: border-box; }
-  .search-results { margin-top: 6px; max-height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
-  .search-result {
-    appearance: none; background: transparent; border: 0; border-radius: 6px; padding: 6px 8px;
-    text-align: left; font-family: var(--sans); font-size: .76rem; color: var(--ink-soft);
-    cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  }
-  .search-result:hover { background: var(--accent-bg); color: #223548; }
-  .search-result span.sr-yr { font-size: .66rem; color: var(--ink-muted); flex: none; }
-  .search-empty { padding: 8px; font-size: .72rem; color: var(--ink-muted); }
-  .dir-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 14px; }
-  .dir-row {
-    appearance: none; background: transparent; border: 0; border-radius: 6px; padding: 5px 8px;
-    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
-    font-family: var(--sans); font-size: .76rem; color: var(--ink-soft); text-align: left; cursor: pointer;
-  }
-  .dir-row:hover { background: var(--accent-bg); color: #223548; }
-  .dir-row .dir-yr { font-size: .66rem; color: var(--ink-muted); flex: none; }
-  .dir-row.is-living span:first-child { font-style: italic; }
-  @media (max-width: 720px) { .dir-list { grid-template-columns: 1fr; } }
-  /* 721-860px: tighter masthead (smaller crest, closer gap) so title + flags fit without horizontal overflow */
-  @media (min-width: 721px) and (max-width: 860px) {
-    .site-masthead { flex-wrap: wrap; gap: 6px 14px; }
-    .site-header .site-masthead .site-flags { flex: 0 0 100%; justify-content: center; }
-    .site-header .crest { width: 40px; }
-  }
-
-
-  /* Descendant child panel (John & June -> Melissa): same column grid as #descRow so the
-     child sits directly under the parent card its connector comes from. */
-  .desc-kids-panel { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin-top: 22px; }
-  .desc-kids-panel .sub-branch-head { justify-content: center; gap: 8px; font-size: .72rem; color: var(--ink-muted); }
-  .desc-kids-panel .sub-branch-head strong { color: var(--ink); font-family: var(--serif); font-size: .86rem; font-weight: 600; }
-  .desc-kids-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 207px)); justify-content: space-between; column-gap: 0; row-gap: 12px; }
-  .desc-kid-col { grid-column: 2; }
-  .desc-card--kids { padding-bottom: 20px; }
-  .desc-kids-panel .sub-branch-head { display: flex; justify-content: center; align-items: baseline; gap: 8px; text-align: center; margin-bottom: 6px; }
-  .desc-kids-panel .sub-card { width: auto; }
-
-  /* Lineage filter: everything that doesn't belong to the chosen line steps back */
-  .tree-content .lin-dim { opacity: .22; filter: saturate(.5); }
-  .tree-content .lin-dim:hover { opacity: .55; }
-  #conn-par.lin-dimming path { opacity: .18 !important; }
-
-  @media (max-width: 960px) {
-    .tier-gg.anc-couples-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
-    .tier-par.anc-couples-2 { grid-template-columns: 1fr; gap: 32px; margin-top: 32px; }
-    #descRow { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; }
-    .desc-kids-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .desc-kid-col { grid-column: 1; }
-    .tier-par.anc-couples-2 > .couple-card { width: 100%; max-width: 470px; }
-    .tier-par-links { position: static; transform: none; justify-content: center; margin: 10px auto 0; }
-    .anc-drawer .anc-genrow { grid-template-columns: 1fr; row-gap: 10px; }
-    .anc-genrow .anc-cell[data-fam="heaton"],
-    .anc-genrow .anc-cell[data-fam="reed"] { grid-column: 1; }
-    .anc-genrow .anc-cell[data-fam="reed"] { grid-row: 3; }
-  }
-  @media (max-width: 720px) {
-    .page-container { max-width: 100%; padding: 14px 12px 26px; }
-    .nav-inner { max-width: 100%; padding: 0 12px; }
+  #descRow { grid-template-columns: repeat(4, minmax(185px, 1fr)); }
+    @media (max-width: 720px) {
+    .anc-top { width: 100%; overflow-x: visible; grid-template-columns: 1fr; }
+    .anc-tier { width: 100%; min-width: 0; max-width: 100%; }
+    .anc-duo { left: 0; width: 100%; gap: 14px; }
+    .anc-headrow, .anc-genrow { grid-template-columns: 1fr !important; row-gap: 8px; justify-items: center; }
+    .anc-headrow .anc-rail, .anc-genrow .anc-rail { grid-column: 1 !important; text-align: center; padding: 0; }
+    .anc-headrow .anc-cell, .anc-genrow .anc-cell { grid-column: 1 !important; width: 100%; display: flex; justify-content: center; }
+    .anc-headrow .anc-toggle { width: auto; max-width: 92vw; }
+    .anc-duo .hea-anc-pair { flex-wrap: nowrap; justify-content: center; margin: 4px 0; }
+    .anc-duo .hea-anc-card { width: 140px; max-width: 41vw; box-sizing: border-box; }
+    .anc-headrow .anc-toggle { width: 100%; max-width: calc(100vw - 32px); font-size: 0.68rem; }
+    .couple-card.parent-card { width: 100% !important; max-width: calc(100vw - 24px) !important; min-width: 0 !important; box-sizing: border-box; padding: 14px 8px !important; }
+    .couple-card.parent-card .person-half { min-width: 0; flex: 1 1 0; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .site-header, .site-nav, .tree-stage, .tier-parents, .parents-row, .anc-top, .anc-tier, .anc-duo { max-width: 100%; overflow-x: hidden; box-sizing: border-box; }
     .site-header { padding: 14px 12px 10px !important; }
     .site-title { font-size: 1.6rem !important; }
     .site-subtitle { font-size: 0.72rem !important; white-space: normal !important; }
-    .tier-gg.anc-couples-4 { gap: 12px; row-gap: 24px; }
-    .couple-card.gp-card, .couple-card.parent-card { padding: 12px 6px 14px; }
-    .couple-card.gp-card .person-half .avatar,
-    .couple-card.parent-card .person-half .avatar { width: 46px; height: 46px; }
-    .couple-card.gp-card .person-half .p-name,
-    .couple-card.parent-card .person-half .p-name { font-size: .72rem; min-height: 2.5em; }
-    .tier-par.anc-couples-2 > .couple-card { width: 100% !important; max-width: 100% !important; padding: 12px 6px 14px !important; }
-    .anc-drawer { gap: 26px; }
-    .anc-drawer .anc-genrow { grid-template-columns: 1fr; row-gap: 20px; }
-    .anc-genrow .anc-cell[data-fam="reed"] { grid-column: 1; }
-    .anc-drawer .hea-anc-card { width: 96px; }
+    .anc-headrow .anc-toggle { width: 100% !important; max-width: 100% !important; box-sizing: border-box; }
+    .couple-card.parent-card { width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box; padding: 12px 6px !important; }
+    .anc-duo .hea-anc-pair { width: 100%; max-width: 100%; gap: 6px; box-sizing: border-box; }
+    .anc-duo .hea-anc-card { flex: 1 1 0; width: auto !important; min-width: 0; max-width: 46%; }
     .tier-central, .central-union { max-width: 100%; flex-wrap: wrap; justify-content: center; gap: 10px; }
     .medallion { width: 136px !important; height: 136px !important; }
     .person-half { min-width: 0 !important; padding: 8px 4px !important; }
-    .search-popover { width: min(290px, calc(100vw - 32px)); }
-    .site-header, .site-nav, .tree-stage { max-width: 100%; overflow-x: hidden; box-sizing: border-box; }
-    html, body { max-width: 100%; overflow-x: hidden; }
+    .anc-duo { left: 0 !important; width: 100% !important; transform: none !important; }
+  }
+  @media (max-width: 900px) { #descRow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .sib-block .sib-row a.sib-card { text-decoration: none; color: inherit; }
+  /* the full Heaton ancestor line above Clyde (every relative, oldest first) */
+  .anc-tier { grid-column: 1; justify-self: center; width: max-content; max-width: none; margin: 0; text-align: center; }
+  .anc-duo { display: flex; flex-direction: column; gap: 30px; position: relative; left: -66px; }
+  .anc-connectors { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 1; }
+  #conn-par path.traced { stroke-width: 4; }
+  .anc-connectors path.traced { stroke-width: 4; }
+  .sib-connectors path.traced { stroke-width: 4; }
+  .anc-duo .hea-anc-card.traced, .anc-duo .hea-anc-pair.traced, .anc-pedigree .anc-card.traced { outline: 2px solid var(--kin, #554737); box-shadow: 0 0 0 2px var(--kin, #554737); }
+  .anc-duo .hea-anc-card.traced { background: #f5f0e4; }
+  .anc-headrow, .anc-genrow { display: grid; grid-template-columns: 132px 26px 250px 56px 250px 26px; column-gap: 0; align-items: center; }
+  .anc-headrow .anc-toggle { justify-self: center; max-width: 100%; width: 100%; white-space: normal; text-align: left; line-height: 1.22; padding: 6px 10px; box-sizing: border-box; }
+  .anc-headrow .anc-toggle-txt { font-size: 9px; letter-spacing: .09em; }
+  .anc-gut { min-width: 0; }
+  .anc-rail { font-size: 8px; font-weight: 600; letter-spacing: .07em; white-space: nowrap; text-transform: uppercase;
+    color: var(--muted); line-height: 1.35; text-align: right; padding-right: 2px; }
+  .anc-cell { min-width: 0; }
+  .anc-duo .hea-anc-pairs { grid-column: auto; display: block; text-align: center; }
+  .anc-duo .hea-anc-pair { display: inline-flex; align-items: stretch; gap: 4px; margin: 10px 5px; vertical-align: top; }
+  .anc-duo .hea-anc-solo { display: flex; justify-content: center; }
+  .anc-duo .hea-anc-card { width: 98px; padding: 4px 6px; border-radius: 6px; height: auto; }
+  .anc-duo .hea-anc-card .dh-name { font-size: .62rem; line-height: 1.12; }
+  .anc-duo .hea-anc-card .dh-years { font-size: .54rem; }
+  .anc-duo[data-open-heaton="0"] .anc-genrow:not([data-always-open="1"]) .anc-cell[data-fam="heaton"],
+  .anc-duo[data-open-reed="0"] .anc-genrow:not([data-always-open="1"]) .anc-cell[data-fam="reed"] { display: none; }
+  .anc-duo[data-open-heaton="0"] .anc-genrow:not([data-always-open="1"]):not([data-has-reed]),
+  .anc-duo[data-open-reed="0"] .anc-genrow:not([data-always-open="1"]):not([data-has-heaton]),
+  .anc-duo[data-open-heaton="0"][data-open-reed="0"] .anc-genrow:not([data-always-open="1"]) { display: none; }
+  /* the rail sits left of the panels, so the grid is mirrored with an equal empty
+     right column — that keeps the two ancestor panels centered over the couple card */
+  @media (max-width: 1481px) {
+    .anc-duo { left: 0; }
+    .anc-headrow, .anc-genrow { grid-template-columns: 96px 14px 226px 48px 226px 14px 110px; }
+  }
+  @media (max-width: 1399px) {
+    .anc-headrow, .anc-genrow { grid-template-columns: 132px 214px 214px 132px; }
+    .anc-gut { display: none; }
+  }
+  @media (max-width: 1180px) {
+    .anc-top { grid-template-columns: 1fr; max-width: 760px; gap: 10px; }
+    .anc-tier { width: 100%; }
+    .anc-duo { left: 0; }
+    .anc-headrow, .anc-genrow { grid-template-columns: 132px minmax(0, 1fr) minmax(0, 1fr); }
+    .anc-gut { display: none; }
+  }
+  .anc-toggle { display: inline-flex; align-items: center; gap: 8px; margin: 0 auto 8px;
+    padding: 6px 13px 6px 10px; border: 1px dashed var(--border-strong); border-radius: 999px;
+    background: var(--card); color: inherit; font: inherit; cursor: pointer; text-align: left; }
+  .anc-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .anc-toggle-mark { font-size: 17px; line-height: 1; font-weight: 600; width: 12px; text-align: center; }
+  .anc-toggle-txt { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+  .anc-toggle-txt span { display: block; font-size: 9.5px; letter-spacing: .01em;
+    text-transform: none; color: var(--muted); }
+  .hea-anc.is-collapsed { display: none; }
+  .hea-anc { display: flex; flex-direction: column; gap: 30px; padding-top: 2px; }
+  .hea-anc-head { text-align: center; font-size: 9.5px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--muted); }
+  .hea-anc-head span { text-transform: none; letter-spacing: .01em; color: var(--ink-soft); }
+  .hea-anc-gen { display: grid; grid-template-columns: 78px minmax(0, 1fr);
+    column-gap: 10px; align-items: center; }
+  .hea-anc-cap { grid-column: 1; text-align: right; font-size: 8.5px; font-weight: 600;
+    letter-spacing: .10em; text-transform: uppercase; color: var(--muted); line-height: 1.3; }
+  .hea-anc-pairs { grid-column: 2; min-width: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; }
+  .hea-anc-pair { display: flex; align-items: stretch; gap: 4px; }
+  .hea-anc-amp { align-self: center; font-size: 9px; color: var(--muted); }
+  .hea-anc .hea-anc-card { width: 98px; padding: 4px 6px; border-radius: 6px; }
+  .hea-anc .hea-anc-card .dh-name { font-size: .62rem; line-height: 1.12; }
+  .hea-anc .hea-anc-card .dh-years { font-size: .54rem; }
+  .hea-anc-card.hea-anc-soft { border-style: dashed; }
+  @media (max-width: 760px) {
+    .anc-headrow, .anc-genrow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 4px; }
+    .anc-rail { grid-column: 1 / -1; text-align: center; }
+    .anc-rail-head { display: none; }
+    .anc-duo .hea-anc-card { width: 132px; }
   }
 
   /* Person dossier modal — de Courcey-style in-page profile, no navigation */
@@ -2647,15 +2533,9 @@
 
 <header class="site-header">
   <div class="site-masthead">
-    <div class="masthead-crest"><img class="crest" src="assets/identity/heaton-lincolnshire-crest-transparent.png" alt="Heaton of Lincolnshire crest" /></div>
     <div class="site-title-block">
       <h1>The Heaton Family</h1>
       <p class="site-subtitle">The Chronicle &amp; Genealogy of the Heaton Family &mdash; Archival Record 1490&ndash;2026</p>
-    </div>
-    <div class="site-flags" aria-label="Family origins: England, United States, Australia">
-      <img src="assets/identity/flag-england.png" alt="England" title="England" />
-      <img src="assets/identity/flag-united-states.svg" alt="United States" title="United States" />
-      <img src="assets/identity/flag-australia.png" alt="Australia" title="Australia" />
     </div>
   </div>
 </header>
@@ -2663,81 +2543,23 @@
 <nav class="nav-shell" aria-label="Archive navigation">
   <div class="nav-inner">
     <div class="nav-tabs" role="tablist">
-      <a class="nav-tab" href="index.html" role="tab">Home</a>
-      <div class="nav-dd" data-dd="explore">
-      <button class="nav-tab active" type="button" aria-haspopup="true" aria-expanded="false">Explore Lineage <span class="nav-dd-caret" aria-hidden="true">&#9662;</span></button>
-      <div class="nav-dd-menu" role="menu">
-        <a class="nav-dd-item is-selected" href="index.html" role="menuitem"><span>Traditional Tree</span><span class="nav-dd-tag">Default</span></a>
-        <a class="nav-dd-item" href="explorer.html#tree" role="menuitem"><span>Fan Chart</span><span class="nav-dd-tag">Interactive</span></a>
-        <button type="button" class="nav-dd-item" data-nav-action="directory" role="menuitem"><span>People Directory</span><span class="nav-dd-tag">Index</span></button>
-        <div class="nav-dd-sep" role="separator"></div>
-        <button type="button" class="nav-dd-item" data-zoom="fit" role="menuitem"><span>Fit to Width</span><span class="nav-dd-tag">Auto</span></button>
-        <button type="button" class="nav-dd-item" data-zoom="50" role="menuitem"><span>Zoom 50%</span></button>
-        <button type="button" class="nav-dd-item" data-zoom="70" role="menuitem"><span>Zoom 70%</span></button>
-        <button type="button" class="nav-dd-item" data-zoom="85" role="menuitem"><span>Zoom 85%</span></button>
-        <button type="button" class="nav-dd-item is-selected" data-zoom="100" role="menuitem"><span>Zoom 100%</span><span class="nav-dd-tag">Default</span></button>
-        <button type="button" class="nav-dd-item" data-zoom="120" role="menuitem"><span>Zoom 120%</span></button>
-        <button type="button" class="nav-dd-item" data-zoom="150" role="menuitem"><span>Zoom 150%</span></button>
-        <button type="button" class="nav-dd-item" data-zoom="180" role="menuitem"><span>Zoom 180%</span></button>
-      </div>
-    </div>
+      <a class="nav-tab active" href="index.html" role="tab" aria-selected="true">Explore Lineage</a>
       <div class="nav-dd" data-dd="story">
-      <button class="nav-tab" type="button" aria-haspopup="true" aria-expanded="false">Story <span class="nav-dd-caret" aria-hidden="true">&#9662;</span></button>
+      <button class="nav-tab" type="button" aria-haspopup="true" aria-expanded="false">Story <span class="nav-dd-caret">&#9662;</span></button>
       <div class="nav-dd-menu" role="menu">
-        <a class="nav-dd-item" href="story.html?story=heaton-lincolnshire" role="menuitem"><span>The Heatons — Lincolnshire to Kansas</span><span class="nav-dd-tag">Film</span></a>
-        <a class="nav-dd-item" href="story.html?story=mildred-hertfordshire" role="menuitem"><span>Mildred — Hertfordshire to Kansas</span><span class="nav-dd-tag">Film</span></a>
-        <a class="nav-dd-item" href="story.html?story=heaton-side" role="menuitem"><span>Dean&#x27;s side — the Heaton family</span><span class="nav-dd-tag">Heaton</span></a>
-        <a class="nav-dd-item" href="story.html?story=mildred-side" role="menuitem"><span>Mildred&#x27;s side — Reed, Hamilton, Simmerman, Redington</span><span class="nav-dd-tag">Reed</span></a>
+        <a class="nav-dd-item" href="story.html?story=heaton-lincolnshire"><span>The Heatons — Lincolnshire to Kansas</span><span class="nav-dd-tag">Film</span></a>
+        <a class="nav-dd-item" href="story.html?story=mildred-hertfordshire"><span>Mildred — Hertfordshire to Kansas</span><span class="nav-dd-tag">Film</span></a>
+        <a class="nav-dd-item" href="story.html?story=heaton-side"><span>Dean&#x27;s side — the Heaton family</span><span class="nav-dd-tag">Heaton</span></a>
+        <a class="nav-dd-item" href="story.html?story=mildred-side"><span>Mildred&#x27;s side — Reed, Hamilton, Simmerman, Redington</span><span class="nav-dd-tag">Reed</span></a>
       </div>
     </div>
-      <div class="nav-dd" data-dd="map">
-      <button class="nav-tab" type="button" aria-haspopup="true" aria-expanded="false">Map <span class="nav-dd-caret" aria-hidden="true">&#9662;</span></button>
-      <div class="nav-dd-menu" role="menu">
-        <a class="nav-dd-item" href="explorer.html#places" role="menuitem"><span>Interactive Map &amp; Migrations</span><span class="nav-dd-tag">47 Places</span></a>
-      </div>
-    </div>
-      <div class="nav-dd" data-dd="timeline">
-      <button class="nav-tab" type="button" aria-haspopup="true" aria-expanded="false">Timeline <span class="nav-dd-caret" aria-hidden="true">&#9662;</span></button>
-      <div class="nav-dd-menu" role="menu">
-        <a class="nav-dd-item" href="explorer.html#timeline" role="menuitem"><span>Family Chronology</span><span class="nav-dd-tag">123 Events</span></a>
-      </div>
-    </div>
-      <div class="nav-dd" data-dd="archives">
-      <button class="nav-tab" type="button" aria-haspopup="true" aria-expanded="false">Archives <span class="nav-dd-caret" aria-hidden="true">&#9662;</span></button>
-      <div class="nav-dd-menu" role="menu">
-        <a class="nav-dd-item" href="explorer.html#summary" role="menuitem"><span>Family Summary</span><span class="nav-dd-tag">Overview</span></a>
-        <button type="button" class="nav-dd-item" data-nav-action="sources" role="menuitem"><span>Sources</span><span class="nav-dd-tag">101</span></button>
-        <a class="nav-dd-item" href="explorer.html#artifacts" role="menuitem"><span>Documents and Records</span><span class="nav-dd-tag">Archive</span></a>
-        <a class="nav-dd-item" href="explorer.html#artifacts" role="menuitem"><span>Photos and Papers</span><span class="nav-dd-tag">30 Items</span></a>
-        <a class="nav-dd-item" href="family-book.pdf" target="_blank" rel="noopener" role="menuitem"><span>Family Book</span><span class="nav-dd-tag">PDF</span></a>
-      </div>
-    </div>
+      <a class="nav-tab" href="explorer.html" role="tab">Fan Chart</a>
+      <a class="nav-tab" href="explorer.html#places" role="tab">Map</a>
+      <a class="nav-tab" href="explorer.html#timeline" role="tab">Timeline</a>
+      <a class="nav-tab" href="explorer.html#summary" role="tab">Summary</a>
+      <a class="nav-tab" href="explorer.html#sources" role="tab">Sources</a>
     </div>
     <div class="nav-controls">
-      <select class="ctrl-select" id="depthSelect" aria-label="Generation depth">
-      <option value="4" selected>Depth: 4 Generations</option>
-      <option value="5">Depth: 5 Generations</option>
-      <option value="6">Depth: 6 Generations</option>
-      <option value="8">Depth: 8 Generations</option>
-      <option value="12">Depth: 12 Generations</option>
-      <option value="all">Depth: All (15 Generations)</option>
-      <option value="focus-gp">Focus: Grandparents</option>
-      <option value="focus-par">Focus: Parents</option>
-      <option value="focus-central">Focus: Central Union</option>
-      <option value="focus-desc">Focus: Descendants</option>
-      <option value="expand-all">Expand All Branches</option>
-      <option value="collapse-all">Collapse All Branches</option>
-      <option value="reset">Reset View</option>
-    </select>
-      <select class="ctrl-select" id="lineageSelect" aria-label="Filter by family lineage">
-      <option value="all" selected>Lineage: All</option>
-      <option value="heaton">Lineage: Heaton</option>
-      <option value="blount">Lineage: Blount</option>
-      <option value="reed">Lineage: Reed</option>
-      <option value="hamilton">Lineage: Hamilton</option>
-      <option value="decourcey">Lineage: de Courcey</option>
-      <option value="alloway">Lineage: Alloway</option>
-    </select>
       <div class="export-dd" id="exportDD">
       <button class="ctrl-btn" id="btnExportPdf" type="button" aria-haspopup="true" aria-expanded="false" title="Print, save as PDF, or open the advanced tree">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -2778,15 +2600,9 @@
         </a>
       </div>
     </div>
-      <div class="search-pop-wrap" id="searchPopWrap">
-      <button type="button" class="ctrl-icon-btn" id="btnSearchToggle" aria-label="Search family tree" aria-expanded="false" title="Search people">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-      </button>
-      <div class="search-popover" id="searchPopover" hidden>
-        <input class="search-input" id="globalSearch" type="search" placeholder="Search 119 family members..." aria-label="Search names" autocomplete="off" />
-        <div class="search-results" id="searchResults" role="listbox"></div>
-      </div>
-    </div>
+<div class="search-wrap">
+<input class="search-input" id="globalSearch" type="search" placeholder="Search names..." aria-label="Search names" autocomplete="off" />
+</div>
     </div>
   </div>
 </nav>
@@ -2800,90 +2616,29 @@
         <!-- ANCESTORS: Grandparents open by default; older generations behind expand buttons -->
         <div class="anc-top" data-tier="anc">
           <div class="anc-tier">
-<div class="anc-drawer" id="ancDrawer" data-open-heaton="0" data-open-reed="0" data-max-depth="4">
-<div class="anc-genrow" data-gen="14" data-depth="17" data-has-reed="1"><div class="anc-rail">13&times; great-grandparents</div><div class="anc-cell anc-cell--empty" data-fam="heaton"></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs" style="grid-template-columns:repeat(1,minmax(0,1fr))"><div class="hea-anc-pair hea-anc-solo"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0196" data-person="PER-0196" data-lineage="reed"><span class="dh-info"><span class="dh-name">Thomas Gould</span><span class="dh-years"><img class="tree-birth-flag" src="assets/identity/flag-england.png" alt="Born in England" title="Born in England" /> </span></span></button></div></div></div></div>
-<div class="anc-genrow" data-gen="13" data-depth="16" data-has-reed="1"><div class="anc-rail">12&times; great-grandparents</div><div class="anc-cell anc-cell--empty" data-fam="heaton"></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs" style="grid-template-columns:repeat(1,minmax(0,1fr))"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0194" data-person="PER-0194" data-lineage="reed"><span class="dh-info"><span class="dh-name">Richard Gould</span><span class="dh-years">d. 1531</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0195" data-person="PER-0195" data-lineage="reed"><span class="dh-info"><span class="dh-name">Joan</span><span class="dh-years"></span></span></button></div></div></div></div>
-<div class="anc-genrow" data-gen="12" data-depth="15" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">11&times; great-grandparents</div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs" style="grid-template-columns:repeat(1,minmax(0,1fr))"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0143" data-person="PER-0143" data-lineage="heaton"><span class="dh-info"><span class="dh-name">John Heaton</span><span class="dh-years">c. 1490&ndash;1552</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0144" data-person="PER-0144" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Alice</span><span class="dh-years"></span></span></button></div></div></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs" style="grid-template-columns:repeat(1,minmax(0,1fr))"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0192" data-person="PER-0192" data-lineage="reed"><span class="dh-info"><span class="dh-name">Thomas Gould</span><span class="dh-years">1500&ndash;1547</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0193" data-person="PER-0193" data-lineage="reed"><span class="dh-info"><span class="dh-name">Alice</span><span class="dh-years"></span></span></button></div></div></div></div>
-<div class="anc-genrow" data-gen="11" data-depth="14" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">10&times; great-grandparents</div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs" style="grid-template-columns:repeat(1,minmax(0,1fr))"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0141" data-person="PER-0141" data-lineage="heaton" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Thomas Heaton</span><span class="dh-years">b. c. 1531</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0142" data-person="PER-0142" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Elizabeth</span><span class="dh-years"></span></span></button></div></div></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs" style="grid-template-columns:repeat(1,minmax(0,1fr))"><div class="hea-anc-pair hea-anc-solo"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0191" data-person="PER-0191" data-lineage="reed"><span class="dh-info"><span class="dh-name">Richard Gould</span><span class="dh-years">1530&ndash;1558</span></span></button></div></div></div></div>
-<div class="anc-genrow" data-gen="10" data-depth="13" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">9&times; great-grandparents</div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0139" data-person="PER-0139" data-lineage="heaton"><span class="dh-info"><span class="dh-name">William Heaton</span><span class="dh-years"><img class="tree-birth-flag" src="assets/identity/flag-england.png" alt="Born in England" title="Born in England" /> 1567&ndash;1616</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0140" data-person="PER-0140" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Elizabeth Sedgwick</span><span class="dh-years"><img class="tree-birth-flag" src="assets/identity/flag-england.png" alt="Born in England" title="Born in England" /> b. 1570</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0137" data-person="PER-0137" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Robert Wight</span><span class="dh-years"></span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0138" data-person="PER-0138" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Elizabeth Fulshaw</span><span class="dh-years"></span></span></button></div></div></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs" style="grid-template-columns:repeat(1,minmax(0,1fr))"><div class="hea-anc-pair hea-anc-solo"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0190" data-person="PER-0190" data-lineage="reed"><span class="dh-info"><span class="dh-name">Richard Gould</span><span class="dh-years"><img class="tree-birth-flag" src="assets/identity/flag-england.png" alt="Born in England" title="Born in England" /> 1553&ndash;1597</span></span></button></div></div></div></div>
-<div class="anc-genrow" data-gen="9" data-depth="12" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">8&times; great-grandparents</div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs" style="grid-template-columns:repeat(1,minmax(0,1fr))"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0135" data-person="PER-0135" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Nathaniel Heaton</span><span class="dh-years"><img class="tree-birth-flag" src="assets/identity/flag-england.png" alt="Born in England" title="Born in England" /> 1602&ndash;1648/50</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0136" data-person="PER-0136" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Elizabeth Wight</span><span class="dh-years"><img class="tree-birth-flag" src="assets/identity/flag-england.png" alt="Born in England" title="Born in England" /> 1606&ndash;1682/83</span></span></button></div></div></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs" style="grid-template-columns:repeat(1,minmax(0,1fr))"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0188" data-person="PER-0188" data-lineage="reed" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Zaccheus Gould</span><span class="dh-years"><img class="tree-birth-flag" src="assets/identity/flag-england.png" alt="Born in England" title="Born in England" /> 1589&ndash;1668</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0189" data-person="PER-0189" data-lineage="reed"><span class="dh-info"><span class="dh-name">Phebe Deacon</span><span class="dh-years"><img class="tree-birth-flag" src="assets/identity/flag-england.png" alt="Born in England" title="Born in England" /> 1597&ndash;1663</span></span></button></div></div></div></div>
-<div class="anc-genrow" data-gen="8" data-depth="11" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">7&times; great-grandparents</div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0131" data-person="PER-0131" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Nathaniel Heaton II</span><span class="dh-years">1639&ndash;bef. 1714</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0132" data-person="PER-0132" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Mary</span><span class="dh-years"></span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0133" data-person="PER-0133" data-lineage="heaton"><span class="dh-info"><span class="dh-name">John Hawes</span><span class="dh-years">1656&ndash;bef. 1742</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0134" data-person="PER-0134" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Sarah Deering</span><span class="dh-years"></span></span></button></div></div></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs" style="grid-template-columns:repeat(1,minmax(0,1fr))"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0169" data-person="PER-0169" data-lineage="reed"><span class="dh-info"><span class="dh-name">John Redington</span><span class="dh-years"><img class="tree-birth-flag" src="assets/identity/flag-england.png" alt="Born in England" title="Born in England" /> bef. 1619&ndash;1690</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0170" data-person="PER-0170" data-lineage="reed"><span class="dh-info"><span class="dh-name">Mary Gould</span><span class="dh-years"><img class="tree-birth-flag" src="assets/identity/flag-england.png" alt="Born in England" title="Born in England" /> </span></span></button></div></div></div></div>
-<div class="anc-genrow" data-gen="7" data-depth="10" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">6&times; great-grandparents</div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0129" data-person="PER-0129" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Samuel Heaton</span><span class="dh-years">1681/82&ndash;aft. 1747</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0130" data-person="PER-0130" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Sarah Hawes</span><span class="dh-years">1686&ndash;c. 1769</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0126" data-person="PER-0126" data-lineage="heaton"><span class="dh-info"><span class="dh-name">David Sutton</span><span class="dh-years"></span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0127" data-person="PER-0127" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Elizabeth Cox</span><span class="dh-years"></span></span></button></div><div class="hea-anc-pair hea-anc-solo"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0128" data-person="PER-0128" data-lineage="heaton"><span class="dh-info"><span class="dh-name">William Chenowith</span><span class="dh-years"></span></span></button></div></div></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0171" data-person="PER-0171" data-lineage="reed"><span class="dh-info"><span class="dh-name">Deacon Daniel Redington</span><span class="dh-years">1657&ndash;1732</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0172" data-person="PER-0172" data-lineage="reed"><span class="dh-info"><span class="dh-name">Elizabeth Davison</span><span class="dh-years">d. 1732</span></span></button></div><div class="hea-anc-pair hea-anc-solo"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0180" data-person="PER-0180" data-lineage="reed"><span class="dh-info"><span class="dh-name">Sarah (Warren) Prince Osborne</span><span class="dh-years">d. 1692</span></span></button></div></div></div></div>
-<div class="anc-genrow" data-gen="6" data-depth="9" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">5&times; great-grandparents</div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0122" data-person="PER-0122" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Daniel Heaton</span><span class="dh-years">1717&ndash;1796</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0123" data-person="PER-0123" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Ruth</span><span class="dh-years">d. 1800</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0124" data-person="PER-0124" data-lineage="heaton" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Abraham Sutton</span><span class="dh-years">1739&ndash;1800</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0125" data-person="PER-0125" data-lineage="heaton" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Mary Chenowith</span><span class="dh-years">1744&ndash;1790</span></span></button></div></div></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0173" data-person="PER-0173" data-lineage="reed"><span class="dh-info"><span class="dh-name">Daniel Redington</span><span class="dh-years">1687&ndash;1750</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0174" data-person="PER-0174" data-lineage="reed"><span class="dh-info"><span class="dh-name">Philadelphia Peabody</span><span class="dh-years">1698&ndash;1743</span></span></button></div><div class="hea-anc-pair hea-anc-solo"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0179" data-person="PER-0179" data-lineage="reed" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Joseph Prince</span><span class="dh-years">1673&ndash;1723</span></span></button></div></div></div></div>
-<div class="anc-genrow" data-gen="5" data-depth="8" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">4&times; great-grandparents</div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0119" data-person="PER-0119" data-lineage="heaton" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Ebenezer Heaton</span><span class="dh-years">1750&ndash;1837</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0120" data-person="PER-0120" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Joannah Sutton</span><span class="dh-years">1761&ndash;1836/37</span></span></button></div><div class="hea-anc-pair hea-anc-solo"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0121" data-person="PER-0121" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Jacob Heinrich Goodlander</span><span class="dh-years">1748&ndash;1829</span></span></button></div><div class="hea-anc-pair hea-anc-solo"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0117" data-person="PER-0117" data-lineage="heaton"><span class="dh-info"><span class="dh-name">John Kennedy Sr.</span><span class="dh-years"></span></span></button></div></div></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0186" data-person="PER-0186" data-lineage="reed"><span class="dh-info"><span class="dh-name">Thomas Jenkins</span><span class="dh-years">1760&ndash;1817</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0187" data-person="PER-0187" data-lineage="reed"><span class="dh-info"><span class="dh-name">Delilah Gadd</span><span class="dh-years">1765&ndash;1830</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0175" data-person="PER-0175" data-lineage="reed"><span class="dh-info"><span class="dh-name">Daniel Redington</span><span class="dh-years">1739&ndash;1779</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0176" data-person="PER-0176" data-lineage="reed"><span class="dh-info"><span class="dh-name">Esther (Brown?) Redington</span><span class="dh-years"></span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0177" data-person="PER-0177" data-lineage="reed" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Joseph Prince</span><span class="dh-years">1702&ndash;1789</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0178" data-person="PER-0178" data-lineage="reed"><span class="dh-info"><span class="dh-name">Elizabeth Rollins</span><span class="dh-years">1728&ndash;1823</span></span></button></div></div></div></div>
-<div class="anc-genrow" data-gen="4" data-depth="7" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">3&times; great-grandparents</div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0112" data-person="PER-0112" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Ebenezer Heaton Jr.</span><span class="dh-years">1787&ndash;1868</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0113" data-person="PER-0113" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Nancy Ross</span><span class="dh-years">c. 1787&ndash;1828</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0114" data-person="PER-0114" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Jacob Goodlander</span><span class="dh-years">1777&ndash;1836</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0115" data-person="PER-0115" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Mary Oller</span><span class="dh-years">1779&ndash;1862</span></span></button></div><div class="hea-anc-pair hea-anc-solo"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0116" data-person="PER-0116" data-lineage="heaton" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">John Kennedy Jr.</span><span class="dh-years"></span></span></button></div><div class="hea-anc-pair hea-anc-solo"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0118" data-person="PER-0118" data-lineage="heaton"><span class="dh-info"><span class="dh-name">George Newsome</span><span class="dh-years"></span></span></button></div></div></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0184" data-person="PER-0184" data-lineage="reed"><span class="dh-info"><span class="dh-name">James Reed</span><span class="dh-years">1791&ndash;1836</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0185" data-person="PER-0185" data-lineage="reed" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Mary Ann Jenkins</span><span class="dh-years">1796&ndash;1875</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0149" data-person="PER-0149" data-lineage="reed"><span class="dh-info"><span class="dh-name">Daniel Redington</span><span class="dh-years">1763&ndash;1834</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0150" data-person="PER-0150" data-lineage="reed"><span class="dh-info"><span class="dh-name">Anna Prince</span><span class="dh-years">c. 1768&ndash;1846</span></span></button></div></div></div></div>
-<div class="anc-genrow" data-gen="3" data-depth="6" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">2&times; great-grandparents</div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0104" data-person="PER-0104" data-lineage="heaton" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Eli H. Heaton</span><span class="dh-years">1814&ndash;1899</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0105" data-person="PER-0105" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Margaret Oller Goodlander</span><span class="dh-years">1817&ndash;1908</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0106" data-person="PER-0106" data-lineage="heaton" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Lewis G. Kennedy</span><span class="dh-years">c. 1820&ndash;1896</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0107" data-person="PER-0107" data-lineage="heaton" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Isabel Newsome</span><span class="dh-years">d. c. 1891</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0108" data-person="PER-0108" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Hezekiah Blount</span><span class="dh-years">1795&ndash;1870</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0109" data-person="PER-0109" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Mary Ann &quot;Anna&quot; Prather</span><span class="dh-years">1801&ndash;1867</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0110" data-person="PER-0110" data-lineage="heaton"><span class="dh-info"><span class="dh-name">James Colliver</span><span class="dh-years">1796&ndash;1863</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0111" data-person="PER-0111" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Nancy Yates</span><span class="dh-years">1805&ndash;1851</span></span></button></div></div></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0182" data-person="PER-0182" data-lineage="reed" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Absalom Reed</span><span class="dh-years">1822&ndash;1904</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0183" data-person="PER-0183" data-lineage="reed"><span class="dh-info"><span class="dh-name">Rachel Steward</span><span class="dh-years">1825&ndash;1896</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0145" data-person="PER-0145" data-lineage="reed" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">James Hamilton</span><span class="dh-years">1808&ndash;1866</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0146" data-person="PER-0146" data-lineage="reed" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Sarah (Redington) Hamilton</span><span class="dh-years">c. 1801&ndash;1882</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0147" data-person="PER-0147" data-lineage="reed"><span class="dh-info"><span class="dh-name">Nimrod Sallee</span><span class="dh-years">c. 1809&ndash;1889</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0148" data-person="PER-0148" data-lineage="reed"><span class="dh-info"><span class="dh-name">Catherine (Sutton?) Sallee</span><span class="dh-years">c. 1807&ndash;1891</span></span></button></div></div></div></div>
-<div class="anc-genrow" data-gen="2" data-depth="5" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">Great-grandparents</div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0096" data-person="PER-0096" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Jacob Goodlander Heaton</span><span class="dh-years">1838&ndash;1900</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0097" data-person="PER-0097" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Lutitia Kennedy</span><span class="dh-years">1846&ndash;1937</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0098" data-person="PER-0098" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Jonathan Prather Blount</span><span class="dh-years">1828&ndash;1911</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0099" data-person="PER-0099" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Sarah Elizabeth Colliver</span><span class="dh-years">1835&ndash;1915</span></span></button></div></div></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0100" data-person="PER-0100" data-lineage="reed"><span class="dh-info"><span class="dh-name">William A. Reed</span><span class="dh-years">1846&ndash;1917</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0101" data-person="PER-0101" data-lineage="reed"><span class="dh-info"><span class="dh-name">Nancy O. Simmerman</span><span class="dh-years">1853&ndash;1911</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0102" data-person="PER-0102" data-lineage="reed"><span class="dh-info"><span class="dh-name">George W. Hamilton</span><span class="dh-years">1839&ndash;1908</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0103" data-person="PER-0103" data-lineage="reed" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Amanda C. Sallee</span><span class="dh-years">1846&ndash;1940</span></span></button></div></div></div></div>
-</div>
-<div class="tier-gg anc-couples-4" data-tier="gp">
-          <div class="couple-card gp-card" id="gp-1" data-card-lineage="heaton blount" title="Lewis Kennedy Heaton &amp; Mary Frances &ldquo;Fannie&rdquo; Blount">
-            <button type="button" class="card-plus" id="gpExpandHeaton" data-grand-expand="heaton" aria-expanded="false" aria-label="Expand older Heaton and Blount ancestors" title="Expand older Heaton &amp; Blount ancestors">+</button>
-            <button type="button" class="person-half" id="anc-PER-0092" data-person="PER-0092" data-lineage="heaton">
-              <span class="avatar avatar-m" aria-hidden="true"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="agm" cx="50%" cy="38%" r="65%"><stop offset="0%" stop-color="#ebe4d5"/><stop offset="100%" stop-color="#cfc4ae"/></radialGradient></defs><rect width="40" height="40" fill="url(#agm)"/><circle cx="20" cy="14.5" r="6.2" fill="#6b5e4f"/><path d="M13.5 13.5 C13.8 9.2 16.5 7.5 20 7.5 C23.5 7.5 26.2 9.2 26.5 13.5 C25.2 11.4 23 10.6 20 10.6 C17 10.6 14.8 11.4 13.5 13.5 Z" fill="#4f4438"/><path d="M7 39 C7.8 29.5 12.8 24.5 20 24.5 C27.2 24.5 32.2 29.5 33 39 Z" fill="#52483e"/><path d="M16.5 24.8 L20 31.5 L23.5 24.8 Z" fill="#e5dcc9"/><path d="M19.2 26.8 L20 31.2 L20.8 26.8 Z" fill="#6b5e4f"/></svg></span>
-              <span class="p-name">Lewis Kennedy Heaton</span>
-              <span class="p-years">1866&ndash;1935</span>
-            </button>
-            <span class="amp">&amp;</span>
-            <button type="button" class="person-half" id="anc-PER-0093" data-person="PER-0093" data-lineage="blount">
-              <span class="avatar avatar-f" aria-hidden="true"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="agf" cx="50%" cy="38%" r="65%"><stop offset="0%" stop-color="#eee7d9"/><stop offset="100%" stop-color="#d2c7b1"/></radialGradient></defs><rect width="40" height="40" fill="url(#agf)"/><path d="M12.5 16.5 C12.5 10 15.6 7.4 20 7.4 C24.4 7.4 27.5 10 27.5 16.5 C27.5 20.5 26 23 24.2 24 L15.8 24 C14 23 12.5 20.5 12.5 16.5 Z" fill="#564a3e"/><circle cx="20" cy="15.2" r="5.6" fill="#766858"/><path d="M14.6 13.8 C15.8 10.6 18 9.8 20 9.8 C22 9.8 24.2 10.6 25.4 13.8 C23.6 12.2 21.8 11.8 20 11.8 C18.2 11.8 16.4 12.2 14.6 13.8 Z" fill="#4f4438"/><path d="M7.5 39 C8.5 29.8 13.2 25.2 20 25.2 C26.8 25.2 31.5 29.8 32.5 39 Z" fill="#645448"/><path d="M16.2 25.5 Q20 29.2 23.8 25.5 L20 24.8 Z" fill="#e8dfd0"/></svg></span>
-              <span class="p-name">Mary Frances &ldquo;Fannie&rdquo; Blount</span>
-              <span class="p-years">1871&ndash;1942</span>
-            </button>
-            <span class="marriage-pill" id="gp-m-1" title="Married 21 Aug 1892 &middot; Pawnee County, Kansas (probable)">m. 21 Aug 1892</span>
-          </div>
-          <div class="couple-card gp-card" id="gp-2" data-card-lineage="reed hamilton" title="Charles A. Reed &amp; Katherine Florence &ldquo;Katie&rdquo; Hamilton">
-            <button type="button" class="card-plus" id="gpExpandReed" data-grand-expand="reed" aria-expanded="false" aria-label="Expand older Reed and Hamilton ancestors" title="Expand older Reed &amp; Hamilton ancestors">+</button>
-            <button type="button" class="person-half" id="anc-PER-0094" data-person="PER-0094" data-lineage="reed">
-              <span class="avatar avatar-m" aria-hidden="true"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="agm" cx="50%" cy="38%" r="65%"><stop offset="0%" stop-color="#ebe4d5"/><stop offset="100%" stop-color="#cfc4ae"/></radialGradient></defs><rect width="40" height="40" fill="url(#agm)"/><circle cx="20" cy="14.5" r="6.2" fill="#6b5e4f"/><path d="M13.5 13.5 C13.8 9.2 16.5 7.5 20 7.5 C23.5 7.5 26.2 9.2 26.5 13.5 C25.2 11.4 23 10.6 20 10.6 C17 10.6 14.8 11.4 13.5 13.5 Z" fill="#4f4438"/><path d="M7 39 C7.8 29.5 12.8 24.5 20 24.5 C27.2 24.5 32.2 29.5 33 39 Z" fill="#52483e"/><path d="M16.5 24.8 L20 31.5 L23.5 24.8 Z" fill="#e5dcc9"/><path d="M19.2 26.8 L20 31.2 L20.8 26.8 Z" fill="#6b5e4f"/></svg></span>
-              <span class="p-name">Charles A. Reed</span>
-              <span class="p-years">1877&ndash;1963</span>
-            </button>
-            <span class="amp">&amp;</span>
-            <button type="button" class="person-half" id="anc-PER-0095" data-person="PER-0095" data-lineage="hamilton">
-              <span class="avatar avatar-f" aria-hidden="true"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="agf" cx="50%" cy="38%" r="65%"><stop offset="0%" stop-color="#eee7d9"/><stop offset="100%" stop-color="#d2c7b1"/></radialGradient></defs><rect width="40" height="40" fill="url(#agf)"/><path d="M12.5 16.5 C12.5 10 15.6 7.4 20 7.4 C24.4 7.4 27.5 10 27.5 16.5 C27.5 20.5 26 23 24.2 24 L15.8 24 C14 23 12.5 20.5 12.5 16.5 Z" fill="#564a3e"/><circle cx="20" cy="15.2" r="5.6" fill="#766858"/><path d="M14.6 13.8 C15.8 10.6 18 9.8 20 9.8 C22 9.8 24.2 10.6 25.4 13.8 C23.6 12.2 21.8 11.8 20 11.8 C18.2 11.8 16.4 12.2 14.6 13.8 Z" fill="#4f4438"/><path d="M7.5 39 C8.5 29.8 13.2 25.2 20 25.2 C26.8 25.2 31.5 29.8 32.5 39 Z" fill="#645448"/><path d="M16.2 25.5 Q20 29.2 23.8 25.5 L20 24.8 Z" fill="#e8dfd0"/></svg></span>
-              <span class="p-name">Katherine Florence &ldquo;Katie&rdquo; Hamilton</span>
-              <span class="p-years">1882&ndash;1966</span>
-            </button>
-            <span class="marriage-pill" id="gp-m-2" title="Married 21 Sep 1902 &middot; Fountain County, Indiana (marriage book p. 523)">m. 21 Sep 1902</span>
-          </div>
-          <div class="couple-card gp-card" id="gp-3" data-card-lineage="decourcey" title="Andrew Edward de Courcey &amp; Mabel Maud Strasburg (de Courcey Archive)">
-            <a class="card-plus card-plus--link" href="https://cycle-vlog.github.io/deCourcey-family/explorer.html#person=PER-0005" target="_blank" rel="noopener" aria-label="Open older de Courcey ancestors in the de Courcey family tree" title="Older ancestors live in the de Courcey Family Archive &mdash; open the de Courcey tree">&#8599;</a>
-            <button type="button" class="person-half" id="anc-DC-PER-0005" data-person="DC-PER-0005" data-lineage="decourcey">
-              <span class="avatar avatar-m" aria-hidden="true"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="agm" cx="50%" cy="38%" r="65%"><stop offset="0%" stop-color="#ebe4d5"/><stop offset="100%" stop-color="#cfc4ae"/></radialGradient></defs><rect width="40" height="40" fill="url(#agm)"/><circle cx="20" cy="14.5" r="6.2" fill="#6b5e4f"/><path d="M13.5 13.5 C13.8 9.2 16.5 7.5 20 7.5 C23.5 7.5 26.2 9.2 26.5 13.5 C25.2 11.4 23 10.6 20 10.6 C17 10.6 14.8 11.4 13.5 13.5 Z" fill="#4f4438"/><path d="M7 39 C7.8 29.5 12.8 24.5 20 24.5 C27.2 24.5 32.2 29.5 33 39 Z" fill="#52483e"/><path d="M16.5 24.8 L20 31.5 L23.5 24.8 Z" fill="#e5dcc9"/><path d="M19.2 26.8 L20 31.2 L20.8 26.8 Z" fill="#6b5e4f"/></svg></span>
-              <span class="p-name">Andrew Edward de Courcey</span>
-              <span class="p-years"><img class="birth-flag tree-birth-flag" src="assets/identity/flag-australia.png" alt="Born in Australia" title="Born in Australia" /> 1880&ndash;1931</span>
-            </button>
-            <span class="amp">&amp;</span>
-            <button type="button" class="person-half" id="anc-DC-PER-0008" data-person="DC-PER-0008" data-lineage="decourcey">
-              <span class="avatar avatar-f" aria-hidden="true"><img src="assets/photos/avatars/PER-0008.jpg" alt="" loading="lazy"/></span>
-              <span class="p-name">Mabel Maud Strasburg</span>
-              <span class="p-years"><img class="birth-flag tree-birth-flag" src="assets/identity/flag-australia.png" alt="Born in Australia" title="Born in Australia" /> 1878&ndash;1950</span>
-            </button>
-            <span class="marriage-pill" id="gp-m-3" title="Married 8 Mar 1901 &middot; Queensland">m. 8 Mar 1901</span>
-          </div>
-          <div class="couple-card gp-card" id="gp-4" data-card-lineage="alloway" title="Silas Charles Alloway &amp; Emma Jane Scott (de Courcey Archive)">
-            <a class="card-plus card-plus--link" href="https://cycle-vlog.github.io/deCourcey-family/explorer.html#person=PER-0015" target="_blank" rel="noopener" aria-label="Open older Alloway ancestors in the de Courcey family tree" title="Older ancestors live in the de Courcey Family Archive &mdash; open the de Courcey tree">&#8599;</a>
-            <button type="button" class="person-half" id="anc-DC-PER-0015" data-person="DC-PER-0015" data-lineage="alloway">
-              <span class="avatar avatar-m" aria-hidden="true"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="agm" cx="50%" cy="38%" r="65%"><stop offset="0%" stop-color="#ebe4d5"/><stop offset="100%" stop-color="#cfc4ae"/></radialGradient></defs><rect width="40" height="40" fill="url(#agm)"/><circle cx="20" cy="14.5" r="6.2" fill="#6b5e4f"/><path d="M13.5 13.5 C13.8 9.2 16.5 7.5 20 7.5 C23.5 7.5 26.2 9.2 26.5 13.5 C25.2 11.4 23 10.6 20 10.6 C17 10.6 14.8 11.4 13.5 13.5 Z" fill="#4f4438"/><path d="M7 39 C7.8 29.5 12.8 24.5 20 24.5 C27.2 24.5 32.2 29.5 33 39 Z" fill="#52483e"/><path d="M16.5 24.8 L20 31.5 L23.5 24.8 Z" fill="#e5dcc9"/><path d="M19.2 26.8 L20 31.2 L20.8 26.8 Z" fill="#6b5e4f"/></svg></span>
-              <span class="p-name">Silas Charles Alloway</span>
-              <span class="p-years"><img class="birth-flag tree-birth-flag" src="assets/identity/flag-australia.png" alt="Born in Australia" title="Born in Australia" /> 1868&ndash;1940</span>
-            </button>
-            <span class="amp">&amp;</span>
-            <button type="button" class="person-half" id="anc-DC-PER-0016" data-person="DC-PER-0016" data-lineage="alloway">
-              <span class="avatar avatar-f" aria-hidden="true"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="agf" cx="50%" cy="38%" r="65%"><stop offset="0%" stop-color="#eee7d9"/><stop offset="100%" stop-color="#d2c7b1"/></radialGradient></defs><rect width="40" height="40" fill="url(#agf)"/><path d="M12.5 16.5 C12.5 10 15.6 7.4 20 7.4 C24.4 7.4 27.5 10 27.5 16.5 C27.5 20.5 26 23 24.2 24 L15.8 24 C14 23 12.5 20.5 12.5 16.5 Z" fill="#564a3e"/><circle cx="20" cy="15.2" r="5.6" fill="#766858"/><path d="M14.6 13.8 C15.8 10.6 18 9.8 20 9.8 C22 9.8 24.2 10.6 25.4 13.8 C23.6 12.2 21.8 11.8 20 11.8 C18.2 11.8 16.4 12.2 14.6 13.8 Z" fill="#4f4438"/><path d="M7.5 39 C8.5 29.8 13.2 25.2 20 25.2 C26.8 25.2 31.5 29.8 32.5 39 Z" fill="#645448"/><path d="M16.2 25.5 Q20 29.2 23.8 25.5 L20 24.8 Z" fill="#e8dfd0"/></svg></span>
-              <span class="p-name">Emma Jane Scott</span>
-              <span class="p-years"><img class="birth-flag tree-birth-flag" src="assets/identity/flag-australia.png" alt="Born in Australia" title="Born in Australia" /> 1879&ndash;1935</span>
-            </button>
-            <span class="marriage-pill" id="gp-m-4" title="Married 4 Sep 1896 &middot; Comet, Queensland">m. 4 Sep 1896</span>
-          </div>
+<div class="anc-duo" data-open-heaton="0" data-open-reed="0">
+<div class="anc-headrow"><div class="anc-rail-head"></div><div class="anc-gut"></div><button type="button" class="anc-toggle" id="ancToggle" data-anc-toggle="heaton" data-label-open="Collapse older Heaton generations" data-label-closed="Expand older Heaton generations" aria-expanded="false"><span class="anc-toggle-mark">+</span><span class="anc-toggle-txt">Expand older Heaton generations<span>&middot; 11 generations &middot; 45 ancestors</span></span></button><div class="anc-gut"></div><button type="button" class="anc-toggle" id="reedAncToggle" data-anc-toggle="reed" data-label-open="Collapse older Reed generations" data-label-closed="Expand older Reed generations" aria-expanded="false"><span class="anc-toggle-mark">+</span><span class="anc-toggle-txt">Expand older Reed generations<span>&middot; 13 generations &middot; 37 ancestors</span></span></button><div class="anc-gut"></div></div>
+<div class="anc-genrow" data-has-reed="1"><div class="anc-rail">13&times; great-grandparents</div><div class="anc-gut"></div><div class="anc-gut"></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs"><div class="hea-anc-pair hea-anc-solo"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0196" data-person="PER-0196" data-lineage="reed"><span class="dh-info"><span class="dh-name">Thomas Gould</span><span class="dh-years"></span></span></button></div></div></div><div class="anc-gut"></div></div>
+<div class="anc-genrow" data-has-reed="1"><div class="anc-rail">12&times; great-grandparents</div><div class="anc-gut"></div><div class="anc-gut"></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0194" data-person="PER-0194" data-lineage="reed"><span class="dh-info"><span class="dh-name">Richard Gould</span><span class="dh-years">d. 1531</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0195" data-person="PER-0195" data-lineage="reed"><span class="dh-info"><span class="dh-name">Joan</span><span class="dh-years"></span></span></button></div></div></div><div class="anc-gut"></div></div>
+<div class="anc-genrow" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">11&times; great-grandparents</div><div class="anc-gut"></div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0143" data-person="PER-0143" data-lineage="heaton"><span class="dh-info"><span class="dh-name">John Heaton</span><span class="dh-years">c. 1490&ndash;1552</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0144" data-person="PER-0144" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Alice</span><span class="dh-years"></span></span></button></div></div></div><div class="anc-gut"></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0192" data-person="PER-0192" data-lineage="reed"><span class="dh-info"><span class="dh-name">Thomas Gould</span><span class="dh-years">1500&ndash;1547</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0193" data-person="PER-0193" data-lineage="reed"><span class="dh-info"><span class="dh-name">Alice</span><span class="dh-years"></span></span></button></div></div></div><div class="anc-gut"></div></div>
+<div class="anc-genrow" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">10&times; great-grandparents</div><div class="anc-gut"></div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0141" data-person="PER-0141" data-lineage="heaton" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Thomas Heaton</span><span class="dh-years">b. c. 1531</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0142" data-person="PER-0142" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Elizabeth</span><span class="dh-years"></span></span></button></div></div></div><div class="anc-gut"></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs"><div class="hea-anc-pair hea-anc-solo"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0191" data-person="PER-0191" data-lineage="reed"><span class="dh-info"><span class="dh-name">Richard Gould</span><span class="dh-years">1530&ndash;1558</span></span></button></div></div></div><div class="anc-gut"></div></div>
+<div class="anc-genrow" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">9&times; great-grandparents</div><div class="anc-gut"></div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0139" data-person="PER-0139" data-lineage="heaton"><span class="dh-info"><span class="dh-name">William Heaton</span><span class="dh-years">1567&ndash;1616</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0140" data-person="PER-0140" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Elizabeth Sedgwick</span><span class="dh-years">b. 1570</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0137" data-person="PER-0137" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Robert Wight</span><span class="dh-years"></span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0138" data-person="PER-0138" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Elizabeth Fulshaw</span><span class="dh-years"></span></span></button></div></div></div><div class="anc-gut"></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs"><div class="hea-anc-pair hea-anc-solo"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0190" data-person="PER-0190" data-lineage="reed"><span class="dh-info"><span class="dh-name">Richard Gould</span><span class="dh-years">1553&ndash;1597</span></span></button></div></div></div><div class="anc-gut"></div></div>
+<div class="anc-genrow" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">8&times; great-grandparents</div><div class="anc-gut"></div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0135" data-person="PER-0135" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Nathaniel Heaton</span><span class="dh-years">1602&ndash;1648/50</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0136" data-person="PER-0136" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Elizabeth Wight</span><span class="dh-years">1606&ndash;1682/83</span></span></button></div></div></div><div class="anc-gut"></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0188" data-person="PER-0188" data-lineage="reed" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Zaccheus Gould</span><span class="dh-years">1589&ndash;1668</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0189" data-person="PER-0189" data-lineage="reed"><span class="dh-info"><span class="dh-name">Phebe Deacon</span><span class="dh-years">1597&ndash;1663</span></span></button></div></div></div><div class="anc-gut"></div></div>
+<div class="anc-genrow" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">7&times; great-grandparents</div><div class="anc-gut"></div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0131" data-person="PER-0131" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Nathaniel Heaton II</span><span class="dh-years">1639&ndash;bef. 1714</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0132" data-person="PER-0132" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Mary</span><span class="dh-years"></span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0133" data-person="PER-0133" data-lineage="heaton"><span class="dh-info"><span class="dh-name">John Hawes</span><span class="dh-years">1656&ndash;bef. 1742</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0134" data-person="PER-0134" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Sarah Deering</span><span class="dh-years"></span></span></button></div></div></div><div class="anc-gut"></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0169" data-person="PER-0169" data-lineage="reed"><span class="dh-info"><span class="dh-name">John Redington</span><span class="dh-years">bef. 1619&ndash;1690</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0170" data-person="PER-0170" data-lineage="reed"><span class="dh-info"><span class="dh-name">Mary Gould</span><span class="dh-years"></span></span></button></div></div></div><div class="anc-gut"></div></div>
+<div class="anc-genrow" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">6&times; great-grandparents</div><div class="anc-gut"></div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0129" data-person="PER-0129" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Samuel Heaton</span><span class="dh-years">1681/82&ndash;aft. 1747</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0130" data-person="PER-0130" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Sarah Hawes</span><span class="dh-years">1686&ndash;c. 1769</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0126" data-person="PER-0126" data-lineage="heaton"><span class="dh-info"><span class="dh-name">David Sutton</span><span class="dh-years"></span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0127" data-person="PER-0127" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Elizabeth Cox</span><span class="dh-years"></span></span></button></div><div class="hea-anc-pair hea-anc-solo"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0128" data-person="PER-0128" data-lineage="heaton"><span class="dh-info"><span class="dh-name">William Chenowith</span><span class="dh-years"></span></span></button></div></div></div><div class="anc-gut"></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0171" data-person="PER-0171" data-lineage="reed"><span class="dh-info"><span class="dh-name">Deacon Daniel Redington</span><span class="dh-years">1657&ndash;1732</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0172" data-person="PER-0172" data-lineage="reed"><span class="dh-info"><span class="dh-name">Elizabeth Davison</span><span class="dh-years">d. 1732</span></span></button></div><div class="hea-anc-pair hea-anc-solo"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0180" data-person="PER-0180" data-lineage="reed"><span class="dh-info"><span class="dh-name">Sarah (Warren) Prince Osborne</span><span class="dh-years">d. 1692</span></span></button></div></div></div><div class="anc-gut"></div></div>
+<div class="anc-genrow" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">5&times; great-grandparents</div><div class="anc-gut"></div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0122" data-person="PER-0122" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Daniel Heaton</span><span class="dh-years">1717&ndash;1796</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0123" data-person="PER-0123" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Ruth</span><span class="dh-years">d. 1800</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0124" data-person="PER-0124" data-lineage="heaton" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Abraham Sutton</span><span class="dh-years">1739&ndash;1800</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0125" data-person="PER-0125" data-lineage="heaton" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Mary Chenowith</span><span class="dh-years">1744&ndash;1790</span></span></button></div></div></div><div class="anc-gut"></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0173" data-person="PER-0173" data-lineage="reed"><span class="dh-info"><span class="dh-name">Daniel Redington</span><span class="dh-years">1687&ndash;1750</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0174" data-person="PER-0174" data-lineage="reed"><span class="dh-info"><span class="dh-name">Philadelphia Peabody</span><span class="dh-years">1698&ndash;1743</span></span></button></div><div class="hea-anc-pair hea-anc-solo"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0179" data-person="PER-0179" data-lineage="reed" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Joseph Prince</span><span class="dh-years">1673&ndash;1723</span></span></button></div></div></div><div class="anc-gut"></div></div>
+<div class="anc-genrow" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">4&times; great-grandparents</div><div class="anc-gut"></div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0119" data-person="PER-0119" data-lineage="heaton" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Ebenezer Heaton</span><span class="dh-years">1750&ndash;1837</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0120" data-person="PER-0120" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Joannah Sutton</span><span class="dh-years">1761&ndash;1836/37</span></span></button></div><div class="hea-anc-pair hea-anc-solo"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0121" data-person="PER-0121" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Jacob Heinrich Goodlander</span><span class="dh-years">1748&ndash;1829</span></span></button></div><div class="hea-anc-pair hea-anc-solo"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0117" data-person="PER-0117" data-lineage="heaton"><span class="dh-info"><span class="dh-name">John Kennedy Sr.</span><span class="dh-years"></span></span></button></div></div></div><div class="anc-gut"></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0186" data-person="PER-0186" data-lineage="reed"><span class="dh-info"><span class="dh-name">Thomas Jenkins</span><span class="dh-years">1760&ndash;1817</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0187" data-person="PER-0187" data-lineage="reed"><span class="dh-info"><span class="dh-name">Delilah Gadd</span><span class="dh-years">1765&ndash;1830</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0175" data-person="PER-0175" data-lineage="reed"><span class="dh-info"><span class="dh-name">Daniel Redington</span><span class="dh-years">1739&ndash;1779</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0176" data-person="PER-0176" data-lineage="reed"><span class="dh-info"><span class="dh-name">Esther (Brown?) Redington</span><span class="dh-years"></span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0177" data-person="PER-0177" data-lineage="reed" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Joseph Prince</span><span class="dh-years">1702&ndash;1789</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0178" data-person="PER-0178" data-lineage="reed"><span class="dh-info"><span class="dh-name">Elizabeth Rollins</span><span class="dh-years">1728&ndash;1823</span></span></button></div></div></div><div class="anc-gut"></div></div>
+<div class="anc-genrow" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">3&times; great-grandparents</div><div class="anc-gut"></div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0112" data-person="PER-0112" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Ebenezer Heaton Jr.</span><span class="dh-years">1787&ndash;1868</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0113" data-person="PER-0113" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Nancy Ross</span><span class="dh-years">c. 1787&ndash;1828</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0114" data-person="PER-0114" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Jacob Goodlander</span><span class="dh-years">1777&ndash;1836</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0115" data-person="PER-0115" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Mary Oller</span><span class="dh-years">1779&ndash;1862</span></span></button></div><div class="hea-anc-pair hea-anc-solo"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0116" data-person="PER-0116" data-lineage="heaton" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">John Kennedy Jr.</span><span class="dh-years"></span></span></button></div><div class="hea-anc-pair hea-anc-solo"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0118" data-person="PER-0118" data-lineage="heaton"><span class="dh-info"><span class="dh-name">George Newsome</span><span class="dh-years"></span></span></button></div></div></div><div class="anc-gut"></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0184" data-person="PER-0184" data-lineage="reed"><span class="dh-info"><span class="dh-name">James Reed</span><span class="dh-years">1791&ndash;1836</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0185" data-person="PER-0185" data-lineage="reed" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Mary Ann Jenkins</span><span class="dh-years">1796&ndash;1875</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0149" data-person="PER-0149" data-lineage="reed"><span class="dh-info"><span class="dh-name">Daniel Redington</span><span class="dh-years">1763&ndash;1834</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0150" data-person="PER-0150" data-lineage="reed"><span class="dh-info"><span class="dh-name">Anna Prince</span><span class="dh-years">c. 1768&ndash;1846</span></span></button></div></div></div><div class="anc-gut"></div></div>
+<div class="anc-genrow" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">2&times; great-grandparents</div><div class="anc-gut"></div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0104" data-person="PER-0104" data-lineage="heaton" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Eli H. Heaton</span><span class="dh-years">1814&ndash;1899</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0105" data-person="PER-0105" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Margaret Oller Goodlander</span><span class="dh-years">1817&ndash;1908</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0106" data-person="PER-0106" data-lineage="heaton" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Lewis G. Kennedy</span><span class="dh-years">c. 1820&ndash;1896</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0107" data-person="PER-0107" data-lineage="heaton" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Isabel Newsome</span><span class="dh-years">d. c. 1891</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0108" data-person="PER-0108" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Hezekiah Blount</span><span class="dh-years">1795&ndash;1870</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0109" data-person="PER-0109" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Mary Ann &quot;Anna&quot; Prather</span><span class="dh-years">1801&ndash;1867</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0110" data-person="PER-0110" data-lineage="heaton"><span class="dh-info"><span class="dh-name">James Colliver</span><span class="dh-years">1796&ndash;1863</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0111" data-person="PER-0111" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Nancy Yates</span><span class="dh-years">1805&ndash;1851</span></span></button></div></div></div><div class="anc-gut"></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0182" data-person="PER-0182" data-lineage="reed" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Absalom Reed</span><span class="dh-years">1822&ndash;1904</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0183" data-person="PER-0183" data-lineage="reed"><span class="dh-info"><span class="dh-name">Rachel Steward</span><span class="dh-years">1825&ndash;1896</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0145" data-person="PER-0145" data-lineage="reed" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">James Hamilton</span><span class="dh-years">1808&ndash;1866</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0146" data-person="PER-0146" data-lineage="reed" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Sarah (Redington) Hamilton</span><span class="dh-years">c. 1801&ndash;1882</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0147" data-person="PER-0147" data-lineage="reed"><span class="dh-info"><span class="dh-name">Nimrod Sallee</span><span class="dh-years">c. 1809&ndash;1889</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0148" data-person="PER-0148" data-lineage="reed"><span class="dh-info"><span class="dh-name">Catherine (Sutton?) Sallee</span><span class="dh-years">c. 1807&ndash;1891</span></span></button></div></div></div><div class="anc-gut"></div></div>
+<div class="anc-genrow" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">Great-grandparents</div><div class="anc-gut"></div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0096" data-person="PER-0096" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Jacob Goodlander Heaton</span><span class="dh-years">1838&ndash;1900</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0097" data-person="PER-0097" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Lutitia Kennedy</span><span class="dh-years">1846&ndash;1937</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0098" data-person="PER-0098" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Jonathan Prather Blount</span><span class="dh-years">1828&ndash;1911</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0099" data-person="PER-0099" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Sarah Elizabeth Colliver</span><span class="dh-years">1835&ndash;1915</span></span></button></div></div></div><div class="anc-gut"></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0100" data-person="PER-0100" data-lineage="reed"><span class="dh-info"><span class="dh-name">William A. Reed</span><span class="dh-years">1846&ndash;1917</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0101" data-person="PER-0101" data-lineage="reed"><span class="dh-info"><span class="dh-name">Nancy O. Simmerman</span><span class="dh-years">1853&ndash;1911</span></span></button></div><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0102" data-person="PER-0102" data-lineage="reed"><span class="dh-info"><span class="dh-name">George W. Hamilton</span><span class="dh-years">1839&ndash;1908</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card hea-anc-soft" id="anc-PER-0103" data-person="PER-0103" data-lineage="reed" title="Link to parents not proven &mdash; best current reading, not fact"><span class="dh-info"><span class="dh-name">Amanda C. Sallee</span><span class="dh-years">1846&ndash;1940</span></span></button></div></div></div><div class="anc-gut"></div></div>
+<div class="anc-genrow" data-always-open="1" data-has-heaton="1" data-has-reed="1"><div class="anc-rail">Grandparents</div><div class="anc-gut"></div><div class="anc-cell" data-fam="heaton"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0092" data-person="PER-0092" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Lewis Kennedy Heaton</span><span class="dh-years">1866&ndash;1935</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0093" data-person="PER-0093" data-lineage="heaton"><span class="dh-info"><span class="dh-name">Mary Frances &quot;Fannie&quot; Blount</span><span class="dh-years">1871&ndash;1942</span></span></button></div></div></div><div class="anc-gut"></div><div class="anc-cell" data-fam="reed"><div class="hea-anc-pairs"><div class="hea-anc-pair"><button type="button" class="anc-card hea-anc-card" id="anc-PER-0094" data-person="PER-0094" data-lineage="reed"><span class="dh-info"><span class="dh-name">Charles A. Reed</span><span class="dh-years">1877&ndash;1963</span></span></button><span class="hea-anc-amp">&amp;</span><button type="button" class="anc-card hea-anc-card" id="anc-PER-0095" data-person="PER-0095" data-lineage="reed"><span class="dh-info"><span class="dh-name">Katherine Florence &quot;Katie&quot; Hamilton</span><span class="dh-years">1882&ndash;1966</span></span></button></div></div></div><div class="anc-gut"></div></div>
 </div>
           </div>
         </div>
 
-        <!-- PARENTS: Clyde & Mildred | George & Annie (equal cards, centred under couples 01-02 / 03-04) -->
+        <!-- PARENTS: Clyde & Mildred | compact de Courcey family tree link above Anne Louise -->
         <div class="tier-par anc-couples-2" data-tier="par">
-          <div class="couple-card parent-card" id="par-1" data-card-lineage="heaton reed" title="Married 25 Jul 1928 &middot; Fountain County, Indiana">
-            <button type="button" class="card-plus" id="parExpandBoth" data-grand-expand="both" aria-expanded="false" aria-label="Expand older Heaton, Blount, Reed and Hamilton ancestors" title="Expand older ancestors &mdash; Heaton &amp; Blount, Reed &amp; Hamilton">+</button>
+          <div class="couple-card parent-card" id="par-1" title="Married 25 Jul 1928 &middot; Fountain County, Indiana">
             <button type="button" class="person-half" data-person="PER-0086" data-lineage="heaton">
               <span class="avatar avatar-m" aria-hidden="true"><img src="assets/photos/avatars/PER-0086.jpg" alt="" loading="lazy"/></span>
               <span class="p-name">Clyde Jacob Heaton</span>
@@ -2897,25 +2652,10 @@
             </button>
             <span class="marriage-pill" id="pill-par-1" title="Married 25 Jul 1928 &middot; Fountain County, Indiana">m. 25 Jul 1928</span>
           </div>
-          <div class="couple-card parent-card" id="root-dc" data-card-lineage="decourcey alloway" title="Married 30 May 1936 &middot; Queensland">
-            <a class="card-plus card-plus--link" href="https://cycle-vlog.github.io/deCourcey-family/explorer.html#person=PER-0005" target="_blank" rel="noopener" aria-label="Open older de Courcey and Alloway ancestors in the de Courcey family tree" title="Older de Courcey and Alloway ancestors live in the de Courcey Family Archive &mdash; open the de Courcey tree">&#8599;</a>
-            <button type="button" class="person-half" data-person="PER-0006" data-lineage="decourcey">
-              <span class="avatar avatar-m" aria-hidden="true"><img src="assets/photos/avatars/PER-0006.jpg" alt="" loading="lazy"/></span>
-              <span class="p-name">George Phillip de Courcey</span>
-              <span class="p-years"><img class="tree-birth-flag" src="assets/identity/flag-australia.png" alt="Born in Australia" title="Born in Australia" /> 1912&ndash;1998</span>
-            </button>
-            <span class="amp">&amp;</span>
-            <button type="button" class="person-half" data-person="PER-0007" data-lineage="alloway">
-              <span class="avatar avatar-f" aria-hidden="true"><img src="assets/photos/avatars/PER-0007.jpg" alt="" loading="lazy"/></span>
-              <span class="p-name">Annie Alloway</span>
-              <span class="p-years"><img class="tree-birth-flag" src="assets/identity/flag-australia.png" alt="Born in Australia" title="Born in Australia" /> 1916&ndash;2000</span>
-            </button>
-            <span class="marriage-pill" id="pill-par-2" title="Married 30 May 1936 &middot; Queensland">m. 30 May 1936</span>
-          </div>
-          <div class="tier-par-links" data-tier="par-links">
           <div class="dc-link-slot" id="par-dc-slot">
-            <a class="tree-link-pill dc-tree-link" href="https://cycle-vlog.github.io/deCourcey-family/" target="_blank" rel="noopener" title="Open the complete de Courcey family archive">de Courcey tree &rarr;</a>
-          </div>
+            <a class="dc-link-card" id="root-dc" href="https://cycle-vlog.github.io/deCourcey-family/" target="_blank" rel="noopener">
+              <span class="rl-t">de Courcey family tree &rarr;</span>
+            </a>
           </div>
         </div>
 
@@ -3283,7 +3023,7 @@
         <!-- DESCENDANTS -->
         <div class="desc-scroll" data-tier="desc">
           <div class="tier-desc" id="descRow">
-            <div class="desc-card desc-card--living" id="desc-1" data-card-lineage="descendant">
+            <div class="desc-card desc-card--living" id="desc-1">
               <button type="button" class="desc-head" data-person="CHART-JAMES-DEAN" data-lineage="descendant">
                 <span class="avatar avatar-m" aria-hidden="true"><img src="assets/photos/living/james.jpg" alt="" loading="lazy"/></span>
                 <span class="dh-info">
@@ -3291,27 +3031,30 @@
                 </span>
               </button>
             </div>
-            <div class="desc-card desc-card--living desc-card--kids" id="desc-2" data-card-lineage="descendant">
+            <div class="desc-card desc-card--living" id="desc-2">
               <button type="button" class="desc-head" data-person="CHART-JOHN" data-lineage="descendant">
                 <span class="avatar avatar-m" aria-hidden="true"><img src="assets/photos/living/john.jpg" alt="" loading="lazy"/></span>
                 <span class="dh-info">
                   <span class="dh-name">John</span>
                 </span>
               </button>
-              <div class="spouse-row">
+              <div class="spouse-row spouse-row--wrap">
                 <span class="spouse-elbow" aria-hidden="true"></span>
                 <button type="button" class="spouse-pill spouse-pill--living" data-person="CHART-JUNE" data-lineage="descendant">
-                  <span class="sp-badge">m.</span>
                   <span class="avatar avatar-f" aria-hidden="true"><img src="assets/photos/living/june.jpg" alt="" loading="lazy"/></span>
                   <span class="sp-text"><strong>June</strong></span>
                 </button>
-              </div>
-              <div class="tree-link-row">
                 <a class="tree-link-pill" href="https://cycle-vlog.github.io/marenco-family/" target="_blank" rel="noopener">Marenco family tree &rarr;</a>
               </div>
-              <button type="button" class="card-plus card-plus-btm" data-toggle-branch="branch-desc-2" aria-expanded="false" aria-label="Show children of John" title="Show children &mdash; Melissa">+</button>
+              <div class="spouse-row">
+                <span class="spouse-elbow" aria-hidden="true"></span>
+                <button type="button" class="spouse-pill spouse-pill--living" data-person="CHART-MELISSA" data-lineage="descendant">
+                  <span class="avatar avatar-f" aria-hidden="true"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="agf" cx="50%" cy="38%" r="65%"><stop offset="0%" stop-color="#eee7d9"/><stop offset="100%" stop-color="#d2c7b1"/></radialGradient></defs><rect width="40" height="40" fill="url(#agf)"/><path d="M12.5 16.5 C12.5 10 15.6 7.4 20 7.4 C24.4 7.4 27.5 10 27.5 16.5 C27.5 20.5 26 23 24.2 24 L15.8 24 C14 23 12.5 20.5 12.5 16.5 Z" fill="#564a3e"/><circle cx="20" cy="15.2" r="5.6" fill="#766858"/><path d="M14.6 13.8 C15.8 10.6 18 9.8 20 9.8 C22 9.8 24.2 10.6 25.4 13.8 C23.6 12.2 21.8 11.8 20 11.8 C18.2 11.8 16.4 12.2 14.6 13.8 Z" fill="#4f4438"/><path d="M7.5 39 C8.5 29.8 13.2 25.2 20 25.2 C26.8 25.2 31.5 29.8 32.5 39 Z" fill="#645448"/><path d="M16.2 25.5 Q20 29.2 23.8 25.5 L20 24.8 Z" fill="#e8dfd0"/></svg></span>
+                  <span class="sp-text"><strong>Melissa</strong></span>
+                </button>
+              </div>
             </div>
-            <div class="desc-card" id="desc-3" data-card-lineage="descendant">
+            <div class="desc-card" id="desc-3">
               <button type="button" class="desc-head" data-person="PER-0030" data-lineage="descendant">
                 <span class="avatar avatar-m" aria-hidden="true"><img src="assets/photos/avatars/PER-0030.jpg" alt="" loading="lazy"/></span>
                 <span class="dh-info">
@@ -3320,24 +3063,13 @@
                 </span>
               </button>
             </div>
-            <div class="desc-card desc-card--living" id="desc-4" data-card-lineage="descendant">
+            <div class="desc-card desc-card--living" id="desc-4">
               <button type="button" class="desc-head" data-person="CHART-LESLIE" data-lineage="descendant">
                 <span class="avatar avatar-f" aria-hidden="true"><img src="assets/photos/living/leslie.jpg" alt="" loading="lazy"/></span>
                 <span class="dh-info">
                   <span class="dh-name">Leslie</span>
                 </span>
               </button>
-            </div>
-          </div>
-          <div class="sub-branch-panel desc-kids-panel" id="branch-desc-2" hidden>
-            <div class="sub-branch-head"><strong>Children of John &amp; June</strong><span class="sub-branch-count">1 child recorded</span></div>
-            <div class="sub-branch-grid desc-kids-grid">
-              <div class="sub-card desc-kid-col">
-                <button type="button" class="desc-head" data-person="CHART-MELISSA" data-lineage="descendant">
-                  <span class="avatar avatar-f" aria-hidden="true"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="agf" cx="50%" cy="38%" r="65%"><stop offset="0%" stop-color="#eee7d9"/><stop offset="100%" stop-color="#d2c7b1"/></radialGradient></defs><rect width="40" height="40" fill="url(#agf)"/><path d="M12.5 16.5 C12.5 10 15.6 7.4 20 7.4 C24.4 7.4 27.5 10 27.5 16.5 C27.5 20.5 26 23 24.2 24 L15.8 24 C14 23 12.5 20.5 12.5 16.5 Z" fill="#564a3e"/><circle cx="20" cy="15.2" r="5.6" fill="#766858"/><path d="M14.6 13.8 C15.8 10.6 18 9.8 20 9.8 C22 9.8 24.2 10.6 25.4 13.8 C23.6 12.2 21.8 11.8 20 11.8 C18.2 11.8 16.4 12.2 14.6 13.8 Z" fill="#4f4438"/><path d="M7.5 39 C8.5 29.8 13.2 25.2 20 25.2 C26.8 25.2 31.5 29.8 32.5 39 Z" fill="#645448"/><path d="M16.2 25.5 Q20 29.2 23.8 25.5 L20 24.8 Z" fill="#e8dfd0"/></svg></span>
-                  <span class="dh-info"><span class="dh-name">Melissa</span></span>
-                </button>
-              </div>
             </div>
           </div>
         </div>
@@ -3348,12 +3080,9 @@
 </section>
 
 <footer class="site-footer">
-  <span class="action-meta">THE HEATON FAMILY &middot; 119 Persons &middot; 123 Events &middot; 101 Sources &middot; 4 Stories</span>
-  <span class="sf-mid">
-    <button type="button" class="ctrl-btn sf-ctrl" id="btn-expand-all" style="height:24px;font-size:0.7rem;">+ Expand All</button>
-    <button type="button" class="ctrl-btn sf-ctrl" id="btn-collapse-all" style="height:24px;font-size:0.7rem;">&minus; Collapse All</button>
-  </span>
-  <span>Click any portrait or card to open its archival dossier &middot; <a href="https://cycle-vlog.github.io/deCourcey-family/" target="_blank" rel="noopener">de Courcey family tree</a> &middot; Heaton Families II (1999)</span>
+  <span class="action-meta">THE HEATON FAMILY &middot; 117 Persons &middot; 123 Events &middot; 90 Sources &middot; 4 Stories</span>
+  <span class="sf-mid"><a class="ctrl-btn" href="explorer.html">Fan chart &amp; explorer</a></span>
+  <span><a href="https://cycle-vlog.github.io/deCourcey-family/" target="_blank" rel="noopener">de Courcey family tree</a> &middot; Heaton Families II (1999)</span>
 </footer>
 <div class="privacy-note-bar">Privacy: living relatives are shown by first name, photo (or silhouette), and position in the tree only.</div>
 
@@ -3396,8 +3125,7 @@
     <div id="dossierBody"></div>
   </div>
 </div>
-<script src="explorer-data.js?v=924cfb9c0e9f"></script>
-<script>window.__DC_REFS = {"DC-PER-0005": {"id": "DC-PER-0005", "source_archive_id": "PER-0005", "name": "Andrew Edward de Courcey", "short_name": "Andrew de Courcey", "lifespan": "1880–1931", "birth": "1880-02-04", "birth_place": "", "death": "1931-05-03", "death_place": "", "summary": "Son of Edward de Courcey and Ellen Cassidy, born 4 Feb 1880 (Queensland birth registration 1880/C/6097), where his mother is recorded as Ellen Cassidy. Legacy ID D02.", "notes": "Legacy ID D02. Death date 3 May 1931 as recorded in the family record (no source record attached). 22 Dec 2026 (de Courcey record DEC-0011): birth 4 Feb 1880 stands (1880/C/6097). A vault side-note's 'John de Courcey b. 1886 Limehouse' reading is dropped as unsourced; the side-note has been corrected.", "events": [{"year": 1880, "date": "4 Feb 1880", "type": "Birth", "title": "Andrew Edward de Courcey born in Queensland", "desc": "First confirmed Queensland record for the de Courcey line (1880/C/6097; mother logged as Ellen Cassidy).", "place_id": "muttaburra", "place_name": "Muttaburra", "confidence": "Confirmed"}, {"year": 1901, "date": "8 Mar 1901", "type": "Marriage", "title": "Andrew de Courcey marries Mabel Strasburg", "desc": "Unites the Limehouse de Courcey line with the Uckermark Strasburg & convict Jackson–Lahy lines (1901/C/6).", "place_id": "muttaburra", "place_name": "Muttaburra", "confidence": "Confirmed"}, {"year": 1912, "date": "4 May 1912", "type": "Birth", "title": "George Phillip de Courcey born at Muttaburra", "desc": "Born at a cottage on Muttaburra Reserve (1912/C/92) — future WWII veteran and Ford Queensland tractor manager.", "place_id": "muttaburra", "place_name": "Muttaburra", "confidence": "Confirmed"}, {"year": 1931, "date": "3 May 1931", "type": "Death", "title": "Andrew Edward de Courcey dies in Townsville", "desc": "Funeral from St Joseph’s Church, The Strand; buried Belgian Gardens Cemetery.", "place_id": "townsville", "place_name": "Townsville", "confidence": "Confirmed"}], "source_ids": ["SRC-0002", "SRC-0011", "SRC-0008", "SRC-0027"], "avatar": null, "flag_code": "au", "lineage": "decourcey", "living": false, "relation": "maternal grandfather of Anne Louise (de Courcey) Heaton", "archive_label": "de Courcey Family Archive · PER-0005 · maternal grandfather of Anne Louise (de Courcey) Heaton", "archive_url": "https://cycle-vlog.github.io/deCourcey-family/", "external_url": "https://cycle-vlog.github.io/deCourcey-family/explorer.html#person=PER-0005", "external_url_label": "Open in the de Courcey Family Archive", "provenance": "Referenced from the de Courcey Family Archive (authoritative record, not duplicated here)"}, "DC-PER-0008": {"id": "DC-PER-0008", "source_archive_id": "PER-0008", "name": "Mabel (Maud) Strasburg", "short_name": "Mabel Strasburg", "lifespan": "1878–1950", "birth": "1878-02-05", "birth_place": "", "death": "1950-07-06", "death_place": "", "summary": "Daughter of Christian Frederick William Strasburg (D04) and Mary Anne Jackson (D04W). Born Springsure, Queensland. Married Andrew Edward de Courcey 8 Mar 1901. Died Townsville.", "notes": "Legacy ID D02W. Birth confirmed by QLD index 1878/C/4905 (S155). Death confirmed by index + newspaper (S131, S125). 'Mabel Hayes' on later records explained by mother's remarriage to Thomas Hayes 1887.", "events": [{"year": 1878, "date": "5 Feb 1878", "type": "Birth", "title": "Mabel Maud Strasburg born at Springsure", "desc": "Registered 1878/C/4905; her father Christian dies just six months later.", "place_id": "springsure", "place_name": "Springsure", "confidence": "Confirmed"}, {"year": 1901, "date": "8 Mar 1901", "type": "Marriage", "title": "Andrew de Courcey marries Mabel Strasburg", "desc": "Unites the Limehouse de Courcey line with the Uckermark Strasburg & convict Jackson–Lahy lines (1901/C/6).", "place_id": "muttaburra", "place_name": "Muttaburra", "confidence": "Confirmed"}, {"year": 1912, "date": "4 May 1912", "type": "Birth", "title": "George Phillip de Courcey born at Muttaburra", "desc": "Born at a cottage on Muttaburra Reserve (1912/C/92) — future WWII veteran and Ford Queensland tractor manager.", "place_id": "muttaburra", "place_name": "Muttaburra", "confidence": "Confirmed"}, {"year": 1950, "date": "6 Jul 1950", "type": "Death", "title": "Mabel Maud de Courcey dies in Townsville", "desc": "Passed away suddenly at Townsville General Hospital.", "place_id": "townsville", "place_name": "Townsville", "confidence": "Confirmed"}], "source_ids": ["SRC-0050", "SRC-0012", "SRC-0027", "SRC-0040", "SRC-0001", "SRC-0033", "SRC-0049"], "avatar": "assets/photos/avatars/PER-0008.jpg", "flag_code": "au", "lineage": "decourcey", "living": false, "relation": "maternal grandmother of Anne Louise (de Courcey) Heaton", "archive_label": "de Courcey Family Archive · PER-0008 · maternal grandmother of Anne Louise (de Courcey) Heaton", "archive_url": "https://cycle-vlog.github.io/deCourcey-family/", "external_url": "https://cycle-vlog.github.io/deCourcey-family/explorer.html#person=PER-0008", "external_url_label": "Open in the de Courcey Family Archive", "provenance": "Referenced from the de Courcey Family Archive (authoritative record, not duplicated here)"}, "DC-PER-0015": {"id": "DC-PER-0015", "source_archive_id": "PER-0015", "name": "Silas (Charles) Alloway", "short_name": "Silas Alloway", "lifespan": "1868–1940", "birth": "1868-11-12", "birth_place": "", "death": "1940-04-04", "death_place": "", "summary": "Born Banana, Queensland. Son of Reuben Henry Alloway (A02) and Alice Mary Ann Newnham (A02W). Married Emma Jane Scott 4 Sep 1896. Died Charters Towers.", "notes": "Legacy ID A01. Birth confirmed by QLD index 1869/C/1 (S161, registered early 1869 — explains 1869 on death/cemetery records). Death confirmed by QLD index 1940/C/1919 (S163). Marriage confirmed by QLD index 1896/C/881 (S160).\n23 Dec 2026: applied in the Oct 1914 Winton land ballot for a 13,500-acre block (one of 50 applicants; unsuccessful).", "events": [{"year": 1868, "date": "12 Nov 1868", "type": "Birth", "title": "Silas Charles Alloway born at Banana", "desc": "Born in Banana, Central Queensland (reg. 1869/C/1) to Reuben and Alice Alloway.", "place_id": "banana", "place_name": "Banana", "confidence": "Confirmed"}, {"year": 1896, "date": "4 Sep 1896", "type": "Marriage", "title": "Silas Alloway marries Emma Jane Scott at Comet", "desc": "Joins the Alloway and Scott assisted-immigrant lines (1896/C/881), eleven months after Emma’s mother Fanny married Silas’s elder brother Henry.", "place_id": "comet", "place_name": "Comet", "confidence": "Confirmed"}, {"year": 1914, "date": "14 Oct 1914", "type": "Land", "title": "Silas Charles Alloway enters the 50-applicant Winton land ballot", "desc": "One of 50 applicants for a 13,500-acre pastoral block near Winton; did not win it (Northern Miner, 14 Oct 1914). Frederick R. and Charles H. Alloway also applied.", "place_id": "winton", "place_name": "Winton", "confidence": "Confirmed"}, {"year": 1916, "date": "9 Jan 1916", "type": "Birth", "title": "Annie Alloway born at Hughenden", "desc": "Born at Hughenden (1916/C/147), where she later lived at “Flinders View”.", "place_id": "hughenden", "place_name": "Hughenden", "confidence": "Confirmed"}, {"year": 1940, "date": "4 Apr 1940", "type": "Death", "title": "Silas Charles Alloway dies at Charters Towers", "desc": "Registered 1940/C/1919; buried Charters Towers Cemetery, Lynd Sec 3.", "place_id": "charters-towers", "place_name": "Charters Towers", "confidence": "Confirmed"}], "source_ids": ["SRC-0055", "SRC-0013", "SRC-0035", "SRC-0012", "SRC-0039", "SRC-0056", "SRC-0054", "SRC-0027", "SRC-0211", "SRC-0220", "SRC-0238"], "avatar": null, "flag_code": "au", "lineage": "alloway", "living": false, "relation": "maternal great-grandfather of Anne Louise (de Courcey) Heaton", "archive_label": "de Courcey Family Archive · PER-0015 · maternal great-grandfather of Anne Louise (de Courcey) Heaton", "archive_url": "https://cycle-vlog.github.io/deCourcey-family/", "external_url": "https://cycle-vlog.github.io/deCourcey-family/explorer.html#person=PER-0015", "external_url_label": "Open in the de Courcey Family Archive", "provenance": "Referenced from the de Courcey Family Archive (authoritative record, not duplicated here)"}, "DC-PER-0016": {"id": "DC-PER-0016", "source_archive_id": "PER-0016", "name": "Emma Jane (Scott) Alloway", "short_name": "Emma Jane Scott", "lifespan": "1879–1935", "birth": "1879-01-22", "birth_place": "", "death": "1935-11-20", "death_place": "", "summary": "Born Comet, Queensland. Daughter of Henry Scott (A03) and Fanny Beadle (A03W). Married Silas Charles Alloway 4 Sep 1896. Died Townsville.", "notes": "Legacy ID A01W. Birth confirmed by QLD index 1879/C/5234 (S164) — resolves 1878 vs 1879 conflict. Death confirmed by QLD index 1935/C/5006 (S149). 1957 Emma Alloway (S151) ruled out as different person.\n23 Dec 2026: her mother Fanny (Beadle) Scott married Henry Newnham Alloway in 1895, eleven months before Emma married his brother Silas; mother and daughter therefore became sisters-in-law.", "events": [{"year": 1879, "date": "22 Jan 1879", "type": "Birth", "title": "Emma Jane Scott born in Queensland", "desc": "Daughter of Henry Scott and Fanny Beadle (1879/C/5234).", "place_id": "rockhampton", "place_name": "Rockhampton & Keppel Bay", "confidence": "Confirmed"}, {"year": 1896, "date": "4 Sep 1896", "type": "Marriage", "title": "Silas Alloway marries Emma Jane Scott at Comet", "desc": "Joins the Alloway and Scott assisted-immigrant lines (1896/C/881), eleven months after Emma’s mother Fanny married Silas’s elder brother Henry.", "place_id": "comet", "place_name": "Comet", "confidence": "Confirmed"}, {"year": 1916, "date": "9 Jan 1916", "type": "Birth", "title": "Annie Alloway born at Hughenden", "desc": "Born at Hughenden (1916/C/147), where she later lived at “Flinders View”.", "place_id": "hughenden", "place_name": "Hughenden", "confidence": "Confirmed"}, {"year": 1935, "date": "20 Nov 1935", "type": "Death", "title": "Emma Jane Alloway dies at Hughenden", "desc": "Registered 1935/C/5006; lived on New Cardross St, Hughenden.", "place_id": "hughenden", "place_name": "Hughenden", "confidence": "Confirmed"}], "source_ids": ["SRC-0057", "SRC-0012", "SRC-0013", "SRC-0040", "SRC-0046", "SRC-0027", "SRC-0031", "SRC-0039", "SRC-0092", "SRC-0093", "SRC-0045", "SRC-0094"], "avatar": null, "flag_code": "au", "lineage": "alloway", "living": false, "relation": "maternal great-grandmother of Anne Louise (de Courcey) Heaton", "archive_label": "de Courcey Family Archive · PER-0016 · maternal great-grandmother of Anne Louise (de Courcey) Heaton", "archive_url": "https://cycle-vlog.github.io/deCourcey-family/", "external_url": "https://cycle-vlog.github.io/deCourcey-family/explorer.html#person=PER-0016", "external_url_label": "Open in the de Courcey Family Archive", "provenance": "Referenced from the de Courcey Family Archive (authoritative record, not duplicated here)"}}; window.__DC_SOURCES = {"SRC-0002": {"id": "SRC-0002", "title": "Birth index: Andrew (De) Courcy, 1880/C/6097", "type": "civil birth index (historical index entry)", "repo": "Queensland Registry of Births, Deaths and Marriages — Family History Research Service", "url": "https://www.familyhistory.bdm.qld.gov.au/"}, "SRC-0011": {"id": "SRC-0011", "title": "WikiTree DeCourcey-70: Edward de Courcey (1845 Limehouse – 1 Oct 1900 Muttaburra)", "type": "collaborative family tree (unsourced)", "repo": "WikiTree", "url": "https://www.wikitree.com/wiki/DeCourcey-70"}, "SRC-0008": {"id": "SRC-0008", "title": "1861 census: Edward D Decoursey household, Gloucester Place, Limehouse St Anne, Stepney", "type": "census (indexed transcript)", "repo": "FamilySearch — England and Wales Census, 1861", "url": "https://www.familysearch.org/ark:/61903/1:1:Q2ML-K18S"}, "SRC-0027": {"id": "SRC-0027", "title": "Genealogy Online, 'Stamboom Hooijmaaijers/van de Ven' (tree by Robyn Gough; sources hidden as 'Niet openbaar'), read in the box browser 18 Dec 2026: I223 George Phillip de Courcey (b. 4 May 1912 'Cott ...); also read 21 Dec 2026: I740 Reuben Henry Alloway (b. 13 Jul 1845 Brompton; parents Silas Alloway 1804-1874 and Jane Rammage 1807-1878; m. 6 Aug 1865 Chatham; d. 11 Mar 1927 Hughenden)", "type": "collaborative_tree", "repo": "Compiled genealogy", "url": "https://www.genealogieonline.nl/stamboom-hooijmaaijers-van-de-ven/I223.php"}, "SRC-0050": {"id": "SRC-0050", "title": "Queensland BDM Historical Index — Birth registration 1878/C/4905: Mable Strasburg, event date 05/02/1878; Father: Christian Fredrick William Strasburg; Mother: Maryann Jackson. Retrieved by the submitter", "type": "government_index", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.familyhistory.bdm.qld.gov.au/details/28084d59c9878f4ee50c25081be32d09025bdc4466ccd0339c1658fe7e50db2f"}, "SRC-0012": {"id": "SRC-0012", "title": "Second handwritten family chart (S139)", "type": "family statement (handwritten chart)", "repo": "Private family attachment supplied by John (second chart, 18 Dec 2026)", "url": ""}, "SRC-0040": {"id": "SRC-0040", "title": "FamilySearch, round 8b (signed in, read-only, 18 Dec 2026) — Family Tree profiles captured: L2KC-FRV 'John Frederick William Strasburg' (b. 18 Aug 1847 'Greswade, Timplin, Germany'); K8BZ-V94 'Mary-Ann Jackson'; G25K-R1H 'Edward'; KGDW-4JX 'Ellen Margaret Cassidy'; MCZ1-N5B 'Henry Scott' (b. 29 Jul 1843 Hertford; d. 4 Feb 1889 Queensland; 1871 Trevethin, Monmouthshire); MCZ1-NRM 'Fanny Beadle' (b. 10 Aug 1846 Cudham, Kent; d. 9 Jan 1932 Hughenden; parents Thomas Beadle & Hannah Hall).", "type": "government_index", "repo": "FamilySearch", "url": "https://www.familysearch.org/"}, "SRC-0001": {"id": "SRC-0001", "title": "Death index: Edward de Courcey, 1900/C/94", "type": "civil death index (historical index entry)", "repo": "Queensland Registry of Births, Deaths and Marriages — Family History Research Service", "url": "https://www.familyhistory.bdm.qld.gov.au/"}, "SRC-0033": {"id": "SRC-0033", "title": "Trove, Cloncurry Advocate, Fri 7 Jul 1950, p.1: Mr. and Mrs. Alf. deCourcey left for Townsville after word of the death of Mr. deCourcey's mother, who 'passed away suddenly at the Townsville General H", "type": "newspaper", "repo": "Trove, National Library of Australia", "url": "https://trove.nla.gov.au/newspaper/article/170393554"}, "SRC-0049": {"id": "SRC-0049", "title": "Queensland BDM Historical Index — Marriage registration 1901/C/6: Mabel Strasburg & Andrew De Courcey, event date 08/03/1901. Retrieved by the submitter, 18 Dec 2026.", "type": "government_index", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.familyhistory.bdm.qld.gov.au/details/e493218640cd478ce6bfbe0042a18a21e41af754f6994e4f7efd113c66a273f7"}, "SRC-0055": {"id": "SRC-0055", "title": "Queensland BDM Historical Index — Birth registration 1869/C/1: Silas Charles Alloway, event date 12/11/1868 (registered early 1869); Father: Reuben Henry Alloway; Mother: Alice Mary Ann Newnham. Retri", "type": "government_index", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.familyhistory.bdm.qld.gov.au/details/aa8c50efb4c8b7b2eb358e1451a90940a393889499336c70d777f8c8081af975"}, "SRC-0013": {"id": "SRC-0013", "title": "ACI transcription: de Courcey, Edward — Muttaburra Cemetery", "type": "cemetery inscription transcription", "repo": "Australian Cemeteries Index (austcemindex.com)", "url": "https://austcemindex.com/"}, "SRC-0035": {"id": "SRC-0035", "title": "Find a Grave memorial 184486349, Silas Charles Alloway (12 Nov 1868 Banana QLD - 4 Apr 1940 Charters Towers), Charters Towers & District Cemetery, Lynd Sec 3; 'married Emma Jane Scott on 4 September 1", "type": "memorial_site", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.findagrave.com/memorial/184486349/silas_charles-alloway"}, "SRC-0039": {"id": "SRC-0039", "title": "FamilySearch, round 8 (signed in, read-only, 18 Dec 2026), notes in fs_round8_results.md: Emma Jane Alloway - Cemetery Inscriptions https://www.familysearch.org/ark:/61903/1:1:Q2WL-2PFN (age 56; 'Deat", "type": "government_index", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.familysearch.org/"}, "SRC-0056": {"id": "SRC-0056", "title": "Queensland BDM Historical Index — Death registration 1940/C/1919: Silas Charles Alloway, event date 04/04/1940, date of birth 1869; Father: Henry Alloway; Mother: Alice Alloway. Retrieved by the submitter", "type": "government_index", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.familyhistory.bdm.qld.gov.au/details/4f3f2ae8b056a5ebd9426fb70450f0aa4053a6683e8a7b656aadfaa07e3f413c"}, "SRC-0054": {"id": "SRC-0054", "title": "Queensland BDM Historical Index — Marriage registration 1896/C/881: Silas Charles Alloway & Emma Jane Scott, event date 04/09/1896. Retrieved by the submitter, 18 Dec 2026.", "type": "government_index", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.familyhistory.bdm.qld.gov.au/details/294aad524d3810ed6f464d538eb26d1450778995cab16fa370fa3e4eced9fc38"}, "SRC-0211": {"id": "SRC-0211", "title": "Northern Miner, 14 Oct 1914 — Winton land ballot: Silas Charles Alloway an unsuccessful applicant", "type": "newspaper", "repo": "Trove, National Library of Australia — Northern Miner (Charters Towers), 14 October 1914", "url": "https://trove.nla.gov.au/"}, "SRC-0220": {"id": "SRC-0220", "title": "Claude.ai artifact: 'Scott and Alloway family: database update' (23 Dec 2026) — compilation of S1–S25 with confidence grades", "type": "research_dossier", "repo": "John's research file (local) — copy of a Claude.ai artifact", "url": "https://claude.ai/artifact/7n4kJqufBYcz5Aey4YWyfC#4bfc0311-2639"}, "SRC-0238": {"id": "SRC-0238", "title": "Australian Cemeteries Index, QLD surname \"Alloway\": 44 inscriptions with dates, parentage, spouse and cemetery/plot. Raw results saved in documentation/AUSTCEMINDEX_ALLOWAY_QLD_2026-12-28.json.", "type": "community_transcribed_headstone_index", "repo": "Australian Cemeteries Index", "url": "https://austcemindex.com/?family_name=Alloway&state=QLD"}, "SRC-0057": {"id": "SRC-0057", "title": "Queensland BDM Historical Index — Birth registration 1879/C/5234: Emma Jane Scott, event date 22/01/1879; Father: Henry Scott; Mother: Fanny Beadle. Retrieved by the submitter, 18 Dec 2026.", "type": "government_index", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.familyhistory.bdm.qld.gov.au/details/bbd8c69fafcb2b6f4c2260389f8bf1c7a49819eb16e9c10209c8fd41a54e6f19"}, "SRC-0046": {"id": "SRC-0046", "title": "Queensland BDM Historical Index — Death registration 1935/C/5006: Emma Jane Alloway, event date 20/11/1935, date of birth 1879; Mother: Fanny Scott; Father: Ruben Henry Scott [informant conflated Henr", "type": "government_index", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.familyhistory.bdm.qld.gov.au/details/ce9a274c736506efb9b859078d9cb1071fb7c4607c37d585fe3b8265a3a44060"}, "SRC-0031": {"id": "SRC-0031", "title": "Trove, Townsville Daily Bulletin, Thu 21 Nov 1935, p.6, funeral notice: friends of 'Mr. S. A. Alloway (Hughenden), Mr. and Mrs. C. H. Alloway and Family (Hughenden), Mr. and Mrs. S W. Hall and Family ", "type": "newspaper", "repo": "Trove, National Library of Australia", "url": "https://trove.nla.gov.au/newspaper/article/62668048"}, "SRC-0092": {"id": "SRC-0092", "title": "Australian Cemeteries Index — inscription 16378140: Fanny Alloway (Beadle), Hughenden Cemetery plot 1341, 'w/Henry Newnham'; gives the marriage to Henry Newnham Alloway as 15 Oct 1895, Qld 1895/C/1192 (no photograph attached).", "type": "cemetery inscription transcription", "repo": "Australian Cemeteries Index (austcemindex.com)", "url": "https://austcemindex.com/inscription?id=16378140"}, "SRC-0093": {"id": "SRC-0093", "title": "Australian Cemeteries Index — inscription 16337208: Henry Newnham Alloway, d. 12 May 1949, buried Belgian Gardens Cemetery, Townsville, C 3, 122 (no photograph attached).", "type": "cemetery inscription transcription", "repo": "Australian Cemeteries Index (austcemindex.com)", "url": "https://austcemindex.com/inscription?id=16337208"}, "SRC-0045": {"id": "SRC-0045", "title": "Queensland BDM Historical Index — Birth registration 1916/C/1472: Annie Alloway, event date 09/01/1916; Father: Lilas Charles Alloway [transcription variant of Silas Charles Alloway]; Mother: Emma Jane", "type": "government_index", "repo": "Queensland Registry of Births, Deaths and Marriages", "url": "https://www.familyhistory.bdm.qld.gov.au/details/89153893c81c79f6d26b940c49a33cfcdf458e7f3575ec359ce1a0675aca639f"}, "SRC-0094": {"id": "SRC-0094", "title": "Australian Cemeteries Index — inscription 16337196: Emma Jane Alloway (Scott), Belgian Gardens Cemetery, Townsville, C 4, 228; index gives interment 4 Nov 1935 and father 'Reuben Henry' (no photograph attached).", "type": "cemetery inscription transcription", "repo": "Australian Cemeteries Index (austcemindex.com)", "url": "https://austcemindex.com/inscription?id=16337196"}};</script>
+<script src="explorer-data.js"></script>
 
 <script>
 (function(){
@@ -3406,7 +3134,7 @@
     return {l:r.left-o.left, t:r.top-o.top, r:r.right-o.left, b:r.bottom-o.top,
             cx:(r.left+r.right)/2-o.left, cy:(r.top+r.bottom)/2-o.top};
   }
-  var ANC_BLOCKS = [{"fam": "heaton", "edges": [["PER-0092", "PER-0096", "PER-0097"], ["PER-0093", "PER-0098", "PER-0099"], ["PER-0096", "PER-0104", "PER-0105"], ["PER-0097", "PER-0106", "PER-0107"], ["PER-0098", "PER-0108", "PER-0109"], ["PER-0099", "PER-0110", "PER-0111"], ["PER-0104", "PER-0112", "PER-0113"], ["PER-0105", "PER-0114", "PER-0115"], ["PER-0106", "PER-0116", ""], ["PER-0107", "PER-0118", ""], ["PER-0112", "PER-0119", "PER-0120"], ["PER-0114", "PER-0121", ""], ["PER-0116", "PER-0117", ""], ["PER-0119", "PER-0122", "PER-0123"], ["PER-0120", "PER-0124", "PER-0125"], ["PER-0122", "PER-0129", "PER-0130"], ["PER-0124", "PER-0126", "PER-0127"], ["PER-0125", "PER-0128", ""], ["PER-0129", "PER-0131", "PER-0132"], ["PER-0130", "PER-0133", "PER-0134"], ["PER-0131", "PER-0135", "PER-0136"], ["PER-0135", "PER-0139", "PER-0140"], ["PER-0136", "PER-0137", "PER-0138"], ["PER-0139", "PER-0141", "PER-0142"], ["PER-0141", "PER-0143", "PER-0144"], ["PER-0086", "PER-0092", "PER-0093"]]}, {"fam": "reed", "edges": [["PER-0094", "PER-0100", "PER-0101"], ["PER-0095", "PER-0102", "PER-0103"], ["PER-0100", "PER-0182", "PER-0183"], ["PER-0102", "PER-0145", "PER-0146"], ["PER-0103", "PER-0147", "PER-0148"], ["PER-0182", "PER-0184", "PER-0185"], ["PER-0146", "PER-0149", "PER-0150"], ["PER-0185", "PER-0186", "PER-0187"], ["PER-0149", "PER-0175", "PER-0176"], ["PER-0150", "PER-0177", "PER-0178"], ["PER-0175", "PER-0173", "PER-0174"], ["PER-0177", "PER-0179", ""], ["PER-0173", "PER-0171", "PER-0172"], ["PER-0179", "", "PER-0180"], ["PER-0171", "PER-0169", "PER-0170"], ["PER-0170", "PER-0188", "PER-0189"], ["PER-0188", "PER-0190", ""], ["PER-0190", "PER-0191", ""], ["PER-0191", "PER-0192", "PER-0193"], ["PER-0192", "PER-0194", "PER-0195"], ["PER-0194", "PER-0196", ""], ["PER-0087", "PER-0094", "PER-0095"]]}, {"fam": "decourcey", "edges": [["PER-0006", "DC-PER-0005", "DC-PER-0008"], ["PER-0007", "DC-PER-0015", "DC-PER-0016"]]}];
+  var ANC_BLOCKS = [{"fam": "heaton", "edges": [["PER-0092", "PER-0096", "PER-0097"], ["PER-0093", "PER-0098", "PER-0099"], ["PER-0096", "PER-0104", "PER-0105"], ["PER-0097", "PER-0106", "PER-0107"], ["PER-0098", "PER-0108", "PER-0109"], ["PER-0099", "PER-0110", "PER-0111"], ["PER-0104", "PER-0112", "PER-0113"], ["PER-0105", "PER-0114", "PER-0115"], ["PER-0106", "PER-0116", ""], ["PER-0107", "PER-0118", ""], ["PER-0112", "PER-0119", "PER-0120"], ["PER-0114", "PER-0121", ""], ["PER-0116", "PER-0117", ""], ["PER-0119", "PER-0122", "PER-0123"], ["PER-0120", "PER-0124", "PER-0125"], ["PER-0122", "PER-0129", "PER-0130"], ["PER-0124", "PER-0126", "PER-0127"], ["PER-0125", "PER-0128", ""], ["PER-0129", "PER-0131", "PER-0132"], ["PER-0130", "PER-0133", "PER-0134"], ["PER-0131", "PER-0135", "PER-0136"], ["PER-0135", "PER-0139", "PER-0140"], ["PER-0136", "PER-0137", "PER-0138"], ["PER-0139", "PER-0141", "PER-0142"], ["PER-0141", "PER-0143", "PER-0144"], ["PER-0086", "PER-0092", "PER-0093"]]}, {"fam": "reed", "edges": [["PER-0094", "PER-0100", "PER-0101"], ["PER-0095", "PER-0102", "PER-0103"], ["PER-0100", "PER-0182", "PER-0183"], ["PER-0102", "PER-0145", "PER-0146"], ["PER-0103", "PER-0147", "PER-0148"], ["PER-0182", "PER-0184", "PER-0185"], ["PER-0146", "PER-0149", "PER-0150"], ["PER-0185", "PER-0186", "PER-0187"], ["PER-0149", "PER-0175", "PER-0176"], ["PER-0150", "PER-0177", "PER-0178"], ["PER-0175", "PER-0173", "PER-0174"], ["PER-0177", "PER-0179", ""], ["PER-0173", "PER-0171", "PER-0172"], ["PER-0179", "", "PER-0180"], ["PER-0171", "PER-0169", "PER-0170"], ["PER-0170", "PER-0188", "PER-0189"], ["PER-0188", "PER-0190", ""], ["PER-0190", "PER-0191", ""], ["PER-0191", "PER-0192", "PER-0193"], ["PER-0192", "PER-0194", "PER-0195"], ["PER-0194", "PER-0196", ""], ["PER-0087", "PER-0094", "PER-0095"]]}];
   /* Marenco-style connector language: one smooth per-child curve from the
      parent couple's centre to the child's centre, coloured by line, dashed
      for unproven links.  The lane fallback keeps the same detours as before
@@ -3419,8 +3147,11 @@
     descendant: '#1e1b18'
   };
   function cubicPath(px, py, cx, cy){
-    var mid = (py + cy) / 2;
-    return polyRounded([[px, py], [px, mid], [cx, mid], [cx, cy]], 8);
+    var top = py + 6;
+    var bottom = cy - 9;
+    return 'M' + px + ' ' + py + ' V' + top
+      + ' C' + px + ' ' + (top + 18) + ',' + cx + ' ' + (bottom - 18) + ',' + cx + ' ' + bottom
+      + ' V' + cy;
   }
   function dashByCertainty(cert){
     if(cert === 'Probable') return ' stroke-dasharray="6 5"';
@@ -3486,127 +3217,50 @@
       el.addEventListener('blur', el._onBlur);
     });
   }
-  /* Ancestry layout: every couple sits squarely above the person it parents.
-     Bottom row anchors over the grandparent halves; each row above takes its child's
-     centre, then a left-to-right spread pass keeps boxes from overlapping.  Positions
-     are written into a 1000-column grid so the connector drops are (nearly) straight. */
-  var ANC_PARENTS = {};
-  (function(){
-    (ANC_BLOCKS || []).forEach(function(b){
-      (b.edges || []).forEach(function(e){
-        var key = [e[1], e[2]].filter(Boolean).sort().join('|');
-        if(key) ANC_PARENTS[e[0]] = key;
-      });
-    });
-  })();
-  function layoutAncestry(){
-    var drawer = document.querySelector('.anc-drawer');
-    if(!drawer) return;
-    var dL = drawer.getBoundingClientRect().left;
-    var GAP = 10;
-    function slotX(cid){
-      var el = document.getElementById('anc-' + cid);
-      if(!el || el.offsetParent === null){
-        el = document.querySelector('#par-1 [data-person="' + cid + '"], #par-2 [data-person="' + cid + '"], #root-dc [data-person="' + cid + '"]');
-      }
-      if(!el || el.offsetParent === null) return null;
-      var b = el.getBoundingClientRect();
-      return b.left + b.width / 2 - dL;
-    }
-    var rows = Array.prototype.slice.call(drawer.querySelectorAll('.anc-genrow'));
-    rows.reverse();                                  // youngest generation first
-    var prev = [];                                   // [{cid, x}] stage-space centres of the row below
-    rows.forEach(function(row){
-      var items = [];
-      Array.prototype.forEach.call(row.querySelectorAll('.hea-anc-pair'), function(pair){
-        if(pair.offsetParent === null) return;
-        var ids = Array.prototype.slice.call(pair.querySelectorAll('[data-person]'))
-          .map(function(c){ return c.getAttribute('data-person'); });
-        items.push({el: pair, ids: ids, key: ids.slice().sort().join('|'), box: pair.parentNode});
-      });
-      if(!items.length) return;
-      items.forEach(function(it){
-        it.box = it.el.parentNode;
-        var b = it.box.getBoundingClientRect();
-        it.boxL = b.left - dL;
-        it.boxW = it.box.clientWidth || b.width;
-      });
-      var minL = Math.min.apply(null, items.map(function(it){ return it.boxL; }));
-      var maxR = Math.max.apply(null, items.map(function(it){ return it.boxL + it.boxW; }));
-      var W = maxR - minL;
-      var n = items.length;
-      var boxW = Math.max(96, Math.min(206, (W - GAP * (n + 1)) / n));
-      /* each couple wants to sit above the child it parents */
-      items.forEach(function(it){
-        var hits = [];
-        prev.forEach(function(s){ if(ANC_PARENTS[s.cid] === it.key) hits.push(s.x); });
-        if(!hits.length){
-          Object.keys(ANC_PARENTS).forEach(function(cid){
-            if(ANC_PARENTS[cid] === it.key){
-              var sx = slotX(cid);
-              if(sx !== null) hits.push(sx);
-            }
-          });
-        }
-        it.want = hits.length ? hits.reduce(function(a, b){ return a + b; }, 0) / hits.length : null;
-      });
-      var anchored = items.filter(function(it){ return it.want !== null; });
-      var avg = anchored.length
-        ? anchored.reduce(function(a, b){ return a + b.want; }, 0) / anchored.length
-        : minL + W / 2;
-      items.forEach(function(it, i){
-        if(it.want === null) it.want = avg + (i - (n - 1) / 2) * (boxW + GAP);
-      });
-      items.sort(function(a, b){ return a.want - b.want; });
-      var xs = items.map(function(it){ return it.want; });
-      for(var i = 1; i < n; i++) xs[i] = Math.max(xs[i], xs[i - 1] + boxW + GAP);
-      var lo = minL + boxW / 2, hi = maxR - boxW / 2;
-      if(xs[0] < lo){
-        var d = lo - xs[0];
-        xs = xs.map(function(x){ return x + d; });
-      }
-      if(xs[n - 1] > hi){
-        var d2 = xs[n - 1] - hi;
-        xs = xs.map(function(x){ return x - d2; });
-        if(xs[0] < lo && n > 1){                     // squeeze only when the row cannot fit otherwise
-          var step = Math.min(boxW + GAP, Math.max(0, (hi - lo - boxW) / (n - 1)));
-          for(var j = 0; j < n; j++) xs[j] = lo + j * step;
-        }
-      }
-      var maxH = 0;
-      items.forEach(function(it, i){
-        it.el.style.position = 'absolute';
-        it.el.style.top = '0';
-        it.el.style.left = Math.round(xs[i] - boxW / 2 - it.boxL) + 'px';
-        it.el.style.width = Math.round(boxW) + 'px';
-        var h = it.el.offsetHeight;
-        if(h > maxH) maxH = h;
-      });
-      items.forEach(function(it){
-        it.box.style.minHeight = maxH + 'px';
-      });
-      prev = [];
-      var half = boxW / 4;
-      items.forEach(function(it, i){
-        if(it.ids.length === 1){
-          prev.push({cid: it.ids[0], x: xs[i]});
-        } else if(it.ids.length >= 2){
-          prev.push({cid: it.ids[0], x: xs[i] - half});
-          prev.push({cid: it.ids[1], x: xs[i] + half});
-        }
-      });
-    });
-  }
-
   function drawAncBlock(blk, o, add){
-    var duo = document.querySelector('.anc-drawer');
-    if(!duo || !blk || !blk.edges) return;
+    var duo = document.querySelector('.anc-duo');
+    if(!duo) return;
+    if(!blk.edges || !blk.edges.length) return;
+    var colMid = 0;
+    var laneUse = {};                               // lane occupancy per family+side, so two
+                                                    // routes never share a lane where they overlap
+    function pickLane(key, a, b){
+      var arr = laneUse[key] || (laneUse[key] = []);
+      for(var i = 0; i < 4; i++){
+        var occ = arr[i] || (arr[i] = []);
+        var clash = false;
+        for(var k = 0; k < occ.length; k++){
+          if(!(b < occ[k][0] - 2 || a > occ[k][1] + 2)){ clash = true; break; }
+        }
+        if(!clash){ occ.push([a, b]); return i; }
+      }
+      (arr[3] = arr[3] || []).push([a, b]);
+      return 3;
+    }
+    var gut = duo.querySelector('.anc-gut');
+    var gutHidden = !gut || window.getComputedStyle(gut).display === 'none';
+    var cards = Array.prototype.slice.call(duo.querySelectorAll('.hea-anc-card'))
+      .filter(function(c){ return c.offsetParent !== null; })
+      .map(function(c){ return {el: c, r: R(c, o)}; });
+    var cardL = Math.min.apply(null, cards.map(function(c){ return c.r.l; }));
+    var cardR = Math.max.apply(null, cards.map(function(c){ return c.r.r; }));
+    colMid = (cardL + cardR) / 2;
+    function blockedBox(x1, x2, y1, y2, self){
+      if(y2 <= y1) return false;
+      var l = Math.min(x1, x2), r = Math.max(x1, x2);
+      for(var k = 0; k < cards.length; k++){
+        var q = cards[k].r;
+        if(cards[k].el === self) continue;
+        if(r > q.l - 1 && l < q.r + 1 && q.b > y1 + 1 && q.t < y2 - 1) return true;
+      }
+      return false;
+    }
     function parentBox(e, pEls){
       if(e[1] && e[2]){
         var p1 = document.getElementById('anc-' + e[1]);
         var p2 = document.getElementById('anc-' + e[2]);
         if(p1 && p2 && p1.offsetParent !== null && p2.offsetParent !== null){
-          var couple = p1.closest('.hea-anc-pair, .couple-card');
+          var couple = p1.closest('.hea-anc-pair');
           if(couple && couple.contains(p2)) return {el: couple, r: R(couple, o)};
         }
       }
@@ -3619,63 +3273,55 @@
       }
       return {el: null, r: r};
     }
-    var jobs = [];
+    function addPath(d, els, childEl, parentEl, childId, width){
+          var path = add(d, {color: lineageColor(els[0]), dash: dashFor(els), width: width || 1.8, opacity: 0.5});
+          bindTrace(path, childEl, parentEl, lineageColor(els[0]), childId || (els[0] && els[0].id ? els[0].id : els[0]));
+        }
     blk.edges.forEach(function(e){
       var chEl = document.getElementById('anc-' + e[0]);
-      var ch = chEl || document.querySelector('#par-1 [data-person="' + e[0] + '"]')
-                     || document.querySelector('#par-2 [data-person="' + e[0] + '"]')
-                     || document.querySelector('#root-dc [data-person="' + e[0] + '"]');
+      var ch = chEl || document.querySelector('#par-1 [data-person="' + e[0] + '"]') || document.querySelector('#par-2 [data-person="' + e[0] + '"]');
       if(!ch) return;
-      if(chEl && chEl.offsetParent === null) return;          // hidden cell / closed family
+      if(chEl && (chEl.offsetParent === null)) return;   // hidden cell
+      var C = R(ch, o);
       var pEls = [e[1], e[2]].filter(Boolean)
         .map(function(p){ return document.getElementById('anc-' + p); })
         .filter(function(p){ return p && p.offsetParent !== null; });
       if(!pEls.length) return;
-      var childEls = [ch].concat(pEls);
+      var pb = Math.max.apply(null, pEls.map(function(p){ return R(p, o).b; }));
+      var y0 = pb + 6;
       var parent = parentBox(e, pEls);
-      var col = lineageColor(pEls[0]);
-      if(col === '#554737') col = lineageColor(ch);
-      jobs.push({e: e, chEl: chEl, ch: ch, pEls: pEls, childEls: childEls,
-                 parent: parent, P: parent.r, C: R(ch, o), col: col});
-    });
-    /* Connectors belong to a couple, not to a generation bus: each edge drops from its
-       parent couple's box and lands on its own child.  Inside one row gap every edge gets
-       its own lane, stacked so that two horizontal runs that overlap in x never share a y. */
-    var bands = {};
-    jobs.forEach(function(j){
-      var key = Math.round(j.P.b) + ':' + Math.round(j.C.t);
-      (bands[key] = bands[key] || []).push(j);
-    });
-    Object.keys(bands).forEach(function(key){
-      var list = bands[key].sort(function(a, b){ return a.P.cx - b.P.cx; });
-      var laneEnd = [];
-      list.forEach(function(j){
-        var l = Math.min(j.P.cx, j.C.cx) - 12, r = Math.max(j.P.cx, j.C.cx) + 12;
-        var k = 0;
-        while(k < laneEnd.length && laneEnd[k] >= l) k++;
-        laneEnd[k] = r;
-        j.lane = k;
-      });
-      var n = laneEnd.length;
-      list.forEach(function(j){
-        var y0 = j.P.b, y1 = j.C.t, gh = y1 - y0;
-        if(gh > 14){
-          var frac = n > 1 ? (0.26 + 0.48 * (j.lane / (n - 1))) : 0.42;
-          var my = y0 + Math.max(8, Math.min(gh - 8, gh * frac));
-          j.d = polyRounded([[j.P.cx, y0], [j.P.cx, my], [j.C.cx, my], [j.C.cx, y1]], 8);
-        } else {
-          j.d = 'M' + j.P.cx.toFixed(1) + ' ' + y0.toFixed(1) + ' V' + y1.toFixed(1);
-        }
-      });
-    });
-    jobs.forEach(function(j){
-      var path = add(j.d, {color: j.col, dash: dashFor(j.childEls), width: 2.2, opacity: 0.55});
-      if(path) bindTrace(path, j.chEl || j.ch, j.parent.el || j.pEls[0], j.col, j.e[0]);
+      var childEls = [ch].concat(pEls);
+      if(!chEl){
+        // Panel root: the child is one half of the Clyde / Mildred (or
+        // George & Annie) card.  The gap below the parent row is clear, so
+        // the couple centre drops straight to that half.
+        addPath(cubicPath(parent.r.cx, parent.r.b, C.cx, C.t), childEls, ch, parent.el, e[0], 2.2);
+        return;
+      }
+      // Ancestors are oldest-first, so a person's parents sit in the row ABOVE.
+      // Couple -> child.  A smooth per-child curve in the clear gap; if the
+      // drop would cross a card of a later couple in the same generation, the
+      // curve detours down the column's gutter with rounded corners.
+      if(!blockedBox(parent.r.cx, C.cx, y0, C.t, chEl)){
+        addPath(cubicPath(parent.r.cx, parent.r.b, C.cx, C.t), childEls, chEl, parent.el, 2.2);
+        return;
+      }
+      var side = C.cx < colMid ? 'L' : 'R';          // route on the child's own side
+      var yl = C.t - 5;
+      var laneIdx = pickLane(blk.fam + side, y0, yl);
+      var lane = side === 'L' ? cardL - 6 - laneIdx * 6 : cardR + 6 + laneIdx * 6;
+      var d = polyRounded([
+        [parent.r.cx, parent.r.b],
+        [parent.r.cx, y0],
+        [lane, y0],
+        [lane, yl],
+        [C.cx, yl],
+        [C.cx, C.t]
+      ], 9);
+      addPath(d, childEls, chEl, parent.el, e[0], 1.8);
     });
   }
-
   function drawConnectors(){
-    layoutAncestry();
     var wrap = document.getElementById('treeWrap');
     var svg = document.getElementById('conn-par');
     if(!wrap || !svg) return;
@@ -3683,7 +3329,7 @@
     if(!o.width || !o.height) return;
     svg.setAttribute('viewBox', '0 0 ' + Math.ceil(o.width) + ' ' + Math.ceil(o.height));
     svg.innerHTML = '';
-    document.querySelectorAll('.anc-drawer .traced, .anc-pedigree .traced').forEach(function(el){ el.classList.remove('traced'); });
+    document.querySelectorAll('.anc-duo .traced, .anc-pedigree .traced').forEach(function(el){ el.classList.remove('traced'); });
     function add(d, opts){
       opts = opts || {};
       svg.insertAdjacentHTML('beforeend',
@@ -3702,56 +3348,24 @@
       var path = add(cubicPath(A.cx, A.b, B.cx, B.t), {color: pairColor(b), width: 2.0, opacity: 0.55});
       bindTrace(path, b, a, pairColor(b), b.id);
     }
-    /* Parents -> sibling expand box + central-union medallion, exactly the de Courcey
-       rail: drop from the marriage pill to a bus 16px above the sibling box, branch down
-       into the sibling box and across into the medallion rim. */
-    function drawParentRail(pillId, sibId, medId, isLeft){
-      var pillEl = document.getElementById(pillId);
-      var sibEl = document.getElementById(sibId);
-      var medEl = document.getElementById(medId);
-      if(!pillEl || !sibEl || !medEl) return;
-      var P = R(pillEl, o), S = R(sibEl, o), M = R(medEl, o);
-      var busY = S.t - 16;
-      var col = isLeft ? LINE_COLOR.heaton : LINE_COLOR.decourcey;
-      var f = function(n){ return n.toFixed(1); };
-      var p1 = add('M' + f(P.cx) + ' ' + f(P.b) + ' V' + f(busY), {color: col, width: 1.8, opacity: 1});
-      bindTrace(p1, sibEl, pillEl, col, 'rail-' + sibId);
-      var p2 = add(polyRounded([[P.cx, busY], [S.cx, busY], [S.cx, S.t]], 7), {color: col, width: 1.8, opacity: 1});
-      bindTrace(p2, sibEl, pillEl, col, 'rail-' + sibId);
-      var tx = isLeft ? M.l : M.r;
-      var p3 = add('M' + f(P.cx) + ' ' + f(busY) + ' H' + f(tx), {color: col, width: 1.8, opacity: 1});
-      bindTrace(p3, medEl, pillEl, col, medEl.id);
-    }
-    drawParentRail('pill-par-1', 'sib-exp-dean', 'oval-dean', true);
-    drawParentRail('pill-par-2', 'sib-exp-louise', 'oval-louise', false);
+    drawPair(document.getElementById('par-1'), document.getElementById('med-dean'));
+    drawPair(document.getElementById('root-dc'), document.getElementById('med-louise'));
     if(ANC_BLOCKS) ANC_BLOCKS.forEach(function(blk){ drawAncBlock(blk, o, add); });
     var stem = document.getElementById('unionStemAnchor');
     var cards = Array.prototype.slice.call(document.querySelectorAll('#descRow .desc-card'));
     if(stem && cards.length){
       var S = R(stem, o), tops = cards.map(function(c){ return R(c, o); });
       var busY = Math.min.apply(null, tops.map(function(t){ return t.t; })) - 18;
-      var col = LINE_COLOR.decourcey;   /* de Courcey descendant links: #3d546b, 1.8px, rounded elbows, full strength */
-      var lead = 'M' + S.cx.toFixed(1) + ' ' + S.b.toFixed(1) + ' V' + busY.toFixed(1);
-      add(lead, {color: col, width: 1.8, opacity: 1});
+      var col = LINE_COLOR.descendant, leftX = tops[0].cx, rightX = tops[tops.length-1].cx;
+      var lead = polyRounded([[S.cx, S.b], [S.cx, busY - 16], [leftX, busY - 16], [leftX, busY]], 9);
+      add(lead, {color: col, width: 2.0, opacity: 0.5});
+      add('M' + leftX.toFixed(1) + ' ' + busY.toFixed(1) + ' H' + rightX.toFixed(1),
+          {color: col, width: 2.0, opacity: 0.5});
       tops.forEach(function(t, i){
-        var p = add(polyRounded([[S.cx, busY], [t.cx, busY], [t.cx, t.t]], 8), {color: col, width: 1.8, opacity: 1});
+        var p = add(cubicPath(t.cx, busY, t.cx, t.t), {color: col, width: 2.0, opacity: 0.5});
         bindTrace(p, cards[i], stem, col, cards[i].id);
       });
     }
-    /* DESCENDANT CHILD PANELS: centre + under the card, child panel below the row */
-    document.querySelectorAll('.desc-kids-panel:not([hidden])').forEach(function(panel){
-      var btn = document.querySelector('[data-toggle-branch="' + panel.id + '"]');
-      var card = panel.querySelector('.sub-card');
-      if(!btn || !card) return;
-      var B = R(btn, o), C = R(card, o);
-      var col = LINE_COLOR.decourcey;
-      var f2 = function(n){ return n.toFixed(1); };
-      var d = Math.abs(B.cx - C.cx) < 2
-        ? 'M' + f2(B.cx) + ' ' + f2(B.b) + ' V' + f2(C.t)
-        : polyRounded([[B.cx, B.b], [B.cx, C.t - 8], [C.cx, C.t - 8], [C.cx, C.t]], 8);
-      var p = add(d, {color: col, width: 1.8, opacity: 1});
-      bindTrace(p, card, btn, col, panel.id);
-    });
     /* SIBLINGS: horizontal bracket out of the side of the medallion — never downward,
        because a downward connector denotes offspring. */
     document.querySelectorAll('.sib-panel:not([hidden])').forEach(function(panel){
@@ -3802,14 +3416,12 @@
       btn.setAttribute('aria-expanded', 'true');
       var plus = btn.querySelector('.ph-plus');
       if(plus) plus.textContent = '\u2212';
-      if(btn.classList.contains('card-plus')) btn.textContent = '\u2212';
       if(OPEN_PANELS.indexOf(panel.id) === -1) OPEN_PANELS.push(panel.id);
     } else {
       panel.setAttribute('hidden', '');
       btn.setAttribute('aria-expanded', 'false');
       var plus2 = btn.querySelector('.ph-plus');
       if(plus2) plus2.textContent = '+';
-      if(btn.classList.contains('card-plus')) btn.textContent = '+';
       OPEN_PANELS = OPEN_PANELS.filter(function(id){ return id !== panel.id; });
     }
   }
@@ -3833,23 +3445,15 @@
     return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
       .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
-  function mergeRefData(data){
-    if(!data || !window.__DC_REFS) return data;
-    data.persons = data.persons || {};
-    data.sources = data.sources || {};
-    Object.keys(window.__DC_REFS).forEach(function(k){ if(!data.persons[k]) data.persons[k] = window.__DC_REFS[k]; });
-    if(window.__DC_SOURCES) Object.keys(window.__DC_SOURCES).forEach(function(k){ if(!data.sources[k]) data.sources[k] = window.__DC_SOURCES[k]; });
-    return data;
-  }
   function openDossier(pid){
     var modal = document.getElementById('dossierModal');
-    var data = mergeRefData(window.EXPLORER_DATA);
+    var data = window.EXPLORER_DATA;
     if(!modal || !data || !data.persons || !data.persons[pid]) return;
     var p = data.persons[pid];
     var card = document.querySelector('[data-person="' + pid + '"]');
     var cardImg = card && card.querySelector('img');
     var imgSrc = p.avatar || p.photo || (cardImg && cardImg.getAttribute('src'));
-    document.getElementById('dossierKicker').textContent = p.living ? (p.relation || 'Living relative') : (p.archive_label || ('The Heaton Family · ' + p.id + ' · ' + (p.relation || '')));
+    document.getElementById('dossierKicker').textContent = p.living ? (p.relation || 'Living relative') : ('The Heaton Family · ' + p.id + ' · ' + (p.relation || ''));
     document.getElementById('dossierTitle').textContent = p.name || p.short_name || pid;
     document.getElementById('dossierDates').textContent = p.living ? '' : (p.lifespan || '');
     var h = '';
@@ -3879,9 +3483,7 @@
         }).join('') + '</ul></div>';
     }
     h += '<div class="modal-actions"><button type="button" class="modal-btn primary" id="dossierDismiss">Close</button>' +
-         (p.external_url
-            ? '<a class="modal-btn" href="' + dossierEsc(p.external_url) + '" target="_blank" rel="noopener">' + dossierEsc(p.external_url_label || 'Full record') + ' &rarr;</a>'
-            : '<a class="modal-btn" href="explorer.html?person=' + encodeURIComponent(pid) + '">Full dossier &rarr;</a>') + '</div>';
+         '<a class="modal-btn" href="explorer.html?person=' + encodeURIComponent(pid) + '">Full dossier &rarr;</a></div>';
     document.getElementById('dossierBody').innerHTML = h;
     document.getElementById('dossierDismiss').addEventListener('click', closeDossier);
     modal.classList.add('open');
@@ -3902,341 +3504,40 @@
     dm.addEventListener('click', function(e){ if(e.target === dm) closeDossier(); });
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeDossier(); });
   }
-  /* ── PEOPLE SEARCH (popover, opens collapsed branches, then opens the dossier) ── */
   var inp = document.getElementById('globalSearch');
-  var pop = document.getElementById('searchPopover');
-  var resBox = document.getElementById('searchResults');
-  var btnSearch = document.getElementById('btnSearchToggle');
-  function searchIndex(){
-    if(window.__heatonSearchIndex) return window.__heatonSearchIndex;
-    var seen = {}, out = [];
-    Array.prototype.forEach.call(document.querySelectorAll('[data-person]'), function(el){
-      var pid = el.getAttribute('data-person');
-      if(!pid || seen[pid]) return;
-      var nm = el.querySelector('.p-name, .dh-name');
-      var yr = el.querySelector('.p-years, .dh-years');
-      seen[pid] = true;
-      out.push({pid: pid, el: el,
-                name: (nm ? nm.textContent : el.textContent).replace(/\s+/g, ' ').trim(),
-                years: yr ? yr.textContent.replace(/\s+/g, ' ').trim() : ''});
-    });
-    window.__heatonSearchIndex = out;
-    return out;
-  }
-  function closeSearch(){
-    if(pop) pop.hidden = true;
-    if(btnSearch) btnSearch.setAttribute('aria-expanded', 'false');
-  }
-  function openSearch(){
-    if(pop) pop.hidden = false;
-    if(btnSearch) btnSearch.setAttribute('aria-expanded', 'true');
-    if(inp) inp.focus();
-  }
-  if(btnSearch && pop){
-    btnSearch.addEventListener('click', function(e){
-      e.stopPropagation();
-      if(pop.hidden) openSearch(); else closeSearch();
-    });
-    document.addEventListener('click', function(e){
-      if(!e.target.closest('#searchPopWrap')) closeSearch();
-    });
-  }
-  /* ── NAV ACTIONS: People Directory + Sources, both rendered in the dossier shell ── */
-  function openDirectoryModal(){
-    var data = mergeRefData(window.EXPLORER_DATA);
-    var modal = document.getElementById('dossierModal');
-    if(!modal || !data || !data.persons) return;
-    var list = Object.keys(data.persons).map(function(k){ return data.persons[k]; });
-    list.sort(function(a, b){ return (a.name || '').localeCompare(b.name || ''); });
-    document.getElementById('dossierKicker').textContent = 'The Heaton Family \u00b7 People directory';
-    document.getElementById('dossierTitle').textContent = list.length + ' recorded people';
-    document.getElementById('dossierDates').textContent = '';
-    var rows = list.map(function(p){
-      return '<button type="button" class="dir-row' + (p.living ? ' is-living' : '') + '" data-dir-pid="' + dossierEsc(p.id) + '">' +
-             '<span>' + dossierEsc(p.name || p.short_name || p.id) + '</span>' +
-             '<span class="dir-yr">' + dossierEsc(p.living ? 'Living' : (p.lifespan || '')) + '</span></button>';
-    }).join('');
-    var body = document.getElementById('dossierBody');
-    body.innerHTML = '<div class="modal-section"><div class="dir-list">' + rows + '</div></div>' +
-      '<div class="modal-actions"><button type="button" class="modal-btn primary" id="dossierDismiss">Close</button></div>';
-    Array.prototype.forEach.call(body.querySelectorAll('[data-dir-pid]'), function(b){
-      b.addEventListener('click', function(){ openDossier(b.getAttribute('data-dir-pid')); });
-    });
-    document.getElementById('dossierDismiss').addEventListener('click', closeDossier);
-    modal.classList.add('open');
-  }
-  function openSourcesModal(){
-    var data = mergeRefData(window.EXPLORER_DATA);
-    var modal = document.getElementById('dossierModal');
-    if(!modal || !data || !data.sources) return;
-    var keys = Object.keys(data.sources).sort();
-    document.getElementById('dossierKicker').textContent = 'The Heaton Family \u00b7 Sources';
-    var dcN = Object.keys(window.__DC_SOURCES || {}).length;
-    document.getElementById('dossierTitle').textContent = dcN
-      ? (keys.length - dcN) + ' Heaton sources cited · ' + dcN + ' de Courcey archive references'
-      : keys.length + ' sources cited';
-    document.getElementById('dossierDates').textContent = dcN ? 'Referenced records stay in the de Courcey archive; nothing is duplicated here.' : '';
-    var rows = keys.map(function(k){
-      var s = data.sources[k] || {};
-      var t = s.url ? '<a href="' + dossierEsc(s.url) + '" target="_blank" rel="noopener">' + dossierEsc(s.title || k) + '</a>' : dossierEsc(s.title || k);
-      return '<li>' + dossierEsc(k) + ' \u2014 ' + t + '</li>';
-    }).join('');
-    document.getElementById('dossierBody').innerHTML =
-      '<div class="modal-section"><ul class="modal-sources">' + rows + '</ul></div>' +
-      '<div class="modal-actions"><button type="button" class="modal-btn primary" id="dossierDismiss">Close</button></div>';
-    document.getElementById('dossierDismiss').addEventListener('click', closeDossier);
-    modal.classList.add('open');
-  }
-  Array.prototype.forEach.call(document.querySelectorAll('[data-nav-action]'), function(b){
-    b.addEventListener('click', function(e){
-      e.preventDefault();
-      var action = b.getAttribute('data-nav-action');
-      if(action === 'directory') openDirectoryModal();
-      else if(action === 'sources') openSourcesModal();
-      var dd = b.closest('.nav-dd');
-      if(dd){ dd.classList.remove('open'); var t = dd.querySelector('.nav-tab'); if(t) t.setAttribute('aria-expanded', 'false'); }
-    });
-  });
-  function revealPerson(el, pid){
-    var row = el.closest('.anc-genrow');
-    if(row){
-      var sel = document.getElementById('depthSelect');
-      if(sel) sel.value = 'all';
-      applyDepth();
-    }
-    closeSearch();
-    try { el.scrollIntoView({behavior: 'smooth', block: 'center'}); } catch (err) { el.scrollIntoView(); }
-    el.classList.add('search-flash');
-    setTimeout(function(){ el.classList.remove('search-flash'); }, 1800);
-    if(pid) openDossier(pid);
-  }
-  if(inp && resBox){
+  if(inp){
     inp.addEventListener('input', function(){
       var q = inp.value.trim().toLowerCase();
-      resBox.innerHTML = '';
-      if(!q) return;
-      var hits = searchIndex().filter(function(p){ return p.name.toLowerCase().indexOf(q) !== -1; }).slice(0, 10);
-      if(!hits.length){
-        resBox.innerHTML = '<div class="search-empty">No match in the Heaton tree.</div>';
-        return;
-      }
-      hits.forEach(function(h){
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'search-result';
-        b.innerHTML = '<span>' + dossierEsc(h.name) + '</span><span class="sr-yr">' + dossierEsc(h.years) + '</span>';
-        b.addEventListener('click', function(){ revealPerson(h.el, h.pid); });
-        resBox.appendChild(b);
+      document.querySelectorAll('.couple-card, .desc-card, .sib-card').forEach(function(c){
+        c.style.opacity = (!q || c.textContent.toLowerCase().indexOf(q) !== -1) ? '' : '0.25';
       });
     });
-    inp.addEventListener('keydown', function(e){
-      if(e.key === 'Enter'){
-        var first = resBox.querySelector('.search-result');
-        if(first) first.click();
-      }
-      if(e.key === 'Escape') closeSearch();
-    });
   }
-  window.addEventListener('load', function(){
-    paintGrandButtons(); applyDepth(); drawConnectors(); setTimeout(drawConnectors, 250);
-    try {
-      var open = (new URLSearchParams(location.search).get('open') || '').toLowerCase();
-      if(open === 'directory') setTimeout(openDirectoryModal, 300);
-      else if(open === 'sources') setTimeout(openSourcesModal, 300);
-    } catch (err) {}
-  });
+  window.addEventListener('load', function(){ drawConnectors(); setTimeout(drawConnectors, 250); });
   window.addEventListener('resize', function(){
     drawConnectors();
     OPEN_PANELS.forEach(function(id){ layoutSiblingLines(document.getElementById(id)); });
   });
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(drawConnectors);
-  /* ── ANCESTOR DEPTH + GRANDPARENT EXPANSION ── */
-  var depthBusy = false;
-  function maxShownDepth(){
-    var sel = document.getElementById('depthSelect');
-    if(!sel) return 4;
-    return sel.value === 'all' ? 99 : (parseInt(sel.value, 10) || 4);
-  }
-  function paintGrandButtons(){
-    var duo = document.querySelector('.anc-drawer');
-    if(!duo) return;
-    ['heaton', 'reed'].forEach(function(fam){
-      var btn = document.querySelector('[data-grand-expand="' + fam + '"]');
-      if(!btn) return;
-      var open = duo.getAttribute('data-open-' + fam) === '1';
-      btn.textContent = open ? '\u2212' : '+';
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      btn.setAttribute('aria-label', (open ? 'Collapse' : 'Expand') + ' older ' + fam + ' ancestors');
-    });
-    var bBtn = document.querySelector('[data-grand-expand="both"]');
-    if(bBtn){
-      var bothOpen = duo.getAttribute('data-open-heaton') === '1' && duo.getAttribute('data-open-reed') === '1';
-      var someOpen = duo.getAttribute('data-open-heaton') === '1' || duo.getAttribute('data-open-reed') === '1';
-      bBtn.textContent = someOpen ? '\u2212' : '+';
-      bBtn.setAttribute('aria-expanded', someOpen ? 'true' : 'false');
-      bBtn.setAttribute('aria-label', (bothOpen ? 'Collapse' : 'Expand') + ' older ancestors');
-    }
-    var anyOpen = duo.getAttribute('data-open-heaton') === '1' || duo.getAttribute('data-open-reed') === '1';
-    duo.classList.toggle('is-collapsed', !anyOpen);
-  }
-  function setAncState(fam, open){
-    var duo = document.querySelector('.anc-drawer');
-    if(!duo) return;
-    var key = 'data-open-' + fam;
-    var cur = duo.getAttribute(key) === '1';
-    if(cur === open) return;
-    duo.setAttribute(key, open ? '1' : '0');
-    paintGrandButtons();
-    if(!depthBusy){ drawConnectors(); setTimeout(drawConnectors, 60); }
-  }
-  function applyDepthRows(){
-    var duo = document.querySelector('.anc-drawer');
-    if(!duo) return null;
-    var max = maxShownDepth();
-    Array.prototype.forEach.call(duo.querySelectorAll('.anc-genrow'), function(row){
-      var d = parseInt(row.getAttribute('data-depth'), 10) || 0;
-      row.classList.toggle('depth-hidden', d > max);
-    });
-    return max;
-  }
-  function clearTierFocus(){
-    Array.prototype.forEach.call(document.querySelectorAll('[data-tier]'), function(el){
-      el.style.opacity = '';
-      el.style.transition = '';
-    });
-  }
-  function applyDepth(){
-    clearTierFocus();
-    var max = applyDepthRows();
-    if(max === null) return;
-    depthBusy = true;
-    setAncState('heaton', max >= 5);
-    setAncState('reed', max >= 5);
-    depthBusy = false;
-    drawConnectors();
-    setTimeout(drawConnectors, 60);
-  }
-  document.querySelectorAll('[data-grand-expand]').forEach(function(btn){
-    btn.addEventListener('click', function(e){
-      e.preventDefault();
-      var fam = btn.getAttribute('data-grand-expand');
-      var duo = document.querySelector('.anc-drawer');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-anc-toggle]'), function(ancTgl){
+    ancTgl.addEventListener('click', function(){
+      var duo = document.querySelector('.anc-duo');
       if(!duo) return;
-      var willOpen = fam === 'both'
-        ? !(duo.getAttribute('data-open-heaton') === '1' && duo.getAttribute('data-open-reed') === '1')
-        : duo.getAttribute('data-open-' + fam) !== '1';
-      var sel = document.getElementById('depthSelect');
-      if(sel){
-        if(willOpen){
-          var cur = sel.value === 'all' ? 99 : (parseInt(sel.value, 10) || 4);
-          if(cur < 5) sel.value = '5';
-        }
-        applyDepthRows();
-        drawConnectors();
-        setTimeout(drawConnectors, 60);
-      }
-      if(fam === 'both'){
-        setAncState('heaton', willOpen);
-        setAncState('reed', willOpen);
-        paintGrandButtons();
-      } else {
-        setAncState(fam, willOpen);
-      }
+      var fam = ancTgl.getAttribute('data-anc-toggle');
+      var key = 'data-open-' + fam;
+      var open = duo.getAttribute(key) !== '1';
+      duo.setAttribute(key, open ? '1' : '0');
+      ancTgl.classList.toggle('is-open', open);
+      ancTgl.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var mk = ancTgl.querySelector('.anc-toggle-mark');
+      if(mk) mk.textContent = open ? '\u2212' : '+';
+      var lbl = ancTgl.querySelector('.anc-toggle-txt');
+      if(lbl && lbl.firstChild) lbl.firstChild.nodeValue =
+        open ? ancTgl.getAttribute('data-label-open') : ancTgl.getAttribute('data-label-closed');
+      drawConnectors();
+      setTimeout(drawConnectors, 60);
     });
   });
-  function applyLineageFilter(){
-    var sel = document.getElementById('lineageSelect');
-    var wrap = document.getElementById('treeWrap');
-    if(!sel || !wrap) return;
-    var v = sel.value;
-    Array.prototype.forEach.call(wrap.querySelectorAll('.couple-card, .anc-drawer .hea-anc-card'), function(c){
-      if(v === 'all'){ c.classList.remove('lin-dim'); return; }
-      var hit = false;
-      var src = [c].concat(Array.prototype.slice.call(c.querySelectorAll('[data-lineage]')));
-      src.forEach(function(el){
-        var lin = ' ' + (el.getAttribute && (el.getAttribute('data-card-lineage') || el.getAttribute('data-lineage') || '')) + ' ';
-        if(lin.indexOf(' ' + v + ' ') !== -1) hit = true;
-      });
-      c.classList.toggle('lin-dim', !hit);
-    });
-  }
-  function setZoom(k){
-    var wrap = document.getElementById('treeWrap');
-    if(!wrap) return;
-    var content = wrap.querySelector('.tree-content');
-    if(!content) return;
-    if(k === 'fit'){
-      content.style.zoom = '';
-      var w = content.scrollWidth || content.offsetWidth;
-      var avail = wrap.clientWidth;
-      content.style.zoom = (w > 0 ? Math.min(1, avail / w) : 1).toFixed(3);
-    } else {
-      content.style.zoom = (parseInt(k, 10) / 100).toFixed(2);
-    }
-    drawConnectors();
-    setTimeout(drawConnectors, 60);
-  }
-  Array.prototype.forEach.call(document.querySelectorAll('[data-zoom]'), function(b){
-    b.addEventListener('click', function(){
-      Array.prototype.forEach.call(document.querySelectorAll('[data-zoom]'), function(o){ o.classList.remove('is-selected'); });
-      b.classList.add('is-selected');
-      setZoom(b.getAttribute('data-zoom'));
-    });
-  });
-  function expandAllBranches(open){
-    var ds = document.getElementById('depthSelect');
-    if(ds){
-      if(open) ds.value = 'all';
-      else ds.value = '4';
-    }
-    applyDepth();
-    Array.prototype.forEach.call(document.querySelectorAll('[data-toggle-branch]'), function(b){ setBranchState(b, open); });
-    if(open){ setAncState('heaton', true); setAncState('reed', true); }
-    paintGrandButtons();
-    drawConnectors();
-    setTimeout(drawConnectors, 60);
-  }
-  var btnExpandAll = document.getElementById('btn-expand-all');
-  if(btnExpandAll) btnExpandAll.addEventListener('click', function(){ expandAllBranches(true); });
-  var btnCollapseAll = document.getElementById('btn-collapse-all');
-  if(btnCollapseAll) btnCollapseAll.addEventListener('click', function(){ expandAllBranches(false); });
-  var depthSelect = document.getElementById('depthSelect');
-  if(depthSelect){
-    depthSelect.addEventListener('change', function(){
-      var v = depthSelect.value;
-      if(v.indexOf('focus-') === 0){
-        var focusTier = {'focus-gp': 'gp', 'focus-par': 'par', 'focus-central': 'central', 'focus-desc': 'desc'}[v];
-        Array.prototype.forEach.call(document.querySelectorAll('[data-tier]'), function(el){
-          var on = el.getAttribute('data-tier') === focusTier;
-          el.style.opacity = on ? '1' : '0.26';
-          el.style.transition = 'opacity 0.25s ease';
-        });
-        return;
-      }
-      clearTierFocus();
-      if(v === 'expand-all'){ depthSelect.value = 'all'; applyDepth(); return; }
-      if(v === 'collapse-all'){ depthSelect.value = '4'; applyDepth(); return; }
-      if(v === 'reset'){
-        depthSelect.value = '4';
-        applyDepth();
-        var ls = document.getElementById('lineageSelect');
-        if(ls){ ls.value = 'all'; applyLineageFilter(); }
-        Array.prototype.forEach.call(document.querySelectorAll('.sib-panel:not([hidden])'), function(pn){
-          var b = document.querySelector('[data-toggle-branch="' + pn.id + '"]');
-          if(b) setBranchState(b, false);
-        });
-        var tw = document.getElementById('treeWrap');
-        var tc = tw && tw.querySelector('.tree-content');
-        if(tc) tc.style.zoom = '';
-        drawConnectors();
-        window.scrollTo(0, 0);
-        return;
-      }
-      applyDepth();
-    });
-  }
-  var lineageSelect = document.getElementById('lineageSelect');
-  if(lineageSelect) lineageSelect.addEventListener('change', applyLineageFilter);
 
   // ── EXPORT: 4 print scopes + print preview (ported from the de Courcey site) ──
   var exportDD = document.getElementById('exportDD');
@@ -4270,10 +3571,17 @@
     drawConnectors();
   }
 
-
+  function setAncState(fam, open){
+    var duo = document.querySelector('.anc-duo');
+    if(!duo) return;
+    var cur = duo.getAttribute('data-open-' + fam) === '1';
+    if(cur === open) return;
+    var tgl = document.querySelector('[data-anc-toggle="' + fam + '"]');
+    if(tgl) tgl.click();
+  }
 
   function snapshotLineageState(){
-    var duo = document.querySelector('.anc-drawer');
+    var duo = document.querySelector('.anc-duo');
     return {
       ancHeaton: duo ? duo.getAttribute('data-open-heaton') === '1' : false,
       ancReed: duo ? duo.getAttribute('data-open-reed') === '1' : false,
@@ -4529,32 +3837,19 @@
 <script>
 
 (function(){
-  var dds = Array.prototype.slice.call(document.querySelectorAll('.nav-dd'));
-  function closeAll(except){
-    dds.forEach(function(dd){
-      if(dd === except) return;
-      dd.classList.remove('open');
-      var b = dd.querySelector('.nav-tab');
-      if(b) b.setAttribute('aria-expanded', 'false');
-    });
-  }
-  dds.forEach(function(dd){
-    var btn = dd.querySelector('.nav-tab');
-    if(!btn) return;
-    btn.addEventListener('click', function(e){
-      e.preventDefault();
-      e.stopPropagation();
-      var opening = !dd.classList.contains('open');
-      closeAll(opening ? dd : null);
-      dd.classList.toggle('open', opening);
-      btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
-    });
+  var dd = document.querySelector('.nav-dd[data-dd="story"]');
+  if(!dd) return;
+  var btn = dd.querySelector('.nav-tab');
+  btn.addEventListener('click', function(e){
+    e.preventDefault();
+    var open = dd.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
   document.addEventListener('click', function(e){
-    if(!e.target.closest('.nav-dd')) closeAll(null);
+    if(!dd.contains(e.target)) dd.classList.remove('open');
   });
   document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape') closeAll(null);
+    if(e.key === 'Escape') dd.classList.remove('open');
   });
 })();
 
