@@ -34,6 +34,42 @@
 1 SEX U
 1 FAMC @F1@
 
+0 @PER-0006@ INDI
+1 NAME George Phillip de Courcey
+1 SEX U
+1 BIRT
+2 DATE 4 MAY 1912
+1 DEAT
+2 DATE 17 OCT 1998
+1 NOTE Son of Andrew Edward de Courcey (D02) and Mabel Maud Strasburg (D02W). Born Muttaburra, Queensland. WWII service: QX11458 (Army, 1940), QX49381 (Army, 1941–1943), 151388 (RAAF, 1944–1946). Married Annie Alloway 30 May 1936.
+1 NOTE Legacy ID D01. Birth confirmed by QLD index 1912/C/92 (S124 detail page via search snippet). Death Probable — chart + compiled tree agree 17 Oct 1998; QSA probate 1837/99 fits; death registration not seen (after free index 1996 limit). Service numbers confirmed via NAA digitised records (S180–S182).
+1 SOUR @SRC-0020@
+1 SOUR @SRC-0026@
+1 SOUR @SRC-0025@
+1 SOUR @SRC-0028@
+1 SOUR @SRC-0027@
+1 SOUR @SRC-0029@
+1 SOUR @SRC-0030@
+1 SOUR @SRC-0047@
+
+0 @PER-0007@ INDI
+1 NAME Annie (Anne) Alloway
+1 SEX U
+1 BIRT
+2 DATE 9 JAN 1916
+1 DEAT
+2 DATE 7 MAY 2000
+1 NOTE Daughter of Silas Charles Alloway (A01) and Emma Jane Scott (A01W). Born Hughenden, Queensland. Married George Phillip de Courcey 30 May 1936. Died Brisbane.
+1 NOTE Legacy ID D01W. Birth confirmed by QLD index 1916/C/147 (S147). Death confirmed by chart + funeral notice (Courier Mail 11 May 2000, S127 Ryerson). Marriage confirmed by QLD index 1936/C/2455 (S150).
+1 SOUR @SRC-0045@
+1 SOUR @SRC-0025@
+1 SOUR @SRC-0027@
+1 SOUR @SRC-0038@
+1 SOUR @SRC-0220@
+1 SOUR @SRC-0029@
+1 SOUR @SRC-0047@
+1 SOUR @SRC-0020@
+
 0 @PER-0026@ INDI
 1 NAME Anne Louise DeCourcey
 1 SEX F
@@ -1424,7 +1460,7 @@
 1 FAMC @F9@
 1 FAMS @F37@
 1 NOTE Cigar manufacturer of Danville, Illinois and New Castle, Indiana, maker of the “Natural Leaf” cigar; a brother of Charles A. Reed.
-1 NOTE Mildred's uncle, a cigar manufacturer.
+1 NOTE Mildred's uncle. Died of a gunshot wound in his rented room in New Castle; the coroner's verdict has not been found.
 1 SOUR @SRC-0301@
 1 SOUR @SRC-0292@
 1 SOUR @SRC-0302@
@@ -2286,8 +2322,38 @@
 1 HUSB @PER-0196@
 1 CHIL @PER-0194@
 
+0 @SRC-0020@ SOUR
+1 TITL Queensland Registry of BDM, Family History Research Service historical index (births to 1926, marriages to 1951, deaths to 1996), searches for DeCourcey/de Courcey/Courcey/de Courcy/De Coursey, run 9
+
+0 @SRC-0026@ SOUR
+1 TITL Queensland BDM historical index, birth detail page 'Record details of George Philip Courcey': birth date 04/05/1912, mother Mabel Strasburg, father/parent 'Andrew Courcey', registration 1912/C/92 (rea
+
 0 @SRC-0025@ SOUR
 1 TITL Handwritten family chart supplied by the submitter, 18 Dec 2026 (private attachment). Australian DD.MM.YYYY dates. Top couple: 'George Phillip de Courcey' b. 4.5.1912, d. 17.10.1998, m. 31.5.1936 'Annie Allowa
+
+0 @SRC-0028@ SOUR
+1 TITL Virtual War Memorial Australia: 'DECOURCEY, George Phillip', service no. QX11458, enlisted 5 Aug 1940, discharged 1 Nov 1940, Private, 2nd/2nd Machine Gun Battalion; born MUTTABURRA, QLD, 4 May 1912;
+
+0 @SRC-0027@ SOUR
+1 TITL Genealogy Online, 'Stamboom Hooijmaaijers/van de Ven' (tree by Robyn Gough; sources hidden as 'Niet openbaar'), read in the box browser 18 Dec 2026: I223 George Phillip de Courcey (b. 4 May 1912 'Cott ...); also read 21 Dec 2026: I740 Reuben Henry Alloway (b. 13 Jul 1845 Brompton; parents Silas Alloway 1804-1874 and Jane Rammage 1807-1878; m. 6 Aug 1865 Chatham; d. 11 Mar 1927 Hughenden)
+
+0 @SRC-0029@ SOUR
+1 TITL Ryerson Index (death/funeral/probate notices), searches 'de Courcey' / 'DeCOURCEY', 18 Dec 2026: 'de COURCEY, Anne - Funeral notice - died 07MAY2000 - age 84 - late of Carindale - Courier Mail (Brisba
+
+0 @SRC-0030@ SOUR
+1 TITL Queensland State Archives, ArchivesSearch: 'DE COURCEY, GEORGE PHILIP - Probate', item ITM782636, 1999, agency control no. 1837/99, ecclesiastical (will) file, open. (File contents not viewed.)
+
+0 @SRC-0047@ SOUR
+1 TITL Queensland BDM Historical Index — Marriage registration 1936/C/2455: Anne Alloway & George Phillip de Courcey, event date 30/05/1936. Retrieved by the submitter, 18 Dec 2026.
+
+0 @SRC-0045@ SOUR
+1 TITL Queensland BDM Historical Index — Birth registration 1916/C/147: Annie Alloway, event date 09/01/1916; Father: Lilas Charles Alloway [transcription variant of Silas Charles Alloway]; Mother: Emma Jane
+
+0 @SRC-0038@ SOUR
+1 TITL Access log 18 Dec 2026: Queensland BDM historical index site returned HTTP 403 'The request is blocked' to curl and to the box browser (screenshots web/dec/qldbdm_403_blocked.png, fs_qldbdm_403_retry.
+
+0 @SRC-0220@ SOUR
+1 TITL Claude.ai artifact: 'Scott and Alloway family: database update' (23 Dec 2026) — compilation of S1–S25 with confidence grades
 
 0 @SRC-0017@ SOUR
 1 TITL Dean R. Heaton, Heaton Families II, Vol. 1 (Tempe, AZ: Graphics of Tempe, 1999). Local PDF /workspace/heaton/Heaton_Families_II_v1.pdf (printed page = PDF page - 12). Author states he did NOT show ref
@@ -2542,7 +2608,7 @@
 1 TITL Clifford Reed — memorial 44343990
 
 0 @SRC-0297@ SOUR
-1 TITL SRC-0297
+1 TITL New Castle Daily Courier, 13 and 14 January 1916 — Clifford Reed reports
 
 0 @SRC-0296@ SOUR
 1 TITL Obituaries of Katherine Florence “Kate” Hamilton Reed (1966)
