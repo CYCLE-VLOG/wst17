@@ -53,6 +53,7 @@ def main():
     # keep every published page out of search indexes
     import subprocess
     subprocess.run([sys.executable, str(ROOT / 'tools' / 'add_noindex.py')], check=True)
+    subprocess.run([sys.executable, str(ROOT / 'tools' / 'add_visit_counter.py')], check=True)
     if big:
         raise SystemExit('FILES OVER GITHUB 100 MB LIMIT: ' + ', '.join(f'{n} ({s/1e6:.1f} MB)' for n, s in big))
 

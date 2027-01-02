@@ -2025,7 +2025,7 @@ init();
 (function(){
   var el = document.getElementById('siteVisits');
   if(!el || !window.fetch) return;
-  fetch('https://abacus.jasoncameron.dev/hit/heaton-family-archive/visits', {cache: 'no-store', referrerPolicy: 'no-referrer'})
+  fetch('https://abacus.jasoncameron.dev/hit/heaton-family-archive/explorer', {cache: 'no-store', referrerPolicy: 'no-referrer'})
     .then(function(r){ return r.json(); })
     .then(function(d){
       var n = d && d.value;

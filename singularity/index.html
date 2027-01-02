@@ -140,5 +140,18 @@
   if (v.readyState >= 2) tryPlay(); else v.addEventListener('loadeddata', tryPlay, { once: true });
 })();
 </script>
+<!-- wst17 visit counter (per-page Abacus key: wst17-home/singularity) -->
+<style>#wst17-visits{position:fixed;right:14px;bottom:14px;z-index:2147483646;display:inline-flex;align-items:center;padding:5px 10px 5px 9px;border-radius:999px;background:rgba(12,10,8,.62);border:1px solid rgba(255,190,110,.22);color:#f3d9a8;font:500 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;opacity:.5;pointer-events:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}#wst17-visits[hidden]{display:none}</style>
+<span id="wst17-visits" hidden></span>
+<script>
+(function(){
+  var el=document.getElementById('wst17-visits');
+  if(!el||!window.fetch)return;
+  fetch('https://abacus.jasoncameron.dev/hit/wst17-home/singularity',{cache:'no-store',referrerPolicy:'no-referrer'})
+    .then(function(r){return r.json();})
+    .then(function(d){var n=d&&d.value;if(typeof n==='number'){el.textContent=n.toLocaleString('en-US')+(n===1?' visit':' visits');el.hidden=false;}})
+    .catch(function(){});
+})();
+</script>
 </body>
 </html>

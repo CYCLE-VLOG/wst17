@@ -114,7 +114,8 @@ The three films live in `heaton/assets/video/`: `the-heatons.mp4` (8:21, 47 MB, 
 `heaton-high-farm.mp4` (5:46, 50 MB) and `reed-black-white-red.mp4` (4:52, 80 MB), each with
 `.vtt` English captions and a `-poster.jpg`. All were transcoded from the 103/171/106 MB originals
 in `handoffs/` because GitHub rejects files over 100 MB.
-Visits are counted on every Heaton page via `https://abacus.jasoncameron.dev/hit/heaton-family-archive/visits`.
+Visits are counted **per page** in the `heaton-family-archive` Abacus namespace: keys `index`, `explorer`,
+`story`, `genealib-tree`, `documents` (the old shared `visits` key, 446, is retired/frozen). See Visit counter below.
 
 ## My Spine page (`my-spine/`)
 
@@ -137,8 +138,44 @@ photo (previous versions archived at `~/wst17-archive/santa-cruz-1931/` and
 `/santa-cruz-then-and-now.html` is now a tiny forwarding page to
 `/santa-cruz/` (preserving `#1906`), with a normal link fallback.
 
-## Visit counter
+## Visit counter (per page)
 
-The home page footer shows a visit count via Abacus (same service as the Heaton archive):
-`https://abacus.jasoncameron.dev/hit/wst17-home/visits`. Each GET increments the count;
-the `#visits` span stays hidden if the request fails.
+Every page has its own Abacus counter — `GET https://abacus.jasoncameron.dev/hit/<ns>/<key>`
+increments by 1 and returns `{ "value": N }`. Abacus is integer-only: no IPs, no history.
+(the two pre-split shared keys are frozen: `wst17-home/visits` 125 = home only, 2027-01-02;
+`heaton-family-archive/visits` 446 = all Heaton pages before the split.)
+
+Namespace `wst17-home`, key per page:
+
+| page | key |
+|---|---|
+| `/` (split-flap board) | `visits` |
+| `/santa-cruz/` | `santa-cruz` |
+| `/recipes/` | `recipes` |
+| `/mars/` | `mars` |
+| `/singularity/` | `singularity` |
+| `/ai-2027/` | `ai-2027` |
+| `/my-spine/` | `my-spine` |
+| `/split-flap/` | `split-flap` |
+
+Heaton archive (`heaton/`) uses namespace `heaton-family-archive`: `index`, `explorer`,
+`story`, `genealib-tree`, `documents`.
+
+Home and the three original Heaton pages print the number in their own footer span.
+All other pages get a faint fixed pill bottom-right, injected by
+`tools/add_visit_counter.py` (idempotent; key derived from the page path; skips
+fragments, `media/` files and redirect stubs). Both `publish.sh` and
+`tools/publish_heaton.py` run it, so new pages are counted automatically.
+Heaton source generators (`build_landing.py`, `build_stories.py`, `build_genealib.py`
+in `~/HeatonFamilyResearch/landing/tools/`) carry the same per-page keys.
+
+All counts without incrementing:
+
+```bash
+for k in visits santa-cruz recipes mars singularity ai-2027 my-spine split-flap; do
+  printf '%-12s ' "$k"; curl -s https://abacus.jasoncameron.dev/get/wst17-home/$k; echo
+done
+for k in index explorer story genealib-tree documents; do
+  printf 'heaton/%-13s ' "$k"; curl -s https://abacus.jasoncameron.dev/get/heaton-family-archive/$k; echo
+done
+```

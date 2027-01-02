@@ -19,6 +19,7 @@ dst.write_text(t, encoding='utf-8', errors='surrogateescape')
 print('wrote', dst)
 PY
 python3 "$dir/tools/add_noindex.py"
+python3 "$dir/tools/add_visit_counter.py" "$dir/$slug/index.html"
 cd "$dir"
 git add -A
 git commit -m "publish: $slug" || true
